@@ -1,0 +1,12 @@
+<view class="player-page visual-player"><view class="player-content"><view class="player-title">{{isCustomized?'个性化定制颂钵':trackTitle}}</view><view class="output-pill">{{output==='耳机'?'◖ 耳机':'▣ 外放'}}</view><view class="art-scene">
+  <image src="{{cover}}" mode="aspectFill"/>
+  <canvas wx:if="{{isCustomized}}" id="playerVisuals" type="2d" class="player-visual-canvas"/>
+  <view wx:if="{{heartSignalText}}" class="heart-signal-note">{{heartSignalText}}</view>
+  <view wx:if="{{isCustomized}}" class="bowl-change-effect {{bowlSwitching ? 'is-switching' : ''}}">
+    <view class="bowl-change-stage"/>
+    <image class="bowl-change-silhouette bowl-change-outgoing" src="/assets/player-bowl.png" mode="scaleToFill"/>
+    <image class="bowl-change-silhouette bowl-change-incoming" src="/assets/player-bowl.png" mode="scaleToFill"/>
+    <view class="bowl-change-ring"/>
+    <view class="bowl-change-ring bowl-change-ring-echo"/>
+  </view>
+</view><view class="listen-progress"><view class="progress-dot" style="width:{{progressPercent}}%"></view></view><view class="player-status">{{statusText}}<text wx:if="{{heartRate!=='--'}}"> · {{heartRate}} bpm</text></view><view class="time-row"><text>{{elapsedText}}</text><text>{{remaining}}</text></view><view class="player-controls"><view class="volume-control"><button class="side-control" bindtap="showVolume" data-kind="bowl">◖</button><view wx:if="{{volumePanel === 'bowl'}}" class="volume-popover"><text>颂钵音量 {{bowlVolumePercent}}%</text><slider min="0" max="100" value="{{bowlVolumePercent}}" activeColor="#8DB8FF" backgroundColor="#49658F" block-size="18" data-kind="bowl" bindchanging="onVolumeChanging" bindchange="onVolumeChanging"/></view></view><button class="main-control" bindtap="toggle">{{paused?'▶':'Ⅱ'}}</button><view class="volume-control"><button class="side-control" bindtap="showVolume" data-kind="background">♬</button><view wx:if="{{volumePanel === 'background'}}" class="volume-popover"><text>背景音量 {{backgroundVolumePercent}}%</text><slider min="0" max="100" value="{{backgroundVolumePercent}}" activeColor="#8DB8FF" backgroundColor="#49658F" block-size="18" data-kind="background" bindchanging="onVolumeChanging" bindchange="onVolumeChanging"/></view></view></view><button class="listen-end" bindtap="finish">结束体验</button><button class="emergency" bindtap="emergency">立即静音</button></view></view>

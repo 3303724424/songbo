@@ -1,0 +1,24 @@
+# Local and generated files
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/node_modules/
+*.py[cod]
+*.log
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.pwd
+.env
+.env.*
+**/project.private.config.json
+backend_heart/backend/data/
+# Audio collections are kept outside Git
+backend_heart/音频001_拍频分区/
+backend_heart/故事/
+backend_heart/自然/
+03_硬件资料/
+04_历史版本与原型/
+05_素材与采集数据/
+06_原始备份/
+07_临时与调试/

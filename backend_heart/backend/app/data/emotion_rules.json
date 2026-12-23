@@ -1,0 +1,43 @@
+{
+  "rulesVersion": "heart-rate-3state-1.5.0",
+  "note": "状态只依据心率判断：<60 次/分为低缓，60-95 次/分为平静，>95 次/分为高唤醒。拍频段按心率分段另行匹配。",
+  "axes": {"heartRate": "唯一判定指标，单位为次/分（BPM）"},
+  "vadNote": "VAD 字段为兼容现有推荐与前端保留，不参与三分类。",
+  "labels": [
+    {
+      "key": "agitated", "zh": "躁动", "display": "躁动", "playSound": true,
+      "rule": "心率高于 95 次/分", "goalVad": [0.20, 0.25, 0.55],
+      "summary": "当前心率偏快，状态表现为躁动。"
+    },
+    {
+      "key": "calm", "zh": "平静", "display": "平静", "playSound": false,
+      "rule": "心率处于 60-100 次/分", "goalVad": [0.55, 0.30, 0.60],
+      "summary": "当前心率处于平缓区间，状态平静，无需音声干预。"
+    },
+    {
+      "key": "low", "zh": "低缓", "display": "低缓", "playSound": true,
+      "rule": "心率低于 60 次/分", "goalVad": [0.35, 0.38, 0.55],
+      "summary": "当前心率偏慢，状态表现为低缓。"
+    }
+  ],
+  "affinityNote": "真实音频库按调节方向分为 high/down：躁动使用镇静型 high，低缓使用温和唤醒型 down，平静不播放。",
+  "affinity": {
+    "agitated": {"high": 1.0, "down": 0.0, "calm": 0.0},
+    "calm": {"high": 0.0, "down": 0.0, "calm": 1.0},
+    "low": {"high": 0.0, "down": 1.0, "calm": 0.0}
+  },
+  "playback": {
+    "defaultDurationSeconds": 180,
+    "maxDurationSeconds": 300,
+    "fadeOutMustCompleteWithinSeconds": 1.0,
+    "loopShortAudio": false,
+    "autoContinueSameType": true,
+    "volumeByEmotion": {"high": 0.30, "down": 0.36},
+    "fadeInByEmotion": {"high": 4.0, "down": 2.5}
+  },
+  "compliance": {
+    "forbiddenWords": ["治疗", "治愈", "诊断", "疗效", "康复", "医用", "处方"],
+    "disclaimer": "本状态仅依据心率区间判断，用于放松辅助，不做医疗诊断，不承诺疗效。",
+    "contraindications": ["植入心脏起搏器或电子植入设备者", "孕妇", "对声音敏感或有声音诱发不适史者"]
+  }
+}
