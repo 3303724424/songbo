@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# 运行时数据（每场体验都在变，不入库）
+data/sessions/
+data/stats.json
+
+# 生成物：模拟钵音由 app/core/bowl_synth.py 现场合成，首次播放自动重建
+data/mock_bowl/
+
+# 本机临时
+*.log
+*.tmp
+6s}'

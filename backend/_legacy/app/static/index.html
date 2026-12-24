@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>颂钵 B 组 · 会话观测台</title>
+<style>
+  :root {
+    --bg: #0f1216; --panel: #171c22; --panel2: #1e242c; --line: #2a323c;
+    --text: #e6edf3; --muted: #8b98a5; --accent: #4aa8ff; --ok: #3fb950;
+    --warn: #d29922; --bad: #f85149; --idle: #6e7681;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.5 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 20;
+  }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: .5px; }
+  .tag {
+    font-size: 12px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .spacer { flex: 1; }
+  #stateBadge {
+    font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+    background: var(--idle); color: #fff;
+  }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px; margin: 14px;
+  }
+  .panel h2 {
+    font-size: 12px; margin: 0 0 10px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+  }
+  .setup { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 11px; color: var(--muted); }
+  select, input[type=text] {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 8px; font-size: 13px; min-width: 150px;
+  }
+  button {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 7px 14px; font-size: 13px; cursor: pointer;
+    transition: .15s;
+  }
+  button:hover { border-color: var(--accent); color: #fff; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #06121f; font-weight: 600; }
+  button.primary:hover { filter: brightness(1.1); }
+  button.ghost { background: transparent; }
+  button.danger { background: transparent; border-color: var(--bad); color: var(--bad); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .grid { display: grid; grid-template-columns: 320px 1fr 380px; gap: 0; align-items: start; }
+  @media (max-width: 1180px) { .grid { grid-template-columns: 1fr; } }
+
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .metric {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px; position: relative;
+  }
+  .metric .k { font-size: 11px; color: var(--muted); }
+  .metric .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .metric .u { font-size: 11px; color: var(--muted); margin-left: 3px; }
+  .metric .base { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .metric .src {
+    position: absolute; top: 8px; right: 8px; font-size: 10px;
+    padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted);
+  }
+  .src.simulation { color: var(--warn); border-color: #4a3a10; background: #2a2310; }
+  .src.radar { color: var(--ok); border-color: #1c3b23; background: #122417; }
+  .src.missing { color: var(--bad); border-color: #4a1d1c; background: #2a1413; }
+  .metric.adverse { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad) inset; }
+  .metric.adverse .v { color: var(--bad); }
+
+  .bar { height: 8px; border-radius: 999px; background: var(--panel2); overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+  .bar.warn > i { background: var(--warn); }
+  .bar.bad > i { background: var(--bad); }
+  .bar.ok > i { background: var(--ok); }
+  .row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+  .states { display: flex; gap: 6px; flex-wrap: wrap; }
+  .st {
+    font-size: 11px; padding: 5px 9px; border-radius: 6px; background: var(--panel2);
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .st.active { background: var(--accent); border-color: var(--accent); color: #06121f; font-weight: 600; }
+  .st.done { color: var(--text); border-color: #2f4a63; }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: var(--panel2); border: 1px solid var(--line); color: var(--muted);
+  }
+  .chip.bad { color: var(--bad); border-color: #4a1d1c; }
+
+  canvas { width: 100%; height: 190px; background: var(--panel2); border-radius: 8px; border: 1px solid var(--line); }
+  .legend { display: flex; gap: 14px; font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+
+  #action { min-height: 120px; }
+  .big-msg { font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
+  .hint { font-size: 12px; color: var(--muted); }
+  .kv { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+  .kv span:first-child { color: var(--muted); }
+  .sliders { display: grid; gap: 10px; margin: 10px 0; }
+  .slider { display: grid; grid-template-columns: 90px 1fr 28px; gap: 8px; align-items: center; font-size: 12px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  #log {
+    font: 12px/1.45 ui-monospace, Consolas, monospace; max-height: 240px; overflow-y: auto;
+    background: var(--panel2); border-radius: 8px; padding: 8px; border: 1px solid var(--line);
+  }
+  #log div { padding: 1px 0; color: var(--muted); }
+  #log div b { color: var(--text); font-weight: 600; }
+  #log div.t-ok b { color: var(--ok); }
+  #log div.t-warn b { color: var(--warn); }
+  #log div.t-bad b { color: var(--bad); }
+  #log div.t-act b { color: var(--accent); }
+
+  #modal {
+    position: fixed; inset: 0; background: rgba(3, 6, 10, .72); display: none;
+    align-items: center; justify-content: center; z-index: 50; padding: 20px;
+  }
+  #modal.show { display: flex; }
+  #modal .box {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 26px; max-width: 520px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  #modal h3 { margin: 0 0 10px; font-size: 17px; }
+  #modal p { color: var(--text); font-size: 15px; line-height: 1.7; margin: 0 0 18px; }
+  #modal .actions { display: flex; gap: 10px; justify-content: flex-end; }
+  .result {
+    font-size: 24px; font-weight: 700; text-align: center; padding: 18px;
+    border-radius: 10px; background: var(--panel2); border: 1px solid var(--line);
+  }
+  .result.steadier { color: var(--ok); border-color: #1c3b23; }
+  .result.nochange { color: var(--warn); border-color: #4a3a10; }
+  .result.insufficient { color: var(--muted); }
+  .banner {
+    margin: 0 14px; padding: 9px 14px; border-radius: 8px; font-size: 13px;
+    background: #2a2310; border: 1px solid #4a3a10; color: var(--warn);
+  }
+  .banner.hidden { display: none; }
+  /* 生命体征报警：固定在最上层，必须压过建议弹窗（z-index 50）。
+     危急用红色呼吸光晕，警戒用琥珀色；prefers-reduced-motion 时关掉动画。 */
+  #alarmBanner {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    width: min(1120px, 95vw); z-index: 900; display: flex; gap: 14px;
+    align-items: flex-start; padding: 12px 14px; border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  }
+  #alarmBanner.hidden { display: none; }
+  #alarmBanner.critical {
+    background: #3a1112; border: 1px solid var(--bad); color: #ffd9d6;
+    animation: alarmPulse 1.6s infinite;
+  }
+  #alarmBanner.warning {
+    background: #2a2310; border: 1px solid var(--warn); color: #f2dfb3;
+  }
+  @keyframes alarmPulse {
+    0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 0 0 rgba(248,81,73,.5); }
+    50% { box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 0 10px rgba(248,81,73,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #alarmBanner.critical { animation: none; }
+  }
+  .alarm-body { flex: 1 1 auto; min-width: 0; }
+  .alarm-title { font-weight: 700; font-size: 15px; letter-spacing: .3px; }
+  .alarm-msg { font-size: 13px; line-height: 1.55; margin-top: 3px; }
+  .alarm-meta { font-size: 12px; opacity: .82; margin-top: 4px; }
+  #btnAckAlarm {
+    flex: 0 0 auto; background: transparent; color: inherit;
+    border: 1px solid currentColor; border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; cursor: pointer;
+  }
+  #btnAckAlarm:disabled { opacity: .5; cursor: default; }
+</style>
+</head>
+<body>
+<header>
+  <h1>颂钵 · B 组会话观测台</h1>
+  <span class="tag" id="ver">—</span>
+  <span class="tag" id="srcMode">数据源 —</span>
+  <span class="spacer"></span>
+  <span class="tag" id="sessionTag">未开始</span>
+  <span id="stateBadge">idle</span>
+</header>
+
+<div id="alarmBanner" class="hidden" role="alert" aria-live="assertive">
+  <div class="alarm-body">
+    <div class="alarm-title" id="alarmTitle">生命体征异常</div>
+    <div class="alarm-msg" id="alarmMsg">—</div>
+    <div class="alarm-meta" id="alarmMeta">—</div>
+  </div>
+  <button id="btnAckAlarm" type="button">知道了，关闭声音</button>
+</div>
+
+<div class="banner" id="topBanner">
+  当前为 <b>模拟数据</b>：真实雷达未接入，呼吸/心率/HRV/EDA 全部由模拟器生成，字段来源会逐项标注。
+</div>
+
+<section class="panel" id="scenPanel">
+  <h2>本场景说明（数据行为）</h2>
+  <div class="row"><span>预期出现的情绪</span><span id="scenExpect">—</span></div>
+  <div class="row"><span>播放是否影响数据</span><span id="scenCoupled">—</span></div>
+  <p class="hint" style="margin:8px 0 0" id="scenNote">—</p>
+</section>
+
+<section class="panel">
+  <h2>结果汇总（谁听完没观察到改善）</h2>
+  <p class="hint" style="margin:0 0 8px">只统计<b>播放过且能下结论</b>的会话。模拟数据一律标「仅流程记录」，不计入待回看。</p>
+  <button class="btn" id="btnOutcome" style="margin-bottom:10px">刷新汇总</button>
+  <div id="outcomeList" class="hint">尚未查询。</div>
+</section>
+
+<section class="panel">
+  <h2>会话设置</h2>
+  <div class="setup">
+    <div class="field">
+      <label>场景（10 个固定场景）</label>
+      <select id="scenario"></select>
+    </div>
+    <div class="field">
+      <label>用户画像</label>
+      <select id="profile"></select>
+    </div>
+    <div class="field">
+      <label>数据模式</label>
+      <select id="mode">
+        <option value="simulation">simulation（全模拟）</option>
+        <option value="radar_plus_simulation">radar_plus_simulation（混合）</option>
+        <option value="radar">radar（仅真实雷达字段）</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>时间轴</label>
+      <select id="pace">
+        <option value="demo">演示压缩（30s 基线 / 20s 判定 / 20s×3 首播放）</option>
+        <option value="real">真实时长（180s / 120s / 180s）</option>
+      </select>
+    </div>
+    <button class="primary" id="btnStart">开始会话</button>
+    <button class="ghost" id="btnClose" disabled>结束会话</button>
+  </div>
+  <p class="hint" id="scenarioHint">—</p>
+</section>
+
+<div class="grid">
+  <!-- 左：实时数据 -->
+  <div>
+    <div class="panel">
+      <h2>实时生理数据</h2>
+      <div class="metrics" id="metrics"></div>
+    </div>
+    <div class="panel">
+      <h2>个人基线</h2>
+      <div class="row"><span id="baselineLabel">未建立</span><span id="baselinePct">0%</span></div>
+      <div class="bar" id="baselineBar"><i></i></div>
+      <div style="margin-top:10px" id="baselineTable" class="hint">会话开始后先采集 3-5 分钟，所有判断只与该用户自身基线比较。</div>
+    </div>
+    <div class="panel">
+      <h2>数据质量</h2>
+      <div class="kv"><span>质量门禁</span><span id="gate">—</span></div>
+      <div class="kv"><span>原因</span><span id="gateReason">—</span></div>
+      <div class="kv"><span>场景阶段</span><span id="phase">—</span></div>
+    </div>
+  </div>
+
+  <!-- 中：状态与趋势 -->
+  <div>
+    <div class="panel">
+      <h2>状态机</h2>
+      <div class="states" id="states"></div>
+    </div>
+    <div class="panel">
+      <h2>紧张趋势判定</h2>
+      <div class="row"><span>持续紧张计时</span><span id="tensionTxt">0 / 120 s</span></div>
+      <div class="bar warn" id="tensionBar"><i></i></div>
+      <div class="row" style="margin-top:12px"><span>综合偏离分（stressScore）</span><span id="stressTxt">0.00 / 1.50</span></div>
+      <div class="bar" id="stressBar"><i></i></div>
+      <div style="margin-top:12px">
+        <div class="row"><span>越过阈值的指标（z ≥ 1.5）</span><span id="adverseCount">0 项</span></div>
+        <div class="chips" id="adverseChips"><span class="chip">暂无</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>放松程度（心率 + HRV）</h2>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px">
+        <span id="relaxDisplay" style="font-size:20px;font-weight:700">—</span>
+        <span class="hint" id="relaxRule"></span>
+      </div>
+      <div class="kv"><span>放松度 relaxation</span><span id="relaxValue">0.00</span></div>
+      <div class="bar" style="margin:4px 0 4px"><i id="relaxBar" style="width:0"></i></div>
+      <div class="legend" style="margin-bottom:10px"><span>← 紧张</span><span>0 基线</span><span>放松 →</span></div>
+      <div class="row"><span>目标镇静度</span><span id="relaxTarget">—</span></div>
+      <div class="row"><span>目标基频</span><span id="relaxFreq">—</span></div>
+      <div class="row"><span>是否需要提示</span><span id="relaxSuggest">—</span></div>
+      <div class="row"><span>该档已持续</span><span id="relaxHold">—</span></div>
+      <div class="row"><span>判定置信度</span><span id="relaxConf">0%</span></div>
+      <div class="chips" id="relaxDrivers" style="margin-top:8px"><span class="chip">等待基线</span></div>
+      <p class="hint" style="margin:10px 0 0" id="relaxSummary">—</p>
+    </div>
+    <div class="panel">
+      <h2>颂钵推荐（规则表打分）</h2>
+      <div id="recTop" class="hint">基线建立后给出候选。</div>
+      <div id="recList" style="margin-top:10px"></div>
+      <p class="hint" style="margin:10px 0 0" id="recMeta">—</p>
+    </div>
+    <div class="panel">
+      <h2>趋势曲线（最近 4 分钟）</h2>
+      <canvas id="chart" width="900" height="190"></canvas>
+      <div class="legend">
+        <span><i style="background:#4aa8ff"></i>stressScore</span>
+        <span><i style="background:#f85149"></i>心率</span>
+        <span><i style="background:#3fb950"></i>呼吸</span>
+        <span><i style="background:#d29922"></i>HRV</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：交互与日志 -->
+  <div>
+    <div class="panel">
+      <h2>会话交互</h2>
+      <div id="action">
+        <p class="hint">选择场景后点「开始会话」，即可看到完整闭环：基线 → 判断 → 建议 → 播放 → 复测 → 自评 → 结果。</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>会话信息</h2>
+      <div class="kv"><span>会话 ID</span><span id="sid">—</span></div>
+      <div class="kv"><span>场景</span><span id="scen">—</span></div>
+      <div class="kv"><span>会话时钟</span><span id="clock">0 s</span></div>
+      <div class="kv"><span>算法版本</span><span id="alg">—</span></div>
+      <div class="kv"><span>声景版本</span><span id="snd">—</span></div>
+      <div class="kv"><span>日志事件</span><span id="evCount">0</span></div>
+    </div>
+    <div class="panel">
+      <h2>事件流</h2>
+      <div id="log"><div>等待开始…</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal">
+  <div class="box">
+    <h3>建议短暂放松</h3>
+    <p id="modalText"></p>
+    <div class="actions">
+      <button class="ghost" id="btnDecline">暂不播放</button>
+      <button class="primary" id="btnAccept">播放颂钵声景</button>
+    </div>
+  </div>
+</div>
+
+<!-- 真正的播放器。后端只决定"放哪一段"，出声在这里。
+     preload=none：不点播放就不下载 2GB 素材。 -->
+<audio id="player" preload="none"></audio>
+<!-- 前置人声引导：播完才计时，不和主音轨共用元素 -->
+<audio id="guide" preload="none"></audio>
+<!-- 背景音（故事/自然声）：与主音轨叠加，音量更低 -->
+<audio id="bgplayer" preload="none"></audio>
+
+<script>
+(function () {
+  "use strict";
+
+  var STATE_TEXT = {
+    idle: "未开始",
+    baseline_collecting: "采集基线",
+    steady: "持续监测",
+    relaxation_suggested: "建议放松",
+    intervention_running: "播放中",
+    post_session: "复测中",
+    data_unavailable: "数据不足",
+    ended: "已结束"
+  };
+  var STATE_COLOR = {
+    idle: "#6e7681",
+    baseline_collecting: "#4aa8ff",
+    steady: "#3fb950",
+    relaxation_suggested: "#d29922",
+    intervention_running: "#4aa8ff",
+    post_session: "#a371f7",
+    data_unavailable: "#f85149",
+    ended: "#6e7681"
+  };
+  var STATE_ORDER = [
+    "baseline_collecting", "steady", "relaxation_suggested",
+    "intervention_running", "post_session", "data_unavailable"
+  ];
+  var METRIC_DEF = [
+    { key: "respBpm", label: "呼吸率", unit: "次/分", digits: 1 },
+    { key: "heartRateBpm", label: "心率", unit: "次/分", digits: 0 },
+    { key: "hrvRmssd", label: "HRV (RMSSD)", unit: "ms", digits: 1 },
+    { key: "edaUs", label: "皮肤电导 EDA", unit: "μS", digits: 2 }
+  ];
+
+  var el = function (id) { return document.getElementById(id); };
+  var sessionId = null;
+  var ws = null;
+  var last = null;
+  var history = [];
+  var visited = [];
+  var modalFor = null;
+  var paused = false;
+  var traceLoaded = false;
+  // 报警声音：只在危急且未确认时循环，确认后立刻停。
+  var alarmBeepKey = "";
+  var alarmBeepTimer = null;
+  var audioCtx = null;
+
+  // ------------------------------------------------------------ 音频播放状态
+  // v0.7.0 之前这块是空的：点"播放颂钵声景"只把后端状态改成播放中，
+  // 前端从来没有加载过任何文件，所以必然没声音。
+  // 现在三件事必须同时成立才会响，缺一件都会表现为"静音"：
+  //   1. 后端能给出 fileUrl（/api/audio/{id}/file）
+  //   2. play() 在用户点击的手势里发起（否则被自动播放策略拦掉）
+  //   3. play() 的 Promise 失败必须显示出来，不能静默吞掉
+  var audioEl = null;
+  var guideAudioEl = null;
+  var bgAudioEl = null;
+  var currentRound = 0;   // 已渲染到第几首，用来识别后端换曲
+  var fadeTimer = null;
+  var playingAudioId = null;
+  var pendingRec = null;   // 弹窗打开时记下的推荐项，点击瞬间就要能播
+  var pendingPlayback = null;
+  var audioMessage = "";
+  var audioMessageBad = false;
+  // 用户正在拖音量滑块时，render 的每秒重绘会把 DOM 重建、滑块弹回原位。
+  // 这里用一个短锁：拖动期间跳过重绘，松手 1.2 秒后恢复。
+  var volHoldUntil = 0;
+
+  // ---------------------------------------------------------------- 基础工具
+  function api(method, path, body) {
+    var opt = { method: method, headers: {} };
+    if (body !== undefined) {
+      opt.headers["Content-Type"] = "application/json";
+      opt.body = JSON.stringify(body);
+    }
+    return fetch(path, opt).then(function (r) {
+      return r.text().then(function (t) {
+        var data = null;
+        try { data = t ? JSON.parse(t) : null; } catch (e) { data = t; }
+        if (!r.ok) {
+          var msg = data && data.detail ? data.detail : (t || r.status);
+          throw new Error(msg);
+        }
+        return data;
+      });
+    });
+  }
+
+  function log(msg, kind) {
+    var box = el("log");
+    if (box.dataset.clean !== "1") { box.innerHTML = ""; box.dataset.clean = "1"; }
+    var d = document.createElement("div");
+    d.className = "t-" + (kind || "info");
+    d.innerHTML = "<b>" + new Date().toLocaleTimeString("zh-CN", { hour12: false }) + "</b> " + msg;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function fmt(v, digits) {
+    if (v === null || v === undefined || isNaN(v)) return "—";
+    return Number(v).toFixed(digits);
+  }
+
+  // ---------------------------------------------------------------- 初始化
+  function boot() {
+    api("GET", "/api/health").then(function (h) {
+      el("ver").textContent = "算法 " + h.algorithmVersion;
+      log("服务已连接，算法版本 " + h.algorithmVersion, "ok");
+    }).catch(function (e) { log("连不上服务：" + e.message, "bad"); });
+
+    api("GET", "/api/scenarios").then(function (d) {
+      var sel = el("scenario");
+      d.items.forEach(function (s) {
+        var o = document.createElement("option");
+        o.value = s.key;
+        o.textContent = s.title + "（" + s.key + "）";
+        if (s.key === "recover_after_playback") o.selected = true;
+        o.dataset.desc = s.description;
+        o.dataset.expect = s.expected;
+        sel.appendChild(o);
+      });
+      sel.onchange = showHint;
+      showHint();
+    });
+
+    api("GET", "/api/profiles").then(function (d) {
+      var sel = el("profile");
+      d.items.forEach(function (p) {
+        var o = document.createElement("option");
+        o.value = p.id;
+        o.textContent = p.title;
+        sel.appendChild(o);
+      });
+    });
+
+    el("btnStart").onclick = startSession;
+    el("btnAckAlarm").onclick = ackAlarm;
+    el("btnClose").onclick = closeSession;
+    el("btnAccept").onclick = function () {
+      // 关键：play() 必须在**这个点击回调里同步发起**。
+      // 如果等 act() 的 POST 回来再播，就已经脱离用户手势，
+      // 浏览器（尤其 Safari）会直接拒绝并静默失败。
+      // act("accept") 由 startPlaybackFlow 在引导播完后补发，
+      // 保证后端计时不含引导。
+      var rec = pendingRec ||
+        (last && last.recommendations && last.recommendations.length ? last.recommendations[0] : null);
+      startPlaybackFlow(rec, rec ? rec.playback : null);
+      hideModal();
+    };
+    el("btnDecline").onclick = function () { act("decline", "用户选择暂不播放"); hideModal(); };
+    el("btnOutcome").onclick = loadOutcomes;
+    bindPlayerEvents();
+  }
+
+  function showHint() {
+    var sel = el("scenario");
+    var o = sel.options[sel.selectedIndex];
+    if (!o) return;
+    el("scenarioHint").textContent = "预期：" + (o.dataset.expect || "") + " ｜ " + (o.dataset.desc || "");
+  }
+
+  // ---------------------------------------------------------------- 会话控制
+  function startSession() {
+    var body = {
+      scenario: el("scenario").value,
+      profileId: el("profile").value,
+      sourceMode: el("mode").value,
+      demoMode: el("pace").value === "demo",
+      soundscapeVersion: "short-calm-v3",
+      operator: "observability-panel"
+    };
+    ensureAudioCtx();          // 在用户手势里初始化，否则报警音会被自动播放策略拦掉
+    stopAlarmBeep();
+    el("btnStart").disabled = true;
+    history = [];
+    visited = [];
+    modalFor = null;
+    paused = false;
+    traceLoaded = false;
+    stopAudio(0);              // 上一场可能还在响，新会话开始前必须清干净
+    setAudioMessage("", false);
+    pendingRec = null;
+    el("log").dataset.clean = "0";
+    el("log").innerHTML = "";
+
+    api("POST", "/api/sessions", body).then(function (view) {
+      sessionId = view.id;
+      el("sessionTag").textContent = "会话 " + sessionId;
+      el("sid").textContent = sessionId;
+      el("scen").textContent = view.scenarioTitle;
+      log("创建会话：" + view.scenarioTitle + "（" + view.profileId + "，" + view.sourceMode + "）", "act");
+      render(view);
+      return api("POST", "/api/sessions/" + sessionId + "/start");
+    }).then(function (view) {
+      render(view);
+      openSocket();
+      el("btnClose").disabled = false;
+      log("开始采集个人基线", "act");
+    }).catch(function (e) {
+      el("btnStart").disabled = false;
+      log("启动失败：" + e.message, "bad");
+    });
+  }
+
+  function openSocket() {
+    if (ws) { try { ws.close(); } catch (e) {} }
+    var proto = location.protocol === "https:" ? "wss:" : "ws:";
+    ws = new WebSocket(proto + "//" + location.host + "/ws/sessions/" + sessionId);
+    ws.onmessage = function (ev) {
+      var view = JSON.parse(ev.data);
+      if (view && view.state) render(view);
+    };
+    ws.onclose = function () { log("实时通道已断开", "warn"); };
+  }
+
+  function closeSession() {
+    if (!sessionId) return;
+    var id = sessionId;
+    stopAudio(300);
+    fetch("/api/sessions/" + id + "/close", { method: "POST" }).catch(function () {});
+    stopAlarmBeep();
+    if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+    el("btnStart").disabled = false;
+    el("btnClose").disabled = true;
+    sessionId = null;
+    el("sessionTag").textContent = "未开始";
+    log("会话已结束", "warn");
+  }
+
+  function act(action, reason) {
+    if (!sessionId) return;
+    api("POST", "/api/sessions/" + sessionId + "/intervention", { action: action, reason: reason || null })
+      .then(function (view) {
+        log("用户操作：" + action + (reason ? "（" + reason + "）" : ""), "act");
+        render(view);
+      })
+      .catch(function (e) {
+        log("操作失败：" + e.message, "bad");
+        // 播放已在点击瞬间发起，后端没接受就必须收回——
+        // 否则会出现"界面显示未播放、耳机里却有声音"的怪状态。
+        if (action === "accept") stopAudio(400);
+      });
+  }
+
+  // ---------------------------------------------------------------- 音频播放
+  function player() {
+    if (!audioEl) audioEl = el("player");
+    return audioEl;
+  }
+
+  function clearFade() {
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+  }
+
+  /** 在 ms 毫秒内把音量渐变到 target（0..1）。淡入淡出都用它。 */
+  function fadeTo(target, ms, done) {
+    var a = player();
+    clearFade();
+    var from = a.volume;
+    var steps = Math.max(1, Math.round(ms / 50));
+    var i = 0;
+    fadeTimer = setInterval(function () {
+      i++;
+      a.volume = Math.max(0, Math.min(1, from + (target - from) * (i / steps)));
+      if (i >= steps) {
+        clearFade();
+        if (done) done();
+      }
+    }, 50);
+  }
+
+  /**
+   * 停止播放。fadeMs > 0 时先淡出再暂停——规则要求"按停止 1 秒内没声"，
+   * 所以调用方传的值不能超过 1000。
+   */
+  function stopAudio(fadeMs) {
+    var a = player();
+    // 引导与背景必须先停：它们不走 playingAudioId，主音轨的早退会漏掉它们
+    try {
+      var g = guideEl();
+      g.onended = null;
+      g.pause();
+      g.removeAttribute("src");
+      g.load();
+    } catch (e) {}
+    try {
+      var b = bgEl();
+      b.pause();
+      b.removeAttribute("src");
+      b.load();
+    } catch (e) {}
+    clearFade();
+    if (!a.src && !playingAudioId) return;
+    var finish = function () {
+      try { a.pause(); } catch (e) {}
+      a.removeAttribute("src");
+      try { a.load(); } catch (e) {}   // 真正释放资源，否则会继续占着文件
+      playingAudioId = null;
+    };
+    if (fadeMs > 0 && !a.paused) fadeTo(0, fadeMs, finish);
+    else finish();
+  }
+
+  function setAudioMessage(text, isBad) {
+    audioMessage = text || "";
+    audioMessageBad = !!isBad;
+  }
+
+  /**
+   * 播放一个推荐项。**必须在用户点击的同步链里调用**，
+   * 否则浏览器的自动播放策略会把 play() 拦掉（表现为 Promise 被拒、无声）。
+   */
+  function playRecommendation(rec, playback) {
+    if (!rec) { setAudioMessage("没有可播放的推荐项", true); return; }
+    if (!rec.fileUrl) {
+      setAudioMessage("推荐项缺少 fileUrl，无法播放（后端版本过旧？）", true);
+      return;
+    }
+    var a = player();
+    clearFade();
+    setAudioMessage("", false);
+    playingAudioId = rec.audioId;
+    a.loop = true;           // 素材中位 82 秒、短于 180 秒干预时长，必须循环
+    var target = Math.max(0.05, Math.min(1, (playback && playback.volume) || 0.4));
+    // 起点不用 0：3.5 秒的淡入会让前两秒几乎听不见，
+    // 用户第一反应就是"怎么没声音"。给一个可闻的起点再渐强。
+    a.volume = Math.min(0.12, target * 0.4);
+    a.src = rec.fileUrl;
+
+    var fadeInMs = Math.max(0.2, (playback && playback.fadeInSeconds) || 3) * 1000;
+
+    var p = a.play();
+    if (p && typeof p.then === "function") {
+      p.then(function () { fadeTo(target, fadeInMs); })
+       .catch(function (err) {
+         setAudioMessage("播放失败：" + (err && err.message ? err.message : err), true);
+         log("音频播放失败：" + rec.fileUrl + " → " + (err && err.message ? err.message : err), "bad");
+         playingAudioId = null;
+       });
+    } else {
+      fadeTo(target, fadeInMs);
+    }
+    // 重试路径也要带背景，否则"重试后只剩钵声"会被当成又出问题
+    startBackground(playback);
+  }
+
+  function guideEl() {
+    if (!guideAudioEl) guideAudioEl = el("guide");
+    return guideAudioEl;
+  }
+
+  function bgEl() {
+    if (!bgAudioEl) bgAudioEl = el("bgplayer");
+    return bgAudioEl;
+  }
+
+  /**
+   * 三层播放：人声引导（前置）→ 颂钵主音轨 + 背景音（叠加）。
+   *
+   * 两个约束决定了实现方式：
+   * 1. play() 必须发生在用户手势里，所以主音轨在点击瞬间就以 0 音量启动占位，
+   *    等引导结束再淡入——否则等引导播完再 play() 会被自动播放策略拦掉。
+   * 2. 引导不计入颂钵时长，所以 act("accept") 推迟到引导结束才发，
+   *    后端从这个时刻开始计 180 秒。
+   */
+  function startPlaybackFlow(rec, playback) {
+    if (!rec || !rec.fileUrl) {
+      setAudioMessage("没有可播放的推荐项", true);
+      return;
+    }
+    var a = player();
+    clearFade();
+    setAudioMessage("", false);
+    playingAudioId = rec.audioId;
+    a.loop = true;
+    a.volume = 0;
+    a.src = rec.fileUrl;
+    var p = a.play();
+    if (p && p.catch) {
+      p.catch(function (err) {
+        setAudioMessage("播放失败：" + (err && err.message ? err.message : err), true);
+        playingAudioId = null;
+      });
+    }
+
+    var begin = function () {
+      act("accept");
+      var target = Math.max(0.05, Math.min(1, (playback && playback.volume) || 0.4));
+      var fadeInMs = Math.max(0.2, (playback && playback.fadeInSeconds) || 3) * 1000;
+      fadeTo(target, fadeInMs);
+      startBackground(playback);
+      setAudioMessage("", false);
+    };
+
+    var g = guideEl();
+    if (!(playback && playback.guideUrl)) { begin(); return; }
+
+    g.src = playback.guideUrl;
+    g.volume = 0.6;
+    setAudioMessage("人声引导中，引导不计入颂钵时长", false);
+    g.onended = function () {
+      g.onended = null;
+      try { g.removeAttribute("src"); } catch (e) {}
+      begin();
+    };
+    var gp = g.play();
+    if (gp && gp.catch) {
+      gp.catch(function () {
+        // 引导放不出来不能卡住整场，直接进正片
+        g.onended = null;
+        begin();
+      });
+    }
+  }
+
+  /** 背景音与主音轨同时起，音量淡到 backgroundVolume。 */
+  function startBackground(playback) {
+    if (!playback || !playback.backgroundUrl) return;
+    var b = bgEl();
+    try {
+      b.pause();
+      b.removeAttribute("src");
+      b.load();
+    } catch (e) {}
+    b.src = playback.backgroundUrl;
+    b.loop = true;
+    b.volume = 0;
+    var target = Math.max(0, Math.min(1, playback.backgroundVolume || 0.18));
+    var bp = b.play();
+    if (bp && bp.catch) bp.catch(function () {});
+    var steps = 40;
+    var i = 0;
+    var timer = setInterval(function () {
+      i++;
+      b.volume = Math.max(0, Math.min(1, target * (i / steps)));
+      if (i >= steps) clearInterval(timer);
+    }, 100);
+  }
+
+  /** 换曲：旧颂钵淡出 → 换源 → 新颂钵淡入。背景音全程不动，接缝才不明显。 */
+  function crossfadeTo(rec, playback) {
+    if (!rec || !rec.fileUrl) return;
+    var a = player();
+    playingAudioId = rec.audioId;
+    var target = Math.max(0.05, Math.min(1, (playback && playback.volume) || 0.4));
+    clearFade();
+    fadeTo(0, 1200, function () {
+      try { a.pause(); } catch (e) {}
+      a.src = rec.fileUrl;
+      a.loop = true;
+      a.volume = 0;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+      fadeTo(target, 2000);
+    });
+  }
+
+  // 播放器自身的错误（文件 404、解码失败）也要能看见，否则又是"静默无声"
+  function bindPlayerEvents() {
+    var a = player();
+    a.addEventListener("error", function () {
+      var code = a.error ? a.error.code : "?";
+      var why = { 1: "加载被中止", 2: "网络错误", 3: "解码失败", 4: "格式不支持或文件不存在" }[code] || "未知错误";
+      setAudioMessage("音频加载失败（" + why + "）", true);
+      log("音频加载失败：code=" + code + " " + why + "  src=" + (a.currentSrc || a.src), "bad");
+      playingAudioId = null;
+    });
+    a.addEventListener("stalled", function () {
+      log("音频加载停滞（网络或文件读取慢）", "warn");
+    });
+  }
+
+
+  // ---------------------------------------------------------------- 渲染
+  // ------------------------------------------------------------ 生命体征报警
+  function ensureAudioCtx() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function beepPattern(count) {
+    var ctx = ensureAudioCtx();
+    if (!ctx) return;
+    for (var i = 0; i < count; i++) {
+      var t = ctx.currentTime + i * 0.22;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "square";
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.16);
+    }
+  }
+
+  function stopAlarmBeep() {
+    alarmBeepKey = "";
+    if (alarmBeepTimer) {
+      clearInterval(alarmBeepTimer);
+      alarmBeepTimer = null;
+    }
+  }
+
+  function updateAlarmBeep(severity, acknowledged) {
+    // 危急：每 2.5 秒三声短鸣；警戒：只在出现时响一声。
+    // 用 key 去重，避免每秒重绘时反复触发。
+    var key = acknowledged ? "" : (severity || "");
+    if (key === alarmBeepKey) return;
+    stopAlarmBeep();
+    if (!key) return;
+    alarmBeepKey = key;
+    if (key === "critical") {
+      beepPattern(3);
+      alarmBeepTimer = setInterval(function () { beepPattern(3); }, 2500);
+    } else {
+      beepPattern(1);
+    }
+  }
+
+  function renderAlarm(view) {
+    var box = el("alarmBanner");
+    if (!box) return;
+    if (!view.alarmActive || view.state === "ended") {
+      box.classList.add("hidden");
+      box.classList.remove("critical", "warning");
+      stopAlarmBeep();
+      return;
+    }
+    var critical = view.alarmSeverity === "critical";
+    box.classList.remove("hidden");
+    box.classList.toggle("critical", critical);
+    box.classList.toggle("warning", !critical);
+    el("alarmTitle").textContent = (view.alarmTitle || "生命体征异常") +
+      (critical ? "（危急）" : "（警戒）");
+    el("alarmMsg").textContent = [view.alarmMessage, view.alarmAdvice]
+      .filter(Boolean).join(" ");
+    var meta = [];
+    if (view.alarmReasons && view.alarmReasons.length) meta.push(view.alarmReasons.join("；"));
+    meta.push(view.alarmAcknowledged ? "已确认，报警仍有效" : "未确认");
+    if (view.alarmDataStale) meta.push("数据中断，无法确认是否解除");
+    if (view.alarmCount > 1) meta.push("本场第 " + view.alarmCount + " 次");
+    el("alarmMeta").textContent = meta.join(" ｜ ");
+    var btn = el("btnAckAlarm");
+    btn.disabled = !!view.alarmAcknowledged;
+    btn.textContent = view.alarmAcknowledged ? "已确认" : "知道了，关闭声音";
+    updateAlarmBeep(view.alarmSeverity, view.alarmAcknowledged);
+  }
+
+  function ackAlarm() {
+    if (!sessionId) return;
+    ensureAudioCtx();
+    api("POST", "/api/sessions/" + sessionId + "/alarm/ack", {})
+      .then(function (view) {
+        stopAlarmBeep();          // 立即静音，不等下一次轮询
+        log("已确认生命体征报警（报警仍保持到指标回到安全范围）", "warn");
+        render(view);
+      })
+      .catch(function (e) { log("确认报警失败：" + e.message, "bad"); });
+  }
+
+  function render(view) {
+    var prevState = last ? last.state : null;
+    last = view;
+    renderAlarm(view);
+
+    // 后端离开"播放中"就必须让声音停下来：播完、用户停止、会话关闭
+    // 都会走到这里。只靠按钮回调不够——自动播完时没人点按钮。
+    if (view.state !== "intervention_running" && playingAudioId) {
+      stopAudio(view.state === "post_session" ? 800 : 300);
+    }
+    if (view.state === "intervention_running" && prevState !== "intervention_running") {
+      paused = false;
+      if (!playingAudioId) {
+        // 从别的状态进入播放中、但本端没有加载音频（刷新页面 / 重连）：
+        // 明说出来，别让人对着"播放中"猜为什么没声音。
+        setAudioMessage("本端未加载音频（刷新或重连后不会自动续播），点「停止」后重新开始即可", true);
+      } else {
+        setAudioMessage("", false);
+      }
+    }
+
+    // 换曲：后端在每首结束时把 currentAudio 换成下一首，前端按轮次变化交叉淡化。
+    // 只在"已在播放"时切；第一首由 startPlaybackFlow 负责，避免重复起播。
+    if (view.state === "intervention_running" && view.playbackRound) {
+      if (currentRound && view.playbackRound > currentRound && view.currentAudio) {
+        crossfadeTo(view.currentAudio, view.currentAudio.playback || {});
+        log(
+          "换曲 → 第 " + view.playbackRound + "/" + (view.playbackRoundTotal || 3) +
+          " 首：" + view.currentAudio.title + "（" + view.currentAudio.levelZh + "）",
+          "act"
+        );
+      }
+      currentRound = view.playbackRound;
+    } else if (view.state === "post_session" || view.state === "idle") {
+      currentRound = 0;
+    }
+
+    if (prevState !== view.state) {
+      visited.push(view.state);
+      log("状态 → <b>" + (STATE_TEXT[view.state] || view.state) + "</b>（" + view.state + "）",
+        view.state === "data_unavailable" ? "warn" :
+        view.state === "relaxation_suggested" ? "warn" :
+        view.state === "ended" ? "ok" : "info");
+      if (view.state === "data_unavailable" && view.qualityReason) log("原因：" + view.qualityReason, "warn");
+    }
+
+    var badge = el("stateBadge");
+    badge.textContent = STATE_TEXT[view.state] || view.state;
+    badge.style.background = STATE_COLOR[view.state] || "#6e7681";
+    el("srcMode").textContent = "数据源 " + view.sourceMode;
+    el("ver").textContent = "算法 " + view.algorithmVersion;
+    el("clock").textContent = fmt(view.clock, 1) + " s";
+    el("alg").textContent = view.algorithmVersion;
+    el("snd").textContent = view.soundscapeVersion || "—";
+    el("evCount").textContent = view.events;
+    el("phase").textContent = view.scenarioPhase || "—";
+    el("gate").textContent = view.qualityGate;
+    el("gate").style.color = view.qualityGate === "ok" ? "var(--ok)" : "var(--bad)";
+    el("gateReason").textContent = view.qualityReason || "—";
+
+    // 信息标识：说清"这套数据是什么、播放会不会改变它"
+    var banner = el("topBanner");
+    if (view.dataIsSimulated) {
+      banner.classList.remove("hidden");
+      banner.innerHTML = "当前为 <b>模拟数据</b>：真实雷达未接入，呼吸/心率/HRV/EDA 全部由模拟器生成，" +
+        "字段来源会逐项标注。模拟数据由脚本驱动，<b>播放声景不会改变它的数值</b>（除非场景本身设计了恢复阶段）。";
+    } else {
+      banner.classList.add("hidden");
+    }
+    var expect = view.scenarioExpectedEmotions || [];
+    el("scenExpect").textContent = expect.length ? expect.join("、") : "本场景不输出情绪";
+    el("scenCoupled").textContent = view.playbackCoupledToData
+      ? "是（恢复阶段由「接受播放」触发，属脚本编排，非真实疗效）"
+      : "否（数据与播放解耦，复测不改善属预期）";
+    el("scenCoupled").style.color = view.playbackCoupledToData ? "var(--ok)" : "var(--muted)";
+    el("scenNote").textContent = view.scenarioDataNote || "—";
+
+    renderMetrics(view);
+    renderBaseline(view);
+    renderEmotion(view);
+    renderStates(view);
+    renderTrend(view);
+    renderAction(view);
+    pushHistory(view);
+    maybeModal(view);
+
+    if (view.state === "ended" && !traceLoaded) {
+      traceLoaded = true;
+      loadTrace();
+    }
+  }
+
+  function renderMetrics(view) {
+    var box = el("metrics");
+    var frame = view.latestFrame;
+    var center = view.baselineCenter || {};
+    var sources = (frame && frame.fieldSources) || {};
+    var adverse = view.adverseMetrics || [];
+    var html = "";
+    METRIC_DEF.forEach(function (m) {
+      var v = frame ? frame[m.key] : null;
+      var base = center[m.key];
+      var src = sources[m.key] || "missing";
+      var isAdv = adverse.indexOf(m.key) >= 0;
+      html += "<div class='metric" + (isAdv ? " adverse" : "") + "'>";
+      html += "<span class='src " + src + "'>" + src + "</span>";
+      html += "<div class='k'>" + m.label + "</div>";
+      html += "<div class='v'>" + fmt(v, m.digits) + "<span class='u'>" + m.unit + "</span></div>";
+      html += "<div class='base'>基线 " + (base === undefined ? "—" : fmt(base, m.digits)) + "</div>";
+      html += "</div>";
+    });
+    // 体动 / 信号质量
+    var motion = frame ? frame.motionLevel : null;
+    var sq = frame ? frame.signalQuality : null;
+    html += "<div class='metric'><div class='k'>体动强度</div><div class='v'>" +
+      (motion === null || motion === undefined ? "—" : fmt(motion, 2)) +
+      "<span class='u'>0-1</span></div><div class='base'>阈值 &gt; 0.6 判数据不足</div></div>";
+    html += "<div class='metric'><div class='k'>信号质量</div><div class='v'>" +
+      (sq === null || sq === undefined ? "—" : fmt(sq, 0)) +
+      "<span class='u'>/100</span></div><div class='base'>阈值 &lt; 60 判数据不足</div></div>";
+    box.innerHTML = html;
+  }
+
+  function renderEmotion(view) {
+    var has = !!view.relaxationKey;
+    // 四档：0 紧张 / 1 偏紧 / 2 平和 / 3 放松
+    var levelMap = {
+      tense: "紧张", slightly_tense: "偏紧", balanced: "平和", relaxed: "放松"
+    };
+    var level = view.relaxationLevel;
+    el("relaxDisplay").textContent = has
+      ? (levelMap[view.relaxationKey] || view.relaxationLabel || view.relaxationKey)
+      : "数据不足";
+    el("relaxDisplay").style.color = !has ? "var(--muted)"
+      : (level <= 0 ? "var(--bad)" : level === 1 ? "var(--warn)" : "var(--ok)");
+    el("relaxRule").textContent = has ? ("档位 L" + level) : "不做判断";
+
+    // 放松度是双向量：负值紧张、正值放松。条宽按 -3..3 映射，0 落在正中。
+    var r = view.relaxation || 0;
+    el("relaxValue").textContent = fmt(r, 2);
+    el("relaxValue").style.color = r < 0 ? "var(--bad)" : "var(--ok)";
+    var pct = Math.max(0, Math.min(100, ((r + 3) / 6) * 100));
+    el("relaxBar").style.width = pct + "%";
+    el("relaxBar").style.background = r < 0 ? "var(--bad)" : "var(--ok)";
+
+    el("relaxTarget").textContent = has ? fmt(view.targetCalmness, 2) : "—";
+    el("relaxFreq").textContent = has && view.targetFrequencyHz
+      ? fmt(view.targetFrequencyHz, 0) + " Hz" : "—";
+    // 只对"紧张/偏紧"弹窗，平和与放松只给候选——这一行让行为对用户可见
+    var sug = view.relaxationSuggest;
+    el("relaxSuggest").textContent = !has ? "—" : (sug ? "会主动提示" : "只给候选，不弹窗");
+    el("relaxSuggest").style.color = !has ? "var(--muted)" : (sug ? "var(--warn)" : "var(--ok)");
+
+    var held = view.relaxationSustainedSeconds || 0;
+    var need = view.relaxationSuggestAfterSeconds || 0;
+    if (!has) {
+      el("relaxHold").textContent = "—";
+    } else if (!sug) {
+      el("relaxHold").textContent = "不计时（无需提示）";
+    } else {
+      el("relaxHold").textContent = fmt(held, 0) + "s / " + fmt(need, 0) + "s" +
+        (held >= need ? "（已达条件）" : "");
+    }
+
+    el("relaxConf").textContent = has ? Math.round((view.emotionConfidence || 0) * 100) + "%" : "—";
+
+    var chips = el("relaxDrivers");
+    var drivers = view.emotionDrivers || [];
+    chips.innerHTML = drivers.length
+      ? drivers.map(function (d) {
+          return "<span class='chip'>" + d.text + "</span>";
+        }).join("")
+      : "<span class='chip'>" + (has ? "指标接近基线" : "等待基线") + "</span>";
+
+    el("relaxSummary").textContent = has
+      ? (view.relaxationSummary || "") + "｜" + (view.relaxationRule || "")
+      : (view.qualityReason || "基线未建立或数据不可用");
+
+    var recs = view.recommendations || [];
+    var top = recs.length ? recs[0] : null;
+    var emptyMsg;
+    if (!has) {
+      emptyMsg = "基线建立后给出候选。";
+    } else if (!top) {
+      emptyMsg = "<span style='color:var(--warn)'>该档暂无可用音频素材。</span>";
+    } else {
+      emptyMsg = "";
+    }
+    el("recTop").innerHTML = top
+      ? "<div style='font-size:15px;font-weight:600;margin-bottom:4px'>" +
+        "<span style='color:var(--accent)'>【" + (top.levelZh || "—") + "】</span> " +
+        top.audioId + " · " + top.title + "</div>" +
+        "<div class='hint'>镇静度 " + fmt(top.calmness, 2) +
+        " ｜ 得分 " + fmt(top.score, 2) +
+        " ｜ 音量 " + fmt(top.playback.volume, 2) +
+        " ｜ 淡入 " + fmt(top.playback.fadeInSeconds, 1) + "s" +
+        " ｜ 基频 " + top.playback.baseFrequencyHz + "Hz" +
+        "（目标 " + fmt(top.targetFrequencyHz, 0) + "Hz，贴合 " + fmt(top.frequencyFit, 2) + "）" +
+        " ｜ 素材 " + fmt(top.playback.sourceDurationSeconds, 0) + "s" +
+        (top.playback.loop ? "（循环）" : "") + "</div>" +
+        "<div class='hint' style='margin-top:4px'>理由：" + (top.rationale || []).join("；") + "</div>" +
+        "<div class='hint' style='margin-top:4px;color:var(--warn)'>" + (top.caution || "") + "</div>"
+      : emptyMsg;
+
+    el("recList").innerHTML = recs.length > 1
+      ? recs.slice(1).map(function (r2) {
+          return "<div class='kv'><span>#" + r2.rank + " " + r2.audioId +
+            " · [" + (r2.levelZh || "—") + "] " + r2.title +
+            "</span><span>" + fmt(r2.score, 2) + "</span></div>";
+        }).join("")
+      : "";
+
+    el("recMeta").textContent = top
+      ? "规则 " + view.recommendationRulesVersion + " ｜ 音频库 " + view.audioCatalogVersion +
+        (view.recommendationFallback ? " ｜ 走兜底" : "") +
+        " ｜ " + (view.emotionDisclaimer || "")
+      : (view.emotionDisclaimer || "");
+  }
+
+  function renderBaseline(view) {
+    var pct = Math.round((view.baselineProgress || 0) * 100);
+    el("baselinePct").textContent = pct + "%";
+    el("baselineBar").firstElementChild.style.width = pct + "%";
+    el("baselineBar").className = "bar " + (view.baselineReady ? "ok" : "warn");
+    el("baselineLabel").textContent = view.baselineReady
+      ? "基线已建立（" + view.baselineSamples + " 帧）"
+      : (view.state === "baseline_collecting" ? "正在采集基线…" : "未建立");
+    var center = view.baselineCenter;
+    if (!center) return;
+    var html = "";
+    METRIC_DEF.forEach(function (m) {
+      var v = center[m.key];
+      if (v === undefined) return;
+      html += "<div class='kv'><span>" + m.label + "</span><span>" + fmt(v, m.digits) + " " + m.unit + "</span></div>";
+    });
+    el("baselineTable").innerHTML = html || "—";
+  }
+
+  function renderStates(view) {
+    var box = el("states");
+    var html = "";
+    STATE_ORDER.forEach(function (s) {
+      var cls = "st";
+      if (s === view.state) cls += " active";
+      else if (visited.indexOf(s) >= 0) cls += " done";
+      html += "<span class='" + cls + "'>" + STATE_TEXT[s] + "</span>";
+    });
+    if (view.state === "ended") html += "<span class='st active'>已结束</span>";
+    box.innerHTML = html;
+  }
+
+  function renderTrend(view) {
+    var need = view.state === "baseline_collecting" ? 180 : 120;
+    var tensionPct = Math.min(100, (view.tensionSeconds / need) * 100);
+    el("tensionTxt").textContent = fmt(view.tensionSeconds, 1) + " / " + need + " s";
+    el("tensionBar").firstElementChild.style.width = tensionPct + "%";
+    el("tensionBar").className = "bar " + (tensionPct >= 100 ? "bad" : tensionPct > 50 ? "warn" : "");
+
+    var stressPct = Math.min(100, (view.stressScore / 1.5) * 100);
+    el("stressTxt").textContent = fmt(view.stressScore, 2) + " / 1.50";
+    el("stressBar").firstElementChild.style.width = stressPct + "%";
+    el("stressBar").className = "bar " + (stressPct >= 100 ? "bad" : stressPct > 50 ? "warn" : "");
+
+    var adverse = view.adverseMetrics || [];
+    el("adverseCount").textContent = adverse.length + " 项";
+    var chips = el("adverseChips");
+    if (!adverse.length) {
+      chips.innerHTML = "<span class='chip'>暂无</span>";
+    } else {
+      chips.innerHTML = adverse.map(function (a) {
+        return "<span class='chip bad'>" + a + "</span>";
+      }).join("");
+    }
+  }
+
+  function renderAction(view) {
+    var box = el("action");
+    var s = view.state;
+    if (s === "idle") {
+      box.innerHTML = "<p class='hint'>选择场景后点「开始会话」。</p>";
+      return;
+    }
+    if (s === "baseline_collecting") {
+      var left = Math.max(0, (view.baselineProgress >= 1 ? 0 : 1) * 0);
+      box.innerHTML = "<p class='big-msg'>正在采集个人基线，请保持静止。</p>" +
+        "<div class='bar warn'><i style='width:" + Math.round(view.baselineProgress * 100) + "%'></i></div>" +
+        "<p class='hint' style='margin-top:8px'>进度 " + Math.round(view.baselineProgress * 100) +
+        "% ｜ 已收 " + view.baselineSamples + " 帧 ｜ 此时不做任何判断</p>";
+      return;
+    }
+    if (s === "steady") {
+      box.innerHTML = "<p class='big-msg'>持续监测中，趋势接近自身基线，不打扰。</p>" +
+        "<p class='hint'>stressScore " + fmt(view.stressScore, 2) + " ｜ 持续紧张 " +
+        fmt(view.tensionSeconds, 1) + "s ｜ 建议次数 " + view.suggestionCount + "</p>";
+      return;
+    }
+    if (s === "data_unavailable") {
+      box.innerHTML = "<p class='big-msg' style='color:var(--bad)'>" +
+        (view.qualityGateTitle || "数据不足") + "，已停止判断，不会触发播放。</p>" +
+        "<p class='hint'>原因：" + (view.qualityReason || view.qualityGate) +
+        " ｜ 门禁码 " + view.qualityGate +
+        "<br/>恢复可用数据后会自动回到「持续监测」。</p>";
+      return;
+    }
+    if (s === "relaxation_suggested") {
+      var secs = view.interventionSeconds || 180;
+      var secsText = secs >= 60 ? Math.round(secs / 60) + " 分钟" : Math.round(secs) + " 秒";
+      box.innerHTML = "<p class='big-msg'>检测到你相较自身基线可能需要短暂放松，是否播放 " + secsText + " 颂钵声景？</p>" +
+        "<p class='hint'>触发指标：" + (view.adverseMetrics || []).join("、") +
+        " ｜ 综合偏离 " + fmt(view.stressScore, 2) +
+        " ｜ 第 " + view.suggestionCount + " 次建议</p>" +
+        "<div style='display:flex;gap:10px;margin-top:12px'>" +
+        "<button class='primary' id='inlAccept'>播放声景</button>" +
+        "<button class='ghost' id='inlDecline'>暂不播放</button></div>";
+      el("inlAccept").onclick = function () { act("accept"); hideModal(); };
+      el("inlDecline").onclick = function () { act("decline", "用户选择暂不播放"); hideModal(); };
+      return;
+    }
+    if (s === "intervention_running") {
+      if (Date.now() < volHoldUntil) return;   // 用户正在拖音量，别重建 DOM 打断他
+      var total = view.interventionSeconds || 180;
+      var done = view.interventionElapsed || 0;
+      var remain = Math.max(0, total - done);
+      var rec0 = (view.recommendations && view.recommendations.length)
+        ? view.recommendations[0] : null;
+      // 把"到底在播什么"和"播没播成"直接写在界面上。
+      // 没有这一行时，用户只能看到"播放中"，无法区分静音和真的有声音。
+      var audioLine = audioMessage
+        ? "<p class='hint' style='color:" + (audioMessageBad ? "var(--bad)" : "var(--muted)") + "'>" +
+          audioMessage + "</p>" +
+          (audioMessageBad && rec0 ? "<button id='inlRetry' style='margin-bottom:8px'>重试播放</button>" : "")
+        : "<p class='hint'>正在播放：" + (playingAudioId || view.recommendedAudioId || "—") +
+          (rec0 ? " · " + rec0.title : "") + (paused ? "（已暂停）" : "") + "</p>";
+      // 进度按"这一首"算：interventionElapsed 是一整轮累计，直接除单首时长会溢到 100%
+      var roundTotal = view.playbackRoundTotal || 3;
+      var roundRemain = (view.roundSecondsRemaining != null)
+        ? view.roundSecondsRemaining
+        : Math.max(0, total - done);
+      var roundDone = Math.max(0, total - roundRemain);
+      box.innerHTML = "<p class='big-msg'>颂钵声景播放中</p>" + audioLine +
+        "<div class='row'><span>第 " + (view.playbackRound || 1) + "/" + roundTotal + " 首</span>" +
+        "<span>距换曲 " + fmt(roundRemain, 0) + " s</span></div>" +
+        "<div class='bar ok'><i style='width:" + Math.min(100, (roundDone / total) * 100) + "%'></i></div>" +
+        "<p class='hint' style='margin-top:8px'>声景：" + (view.soundscapeVersion || "—") +
+        " ｜ 播放期间继续采集数据</p>" +
+        // 音量滑块：既是功能，也是排查手段——"没声音"时先看这里是不是被拖到 0
+        "<div class='slider' style='margin-top:10px'><span>音量</span>" +
+        "<input type='range' id='volSlider' min='0' max='100' value='" +
+        Math.round((player().volume || 0) * 100) + "'>" +
+        "<span id='volVal'>" + Math.round((player().volume || 0) * 100) + "</span></div>" +
+        "<div style='display:flex;gap:10px;margin-top:12px'>" +
+        "<button id='inlPause'>" + (paused ? "恢复" : "暂停") + "</button>" +
+        "<button class='danger' id='inlStop'>停止</button></div>";
+      el("inlPause").onclick = function () {
+        var a = player();
+        var b = bgEl();
+        if (paused) {
+          var pr = a.play();
+          if (pr && pr.catch) pr.catch(function () {});
+          var pb = b.play();
+          if (pb && pb.catch) pb.catch(function () {});
+        } else {
+          a.pause();
+          try { b.pause(); } catch (e) {}
+        }
+        act(paused ? "resume" : "pause");
+        paused = !paused;
+      };
+      el("inlStop").onclick = function () {
+        stopAudio(800);   // 规则要求停止后 1 秒内无声，所以淡出取 800ms
+        act("stop", "用户主动停止");
+      };
+      if (el("inlRetry")) {
+        el("inlRetry").onclick = function () {
+          playRecommendation(rec0, rec0 ? rec0.playback : null);
+          render(last);
+        };
+      }
+      var vol = el("volSlider");
+      if (vol) {
+        vol.oninput = function () {
+          clearFade();                       // 用户手动调音优先，别被淡入覆盖回去
+          var v = Math.max(0, Math.min(1, Number(vol.value) / 100));
+          player().volume = v;
+          el("volVal").textContent = vol.value;
+          volHoldUntil = Date.now() + 1200;  // 拖动期间让 render 暂停重绘
+          if (v > 0 && audioMessageBad) {
+            // 拖大音量说明用户想听，清掉之前的错误提示
+            setAudioMessage("", false);
+          }
+        };
+      }
+      return;
+    }
+    if (s === "post_session") {
+      if (view.trend) {
+        box.innerHTML = resultHtml(view.trend, view.trendNote) + outcomeHtml(view) +
+          selfReportLinkHtml(view);
+        bindReportLink();
+        return;
+      }
+      box.innerHTML = "<p class='big-msg'>播放结束，正在复测（约 30 秒）…</p>" +
+        "<p class='hint'>复测期间继续采集数据，只比较用户自身基线。</p>";
+      return;
+    }
+    if (s === "ended") {
+      box.innerHTML = resultHtml(view.trend, view.trendNote) + outcomeHtml(view) +
+        selfReportSummaryHtml(view) +
+        "<p class='hint'>会话已归档。原始日志：" +
+        "<a style='color:var(--accent)' href='/api/sessions/" + view.id + "/export' target='_blank'>导出 JSONL</a></p>";
+      return;
+    }
+  }
+
+  function resultHtml(trend, note) {
+    if (!trend) return "";
+    var cls = trend === "趋势更平稳" ? "steadier" : trend === "未观察到明显变化" ? "nochange" : "insufficient";
+    return "<div class='result " + cls + "'>" + trend + "</div>" +
+      (note ? "<p class='hint' style='margin-top:8px'>" + note + "</p>" : "") +
+      "<p class='hint' style='margin-top:8px'>结果仅描述趋势，不做医疗诊断，不承诺疗效。</p>";
+  }
+
+  function outcomeHtml(view) {
+    if (!view.outcomeVerdict) return "";
+    var cls = view.outcomeVerdict === "improved" ? "steadier" :
+              view.outcomeVerdict === "no_clear_change" ? "nochange" : "insufficient";
+    var lines = (view.outcomeReasons || []).join("；");
+    var flag = "";
+    if (view.outcomeConclusive === false) {
+      flag = "<p class='hint' style='margin:6px 0 0;color:var(--warn)'>" +
+        "仅流程记录：当前不是真实雷达数据，<b>不能用来评价这位用户</b>。</p>";
+    } else if (view.needsFollowUp) {
+      flag = "<p class='hint' style='margin:6px 0 0;color:var(--bad)'>" +
+        "已标注：本次未观察到改善，建议人工回看。</p>";
+    }
+    return "<div class='result " + cls + "' style='margin-top:14px'>" +
+      (view.outcomeVerdictText || view.outcomeVerdict) + "</div>" +
+      (lines ? "<p class='hint' style='margin-top:6px'>依据：" + lines + "</p>" : "") +
+      flag;
+  }
+
+  function loadOutcomes() {
+    var box = el("outcomeList");
+    box.textContent = "查询中…";
+    fetch("/api/outcomes").then(function (r) { return r.json(); }).then(function (d) {
+      var s = d.summary || {};
+      var head = "共 " + (s.total || 0) + " 条结果　可下结论 " + (s.evaluable || 0) +
+                 "　待回看 " + (s.needsFollowUp || 0);
+      var rows = (d.items || []).map(function (x) {
+        var o = x.outcome || {};
+        var tag = o.conclusive ? (o.needsFollowUp ? "待回看" : "") : "仅流程记录";
+        return "<div class='kv'><span>" + x.sessionId + " · " + x.scenarioTitle +
+          " · " + (x.profileId || "-") + "</span><span>" +
+          (o.verdictText || o.verdict) + (tag ? "（" + tag + "）" : "") + "</span></div>";
+      }).join("");
+      box.innerHTML = "<p style='margin:0 0 8px'>" + head + "</p>" +
+        (rows || "<p style='margin:0'>暂无已完成复测的会话。</p>");
+    }).catch(function (e) {
+      box.textContent = "查询失败：" + e;
+    });
+  }
+
+  // 自评由受试者本人在专属页面填写。操作台只负责发链接、看状态。
+  function selfReportLinkHtml(view) {
+    if (view.selfReportSubmitted) return selfReportSummaryHtml(view);
+    if (!view.selfReportPath) return "";
+    var url = location.origin + view.selfReportPath;
+    return "<div style='margin-top:14px'><h2 style='font-size:12px;color:var(--muted)'>受试者自评</h2>" +
+      "<p class='hint' style='margin:0 0 8px'>请把下面的链接交给<b>受试者本人</b>填写，" +
+      "操作者不要代填——代填会让主观报告失去意义。</p>" +
+      "<div style='display:flex;gap:8px;align-items:center'>" +
+      "<input id='selfReportUrl' readonly value='" + url + "' " +
+      "style='flex:1;min-width:0;padding:8px 10px;border-radius:8px;" +
+      "border:1px solid var(--line);background:var(--panel2);color:var(--text)' />" +
+      "<button id='btnCopyReport'>复制链接</button></div>" +
+      "<p class='hint' style='margin:8px 0 0'>" +
+      "<a href='" + url + "' target='_blank' style='color:var(--accent)'>在本机打开自评页</a>" +
+      " ｜ 提交后本页会自动更新为已提交。手机访问需把 127.0.0.1 换成电脑的局域网 IP。</p></div>";
+  }
+
+  function selfReportSummaryHtml(view) {
+    if (!view.selfReportSubmitted || !view.selfReportValues) {
+      return "<p class='hint' style='margin-top:12px'>受试者未提交自评。</p>";
+    }
+    var r = view.selfReportValues;
+    function row(label, key) {
+      return "<div class='row'><span>" + label + "</span><span>" +
+        (r[key] === null || r[key] === undefined ? "—" : r[key] + " / 10") + "</span></div>";
+    }
+    return "<div style='margin-top:14px'><h2 style='font-size:12px;color:var(--muted)'>受试者自评（已提交）</h2>" +
+      row("紧张程度", "tension") +
+      row("舒适程度", "comfort") +
+      row("再次使用意愿", "willingness") +
+      (r.discomfort
+        ? "<div class='row'><span>不适情况</span><span>" + r.discomfort + "</span></div>"
+        : "") +
+      "<p class='hint' style='margin:6px 0 0'>由受试者本人提交，操作端不可修改。</p></div>";
+  }
+
+  function bindReportLink() {
+    var btn = el("btnCopyReport");
+    if (!btn) return;
+    btn.onclick = function () {
+      var input = el("selfReportUrl");
+      input.select();
+      input.setSelectionRange(0, input.value.length);
+      var done = function () { log("自评链接已复制，请交给受试者本人", "ok"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(done).catch(function () {
+          document.execCommand("copy"); done();
+        });
+      } else {
+        document.execCommand("copy"); done();
+      }
+    };
+  }
+
+  function maybeModal(view) {
+    if (view.state !== "relaxation_suggested") return;
+    var key = view.id + ":" + view.suggestedAt;
+    if (modalFor === key) return;
+    modalFor = key;
+    var secs = view.interventionSeconds || 180;
+    var secsText = secs >= 60 ? Math.round(secs / 60) + " 分钟" : Math.round(secs) + " 秒";
+    // 需求：**先说情绪，再说播放**。顺序反了就等于跳过了用户最关心的信息。
+    var emo = view.relaxationLabel || view.relaxationKey || "某个档位";
+    var reason = view.suggestReason || ("检测到持续「" + emo + "」");
+    var depth = (view.recommendations && view.recommendations.length)
+      ? view.recommendations[0].levelZh : "";
+    var audio = view.recommendedAudioId
+      ? "，已匹配到「" + (depth || "对应") + "」档音频 " + view.recommendedAudioId
+      : "，但该档暂无可用音频";
+    // 弹窗打开时就把推荐项记下来：用户点"播放"的瞬间要立刻能发起 play()，
+    // 不能等 act() 的请求回来（那时已脱离用户手势）。
+    pendingRec = (view.recommendations && view.recommendations.length)
+      ? view.recommendations[0] : null;
+    el("modalText").textContent =
+      reason + audio + "。是否播放 " + secsText + " 颂钵声景？";
+    el("modal").classList.add("show");
+  }
+
+  function hideModal() { el("modal").classList.remove("show"); }
+
+  // ---------------------------------------------------------------- 曲线
+  function pushHistory(view) {
+    var f = view.latestFrame || {};
+    if (view.state === "idle") return;
+    var p = {
+      t: view.clock,
+      stress: view.stressScore || 0,
+      hr: f.heartRateBpm,
+      resp: f.respBpm,
+      hrv: f.hrvRmssd
+    };
+    var tail = history[history.length - 1];
+    if (tail && tail.t === p.t) return;
+    history.push(p);
+    if (history.length > 240) history.shift();
+    drawChart();
+  }
+
+  function drawChart() {
+    var c = el("chart");
+    var dpr = window.devicePixelRatio || 1;
+    var w = c.clientWidth || 900;
+    var h = 190;
+    if (c.width !== Math.round(w * dpr)) {
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+    }
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = "#2a323c";
+    ctx.lineWidth = 1;
+    for (var i = 1; i < 4; i++) {
+      var y = (h / 4) * i;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+    if (history.length < 2) return;
+
+    function series(key, min, max, color) {
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.8;
+      var started = false;
+      history.forEach(function (p, idx) {
+        var v = p[key];
+        if (v === null || v === undefined) { started = false; return; }
+        var x = (idx / (history.length - 1)) * w;
+        var ratio = (v - min) / (max - min);
+        ratio = Math.max(0, Math.min(1, ratio));
+        var y = h - ratio * h;
+        if (!started) { ctx.moveTo(x, y); started = true; } else { ctx.lineTo(x, y); }
+      });
+      ctx.stroke();
+    }
+    series("stress", 0, 3, "#4aa8ff");
+    series("hr", 50, 110, "#f85149");
+    series("resp", 8, 26, "#3fb950");
+    series("hrv", 10, 80, "#d29922");
+  }
+
+  // ---------------------------------------------------------------- 追溯
+  function loadTrace() {
+    if (!sessionId) return;
+    var id = sessionId;
+    api("GET", "/api/sessions/" + id + "/trace").then(function (t) {
+      log("追溯链路：" +
+        "来源=" + (t.dataSource.sourceMode || "—") +
+        " → 触发=" + (t.trigger.reason ? "有（" + (t.trigger.adverseMetrics || []).join("、") + "）" : "无") +
+        " → 决定=" + (t.userDecision.action || "—") +
+        " → 播放=" + (t.playback.type || "—") +
+        " → 复测=" + (t.retest.trend || "—"), "ok");
+    }).catch(function () {});
+  }
+
+  window.addEventListener("resize", drawChart);
+  boot();
+})();
+</script>
+</body>
+</html>

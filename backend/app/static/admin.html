@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五音颂钵 · 音频库管理</title>
+<style>
+  :root{--ink:#1f2937;--muted:#64748b;--line:#e2e8f0;--bg:#f6f3ee;--card:#fff;--primary:#2a9d8f;--bad:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:18px 16px 60px}
+  h1{font-size:19px;margin:0 0 4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input,select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px}
+  button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer}
+  button.ghost{background:#fff;color:var(--primary)}
+  button.danger{background:#fff;color:var(--bad);border-color:var(--bad);padding:5px 10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  .muted{color:var(--muted);font-size:12px}
+  .tag{display:inline-block;padding:1px 8px;border-radius:99px;background:#e6f4f1;color:#0f766e;font-size:11px;font-weight:600;margin-right:4px}
+  .tag.w{background:#fef3c7;color:#92400e}
+  .tag.b{background:#e0e7ff;color:#3730a3}
+  audio{height:28px;width:180px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <div><h1>音频库管理</h1><div class="muted">上传 AI 生成颂钵 / 背景音乐 / 心理暗示语音并打标签，推荐按「五音 × 场景 × 音色」三维检索</div></div>
+    <a class="muted" href="/">← 体验端</a>
+  </div>
+
+  <div class="card">
+    <b style="font-size:14px">添加音频</b>
+    <div class="row" style="margin-top:8px">
+      <input type="file" id="file" accept=".mp3,.wav,.m4a,.ogg,.flac">
+      <select id="role">
+        <option value="bowl">bowl · 颂钵主音</option>
+        <option value="bg">bg · 背景音乐</option>
+        <option value="voice">voice · 心理暗示语音</option>
+      </select>
+      <input id="title" placeholder="标题（可空）" style="width:150px">
+      <input id="audioId" placeholder="编号（可空，如 01_gong）" style="width:170px">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select id="tone"><option value="">五音：不限</option>
+        <option value="jue">角 (木)</option><option value="zhi">徵 (火)</option>
+        <option value="gong">宫 (土)</option><option value="shang">商 (金)</option><option value="yu">羽 (水)</option>
+      </select>
+      <select id="timbre"><option value="">音色：不限</option>
+        <option value="deep_low">低沉浑厚</option><option value="bright_harm">清脆空灵</option><option value="nature_mix">自然融音</option>
+      </select>
+      <select id="scene"><option value="">场景：通用</option>
+        <option value="explore">探索</option><option value="meditate">冥想</option><option value="focus">专注</option>
+        <option value="relax">减压</option><option value="recharge">修复</option><option value="sleep">助眠</option>
+      </select>
+      <select id="stage"><option value="">阶段（voice 用）：通用</option>
+        <option value="baseline">基线（180 秒采集）</option>
+        <option value="arrive">进场</option><option value="initial_relax">初松</option>
+        <option value="deep_immersion">深浸</option><option value="silence">静默</option><option value="closing">收束</option>
+      </select>
+      <input id="setNo" placeholder="套号（voice）" style="width:110px" type="number" min="1">
+      <button id="btnUpload">上传</button>
+      <span class="muted" id="upMsg"></span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <textarea id="text" placeholder="引导词文稿（voice 用，可空；用于字幕与合规审阅）" style="flex:1;min-height:52px;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <b style="font-size:14px">引导词批量导入（表 + 素材）</b>
+      <a class="muted" href="/api/guide/template.csv">下载导入模板 CSV</a>
+    </div>
+    <div class="muted" style="margin:6px 0 8px">表格里 file 列写文件名，与下面选的音频按文件名配对；同一阶段多套引导词填不同套号，按场次轮换。建议先预检再导入。</div>
+    <div class="row">
+      <input type="file" id="impTable" accept=".csv,.xlsx">
+      <input type="file" id="impFiles" accept=".mp3,.wav,.m4a,.ogg,.flac" multiple>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select id="impRole">
+        <option value="voice">默认角色 voice · 引导词</option>
+        <option value="bowl">默认角色 bowl · 颂钵</option>
+        <option value="bg">默认角色 bg · 背景</option>
+      </select>
+      <label class="muted"><input type="checkbox" id="impDry" checked> 只预检</label>
+      <button id="btnImport">开始导入</button>
+      <span class="muted" id="impMsg"></span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input id="impDir" placeholder="本地素材目录，如 D:\颂钵\引导词" style="flex:1">
+      <input id="impDirTable" placeholder="目录内表名（可空=只看文件）" style="width:220px">
+      <button class="ghost" id="btnImpDir">从目录读取</button>
+    </div>
+    <div id="impResult" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><b style="font-size:14px">引导词清单 <span class="muted" id="guideCnt"></span></b>
+      <button class="ghost" onclick="loadGuide()">刷新</button></div>
+    <div id="guideBox" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><b style="font-size:14px">已入库 <span id="cnt">0</span> 条</b>
+      <button class="ghost" onclick="load()">刷新</button></div>
+    <table style="margin-top:8px">
+      <thead><tr><th>编号</th><th>角色</th><th>标题</th><th>标签</th><th>试听</th><th>状态</th><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+async function api(method, path, body){
+  const opt = {method, headers:{}};
+  if (body instanceof FormData) opt.body = body;
+  else if (body) { opt.headers["Content-Type"]="application/json"; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  const data = await r.json().catch(()=>({}));
+  if (!r.ok) throw new Error(data.detail || ("HTTP " + r.status));
+  return data;
+}
+const ROLE_ZH = {bowl:"颂钵", bg:"背景", voice:"语音"};
+async function load(){
+  const d = await api("GET", "/api/admin/audio");
+  $("cnt").textContent = d.count;
+  $("tb").innerHTML = d.items.map(i => `<tr>
+    <td><code>${i.id}</code></td>
+    <td><span class="tag ${i.role==="bg"?"b":i.role==="voice"?"w":""}">${ROLE_ZH[i.role]||i.role}</span></td>
+    <td>${i.title}<div class="muted">${i.file}</div></td>
+    <td>${i.tone?`<span class="tag">${i.tone}</span>`:""}${i.timbre?`<span class="tag">${i.timbre}</span>`:""}${i.scene?`<span class="tag">${i.scene}</span>`:""}${i.stage?`<span class="tag">${i.stage}</span>`:""}${i.source==="ai"?'<span class="tag w">AI</span>':""}</td>
+    <td><audio controls preload="none" src="${i.fileUrl}"></audio></td>
+    <td>${i.enabled?"启用":"停用"}</td>
+    <td>
+      <button class="ghost" onclick="toggle('${i.id}',${!i.enabled})">${i.enabled?"停用":"启用"}</button>
+      <button class="danger" onclick="del('${i.id}')">删除</button>
+    </td>
+  </tr>`).join("") || `<tr><td colspan="7" class="muted">音频库为空——上传第一条素材开始建立五音矩阵。</td></tr>`;
+}
+async function toggle(id, enabled){ await api("PATCH", "/api/admin/audio/" + id, {enabled}); load(); }
+async function del(id){ if (!confirm("删除音频 " + id + "？将同时删除文件")) return; await api("DELETE", "/api/admin/audio/" + id); load(); }
+$("btnUpload").onclick = async () => {
+  const f = $("file").files[0];
+  if (!f) { $("upMsg").textContent = "请选择音频文件"; return; }
+  const fd = new FormData();
+  fd.append("file", f);
+  fd.append("role", $("role").value);
+  if ($("title").value) fd.append("title", $("title").value);
+  if ($("audioId").value) fd.append("audioId", $("audioId").value);
+  if ($("tone").value) fd.append("tone", $("tone").value);
+  if ($("timbre").value) fd.append("timbre", $("timbre").value);
+  if ($("scene").value) fd.append("scene", $("scene").value);
+  if ($("stage").value) fd.append("stage", $("stage").value);
+  if ($("setNo").value) fd.append("setNo", $("setNo").value);
+  if ($("text").value) fd.append("text", $("text").value);
+  $("upMsg").textContent = "上传中…";
+  try { const item = await api("POST", "/api/admin/audio", fd); $("upMsg").textContent = "已添加 " + item.id; load(); loadGuide(); }
+  catch(e){ $("upMsg").textContent = "失败：" + e.message; }
+};
+
+// ---------------------------------------------------------------- 引导词 ----
+function renderResult(d){
+  const rows = [];
+  if (d.ready) rows.push(...d.ready.map(r => `<tr><td>${r.row}</td><td><code>${r.audio_id}</code></td><td>${r.stage||"通用"}</td><td>${r.set_no??""}</td><td>${r.title||""}</td><td class="muted">待导入</td></tr>`));
+  if (d.added) rows.push(...d.added.map(r => `<tr><td></td><td><code>${r.id}</code></td><td>${r.stage||"通用"}</td><td>${r.setNo??""}</td><td>${r.title||""}</td><td class="muted">已入库</td></tr>`));
+  const errs = (d.errors||[]).map(e => `<div class="muted" style="color:var(--bad)">第 ${e.row||"-"} 行：${e.reason}</div>`).join("");
+  $("impResult").innerHTML = `<div class="muted">表 ${d.rows??"-"} 行｜可导入 ${d.readyCount??"-"}｜已入库 ${d.addedCount??0}｜问题 ${d.errorCount??0}</div>`
+    + (rows.length ? `<table style="margin-top:6px"><thead><tr><th>行</th><th>编号</th><th>阶段</th><th>套</th><th>标题</th><th>状态</th></tr></thead><tbody>${rows.join("")}</tbody></table>` : "")
+    + errs;
+}
+$("btnImport").onclick = async () => {
+  const t = $("impTable").files[0];
+  if (!t) { $("impMsg").textContent = "请选择表格（.csv/.xlsx）"; return; }
+  const fd = new FormData();
+  fd.append("table", t);
+  for (const f of $("impFiles").files) fd.append("files", f);
+  fd.append("defaultRole", $("impRole").value);
+  fd.append("dryRun", $("impDry").checked ? "true" : "false");
+  $("impMsg").textContent = "处理中…";
+  try {
+    const d = await api("POST", "/api/admin/audio/import?defaultRole=" + $("impRole").value, fd);
+    $("impMsg").textContent = d.dryRun ? "预检完成" : ("已入库 " + d.addedCount + " 条");
+    renderResult(d); load(); loadGuide();
+  } catch(e){ $("impMsg").textContent = "失败：" + e.message; }
+};
+$("btnImpDir").onclick = async () => {
+  const dir = $("impDir").value.trim();
+  if (!dir) { $("impMsg").textContent = "请填目录路径"; return; }
+  $("impMsg").textContent = "读取中…";
+  try {
+    const body = {dir, table: $("impDirTable").value.trim() || null, defaultRole: $("impRole").value, dryRun: $("impDry").checked};
+    const d = await api("POST", "/api/admin/audio/import-dir", body);
+    if (d.files) {
+      $("impResult").innerHTML = `<div class="muted">目录内 ${d.audioCount} 个音频：${d.files.map(f=>`<span class="tag">${f.name}</span>`).join("")}</div><div class="muted">${d.hint}</div>`;
+      $("impMsg").textContent = "已列出文件";
+    } else {
+      $("impMsg").textContent = d.dryRun ? "预检完成" : ("已入库 " + d.addedCount + " 条");
+      renderResult(d); load(); loadGuide();
+    }
+  } catch(e){ $("impMsg").textContent = "失败：" + e.message; }
+};
+async function loadGuide(){
+  const d = await api("GET", "/api/guide");
+  $("guideCnt").textContent = "共 " + d.total + " 条";
+  if (!d.stages.length) { $("guideBox").innerHTML = `<div class="muted">还没有引导词——用上面的批量导入先放几套进来。</div>`; return; }
+  $("guideBox").innerHTML = `<table><thead><tr><th>阶段</th><th>套</th><th>标题</th><th>文稿</th><th>试听</th></tr></thead><tbody>`
+    + d.stages.map(g => g.sets.map((s, idx) => `<tr>
+        ${idx===0?`<td rowspan="${g.sets.length}"><b>${g.stageZh}</b><div class="muted">${g.count} 套</div></td>`:""}
+        <td>${s.setNo ?? "-"}</td>
+        <td>${s.title||""}${s.hasText?"":'<span class="tag w">缺文稿</span>'}${s.hasFile?"":'<span class="tag w">缺文件</span>'}</td>
+        <td class="muted" title="${(s.text||"").replace(/"/g,"&quot;")}">${(s.text||"—").slice(0,42)}${(s.text||"").length>42?"…":""}</td>
+        <td>${s.hasFile?`<audio controls preload="none" src="${s.fileUrl}"></audio>`:"-"}</td>
+      </tr>`).join("")).join("") + `</tbody></table>`;
+}
+load();
+loadGuide();
+</script>
+</body>
+</html>
