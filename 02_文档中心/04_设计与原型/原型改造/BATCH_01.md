@@ -45,7 +45,7 @@
 - `songbo-miniprogram/tests/prototype-shell.test.js`（新增）。
 - `songbo-miniprogram/tests/profile-record-stats.test.js`：将旧日期相关/异步不稳定的个人统计测试替为确定性的本地收藏统计断言。
 - `02_文档中心/04_设计与原型/原型改造/BATCH_01.md`（本文件）。
-- AOCI 资产维护另见独立 `chore(aoci)` 提交（若本批已完成维护）。
+- AOCI 资产已在独立 `chore(aoci)` 提交维护：67 → 84 条 Entry，覆盖 87 个基线文件，治理对齐。
 
 ## 本地验证
 
@@ -58,6 +58,7 @@
 | `node tests/profile-record-stats.test.js` | exit 0；13 次/收藏数/10 分钟与本地收藏变更断言通过。 |
 | `node tests/prototype-shell.test.js` | exit 0；五 tab、素材引用、筛选、本地收藏、原型文字、无网络/硬件调用、WXML/WXSS 结构全部通过。 |
 | `git diff --check` | 提交前执行，见最终交付记录。 |
+| `aoci status` / `aoci check` | 84 条 Entry 覆盖 87 个基线文件；治理已对齐；E 规模不符 0/84；C7+ 条目 S 覆盖 16/16。 |
 | 微信开发者工具原生编译/模拟器截图 | **未完成**：`wechatide_connect` 仍返回 `Client authorization pending`，等待用户在 IDE 弹窗点「允许」后补验；本报告不将静态测试写成官方编译通过。 |
 | 浏览器近似渲染 | 本批未执行（无可用小程序官方运行时）；下一轮授权后优先用模拟器截图核对 5 个 tab。 |
 
@@ -69,7 +70,7 @@
 4. **文案台账**：Q1/Q7/Q8、自定义 1–60 vs 四预设、午休 40 分钟、固定宫音样稿、AI/40 秒承诺、设备/复测演示标识等仍按 `PENDING_COPY.md` 待确认；本批未提前定稿。首页“AI 智能匹配…约 40 秒完成”仅原型文案展示，实际问卷未接 AI，不构成效果承诺。
 5. **试听**：所有音轨共用 `assets/singing-bowl-preview.wav`，只演示播停状态，不代表三首五音/自然声真实音轨；Q8 三种听感素材仍待提供。
 6. **数据存储**：收藏本地 storage；体验次数/最近方案/推荐数字为固定演示值。设备/心率/报告数值在本批未出现。
-7. **AOCI**：代码新增/修改使 Batch 0 的 67 条索引进入 `authoring_required`；待源码稳定后由 Lead 按工具签发批次补 Entry 并提交。未把素材/文档纳入前端语义索引。
+7. **AOCI 已收尾**：本批源码稳定后通过 `aoci_maintain` 签发两批（18 + 12 条）并全部 `aoci_update_entry`，新增/更新 30 条语义；最终 84 条 Entry 覆盖 87 个基线文件，`aoci check` 治理对齐。未把素材/文档纳入前端语义索引。
 
 ## 下一批计划
 
