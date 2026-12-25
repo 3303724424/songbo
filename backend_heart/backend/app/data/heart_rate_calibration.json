@@ -1,0 +1,38 @@
+{
+  "version": "heart-rate-calibration-1.0.0",
+  "method": "合并两份场景级真实生理指标数据，对有效平均心率取经验分位数，并取整为便于解释的业务阈值。",
+  "sources": [
+    {
+      "file": "popane_all_subjects_scene_metrics.csv",
+      "validHeartRateRows": 4626,
+      "minBpm": 46.85,
+      "medianBpm": 76.86,
+      "p05Bpm": 59.55,
+      "p95Bpm": 98.95,
+      "maxBpm": 134.33
+    },
+    {
+      "file": "WESAD_CASE_all_subjects_scene_metrics.csv",
+      "validHeartRateRows": 375,
+      "minBpm": 50.94,
+      "medianBpm": 71.34,
+      "p05Bpm": 55.38,
+      "p95Bpm": 86.41,
+      "maxBpm": 128.08
+    }
+  ],
+  "combined": {
+    "validHeartRateRows": 5001,
+    "p01Bpm": 53.73,
+    "p05Bpm": 59.25,
+    "medianBpm": 76.36,
+    "p95Bpm": 98.53,
+    "p99Bpm": 111.05
+  },
+  "thresholds": {
+    "lowBelowBpm": 60.0,
+    "agitatedAboveBpm": 100.0,
+    "hysteresisBpm": 3.0
+  },
+  "interpretation": "60 和 100 分别接近合并样本第 5 与第 95 百分位的取整值。仅用于本项目三分类与音频推荐，不代表临床诊断阈值。"
+}

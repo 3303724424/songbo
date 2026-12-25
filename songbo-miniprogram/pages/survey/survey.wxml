@@ -1,0 +1,26 @@
+<view class="page survey-page">
+  <view wx:if="{{showNotice}}" class="notice-mask" catchtap="stopTap"><view class="notice-card"><view class="notice-dot">✦</view><view class="notice-title">体验须知</view><view class="notice-rule"></view><view class="notice-content"><view>这是一段约 20–30 秒的感受小问卷，用于为你安排更适合此刻的颂钵与声景体验。</view><view>系统会根据你的选择和后续生理数据自动估计紧绷程度，全程记录变化；你不需要自行打分。</view><view>聆听时建议从低音量开始，在安全、舒适的环境中体验。若对声音感到不适，请立即暂停，可改用自然声或呼吸引导。</view><view>如你持续感到明显不适，请优先寻求专业支持。</view></view><button class="notice-start" bindtap="startSurvey">我已了解，开始定制</button></view></view>
+  <view class="survey-brand"><image src="/assets/boyu-logo.svg" mode="aspectFit"/><view>钵语知心</view></view>
+  <view class="survey-step"><text>{{isReturning?'快速开始':'约 20–30 秒'}}</text><text>体验定制</text></view>
+  <view class="survey-progress"><view class="is-active"></view><view></view><view></view></view>
+  <view class="survey-title">先为此刻，<br/>选一个方向。</view>
+  <view class="survey-desc">只需回答 3 题，其余内容可按需补充。</view>
+
+  <view class="survey-core">
+    <view class="question-title">此刻最希望获得什么？</view>
+    <view class="goal-options"><button wx:for="{{goals}}" wx:key="*this" class="goal-option {{goal===item?'active':''}}" data-value="{{item}}" bindtap="selectGoal">{{item==='冥想'?'静心冥想':item}}</button></view>
+    <view wx:if="{{!isReturning||showAdjust}}" class="duration-section"><view class="question-title">这次有多长时间？</view><view class="duration-options duration-options-polished"><button wx:for="{{durations}}" wx:key="*this" class="duration-option {{duration===item?'active':''}}" data-value="{{item}}" bindtap="selectDuration">{{item}}</button></view><button class="custom-duration-entry" bindtap="openDurationPicker">自定义时长 <text>{{isCustomDuration?duration:'1–60 分钟'}} ›</text></button></view>
+    <button wx:else class="adjust-button" bindtap="toggleAdjust">调整体验时长</button>
+  </view>
+
+  <view class="detail-section">
+    <view class="detail-head" bindtap="toggleDetails"><view><view class="question-title">想更精细定制？</view><view>选填 · 用于避开不舒服的声音</view></view><text>{{showDetails?'收起':'展开'}}</text></view>
+    <view wx:if="{{showDetails}}" class="detail-body">
+      <view class="detail-label">最近更接近</view><view class="tag-options"><button wx:for="{{events}}" wx:key="*this" class="tag-option {{event===item?'active':''}}" data-value="{{item}}" bindtap="selectEvent">{{item}}</button></view>
+      <view class="detail-label">过去听类似声音时，你是否感到不适？</view><view class="sound-options"><button wx:for="{{discomforts}}" wx:key="*this" class="sound-option {{discomfort===item?'active':''}}" data-value="{{item}}" bindtap="selectDiscomfort">{{item}}</button></view>
+      <view><view class="detail-label">你更喜欢怎样的声音？</view><view class="sound-options"><button wx:for="{{sounds}}" wx:key="*this" class="sound-option {{sound===item?'active':''}}" data-value="{{item}}" bindtap="selectSound">{{item}}</button></view></view>
+    </view>
+  </view>
+  <button class="survey-next" bindtap="next">{{discomfort==='明显不适，不想继续'?'查看替代方案':'继续设置设备'}}</button>
+  <view wx:if="{{showDurationPicker}}" class="duration-mask" bindtap="closeDurationPicker"><view class="duration-sheet" catchtap="stopTap"><view class="sheet-head"><view>自定义体验时长</view><text bindtap="closeDurationPicker">×</text></view><view class="minute-number">{{customMinutes}}<text> 分钟</text></view><slider min="1" max="60" step="1" value="{{customMinutes}}" activeColor="#2864C7" backgroundColor="#DCE5F3" blockColor="#2864C7" blockSize="22" bindchanging="customMinuteChange" bindchange="customMinuteChange"/><view class="minute-presets"><button data-value="5" bindtap="chooseQuickMinute">5 分钟</button><button data-value="15" bindtap="chooseQuickMinute">15 分钟</button><button data-value="30" bindtap="chooseQuickMinute">30 分钟</button></view><button class="confirm-duration" bindtap="confirmCustomDuration">确定 {{customMinutes}} 分钟</button></view></view>
+</view>
