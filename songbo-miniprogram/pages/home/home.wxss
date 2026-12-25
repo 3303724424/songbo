@@ -28,8 +28,8 @@
 }
 .quick-item-hover { background: rgba(24, 69, 55, .8); }
 .quick-icon { width: 64rpx; height: 41rpx; margin-bottom: 1rpx; }
-.quick-label { font-family: "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 25rpx; font-weight: 500; line-height: 30rpx; color: #FFF4DD; white-space: nowrap; }
-.quick-en { margin-top: 2rpx; font-family: Tinos, Georgia, serif; font-size: 13rpx; line-height: 17rpx; letter-spacing: 1.4rpx; color: rgba(247, 225, 184, .86); }
+.quick-label { font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 25rpx; font-weight: 400; line-height: 30rpx; color: #FFF4DD; white-space: nowrap; }
+.quick-en { margin-top: 2rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 13rpx; line-height: 17rpx; letter-spacing: 1.4rpx; color: rgba(247, 225, 184, .86); }
 .home-panel {
   position: relative; z-index: 4; margin-top: -52rpx; padding: 18rpx 31rpx 46rpx;
   border-radius: 39rpx 39rpx 0 0; background: linear-gradient(158deg, #F4E8D8 0%, #F7EDDF 52%, #F2E6D6 100%);
@@ -38,39 +38,39 @@
 .category-row { display: flex; justify-content: space-between; padding: 0 2rpx; }
 .category-item { width: 164rpx; display: flex; flex-direction: column; align-items: center; }
 .category-cover { width: 158rpx; height: 157rpx; }
-.category-title { margin-top: 7rpx; font-family: "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 27rpx; font-weight: 500; line-height: 32rpx; color: #263D35; letter-spacing: 1rpx; }
+.category-title { margin-top: 7rpx; font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 27rpx; font-weight: 400; line-height: 32rpx; color: #263D35; letter-spacing: 1rpx; }
 .category-en-row { display: flex; align-items: center; gap: 8rpx; margin-top: 3rpx; }
-.category-en { font-family: Tinos, Georgia, serif; font-size: 13rpx; letter-spacing: 1rpx; color: #8A5B38; white-space: nowrap; }
+.category-en { font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 13rpx; letter-spacing: 1rpx; color: #8A5B38; white-space: nowrap; }
 .category-arrow { font-size: 17rpx; color: #9A6B48; line-height: 1; }
 .category-hover { opacity: .8; }
 .home-match { position: relative; height: 202rpx; margin-top: 31rpx; border-radius: 25rpx; overflow: hidden; background: #EFE3D1; box-shadow: 0 10rpx 24rpx rgba(80, 56, 28, .08); }
 .home-match-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .match-card-hover { opacity: .94; }
 .match-welcome-tab { position: absolute; left: 0; top: 0; width: 186rpx; height: 55rpx; background: #2D4638; border-radius: 0 0 36rpx 0; display: flex; align-items: center; padding-left: 28rpx; }
-.match-welcome { font-family: Tinos, Georgia, serif; font-size: 25rpx; letter-spacing: 2rpx; color: #FFF4DE; }
-.match-brand-en { position: absolute; left: 194rpx; top: 15rpx; font-family: Tinos, Georgia, serif; font-size: 20rpx; letter-spacing: 4rpx; color: #3D4B3E; }
-.match-title { position: absolute; left: 28rpx; top: 73rpx; white-space: nowrap; font-family: "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 40rpx; line-height: 48rpx; }
+.match-welcome { font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 25rpx; letter-spacing: 2rpx; color: #FFF4DE; }
+.match-brand-en { position: absolute; left: 194rpx; top: 15rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 20rpx; letter-spacing: 4rpx; color: #3D4B3E; }
+.match-title { position: absolute; left: 28rpx; top: 73rpx; white-space: nowrap; font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 40rpx; line-height: 48rpx; }
 .match-title-a { color: #2D4135; }
 .match-title-b { color: #9C4D28; }
 .match-desc { position: absolute; left: 30rpx; top: 140rpx; font-size: 21rpx; line-height: 28rpx; color: #4F4437; letter-spacing: .2rpx; }
 .home-section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 15rpx 4rpx 15rpx; }
-.home-section-title { font-family: "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 30rpx; font-weight: 500; color: #253A23; letter-spacing: 1rpx; }
-.home-section-en { font-family: Tinos, Georgia, serif; font-size: 14rpx; letter-spacing: 1.8rpx; color: #995526; }
+.home-section-title { font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 30rpx; font-weight: 400; color: #253A23; letter-spacing: 1rpx; }
+.home-section-en { font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 14rpx; letter-spacing: 1.8rpx; color: #995526; }
 .home-featured { position: relative; display: flex; height: 187rpx; padding: 12rpx; border-radius: 27rpx; background: #F1E4D0; border: 1rpx solid rgba(182, 143, 96, .14); box-shadow: 0 4rpx 12rpx rgba(88, 58, 28, .05); }
 .featured-cover { position: relative; width: 214rpx; height: 163rpx; flex: none; border-radius: 22rpx; overflow: hidden; background: #234433; }
 .featured-cover-img { width: 214rpx; height: 163rpx; }
 .featured-play { position: absolute; left: 50%; top: 50%; width: 66rpx; height: 66rpx; margin-left: -33rpx; margin-top: -33rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(24, 43, 33, .62); border: 1rpx solid rgba(250, 236, 207, .42); }
-.featured-duration { position: absolute; left: 20rpx; bottom: 10rpx; font-family: Tinos, Georgia, serif; font-size: 20rpx; letter-spacing: .8rpx; color: #FFF7E8; text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, .45); }
+.featured-duration { position: absolute; left: 20rpx; bottom: 10rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 20rpx; letter-spacing: .8rpx; color: #FFF7E8; text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, .45); }
 .featured-body { flex: 1; min-width: 0; padding: 8rpx 0 0 17rpx; }
 .featured-title-row { display: flex; align-items: baseline; white-space: nowrap; }
-.featured-title { font-family: "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 27rpx; font-weight: 500; color: #2B3C2E; line-height: 36rpx; letter-spacing: .5rpx; }
+.featured-title { font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 27rpx; font-weight: 400; color: #2B3C2E; line-height: 36rpx; letter-spacing: .5rpx; }
 .featured-tag { margin-left: 8rpx; font-size: 19rpx; color: #A15C31; line-height: 30rpx; }
 .featured-meta { margin-top: 6rpx; font-size: 17rpx; line-height: 27rpx; color: #6F5B46; white-space: nowrap; letter-spacing: .1rpx; }
 .featured-desc { margin-top: 3rpx; font-size: 19rpx; line-height: 27rpx; color: #6A5B4A; white-space: nowrap; }
-.featured-stats { display: flex; align-items: center; gap: 17rpx; margin-top: 9rpx; font-family: Tinos, Georgia, serif; font-size: 16rpx; color: #5E4C3C; white-space: nowrap; }
+.featured-stats { display: flex; align-items: center; gap: 17rpx; margin-top: 9rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 16rpx; color: #5E4C3C; white-space: nowrap; }
 .featured-stat { display: flex; align-items: center; gap: 4rpx; }
 .stat-icon { font-size: 20rpx; line-height: 22rpx; color: #8B5A36; }
-.featured-more { position: absolute; right: 17rpx; top: 66rpx; width: 52rpx; height: 52rpx; border-radius: 50%; background: #E8D6BC; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 34rpx; color: #5F4B38; line-height: 1; }
+.featured-more { position: absolute; right: 17rpx; top: 66rpx; width: 52rpx; height: 52rpx; border-radius: 50%; background: #E8D6BC; display: flex; align-items: center; justify-content: center; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 34rpx; color: #5F4B38; line-height: 1; }
 .home-featured .featured-body { padding-right: 46rpx; }
 .play-triangle { width: 0; height: 0; margin-left: 5rpx; border-top: 12rpx solid transparent; border-bottom: 12rpx solid transparent; border-left: 19rpx solid #FFF8E9; }
 .pause-bars { display: flex; align-items: center; gap: 6rpx; }
@@ -81,11 +81,11 @@
 .knowledge-play { position: absolute; left: 50%; top: 50%; width: 60rpx; height: 60rpx; margin-left: -30rpx; margin-top: -30rpx; border-radius: 50%; background: rgba(32, 37, 28, .62); border: 1rpx solid rgba(250, 236, 207, .3); display: flex; align-items: center; justify-content: center; }
 .knowledge-play-triangle { width: 0; height: 0; margin-left: 5rpx; border-top: 11rpx solid transparent; border-bottom: 11rpx solid transparent; border-left: 17rpx solid #FFF8E9; }
 .knowledge-copy { flex: 1; padding-left: 22rpx; }
-.knowledge-title { font-family: "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 28rpx; font-weight: 500; color: #2E402F; line-height: 36rpx; }
+.knowledge-title { font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 28rpx; font-weight: 400; color: #2E402F; line-height: 36rpx; }
 .knowledge-sub { margin-top: 8rpx; font-size: 20rpx; color: #6B5A48; line-height: 28rpx; }
-.knowledge-en { margin-top: 10rpx; font-family: Tinos, Georgia, serif; font-size: 15rpx; letter-spacing: 1.5rpx; color: #995526; line-height: 20rpx; }
-.knowledge-arrow { flex: none; margin-left: 8rpx; font-family: Georgia, serif; font-size: 44rpx; font-weight: 300; color: #8D775E; }
+.knowledge-en { margin-top: 10rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 15rpx; letter-spacing: 1.5rpx; color: #995526; line-height: 20rpx; }
+.knowledge-arrow { flex: none; margin-left: 8rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 44rpx; font-weight: 400; color: #8D775E; }
 .want-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 32rpx; padding: 0 4rpx; }
-.want-title { font-family: "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 28rpx; color: #2E4030; letter-spacing: 1rpx; }
+.want-title { font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 28rpx; color: #2E4030; letter-spacing: 1rpx; }
 .want-link { font-size: 20rpx; color: #6F5D49; letter-spacing: .5rpx; }
 .track-hover { opacity: .88; }

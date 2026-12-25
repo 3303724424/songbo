@@ -3,25 +3,11 @@
 // 各页面保留原有展示 id 与文案；所有统计、音名、频率均为设计样稿，不代表真实采集。
 
 const catalog = require('./prototype-catalog');
+const audioConfig = require('./prototype-audio-config');
 
-// 本地演示音源：由项目已有五音/引导音频截取的短片段；后端音频就绪后可整体替换此映射。
-const previewAudio = '/assets/audio/bowl-gong.mp3';
-const AUDIO = {
-  gong: '/assets/audio/bowl-gong.mp3',
-  jue: '/assets/audio/bowl-jue.mp3',
-  yu: '/assets/audio/bowl-yu.mp3',
-  shang: '/assets/audio/bowl-shang.mp3',
-  zhi: '/assets/audio/bowl-zhi.mp3',
-  low: '/assets/audio/q8-low.mp3',
-  warm: '/assets/audio/q8-warm.mp3',
-  clear: '/assets/audio/q8-clear.mp3',
-  morning: '/assets/audio/guide-morning.mp3',
-  moon: '/assets/audio/guide-moon.mp3',
-  fire: '/assets/audio/guide-fire.mp3',
-  stream: '/assets/audio/nature-stream.mp3',
-  wind: '/assets/audio/nature-wind.mp3',
-  rain: '/assets/audio/nature-rain.mp3'
-};
+// 试听音源统一取自可替换清单；替换占位片段只需改 prototype-audio-config.js。
+const previewAudio = audioConfig.previewSrc();
+const AUDIO = audioConfig.AUDIO_MANIFEST;
 
 const quickGoals = [
   { key: 'relax', label: '放松减压', en: 'RELAX', goal: '放松安定', icon: '/assets/prototype/original/quick-play.png' },

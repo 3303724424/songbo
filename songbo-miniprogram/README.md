@@ -21,8 +21,17 @@
 ## 素材与音频说明
 
 - 图片素材取自项目原型 `.fig` 的原图/切片（`assets/prototype/` 与 `assets/prototype/original/`），照片类 PNG 转为 JPEG 仅用于减小包体，不改变构图。标题书法、图标等带透明通道的素材仍为 PNG/SVG。
-- `assets/audio/` 为原型阶段本地演示音频：颂钵/引导/自然声为项目既有试听素材剪辑片段；`nature-*.mp3` 为合成环境声占位，均非生产级完整音源，替换时改 `utils/prototype-data.js` 的音源映射即可。
-- 字体：优先 `Noto Serif SC / Noto Sans SC`，本机未安装时回退到 `Songti SC / STSong / SimSun` 与系统无衬线；未随包内嵌字体文件。
+- **占位音频统一配置**：所有音源只在 `utils/prototype-audio-config.js` 的 `AUDIO_MANIFEST` 中登记（逻辑槽位 → 本地路径），试听 `prototype-preview.js`、曲目目录 `prototype-catalog.js`、播放器 `listening.js` 与状态文案 `prototype-listening.js` 均从这里取源，不各自硬编码。
+  - 当前 14 个 `assets/audio/*.mp3` 均为原型阶段占位：颂钵/引导/自然声为项目既有试听素材剪辑的短片段，`nature-*.mp3` 为合成环境声占位；不是生产级完整音源。
+  - **替换方式（二选一）**：①保持文件名不变，直接替换 `assets/audio/` 下同名 mp3 即可，无需改代码；②文件名/目录或后续网络音源变化时，只修改 `utils/prototype-audio-config.js` 中对应槽位的 `AUDIO_MANIFEST` 路径（支持后端/CDN 返回的新 URL，播放器与状态机不动）。
+  - 槽位对应：`gong/jue/yu/shang/zhi` 为五音试听，`low/warm/clear` 为 Q8 三档试听，`morning/moon/fire` 为引导与「切换声音」，`stream/wind/rain` 为自然声；`TRACK_AUDIO_SLOTS`、`LISTENING_SLOTS` 是对曲目/播放器声音的映射。
+
+## 字体（已内嵌）
+
+- 严格采用原型字体族：`Noto Serif SC`、`Noto Sans SC`、`Tinos`、`Arimo`（原型节点均为 Regular/400）。另内嵌两个极小符号回退字形 `Noto Sans Symbols`（搜索空态 `⌕`）与 `Noto Sans Symbols 2`（方案指标 `❧`），覆盖装饰符号，不依赖系统 Georgia/宋体等字体。
+- 字体以 WOFF2 子集形式存放于 `assets/fonts/`（附带 `LICENSES.txt`，全部为 SIL OFL 1.1），并由 `tools/build-embedded-fonts.py` 生成 `styles/embedded-fonts.wxss`：6 个 `@font-face` 均使用 `data:font/woff2;base64,...` 内嵌，无远程 URL、无外部字体请求。原始 `.woff2` 在 `project.config.json` 中被排除出上传包，运行时使用 WXSS 内的内嵌数据，避免重复占包体。
+- 当前子集覆盖现有页面/逻辑/目录文案用到的全部字符（并有完整拉丁与常用符号）。若后续新增文案出现子集外汉字，请用同族 OFL 源字体重新生成子集（或在 `assets/fonts/` 替换同名字体文件），然后在仓库根目录执行 `python tools/build-embedded-fonts.py`；不要改回系统/网络字体。
+- 为控制主包在 2 MiB 内，17 张 >20 KB 的暖色照片在保持尺寸的基础上重新压为质量 68 的渐进式 JPEG；图片原始高清副本保存在项目工作区 `_build_assets/image-backup/`（不在小程序包内）。
 
 ## 尚未确定 / 可替换项
 
@@ -35,4 +44,4 @@
 node --test tests
 ```
 
-覆盖配置/文案样稿、问卷草稿与时长、方案与午休计算、状态机、抽屉与音频换源/错误处理、复测保存成功/失败、档案回放几何、持久化与冷启动、路由/素材/静态结构守门。`project.config.json` 的 `packOptions.ignore` 已排除 `tests/`、旧页面、旧素材与旧工具，只打包当前原型路由所需文件（估算约 1.8 MiB）。
+覆盖配置/文案样稿、问卷草稿与时长、方案与午休计算、状态机、抽屉与音频换源/错误处理、复测保存成功/失败、档案回放几何、持久化与冷启动、路由/素材/静态结构守门，以及独立的音频/存储故障注入与内嵌字体边界用例（`tests/prototype-resilience.test.js`）。`project.config.json` 的 `packOptions.ignore` 已排除 `tests/`、旧页面、旧素材、旧工具和字体源文件（运行时用 WXSS 内嵌副本），只打包当前原型路由所需文件；内嵌字体与 JPEG 优化后估算约 1.90 MiB，低于 2 MiB 主包上限。

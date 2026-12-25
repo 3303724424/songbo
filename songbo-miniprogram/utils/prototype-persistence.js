@@ -77,7 +77,7 @@ function saveActiveSession(snapshot) {
 }
 
 function clearActiveSession() {
-  removeKey(KEYS.activeSession);
+  return removeKey(KEYS.activeSession);
 }
 
 function readLastSession() { return readJson(KEYS.lastSession); }

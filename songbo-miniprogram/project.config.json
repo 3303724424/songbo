@@ -363,6 +363,30 @@
       {
         "type": "file",
         "value": "speaker.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/NotoSerifSC-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/NotoSansSC-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/Tinos-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/Arimo-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/NotoSansSymbols-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/NotoSansSymbols2-Regular-subset.woff2"
       }
     ],
     "include": []

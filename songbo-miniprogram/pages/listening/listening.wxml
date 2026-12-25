@@ -1,4 +1,4 @@
-<view class="player-page">
+<view class="player-page" style="{{fitStyle}}">
   <image class="player-bg" src="/assets/prototype/original/hero-water.jpg" mode="aspectFill" />
   <view class="player-bg-shade"></view>
 

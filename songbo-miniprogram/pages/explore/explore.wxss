@@ -4,7 +4,7 @@
 .explore-hero { height: 505rpx; min-height: 0; padding: 0; background: #1E3A2D; }
 .explore-bg { height: 505rpx; opacity: 1; }
 .explore-shade { height: 505rpx; background: linear-gradient(180deg, rgba(8, 28, 19, .26) 0%, rgba(10, 35, 24, .1) 48%, rgba(10, 34, 24, .26) 100%); }
-.back-glyph { margin-top: -5rpx; font-family: Georgia, serif; font-size: 54rpx; font-weight: 300; line-height: 1; color: #FFF4DD; }
+.back-glyph { margin-top: -5rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 54rpx; font-weight: 400; line-height: 1; color: #FFF4DD; }
 .explore-copy { padding: 44rpx 42rpx 0; }
 .explore-copy .proto-hero-title { font-size: 42rpx; letter-spacing: 2rpx; }
 .explore-copy .proto-hero-desc { max-width: 640rpx; line-height: 1.6; font-size: 23rpx; }

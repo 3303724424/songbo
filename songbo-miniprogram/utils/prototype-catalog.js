@@ -4,6 +4,8 @@
 // 替换 prototype-data.js 与 prototype-discovery.js 的目录投影来源即可。
 // 本文件不定义任何 HTTP 路径，也不发起网络请求。
 
+const audioConfig = require('./prototype-audio-config');
+
 const DEFAULT_FAVORITE_IDS = ['guixin', 'morning', 'quiet-lamp'];
 
 // 每个 canonical id 对应一个可被收藏、最近聆听与多个页面共同引用的演示曲目。
@@ -18,7 +20,7 @@ const TRACKS = {
     stats: '收藏 3842   喜欢 1.26万   收听 6.9万',
     cover: '/assets/prototype/audio-still-water.jpg',
     thumbnail: '/assets/prototype/audio-still-water.jpg',
-    audio: '/assets/audio/bowl-gong.mp3',
+    audio: audioConfig.trackSrc('guixin'),
     aliases: ['gui'],
     featured: {
       tag: '深度放松',
@@ -39,7 +41,7 @@ const TRACKS = {
     stats: '收藏 1326   喜欢 3582   收听 2.8万',
     cover: '/assets/prototype/audio-morning.jpg',
     thumbnail: '/assets/prototype/audio-morning.jpg',
-    audio: '/assets/audio/bowl-zhi.mp3',
+    audio: audioConfig.trackSrc('morning'),
     aliases: ['morning-bowl', 'morning-meditate']
   },
   moonlight: {
@@ -51,7 +53,7 @@ const TRACKS = {
     stats: '收藏 1675   喜欢 4286   收听 3.6万',
     cover: '/assets/prototype/audio-moon.jpg',
     thumbnail: '/assets/prototype/audio-moon.jpg',
-    audio: '/assets/audio/bowl-yu.mp3',
+    audio: audioConfig.trackSrc('moonlight'),
     aliases: ['moon-water']
   },
   'focus-echo': {
@@ -63,7 +65,7 @@ const TRACKS = {
     stats: '收藏 852   喜欢 2140   收听 1.7万',
     cover: '/assets/prototype/audio-focus.jpg',
     thumbnail: '/assets/prototype/audio-focus.jpg',
-    audio: '/assets/audio/bowl-shang.mp3',
+    audio: audioConfig.trackSrc('focus-echo'),
     aliases: ['focus-bowl']
   },
   'quiet-lamp': {
@@ -75,7 +77,7 @@ const TRACKS = {
     stats: '收藏 2268   喜欢 5612   收听 4.2万',
     cover: '/assets/prototype/audio-quiet.jpg',
     thumbnail: '/assets/prototype/audio-quiet.jpg',
-    audio: '/assets/audio/bowl-yu.mp3',
+    audio: audioConfig.trackSrc('quiet-lamp'),
     aliases: []
   },
   'jue-nature': {
@@ -87,7 +89,7 @@ const TRACKS = {
     stats: '收藏 986   喜欢 2410   收听 2.1万',
     cover: '/assets/prototype/original/nature-stream.jpg',
     thumbnail: '/assets/prototype/original/nature-stream.jpg',
-    audio: '/assets/audio/bowl-jue.mp3',
+    audio: audioConfig.trackSrc('jue-nature'),
     aliases: []
   },
   'rain-bowl': {
@@ -99,7 +101,7 @@ const TRACKS = {
     stats: '收藏 736   喜欢 1952   收听 1.3万',
     cover: '/assets/prototype/original/thumb-rain.jpg',
     thumbnail: '/assets/prototype/original/thumb-rain.jpg',
-    audio: '/assets/audio/bowl-shang.mp3',
+    audio: audioConfig.trackSrc('rain-bowl'),
     aliases: []
   },
   'candle-dream': {
@@ -111,7 +113,7 @@ const TRACKS = {
     stats: '收藏 1425   喜欢 3716   收听 2.5万',
     cover: '/assets/prototype/audio-morning.jpg',
     thumbnail: '/assets/prototype/audio-morning.jpg',
-    audio: '/assets/audio/bowl-yu.mp3',
+    audio: audioConfig.trackSrc('candle-dream'),
     aliases: []
   },
   'still-water': {
@@ -123,7 +125,7 @@ const TRACKS = {
     stats: '收藏 1216   喜欢 3248   收听 2.2万',
     cover: '/assets/prototype/audio-still-water.jpg',
     thumbnail: '/assets/prototype/audio-still-water.jpg',
-    audio: '/assets/audio/bowl-gong.mp3',
+    audio: audioConfig.trackSrc('still-water'),
     aliases: []
   }
 };

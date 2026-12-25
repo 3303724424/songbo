@@ -1,13 +1,8 @@
 const app = getApp();
 const listening = require('../../utils/prototype-listening');
 const persistence = require('../../utils/prototype-persistence');
-
-const SOUND_SRC = {
-  morning: '/assets/audio/guide-morning.mp3',
-  moon: '/assets/audio/guide-moon.mp3',
-  fire: '/assets/audio/guide-fire.mp3',
-  bowl: '/assets/audio/bowl-gong.mp3'
-};
+const audioConfig = require('../../utils/prototype-audio-config');
+const playerFit = require('../../utils/prototype-player-fit');
 
 function closestVolumeId(volume) {
   const value = Number(volume) || 0;
@@ -45,14 +40,21 @@ Page({
     sheetOptions: [],
     sheetSelectedId: '',
     audioError: false,
-    audioErrorMessage: ''
+    audioErrorMessage: '',
+    fitStyle: ''
   },
 
   onLoad() {
+    let statusBarHeight = 20;
+    let fitStyle = '';
     try {
       const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
-      if (info && info.statusBarHeight) this.setData({ statusBarHeight: info.statusBarHeight });
+      if (info) {
+        if (info.statusBarHeight) statusBarHeight = info.statusBarHeight;
+        fitStyle = playerFit.computePlayerFit(info.windowWidth, info.windowHeight).style;
+      }
     } catch (error) { /* default height */ }
+    this.setData({ statusBarHeight, fitStyle });
     persistence.hydrateApp(app);
     const devices = app.globalData.devices || {};
     const plan = app.globalData.plan || {};
@@ -90,6 +92,12 @@ Page({
       this.syncAudio(true);
     }
     if (this._state.guideVisible && this._state.running) this.startGuideTimer();
+  },
+
+  onResize(res) {
+    const size = res && res.size ? res.size : {};
+    if (!(size.windowWidth > 0) || !(size.windowHeight > 0)) return;
+    this.setData({ fitStyle: playerFit.computePlayerFit(size.windowWidth, size.windowHeight).style });
   },
 
   restoreActiveSession(config) {
@@ -143,9 +151,9 @@ Page({
 
   desiredSrc() {
     if (this._state && this._state.guideVisible && ['morning', 'moon', 'fire'].indexOf(this._state.guideId) >= 0) {
-      return SOUND_SRC[this._state.guideId];
+      return audioConfig.listeningSrc(this._state.guideId);
     }
-    return SOUND_SRC[(this._state && this._state.soundId) || 'bowl'] || SOUND_SRC.bowl;
+    return audioConfig.listeningSrc((this._state && this._state.soundId) || 'bowl');
   },
 
   setupAudio() {

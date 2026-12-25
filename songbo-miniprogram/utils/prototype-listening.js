@@ -1,5 +1,7 @@
 // 原型播放器的纯本地状态机。所有“心率/BPM”都为模拟手环演示值，不读取真实体征；
 // 不请求后端。时长来自问卷→方案，并累计整次体验 elapsed/completion 供复测与档案使用。
+const audioConfig = require('./prototype-audio-config');
+
 const PHASE_ORDER_CONNECTED = ['baseline', 'bath', 'closing'];
 const PHASE_ORDER_OFFLINE = ['bath', 'closing'];
 
@@ -64,10 +66,10 @@ const LISTENING_COPY = {
     { id: 'off', label: '关闭引导' }
   ],
   soundOptions: [
-    { id: 'morning', label: '晨光入林', src: '/assets/audio/guide-morning.mp3' },
-    { id: 'moon', label: '月色沉湖', src: '/assets/audio/guide-moon.mp3' },
-    { id: 'fire', label: '炉火暖居', src: '/assets/audio/guide-fire.mp3' },
-    { id: 'bowl', label: '纯颂钵', src: '/assets/audio/bowl-gong.mp3' }
+    { id: 'morning', label: '晨光入林', src: audioConfig.listeningSrc('morning') },
+    { id: 'moon', label: '月色沉湖', src: audioConfig.listeningSrc('moon') },
+    { id: 'fire', label: '炉火暖居', src: audioConfig.listeningSrc('fire') },
+    { id: 'bowl', label: '纯颂钵', src: audioConfig.listeningSrc('bowl') }
   ]
 };
 

@@ -1,8 +1,9 @@
 /* 全局只保留原型基础语言，旧蓝白页的样式已随路由下线，避免污染暖色页面。 */
+@import "./styles/embedded-fonts.wxss";
 page {
   background: #f3e7d7;
   color: #30261e;
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: "Noto Sans SC", "Noto Sans Symbols", sans-serif;
   font-size: 28rpx;
   line-height: 1.5;
 }

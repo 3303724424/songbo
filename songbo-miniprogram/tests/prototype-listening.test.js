@@ -224,7 +224,9 @@ function makeRuntime(app, options) {
     clearTimeout(id) { const item = timeouts.get(id); if (item) item.cleared = true; },
     require: request => {
       if (request === '../../utils/prototype-listening') return listening;
-      if (request === '../../utils/prototype-persistence') return require('../utils/prototype-persistence');
+  if (request === '../../utils/prototype-persistence') return require('../utils/prototype-persistence');
+  if (request === '../../utils/prototype-audio-config') return require('../utils/prototype-audio-config');
+  if (request === '../../utils/prototype-player-fit') return require('../utils/prototype-player-fit');
       throw new Error(`unexpected require ${request}`);
     }
   };
