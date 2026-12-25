@@ -95,7 +95,7 @@ MCP 查询工具：`aoci_search(keyword, scope="code")`、`aoci_get_entries(path
   1. `.cmd` 经 `cmd.exe /c` 启动时 Node 重新引用参数，导致路径被多包引号；修复 `spawnTarget` 传 `windowsVerbatimArguments`。
   2. CLI 需要 `--token`，而插件只传 `mcp`；修复为从当前 UserData 的 `mcp.json` 读取 token 后透传，不把 token 写进 profile。
   - profile `cordis.patch.yml` 增加 `wechatide-mcp.config.binPath` 指向真实 CLI（原配置已备份）。
-- **当前状态**：CLI 已被插件定位，IDE 已唤起授权；`wechatide_connect` 返回 `Client authorization pending`，taskId `auth_4a484ed638dabeaebf4bce906457092a7ecb69da9bcab002`。
+- **当前状态**：CLI 已被插件定位，IDE 已唤起授权；`wechatide_connect` 返回 `Client authorization pending`（每次重试会刷新 taskId，最近一次为 `auth_386d635ee345f77ca9b7c97f58b78216c0bdc718aa245e44`）。
 - **需要你操作/确认**：在微信开发者工具弹出窗口点「允许」；确认 IDE 已扫码登录，且项目 `project.config.json` 的 AppID `wx8e985c32c4249e4d` 属于该登录账号/测试号。完成后再调用 `wechatide_connect` 完成接线并用原生编译/模拟器截图验收（不替代官方验收）。
 - 授权未完成前，回归验证先使用仓库 `node` 单测、语法/结构静态检查与设计稿导出图对照；不会把近似渲染写成官方编译通过。
 
@@ -105,7 +105,7 @@ MCP 查询工具：`aoci_search(keyword, scope="code")`、`aoci_get_entries(path
 
 | 任务 / 批次 | worktree（`.worktrees/` 下） | 分支 | 独占写范围（摘要） | 依赖 | 优先级/状态 |
 | --- | --- | --- | --- | --- | --- |
-| T0 方案/文案/索引文档 | `docs-plan` | `docs/prototype-plan` | `02_文档中心/04_设计与原型/原型改造/**`（`EXECUTION_PLAN.md`、`PENDING_COPY.md` 由 T0/Lead 维护，各批只新增自己的 `BATCH_0N.md`） | 无 | P0 进行中 |
+| T0 方案/文案/索引文档 | `docs-plan` | `docs/prototype-plan` | `02_文档中心/04_设计与原型/原型改造/**`（`EXECUTION_PLAN.md`、`PENDING_COPY.md` 由 T0/Lead 维护，各批只新增自己的 `BATCH_0N.md`） | 无 | P0 已交付并合入本地 `qianduan` |
 | T1 Batch1 视觉基座+五入口 | `mvp-01-shell` | `feat/mvp-01-shell` | `app.{json,wxss}`（必要部分）、`custom-tab-bar/**`、`styles/prototype.wxss`、`utils/prototype-{data,store,preview}.js`、`pages/{home,explore,nature,favorites,profile}/**`、`assets/prototype/**`（Batch1 素材）、`tests/prototype-shell.test.js`、`tests/profile-record-stats.test.js`、`02_文档中心/04_设计与原型/原型改造/BATCH_01.md` | T0 方案 | P0 待开始 |
 | T2 Batch2 当下感受/时长/完成样稿 | `mvp-02-survey` | `feat/mvp-02-survey` | `pages/survey/**`、`utils/prototype-survey.js`、`assets/prototype/survey-*`、`assets/prototype/icons/survey-*`、`tests/prototype-survey.test.js`、`02_文档中心/04_设计与原型/原型改造/BATCH_02.md` | T1 合并后（需要共享样式/试听工具） | P0 待开始 |
 | T3 Batch3 设备与五音方案（本地演示） | `mvp-03-device-plan` | `feat/mvp-03-device-plan` | `pages/devices/**`、`pages/plan/**`、`utils/prototype-device-plan.js`、新增本批素材、本批测试、`02_文档中心/04_设计与原型/原型改造/BATCH_03.md` | T2 | P1 待开始 |
@@ -147,7 +147,7 @@ git push origin qianduan     # 仅普通 fast-forward push，绝不 force
 
 | 批次 | 原型画框（页 `26:322`） | 内容与验收 | 当前状态 |
 | --- | --- | --- | --- |
-| Batch 0 | — | SSH/权限、基线/worktree/AOCI 核验、MCP 诊断、执行方案与待确认文案台账 | 进行中（本文件） |
+| Batch 0 | — | SSH/权限、基线/worktree/AOCI 核验、MCP 诊断、执行方案与待确认文案台账 | 已完成并合入本地 `qianduan`（未 push） |
 | Batch 1 | 01、02 首页；25/25b 探索；26 自然；27 收藏；28 我的 | 暖米/墨绿/铜棕视觉基座；五入口自定义 tabBar；五页原生 WXML/WXSS 重构；本地演示数据、本地试听/收藏/移除；不接后端/硬件；旧页保留但非默认路由。 | 待开始 |
 | Batch 2 | 02b 待定；03-1～03-8；04、05、06、自定时长、放松减压/恢复专注/舒缓助眠/静心冥想状态 | 同路由问卷状态机；逐字采用原型题目/选项；时长与午休/自定义弹层；固定匹配样稿；纯本地，不调用 `/api/questionnaire-plan` 或 session。 | 待开始 |
 | Batch 3 | 07 设备与数据、08 选择手环、09 已连接、10 同步手环、11 五音方案 | 用本地状态模拟扫描/连接/同步/同意，不调用 `wx.request`/硬件；显著标明演示性质；无设备路径可继续。 | 待开始 |
