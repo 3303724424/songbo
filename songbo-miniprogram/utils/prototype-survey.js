@@ -105,6 +105,16 @@ const DIRECTIONS = [
   { id: 'meditate', code: 'B', label: '静心冥想', icon: 'survey-meditate', iconActive: 'survey-meditate-active', goal: '冥想' }
 ];
 
+// 五志场景到 Q1 方向的本地预选映射（仅用于带入问卷，不声称是正式五音算法）。
+// 情绪原值会随草稿/完成状态保留，用户仍可在 Q1 修改方向。
+const EMOTION_PRESETS = {
+  anger: { id: 'anger', tag: '怒 · 角', directionId: 'relax' },
+  joy: { id: 'joy', tag: '喜 · 徵', directionId: 'focus' },
+  worry: { id: 'worry', tag: '思 · 宫', directionId: 'meditate' },
+  sad: { id: 'sad', tag: '悲 · 商', directionId: 'relax' },
+  fear: { id: 'fear', tag: '恐 · 羽', directionId: 'sleep' }
+};
+
 const SCALE_OPTIONS = ['完全不符合', '不太符合', '一般', '比较符合', '非常符合']
   .map((label, index) => ({ id: 'ABCDE'[index], code: 'ABCDE'[index], label }));
 
@@ -184,7 +194,9 @@ function clone(value) {
 // 首页只预选方向，不跳过 Q1，也不提交任何选择。
 function directionForPreset(raw) {
   if (raw && typeof raw === 'object') {
-    const fromObject = directionForPreset(raw.goalKey) || directionForPreset(raw.goal) || directionForPreset(raw.label);
+    const emotion = EMOTION_PRESETS[raw.emotionId];
+    const fromObject = directionForPreset(raw.directionId) || (emotion && emotion.directionId)
+      || directionForPreset(raw.goalKey) || directionForPreset(raw.goal) || directionForPreset(raw.label);
     return fromObject;
   }
   if (!raw || typeof raw !== 'string') return '';
@@ -194,14 +206,29 @@ function directionForPreset(raw) {
   return '';
 }
 
+function emotionIdForPreset(raw) {
+  if (raw && typeof raw === 'object') {
+    return EMOTION_PRESETS[raw.emotionId] ? raw.emotionId : '';
+  }
+  return '';
+}
+
+function directionForEmotion(emotionId) {
+  const preset = EMOTION_PRESETS[emotionId];
+  return preset ? preset.directionId : '';
+}
+
 function createDraft(options) {
-  const directionId = directionForPreset(options && options.directionId);
+  const emotionId = options && EMOTION_PRESETS[options.emotionId] ? options.emotionId : '';
+  const directionId = directionForPreset(options && options.directionId)
+    || (emotionId ? directionForEmotion(emotionId) : '');
   return {
     version: VERSION,
     status: 'in_progress',
     step: 0,
     answers: directionId ? { Q1: directionId } : {},
     entryPreset: Boolean(directionId),
+    emotionId,
     selectedDurationId: DEFAULT_DURATION,
     customMinutes: CUSTOM_PRESETS[0]
   };
@@ -237,6 +264,7 @@ function restoreDraft(input) {
     step,
     answers,
     entryPreset: Boolean(input.entryPreset),
+    emotionId: EMOTION_PRESETS[input.emotionId] ? input.emotionId : '',
     selectedDurationId,
     customMinutes: CUSTOM_PRESETS.includes(custom) ? custom : CUSTOM_PRESETS[0]
   };
@@ -326,6 +354,7 @@ function toLegacyState(draft, completion) {
   const discomfort = discomfortQuestion.options.find(item => item.id === draft.answers.Q7);
   const sound = QUESTION_BY_ID.Q8.options.find(item => item.id === draft.answers.Q8);
   return {
+    emotionId: draft.emotionId || '',
     survey: {
       answers,
       event: '没有补充',
@@ -351,6 +380,7 @@ module.exports = {
   DURATION_LIMITS,
   COPY,
   DIRECTIONS,
+  EMOTION_PRESETS,
   SCALE_OPTIONS,
   QUESTIONS,
   DURATIONS,
@@ -360,6 +390,8 @@ module.exports = {
   GOAL_BY_DIRECTION,
   clone,
   directionForPreset,
+  emotionIdForPreset,
+  directionForEmotion,
   createDraft,
   restoreDraft,
   isValidAnswer,

@@ -199,7 +199,11 @@ for (const rel of [
 
   const soundbowl = makePage(discovery.createDetailPageDefinition('soundbowl', app));
   soundbowl.onLoad();
-  assert.equal(soundbowl.data.hearted, true, '默认收藏 guixin 应在详情页显示实心');
+  assert.equal(soundbowl.data.hearted, false, '详情页首屏按原稿显示空心');
+  soundbowl.toggleFavorite();
+  assert.equal(soundbowl.data.hearted, true);
+  assert.equal(store.isFavorite('guixin'), true);
+  assert.equal(wx.toasts[wx.toasts.length - 1].title, '已收藏');
   soundbowl.toggleFavorite();
   assert.equal(soundbowl.data.hearted, false);
   assert.equal(store.isFavorite('guixin'), false);
@@ -277,6 +281,8 @@ for (const rel of [
   assert.equal(store.readRecentIds()[0], 'guixin');
   home.toggleFeatured();
   assert.equal(store.readRecentIds().length, 1);
+  home.goFeatured();
+  assert.equal(wx.calls.includes('navigateTo:/pages/soundbowl/soundbowl'), true, '今日推荐卡片应能进入五音颂钵详情');
   home.onUnload();
 
   store.clearRecent();

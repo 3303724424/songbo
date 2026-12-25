@@ -1,6 +1,6 @@
 <view class="proto-page nature-page">
   <view class="proto-hero nature-hero">
-    <image class="proto-hero-bg nature-bg" src="/assets/cover-still-water.jpg" mode="aspectFill" />
+    <image class="proto-hero-bg nature-bg" src="/assets/prototype/original/hero-nature.jpg" mode="aspectFill" />
     <view class="proto-hero-shade nature-shade"></view>
 
     <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
@@ -73,6 +73,5 @@
       <text class="proto-arrow">›</text>
     </view>
 
-    <view class="proto-demo-note">自然声与颂钵共用本地短音频试听，三项自然之声为原型演示入口</view>
   </view>
 </view>

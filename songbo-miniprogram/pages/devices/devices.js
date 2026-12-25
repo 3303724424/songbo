@@ -6,6 +6,7 @@ const {
   toggleConsent,
   syncEnabled
 } = require('../../utils/prototype-device-plan');
+const persistence = require('../../utils/prototype-persistence');
 
 Page({
   data: {
@@ -22,6 +23,7 @@ Page({
       const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
       if (info && info.statusBarHeight) this.setData({ statusBarHeight: info.statusBarHeight });
     } catch (error) { /* default height */ }
+    persistence.hydrateApp(app, { sessions: false });
     const devices = app.globalData.devices || {};
     if (devices.simulated && devices.connected) {
       this.applyState({ connected: true, consent: Boolean(devices.consent), showSheet: false });
@@ -61,7 +63,7 @@ Page({
   connectBand() {
     const state = connectDemo(this._state || createInitialDeviceState());
     this.applyState(state);
-    app.globalData.devices = {
+    this.storeDevices({
       heartRate: false,
       connected: true,
       simulated: true,
@@ -69,7 +71,7 @@ Page({
       synced: false,
       battery: 86,
       dataMode: 'simulated_device'
-    };
+    });
     wx.showToast({ title: '已选择模拟手环（本地演示）', icon: 'none' });
   },
 
@@ -84,7 +86,12 @@ Page({
     }
     const next = toggleConsent(this._state);
     this.applyState(next);
-    app.globalData.devices = { ...(app.globalData.devices || {}), consent: next.consent };
+    this.storeDevices({ ...(app.globalData.devices || {}), consent: next.consent });
+  },
+
+  storeDevices(devices) {
+    app.globalData.devices = devices;
+    persistence.saveDevices(devices);
   },
 
   syncBaseline() {
@@ -96,7 +103,7 @@ Page({
       wx.showToast({ title: '请先勾选同意数据用途说明', icon: 'none' });
       return;
     }
-    app.globalData.devices = {
+    this.storeDevices({
       heartRate: false,
       connected: true,
       simulated: true,
@@ -104,19 +111,21 @@ Page({
       synced: true,
       battery: 86,
       dataMode: 'simulated_device'
-    };
+    });
     wx.showToast({ title: '已记录本地同步状态（不采集真实数据）', icon: 'none' });
     wx.navigateTo({ url: '/pages/listening/listening' });
   },
 
   skipDevice() {
-    app.globalData.devices = {
+    this.storeDevices({
       heartRate: false,
       connected: false,
       simulated: false,
+      consent: false,
+      synced: false,
       skipped: true,
       dataMode: 'local-demo'
-    };
+    });
     wx.showToast({ title: '未连接手环，继续生成本地五音方案', icon: 'none' });
     wx.redirectTo({ url: '/pages/listening/listening' });
   },

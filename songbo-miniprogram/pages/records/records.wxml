@@ -1,6 +1,6 @@
 <view class="archive-page">
   <view class="archive-hero">
-    <image class="archive-hero-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <image class="archive-hero-bg" src="/assets/prototype/original/hero-archive.jpg" mode="aspectFill" />
     <view class="archive-hero-shade"></view>
 
     <view class="proto-topbar archive-topbar" style="padding-top: {{statusBarHeight}}px;">
@@ -30,11 +30,11 @@
   </view>
 
   <view class="archive-panel">
-    <view class="archive-record-head" wx:if="{{archive.primary.simulated}}">
+    <view class="archive-record-head" wx:if="{{archive.primary.simulated}}" bindtap="openPlan">
       <view class="archive-record-title">{{archive.primary.title}}</view>
       <view class="archive-sim-badge"><text class="archive-badge-dot">◎</text><text>{{copy.demoBadge}}</text></view>
     </view>
-    <view class="archive-record-head" wx:else>
+    <view class="archive-record-head" wx:else bindtap="openPlan">
       <view class="archive-record-title">{{archive.primary.title}}</view>
     </view>
     <view class="archive-record-date">{{archive.primary.dateLabel}}   {{archive.primary.timeRange}}   ·   {{archive.primary.subtitle}}</view>
@@ -57,17 +57,17 @@
         <view class="archive-heart-title-wrap"><text class="archive-heart-title">{{copy.heartTitle}}</text><text class="archive-heart-unit">{{copy.heartUnit}}</text></view>
         <view class="archive-replay-btn" bindtap="toggleReplay" hover-class="archive-pressed">{{copy.replayButton}}</view>
       </view>
-      <view class="archive-heart-source {{replaying ? 'is-replaying' : ''}}">
-        <view wx:if="{{replaying}}" class="archive-live-dot"></view>
+      <view class="archive-heart-source {{replaying || replayCompleted ? 'is-replaying' : ''}}" bindtap="toggleReplay">
+        <view wx:if="{{replaying || replayCompleted}}" class="archive-live-dot"></view>
         <text>{{heartLabel}}</text>
       </view>
-      <view class="archive-heart-chart-wrap">
+      <view class="archive-heart-chart-wrap" bindtap="toggleReplay">
         <view class="archive-heart-y">
           <text>90</text><text>75</text><text>60</text>
         </view>
         <view class="archive-heart-chart {{replaying ? 'is-replaying' : ''}}">
           <image class="archive-heart-svg" src="/assets/prototype/archive-heart.svg" mode="scaleToFill" />
-          <view wx:if="{{replaying}}" class="archive-heart-pulse" style="left: {{10 + replayCursor * 15.8}}%;"></view>
+          <view wx:if="{{replaying || replayCompleted}}" class="archive-heart-pulse {{replayCompleted ? 'is-complete' : ''}}" style="left: {{replayLeft}}%;"></view>
         </view>
       </view>
       <view class="archive-heart-x">
@@ -81,8 +81,8 @@
     </view>
 
     <view class="archive-rule archive-rule--more"></view>
-    <block wx:for="{{archive.records}}" wx:key="id">
-      <view wx:if="{{index > 0}}" class="archive-more-row">
+    <block wx:for="{{archive.moreRecords}}" wx:key="id">
+      <view class="archive-more-row" data-id="{{item.id}}" bindtap="selectRecord" hover-class="archive-pressed">
         <view class="archive-more-main">
           <view class="archive-more-title">{{item.title}}</view>
           <view class="archive-more-meta">{{item.dateLabel}}   {{item.timeRange}}   ·   {{item.subtitle}}</view>
@@ -91,6 +91,10 @@
       </view>
     </block>
 
+    <view class="archive-prev-row" bindtap="selectPrevious" hover-class="archive-pressed" aria-role="button" aria-label="上一条">
+      <text>上一条</text>
+      <text class="archive-more-arrow">›</text>
+    </view>
     <view class="archive-footer">{{copy.footer}}</view>
   </view>
 </view>

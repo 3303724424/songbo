@@ -41,8 +41,8 @@ assert.equal(survey.QUESTIONS[4].statement, '很在意环境的整洁和分寸�
 assert.equal(survey.QUESTIONS[5].statement, '享受独处和留余地，习惯先安静观察、蓄好力再出发；偏爱深邃沉静、有包裹感的安全氛围。');
 
 for (const asset of [
-  '/assets/prototype/survey-hero.png', '/assets/prototype/survey-welcome-leaf.png',
-  '/assets/prototype/audio-quiet.png', '/assets/prototype/icons/survey-relax.svg',
+  '/assets/prototype/survey-hero.jpg', '/assets/prototype/survey-welcome-leaf.png',
+  '/assets/prototype/audio-quiet.jpg', '/assets/prototype/icons/survey-relax.svg',
   '/assets/prototype/icons/survey-sleep.svg', '/assets/prototype/icons/survey-focus.svg',
   '/assets/prototype/icons/survey-meditate.svg'
 ]) {

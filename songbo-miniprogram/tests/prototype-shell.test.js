@@ -53,9 +53,9 @@ assert.equal(data.featured.title, '宫音《归心》');
 assert.equal(data.featured.desc, '轻敲之间，听水声缓缓散开。');
 assert.equal(data.featured.frequency, 'C3 130.81 Hz');
 assert.deepEqual(data.filterExploreTracks('all').map(item => item.id), ['morning', 'moonlight', 'focus-echo']);
-assert.deepEqual(data.filterExploreTracks('relax').map(item => item.id), ['morning']);
-assert.deepEqual(data.filterExploreTracks('sleep').map(item => item.id), ['moonlight']);
-assert.deepEqual(data.filterExploreTracks('meditate').map(item => item.id), ['moonlight']);
+assert.deepEqual(data.filterExploreTracks('relax').map(item => item.id), ['morning', 'quiet-lamp']);
+assert.deepEqual(data.filterExploreTracks('sleep').map(item => item.id), ['moonlight', 'quiet-lamp', 'candle-dream']);
+assert.deepEqual(data.filterExploreTracks('meditate').map(item => item.id), ['quiet-lamp', 'candle-dream', 'moonlight']);
 assert.deepEqual(data.filterExploreTracks('focus').map(item => item.id), ['focus-echo']);
 assert.equal(data.filterExploreTracks('all').length, 3);
 data.filterExploreTracks('all')[0].title = 'changed';
@@ -85,7 +85,7 @@ delete global.wx;
 
 // 5. 原型主文字与试听边界。
 const homeWxml = read('pages/home/home.wxml');
-for (const text of ['让声音', '回归自然', 'LET SOUND', '五音定制', 'AI 智能匹配你的专属颂钵，约 40 秒完成。', '今日五音推荐', '此刻想要', '从五志场景开始匹配']) {
+for (const text of ['让声音回归自然', 'LET SOUND RETURN TO NATURE', '五音定制', 'AI 智能匹配你的专属颂钵，约 40 秒完成。', '今日五音推荐', '此刻想要', '从五志场景开始匹配']) {
   assert.ok(homeWxml.includes(text), `首页应包含原型文字：${text}`);
 }
 const exploreWxml = read('pages/explore/explore.wxml');
@@ -116,7 +116,7 @@ for (const rel of changedJs) {
   }
 }
 assert.ok(!read('pages/home/home.js').includes('/pages/player/player'), 'Batch 1 点击试听只使用本地短音频，不接旧播放器真实链路');
-assert.equal(data.previewAudio, '/assets/singing-bowl-preview.wav');
+assert.equal(data.previewAudio, '/assets/audio/bowl-gong.mp3');
 assert.ok(read('utils/prototype-preview.js').includes("require('./prototype-data')"));
 assert.ok(read('custom-tab-bar/index.js').includes('/pages/explore/explore'));
 assert.ok(!read('custom-tab-bar/index.js').includes('/pages/experience/experience'));

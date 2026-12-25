@@ -1,5 +1,5 @@
 <view class="zx-screen survey-screen">
-  <image class="survey-hero" src="/assets/prototype/survey-hero.png" mode="scaleToFill" />
+  <image class="survey-hero" src="/assets/prototype/survey-hero.jpg" mode="scaleToFill" />
 
   <!-- 共享的顶部信息层：文案全部来自 utils/prototype-survey.js。 -->
   <view class="zx-back survey-back" bindtap="back" hover-class="survey-pressed" aria-role="button" aria-label="{{copy.a11y.back}}">
@@ -199,7 +199,7 @@
       <view class="survey-match-title zx-serif">{{completed.title}}</view>
       <view class="survey-match-count zx-en">{{completed.count}}</view>
       <view class="survey-match-card">
-        <image class="survey-match-cover" src="/assets/prototype/audio-quiet.png" mode="scaleToFill" />
+        <image class="survey-match-cover" src="/assets/prototype/audio-quiet.jpg" mode="scaleToFill" />
         <view
           class="survey-match-play"
           catchtap="toggleMatchPreview"

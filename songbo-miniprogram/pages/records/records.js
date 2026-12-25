@@ -7,6 +7,8 @@ Page({
     archive: { stats: [], distribution: '', primary: {}, records: [] },
     replaying: false,
     replayCursor: 0,
+    replayLeft: 4,
+    replayCompleted: false,
     heartLabel: ''
   },
 
@@ -33,11 +35,46 @@ Page({
   refreshArchive() {
     const archive = recordsUtil.buildArchive(recordsUtil.readSavedReviews());
     this._archive = archive;
-    if (this.data.replaying) this.stopReplay();
+    this._activeRecordId = archive.primary ? archive.primary.id : '';
+    this.stopReplay({ silent: true });
+    this.applyArchiveView();
+  },
+
+  applyArchiveView() {
+    const archive = this._archive || { stats: [], records: [] };
+    const all = archive.records || [];
+    const active = all.find(item => item.id === this._activeRecordId) || all[0] || archive.primary || {};
+    const more = all.filter(item => item.id !== active.id);
+    const view = Object.assign({}, archive, { primary: active, moreRecords: more });
     this.setData({
-      archive,
-      heartLabel: archive.primary && archive.primary.simulated ? archive.primary.heartSource : ''
+      archive: view,
+      heartLabel: active && active.simulated ? active.heartSource : ''
     });
+  },
+
+  selectRecord(e) {
+    const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
+    if (!id || !this._archive) return;
+    const exists = (this._archive.records || []).some(item => item.id === id);
+    if (!exists || id === this._activeRecordId) return;
+    if (this.data.replaying) this.stopReplay();
+    this._activeRecordId = id;
+    this.applyArchiveView();
+  },
+
+  selectPrevious() {
+    if (!this._archive || !this._archive.records || this._archive.records.length < 2) return;
+    const index = this._archive.records.findIndex(item => item.id === this._activeRecordId);
+    const next = this._archive.records[(index + 1 + this._archive.records.length) % this._archive.records.length];
+    if (!next) return;
+    if (this.data.replaying) this.stopReplay();
+    this._activeRecordId = next.id;
+    this.applyArchiveView();
+    if (typeof wx.pageScrollTo === 'function') wx.pageScrollTo({ scrollTop: 0, duration: 180 });
+  },
+
+  openPlan() {
+    wx.navigateTo({ url: '/pages/plan/plan' });
   },
 
   toggleReplay() {
@@ -50,31 +87,52 @@ Page({
       this.stopReplay();
       return;
     }
-    this.setData({ replaying: true, replayCursor: 0, heartLabel: recordsUtil.ARCHIVE_COPY.replayLabel });
+    if (this.data.replayCompleted) this.resetReplayView();
+    this.setData({ replaying: true, replayCompleted: false, replayCursor: 0, replayLeft: 4, heartLabel: recordsUtil.ARCHIVE_COPY.replayLabel });
     this._replayTimer = setInterval(() => {
       const next = this.data.replayCursor + 1;
-      if (next >= 19) {
-        this.setData({ replayCursor: 19 });
-        this.stopReplay();
+      if (next >= 59) {
+        this.clearReplayTimer();
+        this.setData({
+          replayCursor: 59,
+          replayLeft: 96,
+          replaying: false,
+          replayCompleted: true,
+          heartLabel: recordsUtil.ARCHIVE_COPY.replayCompleteLabel
+        });
         return;
       }
-      this.setData({ replayCursor: next });
-    }, 300);
+      const seconds = Math.max(19, next);
+      this.setData({
+        replayCursor: next,
+        replayLeft: 4 + next / 59 * 92,
+        heartLabel: `历史回放 · 4倍速 0:${String(seconds).padStart(2, '0')}`
+      });
+    }, 250);
   },
 
-  stopReplay() {
+  clearReplayTimer() {
     if (this._replayTimer) {
       clearInterval(this._replayTimer);
       this._replayTimer = null;
     }
-    if (this.data.replaying) {
-      const primary = this._archive && this._archive.primary;
-      this.setData({
-        replaying: false,
-        replayCursor: 0,
-        heartLabel: primary && primary.simulated ? primary.heartSource : ''
-      });
-    }
+  },
+
+  resetReplayView() {
+    const active = (this._archive && this._archive.records || []).find(item => item.id === this._activeRecordId)
+      || (this._archive && this._archive.primary) || {};
+    this.setData({
+      replaying: false,
+      replayCompleted: false,
+      replayCursor: 0,
+      replayLeft: 4,
+      heartLabel: active && active.simulated ? active.heartSource : ''
+    });
+  },
+
+  stopReplay(options) {
+    this.clearReplayTimer();
+    if (this.data.replaying || this.data.replayCompleted || (options && options.silent)) this.resetReplayView();
   },
 
   goBack() {

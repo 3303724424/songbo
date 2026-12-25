@@ -2,6 +2,8 @@ const app = getApp();
 const previewFactory = require('../../utils/prototype-preview');
 const store = require('../../utils/prototype-store');
 const survey = require('../../utils/prototype-survey');
+const devicePlan = require('../../utils/prototype-device-plan');
+const persistence = require('../../utils/prototype-persistence');
 
 const { COPY, QUESTIONS, TOTAL_QUESTIONS } = survey;
 
@@ -43,9 +45,10 @@ Page({
     const explicit = options && options.preset ? options.preset : '';
     const rawPreset = explicit || consumeEntryPreset();
     const directionId = survey.directionForPreset(rawPreset);
+    const emotionId = survey.emotionIdForPreset(rawPreset);
     let draft = null;
-    if (!directionId && !explicit) draft = survey.restoreDraft(store.surveyDraft());
-    if (!draft) draft = survey.createDraft({ directionId });
+    if (!directionId && !emotionId && !explicit) draft = survey.restoreDraft(store.surveyDraft());
+    if (!draft) draft = survey.createDraft({ directionId, emotionId });
     this.render(draft, { showCustom: false });
   },
 
@@ -75,11 +78,17 @@ Page({
 
   chromeFor(draft, kind) {
     if (kind === 'direction') {
+      let lead = draft.entryPreset ? COPY.hero.direction.presetLead : COPY.hero.direction.lead;
+      const emotion = survey.EMOTION_PRESETS[draft.emotionId];
+      if (draft.entryPreset && emotion) {
+        const direction = survey.DIRECTION_BY_ID[draft.answers.Q1] || survey.DIRECTIONS[0];
+        lead = `已带入「${emotion.tag}」的感受，已预选「${direction.label}」，可修改后继续。`;
+      }
       return {
         title: COPY.header.survey,
         kicker: COPY.hero.kicker,
         heading: COPY.hero.direction.heading,
-        lead: draft.entryPreset ? COPY.hero.direction.presetLead : COPY.hero.direction.lead
+        lead
       };
     }
     if (kind === 'scale' || kind === 'discomfort') {
@@ -308,11 +317,31 @@ Page({
       answers: survey.clone(draft.answers),
       durationId: draft.selectedDurationId,
       durationMinutes: survey.selectedMinutes(draft),
+      emotionId: draft.emotionId || '',
       completedAt: draft.completedAt
     };
     globalData.survey = Object.assign({}, globalData.survey || {}, legacy.survey, { prototype });
-    globalData.preferences = Object.assign({}, globalData.preferences || {}, legacy.preferences, { prototype });
+    globalData.preferences = Object.assign({}, globalData.preferences || {}, legacy.preferences, {
+      prototype,
+      duration: legacy.preferences.duration,
+      durationId: draft.selectedDurationId,
+      durationMinutes: prototype.durationMinutes,
+      emotionId: draft.emotionId || ''
+    });
     globalData.session = Object.assign({}, globalData.session || {}, legacy.session);
+    if (draft.emotionId) globalData.emotionPreset = draft.emotionId;
+    const existingPlan = globalData.plan || {};
+    const devices = globalData.devices || {};
+    const plan = devicePlan.buildLocalPlanState({
+      guideId: existingPlan.guideId,
+      deviceConnected: Boolean(devices.connected && devices.simulated),
+      durationText: legacy.preferences.duration,
+      durationId: draft.selectedDurationId,
+      emotionId: draft.emotionId || ''
+    });
+    globalData.plan = plan;
+    persistence.savePreferences(globalData.preferences);
+    persistence.savePlan(plan);
   },
 
   toggleMatchPreview() {

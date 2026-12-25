@@ -1,6 +1,6 @@
 <view class="proto-page device-page">
   <view class="proto-hero device-hero">
-    <image class="proto-hero-bg device-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <image class="proto-hero-bg device-bg" src="/assets/prototype/original/hero-flower-bowl.jpg" mode="aspectFill" />
     <view class="proto-hero-shade device-shade"></view>
 
     <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
@@ -66,7 +66,6 @@
     <view class="device-action device-skip" bindtap="skipDevice" hover-class="device-pressed">
       {{copy.skipLabel}}
     </view>
-    <view class="proto-demo-note">{{copy.demoNote}}</view>
   </view>
 
   <view wx:if="{{showSheet}}" class="device-sheet-mask" bindtap="closeSheet">

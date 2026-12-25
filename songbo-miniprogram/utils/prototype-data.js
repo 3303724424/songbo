@@ -3,19 +3,22 @@
 // 各页面保留原有展示 id 与文案；所有统计、音名、频率均为设计样稿，不代表真实采集。
 
 const catalog = require('./prototype-catalog');
+const audioConfig = require('./prototype-audio-config');
 
-const previewAudio = '/assets/singing-bowl-preview.wav';
+// 试听音源统一取自可替换清单；替换占位片段只需改 prototype-audio-config.js。
+const previewAudio = audioConfig.previewSrc();
+const AUDIO = audioConfig.AUDIO_MANIFEST;
 
 const quickGoals = [
-  { key: 'relax', label: '放松减压', en: 'RELAX', goal: '放松安定', icon: '/assets/prototype/icons/quick-relax.svg' },
-  { key: 'focus', label: '恢复专注', en: 'FOCUS', goal: '恢复专注', icon: '/assets/prototype/icons/quick-focus.svg' },
-  { key: 'sleep', label: '舒缓助眠', en: 'SLEEP', goal: '准备入睡', icon: '/assets/prototype/icons/quick-sleep.svg' }
+  { key: 'relax', label: '放松减压', en: 'RELAX', goal: '放松安定', icon: '/assets/prototype/original/quick-play.png' },
+  { key: 'focus', label: '恢复专注', en: 'FOCUS', goal: '恢复专注', icon: '/assets/prototype/original/quick-leaf.png' },
+  { key: 'sleep', label: '舒缓助眠', en: 'SLEEP', goal: '准备入睡', icon: '/assets/prototype/original/quick-lotus.png' }
 ];
 
 const categories = [
-  { key: 'soundbowl', title: '五音颂钵', en: 'SOUND BOWL', cover: '/assets/cover-still-water.jpg', route: '/pages/soundbowl/soundbowl' },
-  { key: 'natural', title: '自然之声', en: 'NATURAL SOUND', cover: '/assets/cover-pine-wind.jpg', route: '/pages/natural-sounds/natural-sounds' },
-  { key: 'meditation', title: '引导冥想', en: 'MEDITATION', cover: '/assets/cover-morning-light.jpg', route: '/pages/meditation/meditation' }
+  { key: 'soundbowl', title: '五音颂钵', en: 'SOUND BOWL', cover: '/assets/prototype/original/category-soundbowl.jpg', route: '/pages/soundbowl/soundbowl' },
+  { key: 'natural', title: '自然之声', en: 'NATURAL SOUND', cover: '/assets/prototype/original/category-nature.jpg', route: '/pages/natural-sounds/natural-sounds' },
+  { key: 'meditation', title: '引导冥想', en: 'MEDITATION', cover: '/assets/prototype/original/category-meditation.jpg', route: '/pages/meditation/meditation' }
 ];
 
 function buildFeatured() {
@@ -45,10 +48,13 @@ const exploreFilters = [
   { key: 'meditate', label: '冥想' }
 ];
 
+const EXPLORE_ALL_IDS = ['morning', 'moonlight', 'focus-echo'];
 const EXPLORE_VIEWS = [
   { contentId: 'morning', id: 'morning', scene: '开启清晨', tags: ['relax'] },
   { contentId: 'moonlight', id: 'moonlight', scene: '准备入睡', tags: ['sleep', 'meditate'] },
-  { contentId: 'focus-echo', id: 'focus-echo', scene: '恢复专注', tags: ['focus'] }
+  { contentId: 'focus-echo', id: 'focus-echo', scene: '恢复专注', tags: ['focus'] },
+  { contentId: 'quiet-lamp', id: 'quiet-lamp', scene: '睡前冥想', tags: ['meditate', 'sleep', 'relax'] },
+  { contentId: 'candle-dream', id: 'candle-dream', scene: '入睡准备', tags: ['meditate', 'sleep'] }
 ];
 
 function buildExploreTracks() {
@@ -69,9 +75,9 @@ function buildExploreTracks() {
 const exploreTracks = buildExploreTracks();
 
 const natureItems = [
-  { id: 'stream', title: '林间溪流', cover: '/assets/cover-pine-wind.jpg' },
-  { id: 'wind', title: '风过树梢', cover: '/assets/cover-morning-light.jpg' },
-  { id: 'rain', title: '细雨落花', cover: '/assets/cover-rain-eaves.jpg' }
+  { id: 'stream', title: '林间溪流', cover: '/assets/prototype/original/nature-stream.jpg' },
+  { id: 'wind', title: '风过树梢', cover: '/assets/prototype/original/nature-wind.jpg' },
+  { id: 'rain', title: '细雨落花', cover: '/assets/prototype/original/nature-rain.jpg' }
 ];
 
 function buildStillWater() {
@@ -96,16 +102,51 @@ const homeKnowledge = {
 };
 
 const profileEntries = [
-  { key: 'records', title: '你的五音档案', glyph: '▥', url: '/pages/records/records' },
-  { key: 'favorites', title: '我的收藏', glyph: '♡' },
-  { key: 'devices', title: '设备与数据', glyph: '◉', url: '/pages/devices/devices' },
-  { key: 'about', title: '关于钵语知心', glyph: '❧' }
+  { key: 'records', title: '你的五音档案', icon: '/assets/prototype/icons/profile-wave.svg', url: '/pages/records/records' },
+  { key: 'favorites', title: '我的收藏', icon: '/assets/prototype/icons/profile-heart.svg' },
+  { key: 'devices', title: '设备与数据', icon: '/assets/prototype/icons/profile-watch.svg', url: '/pages/devices/devices' },
+  { key: 'about', title: '关于钵语知心', icon: '/assets/prototype/icons/profile-leaf.svg' }
 ];
 
 function filterExploreTracks(filterKey) {
   const copy = item => ({ ...item, tags: item.tags.slice() });
-  if (!filterKey || filterKey === 'all') return exploreTracks.map(copy);
+  if (!filterKey || filterKey === 'all') {
+    return exploreTracks.filter(item => EXPLORE_ALL_IDS.indexOf(item.id) >= 0).map(copy);
+  }
+  if (filterKey === 'meditate') {
+    return ['quiet-lamp', 'candle-dream', 'moonlight']
+      .map(id => exploreTracks.find(item => item.id === id))
+      .filter(Boolean)
+      .map(copy);
+  }
   return exploreTracks.filter(item => item.tags.indexOf(filterKey) >= 0).map(copy);
+}
+
+function audioForPreviewId(rawId) {
+  const id = String(rawId || '');
+  if (!id) return previewAudio;
+  if (id.indexOf('q8-') === 0) {
+    const tone = id.slice(3);
+    if (AUDIO[tone]) return AUDIO[tone];
+  }
+  if (id === 'match') return AUDIO.gong;
+  if (id.indexOf('soundbowl-hero') === 0) return AUDIO.gong;
+  if (id.indexOf('natural-hero') === 0) return AUDIO.jue;
+  if (id.indexOf('meditation-hero') === 0) return AUDIO.yu;
+  const natural = { stream: AUDIO.stream, wind: AUDIO.wind, rain: AUDIO.rain };
+  if (natural[id]) return natural[id];
+  const canonical = catalog.normalizeTrackId(id);
+  if (canonical) {
+    const track = catalog.getTrack(canonical);
+    if (track && track.audio) return track.audio;
+  }
+  const suffix = id.indexOf('-hero') >= 0 ? id.replace('-hero', '') : (id.indexOf('-bowl') >= 0 ? id.replace('-bowl', '') : id);
+  const fromSuffix = catalog.normalizeTrackId(suffix);
+  if (fromSuffix) {
+    const track = catalog.getTrack(fromSuffix);
+    if (track && track.audio) return track.audio;
+  }
+  return previewAudio;
 }
 
 function findTrack(id) {
@@ -143,6 +184,7 @@ function buildProfileStats(favoriteCount, overview) {
 
 module.exports = {
   previewAudio,
+  AUDIO,
   quickGoals,
   categories,
   featured,
@@ -154,6 +196,7 @@ module.exports = {
   homeKnowledge,
   profileEntries,
   filterExploreTracks,
+  audioForPreviewId,
   findTrack,
   buildProfileStats
 };

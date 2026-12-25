@@ -4,6 +4,8 @@
 // 替换 prototype-data.js 与 prototype-discovery.js 的目录投影来源即可。
 // 本文件不定义任何 HTTP 路径，也不发起网络请求。
 
+const audioConfig = require('./prototype-audio-config');
+
 const DEFAULT_FAVORITE_IDS = ['guixin', 'morning', 'quiet-lamp'];
 
 // 每个 canonical id 对应一个可被收藏、最近聆听与多个页面共同引用的演示曲目。
@@ -16,8 +18,9 @@ const TRACKS = {
     durationMinutes: 10,
     favoriteSubtitle: '10 分钟 · 放松安定',
     stats: '收藏 3842   喜欢 1.26万   收听 6.9万',
-    cover: '/assets/cover-still-water.jpg',
-    thumbnail: '/assets/prototype/audio-quiet.png',
+    cover: '/assets/prototype/audio-still-water.jpg',
+    thumbnail: '/assets/prototype/audio-still-water.jpg',
+    audio: audioConfig.trackSrc('guixin'),
     aliases: ['gui'],
     featured: {
       tag: '深度放松',
@@ -36,8 +39,9 @@ const TRACKS = {
     durationMinutes: 5,
     favoriteSubtitle: '5 分钟 · 开启清晨',
     stats: '收藏 1326   喜欢 3582   收听 2.8万',
-    cover: '/assets/cover-morning-light.jpg',
-    thumbnail: '/assets/prototype/audio-morning.png',
+    cover: '/assets/prototype/audio-morning.jpg',
+    thumbnail: '/assets/prototype/audio-morning.jpg',
+    audio: audioConfig.trackSrc('morning'),
     aliases: ['morning-bowl', 'morning-meditate']
   },
   moonlight: {
@@ -47,8 +51,9 @@ const TRACKS = {
     durationMinutes: 20,
     favoriteSubtitle: '20 分钟 · 准备入睡',
     stats: '收藏 1675   喜欢 4286   收听 3.6万',
-    cover: '/assets/cover-moonlight.jpg',
-    thumbnail: '/assets/prototype/audio-moon.png',
+    cover: '/assets/prototype/audio-moon.jpg',
+    thumbnail: '/assets/prototype/audio-moon.jpg',
+    audio: audioConfig.trackSrc('moonlight'),
     aliases: ['moon-water']
   },
   'focus-echo': {
@@ -58,8 +63,9 @@ const TRACKS = {
     durationMinutes: 15,
     favoriteSubtitle: '15 分钟 · 恢复专注',
     stats: '收藏 852   喜欢 2140   收听 1.7万',
-    cover: '/assets/cover-focus-echo.jpg',
-    thumbnail: '/assets/prototype/audio-focus.png',
+    cover: '/assets/prototype/audio-focus.jpg',
+    thumbnail: '/assets/prototype/audio-focus.jpg',
+    audio: audioConfig.trackSrc('focus-echo'),
     aliases: ['focus-bowl']
   },
   'quiet-lamp': {
@@ -69,8 +75,9 @@ const TRACKS = {
     durationMinutes: 20,
     favoriteSubtitle: '20 分钟 · 睡前冥想',
     stats: '收藏 2268   喜欢 5612   收听 4.2万',
-    cover: '/assets/cover-moonlight.jpg',
-    thumbnail: '/assets/prototype/audio-still-water.png',
+    cover: '/assets/prototype/audio-quiet.jpg',
+    thumbnail: '/assets/prototype/audio-quiet.jpg',
+    audio: audioConfig.trackSrc('quiet-lamp'),
     aliases: []
   },
   'jue-nature': {
@@ -80,8 +87,9 @@ const TRACKS = {
     durationMinutes: 8,
     favoriteSubtitle: '8 分钟 · 林间轻响',
     stats: '收藏 986   喜欢 2410   收听 2.1万',
-    cover: '/assets/cover-pine-wind.jpg',
-    thumbnail: '/assets/cover-pine-wind.jpg',
+    cover: '/assets/prototype/original/nature-stream.jpg',
+    thumbnail: '/assets/prototype/original/nature-stream.jpg',
+    audio: audioConfig.trackSrc('jue-nature'),
     aliases: []
   },
   'rain-bowl': {
@@ -91,8 +99,9 @@ const TRACKS = {
     durationMinutes: 12,
     favoriteSubtitle: '12 分钟 · 雨后清音',
     stats: '收藏 736   喜欢 1952   收听 1.3万',
-    cover: '/assets/cover-rain-eaves.jpg',
-    thumbnail: '/assets/cover-rain-eaves.jpg',
+    cover: '/assets/prototype/original/thumb-rain.jpg',
+    thumbnail: '/assets/prototype/original/thumb-rain.jpg',
+    audio: audioConfig.trackSrc('rain-bowl'),
     aliases: []
   },
   'candle-dream': {
@@ -102,8 +111,9 @@ const TRACKS = {
     durationMinutes: 15,
     favoriteSubtitle: '15 分钟 · 烛光入梦',
     stats: '收藏 1425   喜欢 3716   收听 2.5万',
-    cover: '/assets/cover-moonlight.jpg',
-    thumbnail: '/assets/prototype/audio-still-water.png',
+    cover: '/assets/prototype/audio-morning.jpg',
+    thumbnail: '/assets/prototype/audio-morning.jpg',
+    audio: audioConfig.trackSrc('candle-dream'),
     aliases: []
   },
   'still-water': {
@@ -113,8 +123,9 @@ const TRACKS = {
     durationMinutes: 10,
     favoriteSubtitle: '10 分钟 · 林间溪流',
     stats: '收藏 1216   喜欢 3248   收听 2.2万',
-    cover: '/assets/cover-still-water.jpg',
-    thumbnail: '/assets/cover-still-water.jpg',
+    cover: '/assets/prototype/audio-still-water.jpg',
+    thumbnail: '/assets/prototype/audio-still-water.jpg',
+    audio: audioConfig.trackSrc('still-water'),
     aliases: []
   }
 };

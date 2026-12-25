@@ -22,6 +22,7 @@ function installStorage(initial) {
     clearInterval(id) { const t = timers.get(id); if (t) t.cleared = true; },
     require: request => {
       if (request === '../../utils/prototype-records') return util;
+      if (request === '../../utils/prototype-persistence') return require('../utils/prototype-persistence');
       throw new Error(`unexpected require ${request}`);
     },
     wx: {
@@ -30,6 +31,7 @@ function installStorage(initial) {
       getSystemInfoSync: () => ({ statusBarHeight: 44 }),
       showToast(opts) { toasts.push(opts); calls.push(`toast:${opts.title}`); },
       reLaunch(opts) { calls.push(`reLaunch:${opts.url}`); },
+      navigateTo(opts) { calls.push(`navigateTo:${opts.url}`); },
       navigateBack() { calls.push('navigateBack'); },
       switchTab(opts) { calls.push(`switchTab:${opts.url}`); },
       request() { throw new Error('prototype review/records must not call wx.request'); }
@@ -116,6 +118,21 @@ assert.equal(offlineRecord.tensionBefore, null);
 assert.equal(offlineRecord.tensionAfter, null);
 assert.equal(offlineRecord.note, '未接入体征数据');
 
+// 所选时长/实际完成度贯通到复测文案与保存记录，不再固定 10 分钟/100%。
+{
+  const customSession = util.resolveReviewSession({
+    source: 'local-prototype-player', connected: true, simulatedDevice: true,
+    durationMinutes: 15, elapsedSeconds: 22, completion: 2, finished: false,
+    guideId: 'moon', trackTitle: '宫音《归心》', plannedTotalMinutes: 23, bathMinutes: 15
+  });
+  assert.equal(util.buildReviewSubtitle(customSession), '个性化定制颂钵   ·   声浴 15 分钟   ·   完成度 2%');
+  const customRecord = util.buildReviewRecord({ session: customSession, feedback: '更放松一些', connected: true, now: 1790000000000 });
+  assert.equal(customRecord.durationMinutes, 15);
+  assert.equal(customRecord.completion, 2);
+  assert.equal(customRecord.elapsedSeconds, 22);
+  assert.equal(customRecord.bathMinutes, 15);
+}
+
 // ── 复测页：已连接模拟报告 ─────────────────────────────────────
 {
   const env = installStorage();
@@ -173,6 +190,36 @@ assert.equal(offlineRecord.note, '未接入体征数据');
   assert.equal(env.runtime.storage.songbo_prototype_reviews_v1[0].feedback, '');
 }
 
+// 保存失败：不得吞异常报成功，应留在复测页提示并可重试。
+{
+  const env = installStorage();
+  env.app.globalData.lastPrototypeSession = { source: 'local-prototype-player', connected: true, simulatedDevice: true, durationMinutes: 15, elapsedSeconds: 22, completion: 2, guideId: 'moon', trackTitle: '宫音《归心》' };
+  const page = env.load('review/review.js');
+  page.onLoad();
+  page.selectFeedback({ currentTarget: { dataset: { value: '更放松一些' } } });
+  page.toggleConsent();
+  const originalSet = env.runtime.wx.setStorageSync;
+  env.runtime.wx.setStorageSync = (key, value) => {
+    if (key === util.REVIEWS_KEY) throw new Error('QUOTA_EXCEEDED');
+    originalSet(key, value);
+  };
+  const callCount = env.calls.length;
+  page.pressPrimary();
+  assert.equal(page.data.saved, false);
+  assert.match(page.data.saveError, /保存失败/);
+  assert.equal(env.app.globalData.lastReviewRecord, null);
+  assert.equal(env.runtime.storage[util.REVIEWS_KEY], undefined);
+  assert.equal(env.calls.slice(callCount).some(x => x.startsWith('reLaunch:')), false, '保存失败不得返回首页');
+  assert.match(env.toasts[env.toasts.length - 1].title, /保存失败/);
+  env.runtime.wx.setStorageSync = originalSet;
+  page.pressPrimary();
+  assert.equal(page.data.saved, true);
+  assert.equal(env.runtime.storage[util.REVIEWS_KEY].length, 1);
+  assert.equal(env.runtime.storage[util.REVIEWS_KEY][0].durationMinutes, 15);
+  assert.equal(env.runtime.storage[util.REVIEWS_KEY][0].completion, 2);
+  assert.equal(env.calls.includes('reLaunch:/pages/home/home'), true);
+}
+
 // ── 五音档案：默认样稿 + 已保存记录 + 回放计时器 ──────────────────
 {
   const env = installStorage();
@@ -190,9 +237,10 @@ assert.equal(offlineRecord.note, '未接入体征数据');
   assert.equal(page.data.replaying, true);
   assert.equal(page.data.heartLabel, '历史回放 · 4倍速 0:19');
   assert.equal(env.liveTimers().length, 1);
-  assert.equal(env.liveTimers()[0].ms, 300);
+  assert.equal(env.liveTimers()[0].ms, 250);
   env.liveTimers()[0].fn();
   assert.equal(page.data.replayCursor, 1);
+  assert.equal(page.data.replayLeft, 4 + 1 / 59 * 92);
   page.toggleReplay();
   assert.equal(page.data.replaying, false);
   assert.equal(page.data.replayCursor, 0);
@@ -201,11 +249,17 @@ assert.equal(offlineRecord.note, '未接入体征数据');
 
   page.toggleReplay();
   const timer = env.liveTimers()[0];
-  for (let i = 0; i < 19; i++) timer.fn();
+  for (let i = 0; i < 59; i++) timer.fn();
   assert.equal(page.data.replaying, false);
-  assert.equal(page.data.heartLabel, '手环采集   ·   15:14–15:32');
+  assert.equal(page.data.replayCompleted, true);
+  assert.equal(page.data.replayCursor, 59);
+  assert.equal(page.data.replayLeft, 96);
+  assert.equal(page.data.heartLabel, '历史回放 · 4倍速 0:59');
   assert.equal(env.liveTimers().length, 0);
   page.onHide();
+  page.onShow();
+  assert.equal(page.data.heartLabel, '手环采集   ·   15:14–15:32');
+  assert.equal(page.data.replayCompleted, false);
 
   // 本地保存一条已连接记录后，onShow 档案统计与主记录更新。
   util.writeSavedReviews([{ id: 'new-one', createdAt: 1790000000000, title: '宫音《归心》', durationMinutes: 10, elapsedSeconds: 300, simulated: true, feedback: '更放松一些', guideId: 'moon' }]);
@@ -215,6 +269,14 @@ assert.equal(offlineRecord.note, '未接入体征数据');
   assert.equal(page.data.archive.stats[0].value, '14 次');
   assert.equal(page.data.archive.stats[2].value, '136 分钟');
   assert.equal(page.data.archive.records.length, 3);
+  const currentId = page.data.archive.primary.id;
+  page.selectPrevious();
+  assert.notEqual(page.data.archive.primary.id, currentId, '上一条应切换到下一条记录');
+  assert.equal(page.data.archive.moreRecords.some(item => item.id === currentId), true);
+  page.selectRecord({ currentTarget: { dataset: { id: currentId } } });
+  assert.equal(page.data.archive.primary.id, currentId);
+  page.openPlan();
+  assert.equal(env.calls.includes('navigateTo:/pages/plan/plan'), true);
 }
 
 // 未接入记录成为主记录时不提供回放。
@@ -245,7 +307,7 @@ for (const token of ['copy.tensionBadge', 'copy.offlineTitle', 'feedbackOptions'
   assert.ok(reviewWxml.includes(token), `复测模板应包含：${token}`);
 }
 const recordsWxml = fs.readFileSync(path.join(__dirname, '../pages/records/records.wxml'), 'utf8');
-for (const token of ['copy.demoBadge', 'archive.primary.simulated', 'bindtap="toggleReplay"', 'replaying', 'heartLabel', 'copy.replayButton', 'archive.records']) {
+for (const token of ['copy.demoBadge', 'archive.primary.simulated', 'bindtap="toggleReplay"', 'replaying', 'heartLabel', 'copy.replayButton', 'archive.moreRecords', 'selectPrevious']) {
   assert.ok(recordsWxml.includes(token), `档案模板应包含：${token}`);
 }
 const appJson = JSON.parse(fs.readFileSync(path.join(__dirname, '../app.json'), 'utf8'));

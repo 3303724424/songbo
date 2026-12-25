@@ -6,6 +6,7 @@ const {
   normalizeEmotion,
   readStatusBarHeight
 } = require('../../utils/prototype-discovery');
+const survey = require('../../utils/prototype-survey');
 
 Page({
   data: {
@@ -25,8 +26,12 @@ Page({
   },
 
   startMatching() {
-    app.globalData.emotionPreset = this.data.selectedId;
-    app.globalData.surveyPreset = null;
+    const emotionId = normalizeEmotion(this.data.selectedId);
+    app.globalData.emotionPreset = emotionId;
+    app.globalData.surveyPreset = {
+      emotionId,
+      directionId: survey.directionForEmotion(emotionId)
+    };
     wx.navigateTo({ url: '/pages/survey/survey' });
   },
 

@@ -12,9 +12,10 @@ function page(file, app, wx = {}) {
     Page: p => { definition = p; },
     getApp: () => app,
     getCurrentPages: () => [{ route: 'pages/home/home' }, { route: file }],
-    require: request => {
-      if (request === '../../utils/prototype-device-plan') return logic;
-      throw new Error(`unexpected require ${request}`);
+  require: request => {
+    if (request === '../../utils/prototype-device-plan') return logic;
+    if (request === '../../utils/prototype-persistence') return require('../utils/prototype-persistence');
+    throw new Error(`unexpected require ${request}`);
     },
     wx: {
       showToast() {}, navigateBack() {}, navigateTo() {}, redirectTo() {}, switchTab() {},
@@ -53,15 +54,40 @@ assert.equal(logic.nextGuideId('morning', 'fire'), 'fire');
 assert.equal(logic.nextGuideId('fire', 'unknown'), 'fire');
 assert.equal(logic.nextGuideId('bogus', 'unknown'), 'morning');
 const offlinePlan = logic.buildLocalPlanState({ guideId: 'moon', deviceConnected: false, durationText: '10 分钟' });
-assert.deepEqual(offlinePlan, {
-  demo: true, guideId: 'moon', trackTitle: '宫音《归心》', bathMinutes: 10,
-  baselineMinutes: 0, closingMinutes: 5, totalMinutes: 15,
-  durationText: '10 分钟', deviceConnected: false, realHardware: false, realHealthData: false
-});
+assert.equal(offlinePlan.demo, true);
+assert.equal(offlinePlan.guideId, 'moon');
+assert.equal(offlinePlan.trackTitle, '宫音《归心》');
+assert.equal(offlinePlan.bathMinutes, 10);
+assert.equal(offlinePlan.baselineMinutes, 0);
+assert.equal(offlinePlan.nominalBaselineMinutes, 3);
+assert.equal(offlinePlan.closingMinutes, 5);
+assert.equal(offlinePlan.totalMinutes, 15);
+assert.equal(offlinePlan.totalMinutesConnected, 18);
+assert.equal(offlinePlan.totalMinutesOffline, 15);
+assert.equal(offlinePlan.durationMinutes, 10);
+assert.equal(offlinePlan.durationId, '10');
+assert.equal(offlinePlan.durationText, '10 分钟');
+assert.equal(offlinePlan.deviceConnected, false);
+assert.equal(offlinePlan.realHardware, false);
+assert.equal(offlinePlan.realHealthData, false);
 const connectedPlan = logic.buildLocalPlanState({ guideId: 'fire', deviceConnected: true, durationText: '20 分钟' });
 assert.equal(connectedPlan.baselineMinutes, 3);
-assert.equal(connectedPlan.totalMinutes, 18);
+assert.equal(connectedPlan.bathMinutes, 20);
+assert.equal(connectedPlan.totalMinutes, 28);
+assert.equal(connectedPlan.totalMinutesOffline, 25);
 assert.equal(connectedPlan.durationText, '20 分钟');
+assert.deepEqual(logic.buildPlanMetrics(connectedPlan).map(item => item.label), ['静息基线 3 分', '五音声浴 20 分', '静默收尾 5 分']);
+assert.equal(logic.buildPlanNote(connectedPlan), '连接手环全程 28 分钟，不连接则跳过基线，共 25 分钟。');
+const customPlan = logic.buildLocalPlanState({ guideId: 'morning', deviceConnected: true, durationId: 'custom-15', durationText: '15 分钟' });
+assert.equal(customPlan.bathMinutes, 15);
+assert.equal(customPlan.totalMinutes, 23);
+assert.equal(customPlan.durationId, 'custom-15');
+const lunchPlan = logic.buildLocalPlanState({ guideId: 'morning', deviceConnected: true, durationId: '40', durationText: '40 分钟' });
+assert.equal(lunchPlan.isLunch, true);
+assert.equal(lunchPlan.bathMinutes, 22);
+assert.equal(lunchPlan.totalMinutesConnected, 40);
+assert.equal(lunchPlan.totalMinutesOffline, 37);
+assert.match(logic.buildPlanNote(lunchPlan), /午休小憩全程 40 分钟/);
 
 (async () => {
   const calls = [];
