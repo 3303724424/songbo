@@ -1,11 +1,270 @@
-<view class="page survey-page">
-  <view wx:if="{{showNotice}}" class="notice-mask" catchtap="stopTap"><view class="notice-card"><view class="notice-dot">✦</view><view class="notice-title">体验须知</view><view class="notice-rule"></view><view class="notice-content">八个简短问题将帮助系统匹配五音颂钵。紧绷程度由算法估计，无需自行打分。本体验仅供放松参考。</view><button class="notice-start" bindtap="startSurvey">我已了解，开始定制</button></view></view>
-  <view class="survey-brand"><image src="/assets/boyu-logo.svg" mode="aspectFit"/><view>钵语知心</view></view>
-  <view class="survey-step"><text wx:if="{{index!==8}}">{{index+1}} / 8</text><text wx:else>时长设置</text><text>五音定制</text></view>
-  <view class="survey-progress"><view class="is-active"></view></view>
-  <view wx:if="{{index!==8}}" class="survey-core v31-card"><view class="question-title">{{current.title}}</view><view class="v31-options"><button wx:for="{{current.options}}" wx:key="code" class="v31-option {{selected===item.code?'active':''}}" data-code="{{item.code}}" bindtap="choose">{{item.text}}</button></view></view>
-  <view wx:else class="survey-core v31-card"><view class="question-title">本次想聆听多久？</view><view class="survey-desc">以下为正式聆听时长；使用手环时，开场与基线采集另计。</view><view class="v31-options"><button wx:for="{{durations}}" wx:key="*this" class="v31-option {{duration===item?'active':''}}" data-value="{{item}}" bindtap="selectDuration">{{item}}</button></view><button class="custom-duration-entry" bindtap="openDurationPicker">自定义时长：{{duration}} ›</button></view>
-  <view class="v31-actions"><button bindtap="back">返回</button><button class="survey-next" bindtap="next">{{index!==8?'继续':'继续设置设备'}}</button></view>
-  <view wx:if="{{showDurationPicker}}" class="duration-mask" bindtap="closeDurationPicker"><view class="duration-sheet" catchtap="stopTap"><view class="sheet-head"><view>自定义正式聆听时长</view><text bindtap="closeDurationPicker">×</text></view><view class="minute-number">{{customMinutes}}<text> 分钟</text></view><slider min="1" max="60" step="1" value="{{customMinutes}}" activeColor="#2864C7" bindchange="customMinuteChange"/><button class="confirm-duration" bindtap="confirmCustomDuration">确定</button></view></view>
-</view>
+<view class="zx-screen survey-screen">
+  <image class="survey-hero" src="/assets/prototype/survey-hero.png" mode="scaleToFill" />
 
+  <!-- 共享的顶部信息层：文案全部来自 utils/prototype-survey.js。 -->
+  <view class="zx-back survey-back" bindtap="back" hover-class="survey-pressed" aria-role="button" aria-label="{{copy.a11y.back}}">
+    <view class="zx-back-chevron"></view>
+  </view>
+  <view class="survey-nav-title">{{chrome.title}}</view>
+  <view class="zx-tab-brand">{{copy.brand.name}}</view>
+  <view class="zx-tab-brand-en zx-en">{{copy.brand.en}}</view>
+  <view class="zx-tab-kicker zx-en">{{chrome.kicker}}</view>
+  <view class="zx-tab-heading zx-serif">{{chrome.heading}}</view>
+  <view class="zx-tab-rule"></view>
+  <view class="zx-tab-lead">{{chrome.lead}}</view>
+
+  <view class="survey-panel">
+    <view wx:if="{{showProgress}}" class="survey-progress">
+      <view wx:for="{{progress}}" wx:key="index" class="survey-progress__bar {{item.active?'is-active':''}}"></view>
+    </view>
+
+    <!-- Q1 · 体验方向（待核文案，原样采用）。 -->
+    <block wx:if="{{kind==='direction'}}">
+      <view class="survey-qtitle zx-serif">{{copy.direction.title}}</view>
+      <view class="survey-qcount zx-en">{{counter}}</view>
+      <view class="survey-directions">
+        <view
+          wx:for="{{question.options}}"
+          wx:key="id"
+          class="survey-direction {{selectedId===item.id?'is-selected':''}}"
+          data-id="{{item.id}}"
+          bindtap="choose"
+          hover-class="survey-option--pressed"
+          aria-role="button"
+          aria-label="{{item.label}}"
+        >
+          <image class="survey-direction__icon" src="/assets/prototype/icons/{{selectedId===item.id?item.iconActive:item.icon}}.svg" mode="aspectFit" />
+          <text class="survey-direction__label">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="survey-rule survey-rule--direction"></view>
+      <view class="survey-direction-hint">{{copy.direction.hintTitle}}</view>
+      <view class="survey-direction-sub">{{copy.direction.hintSub}}</view>
+      <view class="survey-welcome">
+        <image class="survey-welcome__art" src="/assets/prototype/survey-welcome-leaf.png" mode="scaleToFill" />
+        <text class="survey-welcome__en zx-en">{{copy.direction.welcomeEn}}</text>
+        <text class="survey-welcome__text zx-serif">{{copy.direction.welcome}}</text>
+      </view>
+      <view
+        wx:if="{{selectedId}}"
+        class="survey-action survey-action--primary survey-action--bottom"
+        bindtap="nextDirection"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{copy.direction.next}}"
+      >{{copy.direction.next}}</view>
+      <view
+        wx:else
+        class="survey-action survey-action--outline survey-action--bottom"
+        bindtap="backHome"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{copy.direction.backHome}}"
+      >{{copy.direction.backHome}}</view>
+    </block>
+
+    <!-- Q2–Q6 · 五级自评。 -->
+    <block wx:if="{{kind==='scale'}}">
+      <view class="survey-qtitle zx-serif">{{question.title}}</view>
+      <view class="survey-qcount zx-en">{{counter}}</view>
+      <view class="survey-statement">{{question.statement}}</view>
+      <view class="survey-scale">
+        <view
+          wx:for="{{question.options}}"
+          wx:key="id"
+          class="survey-choice survey-choice--scale {{selectedId===item.id?'is-selected':''}}"
+          data-id="{{item.id}}"
+          bindtap="choose"
+          hover-class="survey-option--pressed"
+          aria-role="radio"
+          aria-checked="{{selectedId===item.id}}"
+        >{{item.label}}</view>
+      </view>
+      <view
+        class="survey-action survey-action--outline survey-action--bottom"
+        bindtap="back"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{copy.actions.previous}}"
+      >{{copy.actions.previous}}</view>
+    </block>
+
+    <!-- Q7 · 不适筛查。每个回答都只作本地记录，界面按原型进入下一题。 -->
+    <block wx:if="{{kind==='discomfort'}}">
+      <view class="survey-qtitle zx-serif">{{question.title}}</view>
+      <view class="survey-qcount zx-en">{{counter}}</view>
+      <view class="survey-hint">{{question.hint}}</view>
+      <view class="survey-discomfort">
+        <view
+          wx:for="{{question.options}}"
+          wx:key="id"
+          class="survey-choice survey-choice--discomfort {{selectedId===item.id?'is-selected':''}}"
+          data-id="{{item.id}}"
+          bindtap="choose"
+          hover-class="survey-option--pressed"
+          aria-role="radio"
+          aria-checked="{{selectedId===item.id}}"
+        >{{item.label}}</view>
+      </view>
+      <view
+        class="survey-action survey-action--outline survey-action--bottom"
+        bindtap="back"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{copy.actions.previous}}"
+      >{{copy.actions.previous}}</view>
+    </block>
+
+    <!-- Q8 · 听感偏好；试听只是通用本地示例，4 秒后自动停。 -->
+    <block wx:if="{{kind==='sound'}}">
+      <view class="survey-qtitle zx-serif">{{question.title}}</view>
+      <view class="survey-qcount zx-en">{{counter}}</view>
+      <view class="survey-hint">{{question.hint}}</view>
+      <view class="survey-sounds">
+        <view wx:for="{{question.options}}" wx:key="id" class="survey-sound-row">
+          <view
+            class="survey-sound-main {{selectedId===item.id?'is-selected':''}}"
+            data-id="{{item.id}}"
+            bindtap="choose"
+            hover-class="survey-option--pressed"
+            aria-role="radio"
+            aria-checked="{{selectedId===item.id}}"
+          >{{item.label}}</view>
+          <view
+            class="survey-sound-preview {{playingId==='q8-'+item.id?'is-playing':''}}"
+            data-id="{{item.id}}"
+            catchtap="previewTone"
+            hover-class="survey-option--pressed"
+            aria-role="button"
+            aria-label="{{copy.a11y.preview}}"
+          >
+            <view wx:if="{{playingId==='q8-'+item.id}}" class="survey-preview-pause">
+              <view class="survey-preview-pause__bar"></view>
+              <view class="survey-preview-pause__bar"></view>
+            </view>
+            <view wx:else class="survey-preview-triangle"></view>
+            <text class="survey-preview-label">{{copy.sounds.preview}}</text>
+          </view>
+        </view>
+      </view>
+      <view
+        class="survey-action survey-action--outline survey-action--bottom"
+        bindtap="back"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{copy.actions.previous}}"
+      >{{copy.actions.previous}}</view>
+    </block>
+
+    <!-- 04/05 · 体验时长与午餐重排。 -->
+    <block wx:if="{{kind==='duration'}}">
+      <view class="survey-duration-title zx-serif">{{copy.duration.title}}</view>
+      <view class="survey-duration-en zx-en">{{copy.duration.en}}</view>
+      <view class="survey-duration-options">
+        <view
+          wx:for="{{durationOptions}}"
+          wx:key="id"
+          class="survey-duration-option {{item.kind==='lunch'?'is-wide':''}} {{selectedDurationId===item.id?'is-selected':''}}"
+          data-id="{{item.id}}"
+          bindtap="selectDuration"
+          hover-class="survey-option--pressed"
+          aria-role="radio"
+          aria-checked="{{selectedDurationId===item.id}}"
+        >{{item.label}}</view>
+      </view>
+      <view class="survey-lunch-note">{{copy.duration.lunchNote}}</view>
+      <view class="survey-rule survey-rule--duration"></view>
+      <view
+        class="survey-duration-custom {{isCustomSelected?'is-selected':''}}"
+        bindtap="openCustom"
+        hover-class="survey-pressed"
+        aria-role="button"
+        aria-label="{{copy.duration.customTitle}}"
+      >
+        <text class="survey-duration-custom__title">{{copy.duration.customTitle}}</text>
+        <text class="survey-duration-custom__entry">{{copy.duration.customEntry}}</text>
+      </view>
+      <view class="survey-duration-summary">{{durationSummary}}</view>
+      <view
+        class="survey-action survey-action--primary survey-action--confirm"
+        bindtap="confirmDuration"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{copy.duration.confirm}}"
+      >{{copy.duration.confirm}}</view>
+    </block>
+
+    <!-- 06 · 本地固定样稿匹配结果。 -->
+    <block wx:if="{{kind==='complete'}}">
+      <view class="survey-match-title zx-serif">{{completed.title}}</view>
+      <view class="survey-match-count zx-en">{{completed.count}}</view>
+      <view class="survey-match-card">
+        <image class="survey-match-cover" src="/assets/prototype/audio-quiet.png" mode="scaleToFill" />
+        <view
+          class="survey-match-play"
+          catchtap="toggleMatchPreview"
+          hover-class="survey-option--pressed"
+          aria-role="button"
+          aria-label="{{copy.a11y.matchPreview}}"
+        >
+          <view wx:if="{{playingId==='match'}}" class="survey-match-pause">
+            <view class="survey-match-pause__bar"></view>
+            <view class="survey-match-pause__bar"></view>
+          </view>
+          <view wx:else class="survey-match-triangle"></view>
+        </view>
+        <view class="survey-match-name zx-serif">{{completed.cardTitle}}</view>
+        <view class="survey-match-meta">{{completed.meta}}</view>
+        <view class="survey-match-en zx-en">{{completed.cardEn}}</view>
+        <view class="survey-match-chevron"></view>
+      </view>
+      <view class="survey-match-feedback">{{completed.feedback}}</view>
+      <view class="survey-rule survey-rule--complete"></view>
+      <view class="survey-match-device">{{completed.deviceNote}}</view>
+      <view
+        class="survey-action survey-action--primary survey-action--plan"
+        bindtap="openPlan"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{completed.primary}}"
+      >{{completed.primary}}</view>
+      <view
+        class="survey-action survey-action--outline survey-action--devices"
+        bindtap="openDevices"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{completed.secondary}}"
+      >{{completed.secondary}}</view>
+    </block>
+  </view>
+
+  <!-- 自定时长底部弹层：仅呈现原型给出的 5/15/30/45 分钟预设。 -->
+  <view wx:if="{{showCustom}}" class="survey-sheet-mask" bindtap="closeCustom">
+    <view class="survey-sheet" catchtap="noop">
+      <view class="survey-sheet-head">
+        <text class="survey-sheet-title zx-serif">{{copy.custom.title}}</text>
+        <text class="survey-sheet-en zx-en">{{copy.custom.en}}</text>
+      </view>
+      <view class="survey-sheet-options">
+        <view
+          wx:for="{{customOptions}}"
+          wx:key="minutes"
+          class="survey-sheet-option {{sheetMinutes===item.minutes?'is-selected':''}}"
+          data-minutes="{{item.minutes}}"
+          bindtap="selectSheetPreset"
+          hover-class="survey-option--pressed"
+          aria-role="radio"
+          aria-checked="{{sheetMinutes===item.minutes}}"
+        >{{item.label}}</view>
+      </view>
+      <view class="survey-sheet-note">{{copy.custom.note}}</view>
+      <view
+        class="survey-sheet-done"
+        bindtap="confirmCustom"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{copy.custom.done}}"
+      >{{copy.custom.done}}</view>
+    </view>
+  </view>
+</view>

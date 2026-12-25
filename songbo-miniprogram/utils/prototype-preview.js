@@ -6,6 +6,8 @@ function createPreviewController(onChange, onError, options) {
   let playingId = '';
   let limitTimer = null;
   const maxPlayMs = options && Number(options.maxPlayMs) > 0 ? Number(options.maxPlayMs) : 0;
+  const schedule = options && typeof options.setTimeoutFn === 'function' ? options.setTimeoutFn : setTimeout;
+  const unschedule = options && typeof options.clearTimeoutFn === 'function' ? options.clearTimeoutFn : clearTimeout;
 
   function emit() {
     if (typeof onChange === 'function') onChange({ playingId });
@@ -13,7 +15,7 @@ function createPreviewController(onChange, onError, options) {
 
   function clearTimer() {
     if (limitTimer) {
-      clearTimeout(limitTimer);
+      unschedule(limitTimer);
       limitTimer = null;
     }
   }
@@ -69,7 +71,7 @@ function createPreviewController(onChange, onError, options) {
     emit();
     const limit = Number(override && override.maxPlayMs) > 0 ? Number(override.maxPlayMs) : maxPlayMs;
     if (limit > 0) {
-      limitTimer = setTimeout(() => {
+      limitTimer = schedule(() => {
         if (playingId === id) pause();
       }, limit);
     }
@@ -90,4 +92,26 @@ function createPreviewController(onChange, onError, options) {
   return { toggle, pause, stop, destroy };
 }
 
-module.exports = { createPreviewController };
+// 兼容从旧原型转换迁入的 Batch 2 试听调用方式：createPreview(page, { maxPlayMs })。
+function createPreview(page, options) {
+  const controller = createPreviewController(
+    ({ playingId }) => {
+      if (page && typeof page.setData === 'function' && page.data && page.data.playingId !== playingId) {
+        page.setData({ playingId });
+      }
+    },
+    () => {
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: '试听暂不可用，请稍后重试', icon: 'none' });
+      }
+    },
+    options
+  );
+  return {
+    toggle(id) { return controller.toggle(id); },
+    pause: controller.pause,
+    destroy: controller.destroy
+  };
+}
+
+module.exports = { createPreviewController, createPreview };

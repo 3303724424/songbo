@@ -1,0 +1,479 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const survey = require('../utils/prototype-survey');
+const previewFactory = require('../utils/prototype-preview');
+
+// ── 配置：出处为最新原型 26:468～478、26:507～510、26:514。────────────────────
+assert.equal(survey.QUESTIONS.length, 8);
+assert.deepEqual(Array.from(survey.QUESTIONS, q => q.id), ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8']);
+assert.deepEqual(Array.from(survey.DIRECTIONS, d => d.label), ['放松减压', '舒缓助眠', '恢复专注', '静心冥想']);
+assert.deepEqual(Array.from(survey.SCALE_OPTIONS, o => o.label), ['完全不符合', '不太符合', '一般', '比较符合', '非常符合']);
+assert.deepEqual(Array.from(survey.QUESTIONS[6].options, o => o.label), ['没有', '有一点不适', '明显不适，不想继续']);
+assert.deepEqual(Array.from(survey.QUESTIONS[7].options, o => o.label), ['低沉浑厚，余音绵长', '温润柔和，圆润安稳', '清亮通透，轻盈明快']);
+assert.equal(survey.COPY.direction.title, '此刻最希望获得什么？');
+assert.equal(survey.COPY.direction.hintTitle, '接下来，请按最近的真实感受选择。');
+assert.equal(survey.COPY.direction.hintSub, '没有标准答案，选最接近你的那一项即可。');
+assert.equal(survey.COPY.direction.welcome, '在声音中，遇见更好的自己');
+assert.equal(survey.COPY.hero.direction.heading, '先为此刻，选一个方向。');
+assert.equal(survey.COPY.hero.direction.lead, '共 8 题，约 35–45 秒，选好后自动跳转。');
+assert.equal(survey.COPY.hero.direction.presetLead, '已带入首页选择，可修改后继续。');
+assert.equal(survey.COPY.hero.feeling.heading, '感受此刻的自己。');
+assert.equal(survey.COPY.hero.sound.heading, '听听你喜欢的声音。');
+assert.equal(survey.COPY.hero.duration.heading, '这次有多长时间？');
+assert.equal(survey.COPY.hero.duration.lead, '常规选项仅指声浴时长，不含 3 分钟静息基线。');
+assert.equal(survey.COPY.hero.complete.heading, '你的五音方案已生成');
+assert.equal(survey.COPY.hero.complete.lead, '根据本次 8 道题的回答，为你匹配了宫音。');
+assert.equal(survey.COPY.duration.lunchNote,
+  '午休全程含建档 5 分钟、静息基线 3 分钟、五音声浴\n22 分钟、静默收尾 5 分钟和复测报告 5 分钟。');
+assert.equal(survey.COPY.duration.summaryLast, '上次选择  ·  10 分钟快速放松');
+assert.equal(survey.COPY.duration.summaryLunch, '本次选择  ·  午休小憩，全程 40 分钟');
+assert.equal(survey.COPY.custom.note, '仅设置声浴时长，静息基线和静默另计。');
+assert.equal(survey.COPY.complete.cardTitle, '宫音《归心》');
+assert.equal(survey.COPY.complete.feedback, '你偏爱温润、安稳的听感，适合从宫音开始。');
+assert.equal(survey.COPY.complete.deviceNote, '连接手环可查看心率变化，不连接也可以聆听。');
+assert.deepEqual(Array.from(survey.QUESTIONS[1].statement), Array.from('喜欢利落推进、舒展开阔的感觉，久坐后爱伸个大懒腰、吹吹风，有想法就想马上动起来。'));
+assert.equal(survey.QUESTIONS[2].statement, '反应敏锐、热情明亮，容易被新鲜有趣的事点亮；哪怕安静坐着，脑海里也常有跳跃的灵感。');
+assert.equal(survey.QUESTIONS[3].statement, '做事周全踏实，习惯把前因后果理顺；喜欢温暖安稳的节奏，吃饱饭后总想慢下来小憩一会儿。');
+assert.equal(survey.QUESTIONS[4].statement, '很在意环境的整洁和分寸感，喜欢把空间与思绪归置利落；容易被细腻、清透、有留白感的事物触动。');
+assert.equal(survey.QUESTIONS[5].statement, '享受独处和留余地，习惯先安静观察、蓄好力再出发；偏爱深邃沉静、有包裹感的安全氛围。');
+
+for (const asset of [
+  '/assets/prototype/survey-hero.png', '/assets/prototype/survey-welcome-leaf.png',
+  '/assets/prototype/audio-quiet.png', '/assets/prototype/icons/survey-relax.svg',
+  '/assets/prototype/icons/survey-sleep.svg', '/assets/prototype/icons/survey-focus.svg',
+  '/assets/prototype/icons/survey-meditate.svg'
+]) {
+  assert.ok(fs.existsSync(path.join(root, asset.slice(1))), `missing survey asset ${asset}`);
+}
+for (const direction of survey.DIRECTIONS) {
+  for (const icon of [direction.icon, direction.iconActive]) {
+    assert.ok(fs.existsSync(path.join(root, `assets/prototype/icons/${icon}.svg`)), `missing icon ${icon}`);
+  }
+}
+
+// ── 纯本地状态：预选、草稿、时长重排、固定匹配样稿。───────────────────────────
+assert.equal(survey.directionForPreset('放松安定'), 'relax');
+assert.equal(survey.directionForPreset('恢复专注'), 'focus');
+assert.equal(survey.directionForPreset('准备入睡'), 'sleep');
+assert.equal(survey.directionForPreset('冥想'), 'meditate');
+assert.equal(survey.directionForPreset('relax'), 'relax');
+assert.equal(survey.directionForPreset({ goalKey: 'sleep', goal: '准备入睡' }), 'sleep', '兼容 Batch 1 首页对象预选');
+assert.equal(survey.directionForPreset({ goalKey: 'focus', goal: '恢复专注' }), 'focus');
+assert.equal(survey.directionForPreset('尽快安静下来'), '');
+
+const fresh = survey.createDraft({});
+assert.equal(fresh.step, 0);
+assert.deepEqual(fresh.answers, {});
+assert.equal(fresh.entryPreset, false);
+assert.equal(fresh.selectedDurationId, '10');
+assert.equal(fresh.customMinutes, 5);
+const presetDraft = survey.createDraft({ directionId: '准备入睡' });
+assert.equal(presetDraft.answers.Q1, 'sleep');
+assert.equal(presetDraft.entryPreset, true);
+
+assert.equal(survey.restoreDraft({ version: 2, status: 'in_progress' }), null);
+assert.equal(survey.restoreDraft({ version: 1, status: 'completed', step: 9 }), null);
+assert.equal(survey.restoreDraft({ version: 1, status: 'in_progress', step: 2, answers: { Q1: 'nope', Q2: 'D' } }), null);
+assert.equal(survey.restoreDraft({ version: 1, status: 'in_progress', step: 2, answers: { Q1: 'relax' } }), null);
+assert.deepEqual(survey.restoreDraft({
+  version: 1, status: 'in_progress', step: 2, answers: { Q1: 'relax', Q2: 'D' },
+  entryPreset: false, selectedDurationId: '10', customMinutes: 5
+}).answers, { Q1: 'relax', Q2: 'D' });
+
+assert.deepEqual(Array.from(survey.durationOptionsFor('10'), o => o.id), ['3', '10', '20', '60', '40']);
+assert.deepEqual(Array.from(survey.durationOptionsFor('40'), o => o.id), ['40', '3', '10', '20', '60']);
+assert.deepEqual(Array.from(survey.durationOptionsFor('20'), o => o.id), ['3', '10', '20', '60', '40']);
+assert.equal(survey.durationSummary('10', 5), '上次选择  ·  10 分钟快速放松');
+assert.equal(survey.durationSummary('40', 5), '本次选择  ·  午休小憩，全程 40 分钟');
+assert.equal(survey.durationSummary('custom-15', 15), '本次选择  ·  自定义 15 分钟');
+assert.equal(survey.durationSummary('20', 5), '本次选择  ·  20 分钟 · 短时疗愈');
+assert.deepEqual(survey.customOptions().map(o => o.label), ['5 分钟', '15 分钟', '30 分钟', '45 分钟']);
+
+const sample = {
+  step: 8, answers: { Q1: 'relax', Q2: 'D', Q3: 'C', Q4: 'D', Q5: 'D', Q6: 'D', Q7: 'none', Q8: 'warm' },
+  selectedDurationId: '10', customMinutes: 5
+};
+assert.equal(survey.isComplete(sample), true);
+assert.equal(survey.isComplete(Object.assign({}, sample, { answers: { Q1: 'relax' } })), false);
+const completion = survey.buildCompletion(sample);
+assert.equal(completion.meta, '10 分钟   ·   主音 宫   ·   辅音 羽');
+assert.equal(completion.feedback, '你偏爱温润、安稳的听感，适合从宫音开始。');
+assert.equal(survey.buildCompletion(Object.assign({}, sample, { selectedDurationId: '40' })).meta, '40 分钟   ·   主音 宫   ·   辅音 羽');
+assert.equal(survey.buildCompletion(Object.assign({}, sample, { selectedDurationId: 'custom-15', customMinutes: 15 })).minutes, 15);
+const legacy = survey.toLegacyState(sample, completion);
+assert.deepEqual(legacy.survey.answers, { Q1: 'A', Q2: 'D', Q3: 'C', Q4: 'D', Q5: 'D', Q6: 'D', Q7: 'A', Q8: 'B' });
+assert.equal(legacy.survey.discomfort, '没有');
+assert.equal(legacy.preferences.goal, '放松安定');
+assert.equal(legacy.preferences.duration, '10 分钟');
+assert.equal(legacy.preferences.sound, '温润柔和，圆润安稳');
+assert.deepEqual(legacy.session, { beforeLevel: null, mode: 'bowl' });
+
+// 试听 4 秒上限：计时到点暂停并清状态；切声、手动暂停、销毁都会撤销旧计时器。
+(function testPreviewLimit() {
+  let calls = [];
+  let pending = [];
+  let nextId = 1;
+  const fakeAudio = {
+    onEnded() {}, onError() {}, stop() { calls.push('stop'); }, seek(v) { calls.push(`seek:${v}`); },
+    play() { calls.push('play'); }, pause() { calls.push('pause'); }, destroy() { calls.push('destroy'); }
+  };
+  global.wx = { createInnerAudioContext: () => fakeAudio, showToast() {} };
+  const host = { data: { playingId: '' }, setData(next) { this.data = { ...this.data, ...next }; } };
+  const timer = {
+    setTimeoutFn(fn, ms) { const item = { id: nextId++, fn, ms, cleared: false }; pending.push(item); return item.id; },
+    clearTimeoutFn(id) { const item = pending.find(entry => entry.id === id); if (item) item.cleared = true; }
+  };
+  const preview = previewFactory.createPreview(host, Object.assign({ maxPlayMs: 4000 }, timer));
+  preview.toggle('q8-low');
+  assert.equal(host.data.playingId, 'q8-low');
+  assert.equal(pending[0].ms, 4000);
+  pending[0].fn();
+  assert.equal(host.data.playingId, '');
+  assert.equal(calls.filter(item => item === 'pause').length, 1);
+  preview.toggle('q8-low');
+  preview.toggle('q8-warm');
+  assert.equal(pending[1].cleared, true);
+  assert.equal(host.data.playingId, 'q8-warm');
+  preview.pause();
+  assert.equal(pending[2].cleared, true);
+  preview.toggle('q8-clear');
+  preview.destroy();
+  assert.equal(pending[3].cleared, true);
+  assert.equal(host.data.playingId, '');
+})();
+
+// ── 页面状态机：不访问网络、不创建会话、仅 local storage / globalData 过渡字段。──────
+let runtime;
+let definition;
+let timers = [];
+let timerSeq = 1;
+const realSetTimeout = global.setTimeout;
+const realClearTimeout = global.clearTimeout;
+
+function makeRuntime() {
+  const storage = {};
+  const calls = [];
+  const audio = {
+    onEnded(fn) { this._ended = fn; }, onError(fn) { this._error = fn; },
+    stop() { calls.push('audio.stop'); }, seek(v) { calls.push(`audio.seek:${v}`); },
+    play() { calls.push('audio.play'); }, pause() { calls.push('audio.pause'); }, destroy() { calls.push('audio.destroy'); }
+  };
+  return {
+    storage, calls, audio,
+    app: {
+      globalData: {
+        survey: { event: '没有补充', discomfort: '没有', level: 7 },
+        preferences: { goal: '尽快安静下来', duration: '10 分钟', sound: '轻柔、留白多', extra: 'keep-me' },
+        devices: { heartRate: false },
+        session: { output: '外放', beforeLevel: 7, afterLevel: 4, mode: 'bowl', backendSessionId: null, backendStatus: null }
+      }
+    },
+    wx: {
+      getStorageSync(key) {
+        return Object.prototype.hasOwnProperty.call(storage, key) ? JSON.parse(JSON.stringify(storage[key])) : '';
+      },
+      setStorageSync(key, value) { storage[key] = JSON.parse(JSON.stringify(value)); },
+      createInnerAudioContext() { return audio; },
+      showToast(opts) { calls.push(['showToast', opts]); },
+      navigateTo(opts) { calls.push(['navigateTo', opts]); },
+      navigateBack(opts) { calls.push(['navigateBack', opts]); },
+      switchTab(opts) { calls.push(['switchTab', opts]); },
+      request() { throw new Error('prototype survey must not call wx.request'); }
+    }
+  };
+}
+
+global.setTimeout = (fn, ms) => {
+  const item = { id: timerSeq++, fn, ms, cleared: false, fired: false };
+  timers.push(item);
+  return item.id;
+};
+global.clearTimeout = id => {
+  const item = timers.find(entry => entry.id === id);
+  if (item) item.cleared = true;
+};
+global.getApp = () => runtime.app;
+global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/survey/survey' }];
+global.Page = value => { definition = value; };
+global.wx = new Proxy({}, { get(_, key) { return runtime.wx[key]; } });
+
+function makeHome() {
+  runtime = makeRuntime();
+  const file = path.join(root, 'pages/home/home.js');
+  delete require.cache[require.resolve(file)];
+  require(file);
+  const home = { ...definition, data: JSON.parse(JSON.stringify(definition.data)) };
+  home.setData = function (next) { this.data = { ...this.data, ...next }; };
+  home.onLoad();
+  return home;
+}
+
+function newPage(options) {
+  runtime = makeRuntime();
+  timers = [];
+  if (options && options.preset) runtime.app.globalData.surveyPreset = options.preset;
+  const file = path.join(root, 'pages/survey/survey.js');
+  delete require.cache[require.resolve(file)];
+  require(file);
+  const page = { ...definition, data: JSON.parse(JSON.stringify(definition.data)) };
+  page.setData = function (next) { this.data = { ...this.data, ...next }; };
+  page.onLoad({});
+  return page;
+}
+const ev = (key, value) => ({ currentTarget: { dataset: { [key]: value } } });
+function liveTimers(ms) { return timers.filter(t => !t.cleared && !t.fired && t.ms === ms); }
+function fire(ms) {
+  for (const item of liveTimers(ms)) {
+    item.fired = true;
+    item.fn();
+  }
+}
+
+(function runPageChecks() {
+  try {
+    // 首页快速目标只暂存一次性提示，仍跳转正式 Q1；与问卷读取端衔接。
+    const home = makeHome();
+    home.goGoal({ currentTarget: { dataset: { key: 'sleep', goal: '准备入睡' } } });
+    assert.equal(runtime.app.globalData.preferences.goal, '准备入睡');
+    assert.deepEqual(runtime.app.globalData.surveyPreset, { goalKey: 'sleep', goal: '准备入睡' });
+    assert.deepEqual(runtime.calls.find(item => Array.isArray(item) && item[0] === 'navigateTo')[1], { url: '/pages/survey/survey' });
+    home.onUnload();
+
+    let page = newPage();
+    assert.equal(page.data.step, 0);
+    assert.equal(page.data.kind, 'direction');
+    assert.equal(page.data.counter, 'Q1 / 8');
+    assert.equal(page.data.chrome.title, '当下感受');
+    assert.equal(page.data.chrome.lead, survey.COPY.hero.direction.lead);
+    assert.equal(page.data.selectedId, '');
+    assert.equal(page.data.progress.filter(item => item.active).length, 1);
+    assert.equal(page.data.showProgress, true);
+    assert.equal(page.data.showCustom, false);
+    assert.equal(runtime.storage.songbo_prototype_survey_v1.step, 0);
+
+    // 首页预选：只消费一次，四个方向都在 Q1 显示选中并允许修改，不跳过 Q1。
+    page = newPage({ preset: '准备入睡' });
+    assert.equal(page.data.selectedId, 'sleep');
+    assert.equal(page.data.chrome.lead, '已带入首页选择，可修改后继续。');
+    assert.equal(runtime.app.globalData.surveyPreset, undefined);
+    assert.equal(liveTimers(180).length, 0, 'prefilled Q1 waits for 下一题');
+    page.choose(ev('id', 'focus'));
+    assert.equal(page.data.selectedId, 'focus');
+    assert.equal(page._draft.answers.Q1, 'focus');
+    assert.equal(liveTimers(180).length, 0, 'changing a prefilled direction stays editable');
+    page.nextDirection();
+    assert.equal(page.data.step, 1);
+    assert.equal(page.data.kind, 'scale');
+    assert.equal(page.data.selectedId, '');
+    page.back();
+    assert.equal(page.data.step, 0);
+    assert.equal(page.data.selectedId, 'focus');
+    assert.equal(liveTimers(180).length, 0, 'returning to Q1 shows selected state with next button');
+    page.nextDirection();
+    assert.equal(page.data.step, 1);
+
+    // 首次从无预选进入：Q1 点选先出现深绿选中，180ms 后自动到 Q2。
+    page = newPage();
+    page.choose(ev('id', 'relax'));
+    assert.equal(page.data.selectedId, 'relax');
+    assert.equal(liveTimers(180).length, 1);
+    assert.equal(liveTimers(180)[0].ms, survey.ADVANCE_DELAY_MS);
+    fire(180);
+    assert.equal(page.data.step, 1);
+    assert.equal(page.data.counter, 'Q2 / 8');
+    assert.equal(page.data.chrome.heading, '感受此刻的自己。');
+    assert.equal(page.data.progress.filter(item => item.active).length, 2);
+    assert.equal(page.data.selectedId, '');
+
+    // Q2–Q8：立即显示选中，短暂停留后自动前进；答案可在返回时回显。
+    page.choose(ev('id', 'D'));
+    assert.equal(page.data.selectedId, 'D');
+    assert.equal(page._draft.answers.Q2, 'D');
+    assert.equal(page.data.step, 1);
+    fire(180);
+    assert.equal(page.data.step, 2);
+    page.choose(ev('id', 'A'));
+    fire(180);
+    assert.equal(page.data.step, 3);
+    page.choose(ev('id', 'B'));
+    fire(180);
+    assert.equal(page.data.step, 4);
+    page.choose(ev('id', 'C'));
+    fire(180);
+    assert.equal(page.data.step, 5);
+    page.choose(ev('id', 'D'));
+    fire(180);
+    assert.equal(page.data.step, 6);
+    assert.equal(page.data.kind, 'discomfort');
+    assert.equal(page.data.chrome.heading, '感受此刻的自己。');
+    assert.equal(page.data.progress.filter(item => item.active).length, 7);
+
+    page.choose(ev('id', 'none'));
+    assert.equal(page.data.selectedId, 'none');
+    fire(180);
+    assert.equal(page.data.step, 7);
+    assert.equal(page.data.kind, 'sound');
+    assert.equal(page.data.counter, 'Q8 / 8');
+    assert.equal(page.data.chrome.heading, '听听你喜欢的声音。');
+    assert.equal(page.data.progress.filter(item => item.active).length, 8);
+
+    // 试听三项共用同一段本地短音频，4 秒到点暂停；不选听感也能直接选择。
+    const playsBefore = runtime.calls.filter(item => item === 'audio.play').length;
+    page.previewTone(ev('id', 'low'));
+    assert.equal(page.data.playingId, 'q8-low');
+    assert.equal(page.data.selectedId, '', 'preview does not choose an option');
+    assert.equal(runtime.calls.filter(item => item === 'audio.play').length, playsBefore + 1);
+    assert.equal(liveTimers(4000).length, 1);
+    fire(4000);
+    assert.equal(page.data.playingId, '');
+    assert.equal(liveTimers(180).length, 0, 'preview does not auto-advance');
+    page.previewTone(ev('id', 'low'));
+    assert.equal(page.data.playingId, 'q8-low');
+    page.previewTone(ev('id', 'warm'));
+    assert.equal(page.data.playingId, 'q8-warm', 'switching preview stops the previous item');
+    assert.equal(liveTimers(4000).length, 1);
+    page.choose(ev('id', 'warm'));
+    assert.equal(page.data.selectedId, 'warm');
+    assert.equal(page.data.playingId, '', 'choosing stops listening');
+    assert.equal(liveTimers(4000).length, 0);
+    fire(180);
+    assert.equal(page.data.step, 8);
+    assert.equal(page.data.kind, 'duration');
+    assert.equal(page.data.showProgress, false);
+    assert.equal(page.data.chrome.title, '体验时长');
+    assert.equal(page.data.chrome.kicker, 'LISTENING TIME');
+    assert.equal(page.data.selectedDurationId, '10');
+    assert.deepEqual(Array.from(page.data.durationOptions, o => o.id), ['3', '10', '20', '60', '40']);
+    assert.equal(page.data.durationSummary, '上次选择  ·  10 分钟快速放松');
+
+    // 40 分钟午休：移到顶部整行，提示改口径；选择本身不会提交或调用接口。
+    page.selectDuration(ev('id', '40'));
+    assert.deepEqual(Array.from(page.data.durationOptions, o => o.id), ['40', '3', '10', '20', '60']);
+    assert.equal(page.data.durationOptions[0].kind, 'lunch');
+    assert.equal(page.data.durationSummary, '本次选择  ·  午休小憩，全程 40 分钟');
+    assert.equal(page.data.step, 8);
+    assert.equal(runtime.app.globalData.survey.prototype, undefined);
+    page.selectDuration(ev('id', '999'));
+    assert.equal(page.data.selectedDurationId, '40', 'invalid duration ignored');
+    page.selectDuration(ev('id', '10'));
+
+    // 自定义弹层：仅 5/15/30/45 四个设计预设；取消不写入，完成先应用回时长页。
+    page.openCustom();
+    assert.equal(page.data.showCustom, true);
+    assert.equal(page.data.sheetMinutes, 5);
+    assert.deepEqual(page.data.customOptions.map(o => o.label), ['5 分钟', '15 分钟', '30 分钟', '45 分钟']);
+    page.selectSheetPreset(ev('minutes', 30));
+    assert.equal(page.data.sheetMinutes, 30);
+    assert.equal(page.data.selectedDurationId, '10');
+    page.closeCustom();
+    assert.equal(page.data.showCustom, false);
+    assert.equal(page.data.selectedDurationId, '10');
+    page.openCustom();
+    page.back();
+    assert.equal(page.data.showCustom, false, 'back closes sheet before leaving duration');
+    assert.equal(page.data.step, 8);
+    page.openCustom();
+    page.selectSheetPreset(ev('minutes', 15));
+    page.confirmCustom();
+    assert.equal(page.data.showCustom, false);
+    assert.equal(page.data.selectedDurationId, 'custom-15');
+    assert.equal(page._draft.customMinutes, 15);
+    assert.equal(page.data.durationSummary, '本次选择  ·  自定义 15 分钟');
+    assert.equal(page.data.step, 8, 'custom completion applies; main confirm still submits');
+
+    // 默认 10 分钟确认：只写本地，完成页与最新原型 06 逐字一致（动态位=本次时长）。
+    page.selectDuration(ev('id', '10'));
+    page.confirmDuration();
+    assert.equal(page.data.step, 9);
+    assert.equal(page.data.kind, 'complete');
+    assert.equal(page.data.counter, '');
+    assert.equal(page.data.chrome.title, '问卷完成');
+    assert.equal(page.data.chrome.heading, '你的五音方案已生成');
+    assert.equal(page.data.showProgress, true);
+    assert.equal(page.data.progress.filter(item => item.active).length, 8);
+    assert.equal(page.data.completed.count, '8 / 8');
+    assert.equal(page.data.completed.meta, '10 分钟   ·   主音 宫   ·   辅音 羽');
+    assert.equal(page.data.completed.feedback, '你偏爱温润、安稳的听感，适合从宫音开始。');
+    assert.equal(page.data.completed.deviceNote, '连接手环可查看心率变化，不连接也可以聆听。');
+    assert.deepEqual(page._draft.answers, { Q1: 'relax', Q2: 'D', Q3: 'A', Q4: 'B', Q5: 'C', Q6: 'D', Q7: 'none', Q8: 'warm' });
+    const gd = runtime.app.globalData;
+    assert.deepEqual(gd.survey.answers, { Q1: 'A', Q2: 'D', Q3: 'A', Q4: 'B', Q5: 'C', Q6: 'D', Q7: 'A', Q8: 'B' });
+    assert.equal(gd.survey.event, '没有补充');
+    assert.equal(gd.survey.discomfort, '没有');
+    assert.equal(gd.preferences.goal, '放松安定');
+    assert.equal(gd.preferences.duration, '10 分钟');
+    assert.equal(gd.preferences.sound, '温润柔和，圆润安稳');
+    assert.equal(gd.preferences.extra, 'keep-me');
+    assert.equal(gd.session.beforeLevel, null);
+    assert.equal(gd.session.mode, 'bowl');
+    assert.equal(gd.session.output, '外放');
+    assert.equal(gd.survey.prototype.durationId, '10');
+    assert.equal(gd.survey.prototype.durationMinutes, 10);
+    assert.equal(runtime.storage.songbo_prototype_survey_v1.status, 'completed');
+    assert.equal(runtime.storage.songbo_prototype_survey_v1.step, 9);
+    assert.equal(runtime.calls.some(item => Array.isArray(item) && ['navigateTo', 'navigateBack', 'switchTab'].includes(item[0])), false);
+
+    // 完成页试听为已有通用 WAV，不改结果、不分音色；CTA 本批只提示，不进入会调用接口的旧页。
+    page.toggleMatchPreview();
+    assert.equal(page.data.playingId, 'match');
+    page.toggleMatchPreview();
+    assert.equal(page.data.playingId, '');
+    page.openPlan();
+    page.openDevices();
+    assert.deepEqual(runtime.calls.filter(item => Array.isArray(item)).map(item => item[0]), ['showToast', 'showToast']);
+    assert.equal(runtime.calls.find(item => Array.isArray(item) && item[0] === 'showToast')[1].title, survey.COPY.toast.planNext);
+    assert.equal(runtime.calls.filter(item => Array.isArray(item) && item[0] === 'showToast')[1][1].title, survey.COPY.toast.devicesNext);
+
+    // 返回：完成→时长→Q8 回显；再次确认 40 分钟只更新本地结果。
+    page.back();
+    assert.equal(page.data.step, 8);
+    assert.equal(page.data.showProgress, false);
+    assert.equal(page._draft.status, 'in_progress');
+    page.back();
+    assert.equal(page.data.step, 7);
+    assert.equal(page.data.selectedId, 'warm');
+    assert.equal(runtime.storage.songbo_prototype_survey_v1.step, 7);
+
+    // 来电/切后台打断 180ms 选中停留时，回来继续自动前进而非卡住。
+    page.choose(ev('id', 'warm'));
+    assert.equal(liveTimers(180).length, 1);
+    page.onHide();
+    assert.equal(liveTimers(180).length, 0);
+    assert.equal(page.data.step, 7);
+    page.onShow();
+    assert.equal(liveTimers(180).length, 1);
+    fire(180);
+    assert.equal(page.data.step, 8);
+
+    page.selectDuration(ev('id', '40'));
+    assert.equal(page.data.selectedDurationId, '40');
+    page.back();
+    assert.equal(page.data.step, 7);
+    page.choose(ev('id', 'warm'));
+    fire(180);
+    assert.equal(page.data.selectedDurationId, '40', 'returning preserves duration selection');
+    page.selectDuration(ev('id', '40'));
+    page.confirmDuration();
+    assert.equal(page.data.step, 9);
+    assert.equal(page.data.completed.minutes, 40);
+    assert.equal(page.data.completed.meta, '40 分钟   ·   主音 宫   ·   辅音 羽');
+    assert.equal(runtime.app.globalData.preferences.duration, '40 分钟');
+
+    // 明显不适按原型可进入下一题，但字面标签完整留在本地和兼容字段，不作医疗判断。
+    const unwellDraft = JSON.parse(JSON.stringify(sample));
+    unwellDraft.answers.Q7 = 'unwell';
+    const unwellLegacy = survey.toLegacyState(unwellDraft, completion);
+    assert.equal(unwellLegacy.survey.discomfort, '明显不适，不想继续');
+    assert.equal(unwellLegacy.survey.answers.Q7, 'C');
+    page.onUnload();
+    assert.equal(runtime.calls.includes('audio.destroy'), true);
+  } finally {
+    global.setTimeout = realSetTimeout;
+    global.clearTimeout = realClearTimeout;
+  }
+})();
+
+console.log('PASS: survey copy/config, local draft, 8-question flow, duration reorder/custom sheet, fixed completion, legacy fields and no-network boundary');
