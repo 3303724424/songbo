@@ -21,6 +21,7 @@
    - `utils/prototype-store.js`：本机收藏读写/移除/复位；
    - `utils/prototype-preview.js`：单实例短音频试听控制器，支持切换、暂停、错误提示、4 秒上限扩展点、隐藏/卸载清理。
 10. 所有新页面仅使用仓库已有 `assets/singing-bowl-preview.wav` 与既有摄影封面，新增 9 个手绘线性 SVG 图标；未新增大图、未接入后端、未扫描蓝牙/硬件、未改播放器真实链路。
+11. 微信开发者工具授权后完成官方模拟器验收：发现自定义导航右上角搜索/品牌与微信胶囊重叠，已在独立修复提交 `367ae30` 中让顶栏右侧预留 196rpx、将探索/自然/收藏/我的居中标题改为按 `statusBarHeight` 绝对定位；刷新后重新核对五入口。该修复与对应 AOCI 刷新已合并推送至 `origin/qianduan`（合并提交 `8d33870`）。
 
 ## 改动文件
 
@@ -58,9 +59,9 @@
 | `node tests/profile-record-stats.test.js` | exit 0；13 次/收藏数/10 分钟与本地收藏变更断言通过。 |
 | `node tests/prototype-shell.test.js` | exit 0；五 tab、素材引用、筛选、本地收藏、原型文字、无网络/硬件调用、WXML/WXSS 结构全部通过。 |
 | `git diff --check` | 提交前执行，见最终交付记录。 |
-| `aoci status` / `aoci check` | 84 条 Entry 覆盖 87 个基线文件；治理已对齐；E 规模不符 0/84；C7+ 条目 S 覆盖 16/16。 |
-| 微信开发者工具原生编译/模拟器截图 | **未完成**：`wechatide_connect` 仍返回 `Client authorization pending`，等待用户在 IDE 弹窗点「允许」后补验；本报告不将静态测试写成官方编译通过。 |
-| 浏览器近似渲染 | 本批未执行（无可用小程序官方运行时）；下一轮授权后优先用模拟器截图核对 5 个 tab。 |
+| `aoci status` / `aoci check` | 最终 84 条 Entry 覆盖 87 个基线文件；治理已对齐；E 规模不符 0/84；C7+ 条目 S 覆盖 16/16（含顶栏避让后的 5 条刷新）。 |
+| 微信开发者工具原生编译/模拟器截图 | **通过**：`wechatide_status` 已连接 `mcp-server 0.1.0`（49 工具）；对主工作区 `songbo-miniprogram` 执行 `open_project_window`、`simulator_refresh`、`automation_navigate(switchTab)` 与 `simulator_screenshot`，核对 390×844 的首页、探索、自然、收藏、我的五屏；顶栏避让胶囊修复后再次截图，五屏无破图/错位，`wechatide_logs` console errors 为空。 |
+| 浏览器近似渲染 | 未执行；已由官方微信开发者工具模拟器替代验证。 |
 
 ## 当前已知差异与待确认
 
@@ -70,7 +71,7 @@
 4. **文案台账**：Q1/Q7/Q8、自定义 1–60 vs 四预设、午休 40 分钟、固定宫音样稿、AI/40 秒承诺、设备/复测演示标识等仍按 `PENDING_COPY.md` 待确认；本批未提前定稿。首页“AI 智能匹配…约 40 秒完成”仅原型文案展示，实际问卷未接 AI，不构成效果承诺。
 5. **试听**：所有音轨共用 `assets/singing-bowl-preview.wav`，只演示播停状态，不代表三首五音/自然声真实音轨；Q8 三种听感素材仍待提供。
 6. **数据存储**：收藏本地 storage；体验次数/最近方案/推荐数字为固定演示值。设备/心率/报告数值在本批未出现。
-7. **AOCI 已收尾**：本批源码稳定后通过 `aoci_maintain` 签发两批（18 + 12 条）并全部 `aoci_update_entry`，新增/更新 30 条语义；最终 84 条 Entry 覆盖 87 个基线文件，`aoci check` 治理对齐。未把素材/文档纳入前端语义索引。
+7. **AOCI 已收尾**：本批源码稳定后通过 `aoci_maintain` 签发两批（18 + 12 条）并全部 `aoci_update_entry`，新增/更新 30 条语义；顶栏避让后再维护 5 条；最终 84 条 Entry 覆盖 87 个基线文件，`aoci check` 治理对齐。未把素材/文档纳入前端语义索引。
 
 ## 下一批计划
 
