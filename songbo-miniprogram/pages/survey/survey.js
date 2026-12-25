@@ -321,11 +321,11 @@ Page({
   },
 
   openPlan() {
-    wx.showToast({ title: COPY.toast.planNext, icon: 'none' });
+    wx.navigateTo({ url: '/pages/plan/plan' });
   },
 
   openDevices() {
-    wx.showToast({ title: COPY.toast.devicesNext, icon: 'none' });
+    wx.navigateTo({ url: '/pages/devices/devices' });
   },
 
   noop() {}

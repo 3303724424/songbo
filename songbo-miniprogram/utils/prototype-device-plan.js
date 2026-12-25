@@ -1,0 +1,123 @@
+// Batch 3：设备与五音方案的本地演示状态。只改变界面与 globalData 的本地状态，
+// 不扫描蓝牙、不请求后端、不读取或采集真实健康数据。
+
+const DEVICE_PAGE_COPY = {
+  title: '设备与数据',
+  brand: '知心',
+  brandEn: 'ZHIXIN',
+  kicker: 'DEVICE  &  DATA',
+  idleHeading: '连接智能手环',
+  connectedHeading: '已连接，继续使用',
+  lead: '五音方案已按你的感受生成。不连接也不影响匹配。',
+  idleName: '智能手环',
+  connectedName: '模拟手环 · 01',
+  idleMeta: '绑定后下次可自动连接',
+  connectedMeta: '电量 86%   ·   下次自动连接',
+  idleStatus: '未连接',
+  connectedStatus: '已连接',
+  idleAction: '连接手环',
+  connectedAction: '切换连接方式',
+  privacyTitle: '数据用途说明',
+  privacyEn: 'PRIVACY',
+  privacyText: '手环用于建立 3 分钟静息基线、记录体验中心率趋势，并对比体验前后的变化。数据不用于医疗诊断。',
+  consentText: '我已阅读并同意数据用途说明',
+  syncLabel: '同步手环，开始采集基线',
+  skipLabel: '暂不连接，继续（仍生成五音方案）',
+  sheetDevice: '智能手环 · 01    电量 86%',
+  sheetOther: '连接其他手环',
+  sheetCancel: '取消',
+  demoNote: '本地演示：连接、电量和同步状态均为模拟，不读取真实手环或健康数据'
+};
+
+const PLAN_PAGE_COPY = {
+  title: '你的五音方案',
+  brand: '知心',
+  brandEn: 'ZHIXIN',
+  kicker: 'YOUR SOUND JOURNEY',
+  trackTitle: '宫音《归心》',
+  meta: '主音 宫   ·   辅音 羽   ·   C3 130.81 Hz',
+  guideTitle: '选择开场引导',
+  guideEn: 'GUIDED INTRO',
+  reasoning: '你想放松下来，也偏爱温润的声音，为你匹配了宫音。',
+  deviceNote: '连接手环全程 18 分钟，不连接则跳过基线，共 15 分钟。',
+  devicesLabel: '继续设置设备',
+  demoNote: '本地演示：五音方案、匹配理由与时长说明为原型固定样稿，不构成算法、诊断或疗效承诺'
+};
+
+const GUIDE_OPTIONS = [
+  { id: 'morning', label: '晨光入林' },
+  { id: 'moon', label: '月色沉湖' },
+  { id: 'fire', label: '炉火暖居' },
+  { id: 'random', label: '随机组合' }
+];
+
+const PLAN_METRICS = [
+  { id: 'baseline', icon: 'leaf', label: '静息基线 3 分' },
+  { id: 'bath', icon: 'pause', label: '五音声浴 10 分' },
+  { id: 'closing', icon: 'wave', label: '静默收尾 5 分' }
+];
+
+function createInitialDeviceState() {
+  return { connected: false, consent: false, showSheet: false };
+}
+
+function connectDemo(state) {
+  return {
+    connected: true,
+    consent: false,
+    showSheet: false,
+    name: DEVICE_PAGE_COPY.connectedName,
+    battery: 86,
+    simulated: true
+  };
+}
+
+function toggleConsent(state) {
+  return { ...state, consent: !state.consent };
+}
+
+function syncEnabled(state) {
+  return Boolean(state && state.connected && state.consent);
+}
+
+function guideOptions(selectedId) {
+  return GUIDE_OPTIONS.map(item => ({ ...item, selected: item.id === selectedId }));
+}
+
+function nextGuideId(currentId, requestedId) {
+  const target = GUIDE_OPTIONS.find(item => item.id === requestedId);
+  return target ? target.id : (GUIDE_OPTIONS.some(item => item.id === currentId) ? currentId : GUIDE_OPTIONS[0].id);
+}
+
+// 供 Batch 4 播放器接续的本地演示会话参数。未接硬件，不写入任何真实体征数据。
+function buildLocalPlanState({ guideId, deviceConnected, durationText }) {
+  const normalizedGuide = nextGuideId('morning', guideId);
+  const connected = Boolean(deviceConnected);
+  return {
+    demo: true,
+    guideId: normalizedGuide,
+    trackTitle: '宫音《归心》',
+    bathMinutes: 10,
+    baselineMinutes: connected ? 3 : 0,
+    closingMinutes: 5,
+    totalMinutes: connected ? 18 : 15,
+    durationText: durationText || '10 分钟',
+    deviceConnected: connected,
+    realHardware: false,
+    realHealthData: false
+  };
+}
+
+module.exports = {
+  DEVICE_PAGE_COPY,
+  PLAN_PAGE_COPY,
+  GUIDE_OPTIONS,
+  PLAN_METRICS,
+  createInitialDeviceState,
+  connectDemo,
+  toggleConsent,
+  syncEnabled,
+  guideOptions,
+  nextGuideId,
+  buildLocalPlanState
+};

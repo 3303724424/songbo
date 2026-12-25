@@ -416,16 +416,17 @@ function fire(ms) {
     assert.equal(runtime.storage.songbo_prototype_survey_v1.step, 9);
     assert.equal(runtime.calls.some(item => Array.isArray(item) && ['navigateTo', 'navigateBack', 'switchTab'].includes(item[0])), false);
 
-    // 完成页试听为已有通用 WAV，不改结果、不分音色；CTA 本批只提示，不进入会调用接口的旧页。
+    // 完成页试听为已有通用 WAV，不改结果、不分音色；CTA 接入 Batch 3 的本地原型方案/设备页。
     page.toggleMatchPreview();
     assert.equal(page.data.playingId, 'match');
     page.toggleMatchPreview();
     assert.equal(page.data.playingId, '');
     page.openPlan();
     page.openDevices();
-    assert.deepEqual(runtime.calls.filter(item => Array.isArray(item)).map(item => item[0]), ['showToast', 'showToast']);
-    assert.equal(runtime.calls.find(item => Array.isArray(item) && item[0] === 'showToast')[1].title, survey.COPY.toast.planNext);
-    assert.equal(runtime.calls.filter(item => Array.isArray(item) && item[0] === 'showToast')[1][1].title, survey.COPY.toast.devicesNext);
+    assert.deepEqual(runtime.calls.filter(item => Array.isArray(item)), [
+      ['navigateTo', { url: '/pages/plan/plan' }],
+      ['navigateTo', { url: '/pages/devices/devices' }]
+    ]);
 
     // 返回：完成→时长→Q8 回显；再次确认 40 分钟只更新本地结果。
     page.back();
