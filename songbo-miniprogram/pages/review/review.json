@@ -1,1 +1,6 @@
-{"navigationBarTitleText":"体验复测"}
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "体验复测",
+  "backgroundColor": "#F4E9DA",
+  "backgroundTextStyle": "light"
+}

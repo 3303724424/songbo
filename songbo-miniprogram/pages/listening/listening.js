@@ -212,8 +212,7 @@ Page({
     app.globalData.lastPrototypeSession = summary;
     this.setData({ showEndConfirm: false });
     wx.showToast({ title: '本次体验已记录（本地演示）', icon: 'none' });
-    if (getCurrentPages().length > 1) wx.navigateBack();
-    else wx.reLaunch({ url: '/pages/home/home' });
+    wx.redirectTo({ url: '/pages/review/review' });
   },
 
   goBack() {

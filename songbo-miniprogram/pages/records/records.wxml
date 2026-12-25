@@ -1,22 +1,96 @@
-<view class="page records-page">
-  <view class="records-head"><image class="records-logo" src="/assets/boyu-logo.svg" mode="aspectFit"/><view class="records-title">体验记录</view></view>
-  <view class="records-panel"><view class="panel-kicker">你的安静档案</view><view class="panel-title">每一次停下来，都值得被看见</view><view class="records-metrics"><view><view class="metric-value">{{recordCount}}</view><text>已保存体验</text></view><view><view class="metric-value">{{loggedIn?'已登录':'未登录'}}</view><text>账户状态</text></view><view><view class="metric-value">本机</view><text>记录保存位置</text></view></view></view>
-  <view wx:for="{{records}}" wx:key="canvasId" class="trend-card">
-    <view class="trend-head"><view><view class="trend-title">{{item.title}}</view><text>{{item.date}}</text></view><view class="trend-badge">{{item.source}}</view></view>
-    <button class="text-button" data-id="{{item.id}}" bindtap="downloadReport">查看并下载本次报告</button>
-    <view wx:if="{{item.showChart}}"><canvas id="{{item.canvasId}}" canvas-id="{{item.canvasId}}" style="width:100%;height:240rpx"></canvas><view class="trend-foot"><text>首次有效评估</text><text>紧绷指标 0–10</text><text>最后有效评估</text></view></view>
-    <view wx:else class="empty-records">{{item.emptyText}}</view>
-    <view wx:if="{{item.feedback}}" class="records-tip">{{item.feedback}}</view>
-    <view class="trend-title">体验心率 · bpm</view>
-    <view wx:if="{{item.heartSource}}" class="trend-foot">{{item.heartSource}}</view>
-    <button wx:if="{{item.hasHeart}}" class="text-button" data-id="{{item.heartCanvasId}}" bindtap="replayHeart">重新回放本次心率</button>
-    <view wx:if="{{item.hasHeart}}"><canvas id="{{item.heartCanvasId}}" canvas-id="{{item.heartCanvasId}}" style="width:100%;height:240rpx"></canvas><view class="trend-foot"><text>开始采集</text><text>本次体验心率变化</text><text>结束采集</text></view></view>
-    <view wx:else class="records-tip">本次记录未保存有效心率数据</view>
+<view class="archive-page">
+  <view class="archive-hero">
+    <image class="archive-hero-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <view class="archive-hero-shade"></view>
+
+    <view class="proto-topbar archive-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn archive-back" bindtap="goBack" hover-class="archive-pressed">
+        <text class="back-glyph">‹</text>
+      </view>
+      <view class="proto-topbar-center archive-nav-title" style="top: {{statusBarHeight}}px;">{{copy.headerTitle}}</view>
+      <view class="proto-topbar-right">
+        <view class="proto-brand">
+          <text class="proto-brand-cn">{{copy.brand}}</text>
+          <text class="proto-brand-en">{{copy.brandEn}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="archive-hero-copy">
+      <view class="archive-kicker">{{copy.kicker}}</view>
+      <view class="archive-heading">{{copy.heading}}</view>
+      <view class="archive-distribution">{{archive.distribution}}</view>
+      <view class="archive-stats">
+        <view wx:for="{{archive.stats}}" wx:key="id" class="archive-stat">
+          <view class="archive-stat-value">{{item.value}}</view>
+          <view class="archive-stat-label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
   </view>
-  <view wx:if="{{!recordCount}}" class="empty-records">还没有保存的体验</view>
-  <view class="records-tip">体验记录保存在本机，暂不支持跨设备同步</view>
-  <button wx:if="{{!loggedIn}}" class="login-action" bindtap="login">前往登录</button>
-  <button class="records-start" bindtap="start">开始一次新的体验</button>
+
+  <view class="archive-panel">
+    <view class="archive-record-head" wx:if="{{archive.primary.simulated}}">
+      <view class="archive-record-title">{{archive.primary.title}}</view>
+      <view class="archive-sim-badge"><text class="archive-badge-dot">◎</text><text>{{copy.demoBadge}}</text></view>
+    </view>
+    <view class="archive-record-head" wx:else>
+      <view class="archive-record-title">{{archive.primary.title}}</view>
+    </view>
+    <view class="archive-record-date">{{archive.primary.dateLabel}}   {{archive.primary.timeRange}}   ·   {{archive.primary.subtitle}}</view>
+    <view class="archive-record-meta">{{archive.primary.meta}}</view>
+    <view class="archive-rule"></view>
+
+    <view wx:if="{{archive.primary.simulated}}" class="archive-body">
+      <view class="archive-tension-chart">
+        <image class="archive-tension-svg" src="/assets/prototype/review-tension.svg" mode="scaleToFill" />
+      </view>
+      <view class="archive-tension-labels">
+        <text>静息基线 {{archive.primary.tensionBefore}}</text>
+        <text>紧张程度（0–10）</text>
+        <text>静默结束 {{archive.primary.tensionAfter}}</text>
+      </view>
+      <view class="archive-drop-note">本次紧张程度下降 {{archive.primary.drop}} 分   ·   本周平均下降 {{archive.primary.weekAvgDrop}} 分</view>
+      <view class="archive-rule archive-rule--heart"></view>
+
+      <view class="archive-heart-head">
+        <view class="archive-heart-title-wrap"><text class="archive-heart-title">{{copy.heartTitle}}</text><text class="archive-heart-unit">{{copy.heartUnit}}</text></view>
+        <view class="archive-replay-btn" bindtap="toggleReplay" hover-class="archive-pressed">{{copy.replayButton}}</view>
+      </view>
+      <view class="archive-heart-source {{replaying ? 'is-replaying' : ''}}">
+        <view wx:if="{{replaying}}" class="archive-live-dot"></view>
+        <text>{{heartLabel}}</text>
+      </view>
+      <view class="archive-heart-chart-wrap">
+        <view class="archive-heart-y">
+          <text>90</text><text>75</text><text>60</text>
+        </view>
+        <view class="archive-heart-chart {{replaying ? 'is-replaying' : ''}}">
+          <image class="archive-heart-svg" src="/assets/prototype/archive-heart.svg" mode="scaleToFill" />
+          <view wx:if="{{replaying}}" class="archive-heart-pulse" style="left: {{10 + replayCursor * 15.8}}%;"></view>
+        </view>
+      </view>
+      <view class="archive-heart-x">
+        <text>15:14</text><text>体验前后心率变化</text><text>15:32</text>
+      </view>
+    </view>
+
+    <view wx:else class="archive-offline">
+      <view class="archive-offline-title">{{copy.offlineTitle}}</view>
+      <view class="archive-offline-body">{{copy.offlineBody}}</view>
+    </view>
+
+    <view class="archive-rule archive-rule--more"></view>
+    <block wx:for="{{archive.records}}" wx:key="id">
+      <view wx:if="{{index > 0}}" class="archive-more-row">
+        <view class="archive-more-main">
+          <view class="archive-more-title">{{item.title}}</view>
+          <view class="archive-more-meta">{{item.dateLabel}}   {{item.timeRange}}   ·   {{item.subtitle}}</view>
+        </view>
+        <text class="archive-more-arrow">›</text>
+      </view>
+    </block>
+
+    <view class="archive-footer">{{copy.footer}}</view>
+  </view>
 </view>
-
-
