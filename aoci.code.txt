@@ -61,7 +61,7 @@ preferences.wxss[CU1T]: F:仅保留使用全局样式的注释占位 | R:code:so
 ===/<repository>/songbo-miniprogram/pages/profile/===
 profile.js[AU5T]: F:驱动我的页本地收藏统计刷新、四项服务分流与返回处理 | R:code:songbo-miniprogram/utils/prototype-data.js,code:songbo-miniprogram/utils/prototype-store.js,code:songbo-miniprogram/pages/profile/profile.wxml | A:onLoad,onShow,refresh,handleEntry,goBack | S:onShow重算stats并选tab4；收藏数来自favoriteCount，次数与最近方案为演示常量；records与devices只跳现有过渡页，关于给toast
 profile.json[FC1T]: F:启用我的页自定义导航与原型暖米背景 | R:code:songbo-miniprogram/pages/profile/profile.js | A:- | S:-
-profile.wxml[EU5T]: F:渲染我的页品牌主视觉、我的聆听三项统计与四入口列表 | R:code:songbo-miniprogram/pages/profile/profile.js | A:- | S:stats和entries由JS数据驱动；每项统计用wx:for并在非首项前夹分隔线；入口通过data-key交给handleEntry；无登录或配对弹层
+profile.wxml[EU5T]: F:渲染我的页品牌主视觉、我的聆听三项统计与四入口列表 | R:code:songbo-miniprogram/pages/profile/profile.js | A:- | S:stats和entries由JS数据驱动；每项统计用wx:for并在非首项前夹分隔线；入口通过data-key交给handleEntry；无登录或配对弹层；顶部标题按statusBarHeight定位避开胶囊
 profile.wxss[CU5T]: F:定义我的页墨绿主视觉、铜棕统计数字、分隔线与四入口列表样式 | R:code:songbo-miniprogram/pages/profile/profile.wxml,code:songbo-miniprogram/styles/prototype.wxss | A:- | S:统计数字用衬线48rpx铜棕；列表最小高116rpx；复用prototype.wxss，不再依赖旧蓝色profile-glyph
 
 ===/<repository>/songbo-miniprogram/pages/records/===
@@ -108,20 +108,20 @@ wav-envelope.js[CG5T]: F:解析WAV二进制RIFF块与PCM采样并计算以峰值
 ===/<repository>/songbo-miniprogram/pages/explore/===
 explore.js[AU5T]: F:驱动探索页本地场景筛选、短音频试听切换与页面隐藏清理 | R:code:songbo-miniprogram/utils/prototype-data.js,code:songbo-miniprogram/utils/prototype-preview.js,code:songbo-miniprogram/pages/explore/explore.wxml | A:onLoad,onShow,onHide,onUnload,selectFilter,toggleTrack | S:筛选只调用filterExploreTracks纯函数；试听只播本地wav、不进入player；onHide暂停、onUnload销毁；底部选中索引1
 explore.json[FC1T]: F:启用探索页自定义导航与原型暖米背景 | R:code:songbo-miniprogram/pages/explore/explore.js | A:- | S:-
-explore.wxml[EU5T]: F:渲染探索页主视觉、场景筛选胶囊、演示音轨列表与播停图标 | R:code:songbo-miniprogram/pages/explore/explore.js | A:- | S:筛选与卡片通过data-key和data-id回传；activeTrackId等于曲目id时显示暂停双条；筛选结果由tracks驱动
+explore.wxml[EU5T]: F:渲染探索页主视觉、场景筛选胶囊、演示音轨列表与播停图标 | R:code:songbo-miniprogram/pages/explore/explore.js | A:- | S:筛选与卡片通过data-key和data-id回传；activeTrackId等于曲目id时显示暂停双条；筛选结果由tracks驱动；顶部标题按statusBarHeight定位避开胶囊
 explore.wxss[CU5T]: F:定义探索页暗绿主视觉、可横滑筛选胶囊与暖米音轨卡片样式 | R:code:songbo-miniprogram/pages/explore/explore.wxml,code:songbo-miniprogram/styles/prototype.wxss | A:- | S:筛选条为scroll-view横滑不换行；激活胶囊深绿；已导入共享prototype.wxss，底部由proto-page预留tabBar空间
 
 ===/<repository>/songbo-miniprogram/pages/favorites/===
 favorites.js[AU5T]: F:管理收藏页本地收藏读取、移除提示、短音频试听与探索跳转 | R:code:songbo-miniprogram/utils/prototype-store.js,code:songbo-miniprogram/utils/prototype-preview.js,code:songbo-miniprogram/pages/favorites/favorites.wxml | A:onShow,onHide,onUnload,toggleTrack,removeFavorite,goExplore | S:onShow重读favoriteItems并选tab3；移除前先暂停试听；删除只写本机songbo_prototype_favorites_v1，不上传
 favorites.json[FC1T]: F:启用收藏页自定义导航与原型暖米背景 | R:code:songbo-miniprogram/pages/favorites/favorites.js | A:- | S:-
-favorites.wxml[EU5T]: F:渲染收藏页主视觉、收藏卡片、红心移除按钮与空状态入口 | R:code:songbo-miniprogram/pages/favorites/favorites.js | A:- | S:favorites.length控制列表或空状态；红心用catchtap阻止冒泡触发试听；卡片标题与统计来自本地收藏store
+favorites.wxml[EU5T]: F:渲染收藏页主视觉、收藏卡片、红心移除按钮与空状态入口 | R:code:songbo-miniprogram/pages/favorites/favorites.js | A:- | S:favorites.length控制列表或空状态；红心用catchtap阻止冒泡触发试听；卡片标题与统计来自本地收藏store；顶部标题按statusBarHeight定位避开胶囊
 favorites.wxss[CU4T]: F:定义收藏页主视觉、收藏卡片、铜棕红心按钮与空状态样式 | R:code:songbo-miniprogram/pages/favorites/favorites.wxml | A:- | S:红心按钮保留独立触摸热区；空状态给出switchTab到探索的入口；底部留白由共享proto-page提供
 
 ===/<repository>/songbo-miniprogram/pages/nature/===
 nature.js[AU5T]: F:驱动自然页三项自然入口与静水流深的本地试听切换及生命周期清理 | R:code:songbo-miniprogram/pages/nature/nature.wxml,code:songbo-miniprogram/utils/prototype-data.js,code:songbo-miniprogram/utils/prototype-preview.js | A:onLoad,onShow,onHide,onUnload,playItem,goBack | S:三项自然声与静水流深共用本地短音频，不宣称真实素材；onHide暂停、onUnload销毁；底部选中索引2
 nature.json[FC1T]: F:启用自然页自定义导航与原型暖米背景 | R:code:songbo-miniprogram/pages/nature/nature.js | A:- | S:-
-nature.wxml[EU5T]: F:渲染自然页森林钵主视觉、三项圆形自然入口、与颂钵一起听推荐卡 | R:code:songbo-miniprogram/pages/nature/nature.js | A:- | S:activeTrackId等于入口id时显示暂停双条；三项入口与stillWater都经data-id触发本地试听；文案说明不声称真实自然录音
+nature.wxml[EU5T]: F:渲染自然页森林钵主视觉、三项圆形自然入口、与颂钵一起听推荐卡 | R:code:songbo-miniprogram/pages/nature/nature.js | A:- | S:activeTrackId等于入口id时显示暂停双条；三项入口与stillWater都经data-id触发本地试听；文案不声称真实自然录音；顶部标题按statusBarHeight定位避开胶囊
 nature.wxss[CU5T]: F:定义自然页主视觉遮罩、三项圆形摄影入口、金铜播放角标与推荐卡布局 | R:code:songbo-miniprogram/pages/nature/nature.wxml,code:songbo-miniprogram/styles/prototype.wxss | A:- | S:自然圆图为190rpx圆形并在右下叠金铜播放钮；主视觉右侧保留原图可见度；底部留白由proto-page提供
 
 ===/<repository>/songbo-miniprogram/styles/===
-prototype.wxss[CU7T]: F:定义原型五入口壳层共享视觉基座：暖米底、墨绿主视觉、铜棕强调、衬线与播放角标 | R:code:songbo-miniprogram/pages/home/home.wxss,code:songbo-miniprogram/pages/explore/explore.wxss,code:songbo-miniprogram/pages/nature/nature.wxss,code:songbo-miniprogram/pages/favorites/favorites.wxss,code:songbo-miniprogram/pages/profile/profile.wxss | A:- | S:WXSS不支持全局共享变量，各页须在自身wxss顶部@import本文件；proto-page已为132rpx自定义底栏预留底部内边距；hero用绝对图片加渐变遮罩，面板负顶边距上叠
+prototype.wxss[CU7T]: F:定义原型五入口壳层共享视觉基座：暖米底、墨绿主视觉、铜棕强调、衬线与播放角标 | R:code:songbo-miniprogram/pages/home/home.wxss,code:songbo-miniprogram/pages/explore/explore.wxss,code:songbo-miniprogram/pages/nature/nature.wxss,code:songbo-miniprogram/pages/favorites/favorites.wxss,code:songbo-miniprogram/pages/profile/profile.wxss | A:- | S:各页须在自身wxss顶部@import本文件；proto-page已为132rpx底栏预留内边距；hero用绝对图片加渐变遮罩，面板负边距上叠；topbar右内边距196rpx避让微信胶囊，center绝对定位按statusBarHeight

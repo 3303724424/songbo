@@ -7,7 +7,7 @@
       <view class="proto-round-btn" bindtap="goBack" hover-class="proto-btn-hover">
         <text class="back-glyph">‹</text>
       </view>
-      <view class="proto-topbar-center">探索</view>
+      <view class="proto-topbar-center" style="top: {{statusBarHeight}}px;">探索</view>
       <view class="proto-topbar-right">
         <view class="proto-brand">
           <text class="proto-brand-cn">知心</text>
