@@ -111,7 +111,7 @@
     <view wx:if="{{previewing}}" class="preview-tip">正在播放本地短音频试听</view>
     <view class="proto-demo-note">页面数字与推荐内容为原型演示数据，仅作本地视觉展示</view>
 
-    <view class="want-row" bindtap="goSurvey" hover-class="track-hover">
+        <view class="want-row" bindtap="goEmotion" hover-class="track-hover">
       <text class="want-title">此刻想要</text>
       <text class="want-link">从五志场景开始匹配 ›</text>
     </view>

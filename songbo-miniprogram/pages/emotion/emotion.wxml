@@ -1,0 +1,38 @@
+<view class="disc-page emotion-page">
+  <view class="disc-hero emotion-hero">
+    <image class="disc-hero-bg emotion-hero-bg" src="/assets/cover-pine-wind.jpg" mode="aspectFill" />
+    <view class="disc-hero-shade"></view>
+    <view class="proto-topbar disc-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn disc-back" bindtap="goBack" hover-class="disc-pressed"><text class="disc-back-glyph">‹</text></view>
+      <view class="proto-topbar-center disc-topbar-center" style="top: {{statusBarHeight}}px;">{{copy.headerTitle}}</view>
+      <view class="proto-topbar-right"><view class="proto-brand"><text class="proto-brand-cn">{{copy.brand}}</text><text class="proto-brand-en">{{copy.brandEn}}</text></view></view>
+    </view>
+    <view class="disc-hero-copy emotion-copy">
+      <view class="disc-kicker">{{copy.kicker}}</view>
+      <view class="emotion-heading">{{copy.heading}}</view>
+      <view class="emotion-short-rule"></view>
+      <view class="emotion-desc">{{copy.desc}}</view>
+    </view>
+  </view>
+
+  <view class="disc-panel emotion-panel">
+    <view class="emotion-head">
+      <text class="emotion-panel-title">{{copy.panelTitle}}</text>
+      <text class="emotion-panel-en">{{copy.panelEn}}</text>
+    </view>
+    <view
+      wx:for="{{options}}"
+      wx:key="id"
+      class="emotion-option {{item.selected ? 'is-selected' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="chooseEmotion"
+      hover-class="disc-pressed"
+    >
+      <text class="emotion-line">{{item.line}}</text>
+      <text class="emotion-tag">{{item.tag}}</text>
+    </view>
+    <view class="emotion-note">{{copy.note}}</view>
+    <view class="disc-cta emotion-cta" bindtap="startMatching" hover-class="disc-pressed">{{copy.cta}}</view>
+    <view class="disc-demo-note">{{copy.demoNote}}</view>
+  </view>
+</view>

@@ -62,24 +62,27 @@ Page({
   },
 
   tapSearch() {
-    wx.showToast({ title: '搜索页将在后续批次接入', icon: 'none' });
+    wx.navigateTo({ url: '/pages/search/search' });
   },
 
   goCategory(e) {
     const { key } = e.currentTarget.dataset;
     if (key === 'natural') {
-      // 首页分类与底部「自然」tab 分属不同原型屏；后续独立内容页完成前给出明确提示，不误跳。
-      wx.showToast({ title: '自然之声内容页将在后续批次开放', icon: 'none' });
+      wx.navigateTo({ url: '/pages/natural-sounds/natural-sounds' });
       return;
     }
     if (key === 'soundbowl') {
-      wx.showToast({ title: '五音颂钵内容页将在后续批次开放', icon: 'none' });
+      wx.navigateTo({ url: '/pages/soundbowl/soundbowl' });
       return;
     }
-    wx.showToast({ title: '引导冥想内容页将在后续批次开放', icon: 'none' });
+    wx.navigateTo({ url: '/pages/meditation/meditation' });
   },
 
   goKnowledge() {
-    wx.navigateTo({ url: '/pages/article/article?id=sound' });
+    wx.navigateTo({ url: '/pages/knowledge/knowledge' });
+  },
+
+  goEmotion() {
+    wx.navigateTo({ url: '/pages/emotion/emotion' });
   }
 });
