@@ -79,3 +79,12 @@
 - 跳过路径：暂不连接写 `connected:false, skipped:true, dataMode:'local-demo'` 后 `redirectTo('/pages/plan/plan')`；同步后暂不跳旧 player，播放器与基线采集留待 Batch 4。
 - 方案页为固定样稿：`宫音《归心》 / 主音宫 · 辅音羽 · C3 130.81 Hz / 3-10-5 / 18 或 15 分钟` 不随 Batch 2 所选 20/40 分钟动态变化；是否按所选时长动态化（尤其午休 40=全程 vs 22 分钟声浴）仍待确认。四个开场引导只本地互斥选择，默认晨光入林；底部小字标明固定样稿/不构成算法或医疗承诺。
 - 完成页 CTA 已从 toast 改为导航：查看我的五音方案→`pages/plan/plan`；继续设置设备→`pages/devices/devices`。plan 的主按钮“继续设置设备”导航到 devices。
+
+## I. Batch 4 落地后的口径（实现事实，不是定稿）
+
+- 新原型播放器路由为 `pages/listening/listening`；旧 `pages/player/player` 暂保留为兼容历史路由，不在新流程默认链路。设备页同步成功 `navigateTo` 新播放器，跳过 `redirectTo` 新播放器；Batch 3 文档中“跳过→plan”已被本批取代。
+- 阶段固定：`1/3 静息基线 3:00`、`2/3 五音声浴 10:00`、`3/3 静默收尾 5:00`；点击时间行/阶段文字可手动循环切阶段（原型标注“点击·切换阶段”），便于本地演示。
+- BPM 全为模拟手环固定演示值：等待信号 `—`（前3个本地秒）→基线 `73`→声浴 `72/71/69`→收尾 `67`；未连接显示 `--`、右文案“未连接手环 · 跳过基线 / 仅聆听 · 不采集心率”，不伪造读数。结束摘要 `heartRateRecorded:false`、`backendSessionId:null`。
+- 音频仅循环既有 `/assets/singing-bowl-preview.wav`；运行于基线与声浴，暂停/静默收尾/隐藏/确认弹窗时停；不是真正五音多音轨。右小圆钮的“切换声音”仅切 UI 标签并 toast 同轨演示，输出胶囊只提示外放，引导卡片只展示 plan 引导句。
+- 结束确认弹层：继续体验仅当原状态仍在运行时恢复；结束写本地 `globalData.session` 与 `lastPrototypeSession` 摘要后 toast 并返回首页/上一页，尚未接 Batch 5 复盘页；不采集前后测量。
+- 主视觉复用 `cover-morning-light.jpg` 加深绿暖光叠层，不是原型逐像素金色钵俯拍；非医疗、非真实基线、非算法效果承诺。
