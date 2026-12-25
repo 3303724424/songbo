@@ -10,7 +10,7 @@
 | 仓库权限 | `gh api repos/3303724424/songbo`：`pull=true`、`push=true`、`triage=true`、`admin=false`，可作为协作者推送分支。 |
 | 写入探测 | `git push --dry-run origin origin/qianduan:refs/heads/chore/write-access-probe-do-not-keep` 成功；未实际创建远端分支。 |
 | 远端基线 | `origin/qianduan = bbc0f09669a88283044d6631c77cb593dbebc8f1`（`baogao`）。 |
-| 本地稳定分支 | `qianduan` 跟踪 `origin/qianduan`。Batch 0/1 已验证推送（顶栏避让修复 `8d33870`、验收记录 `84d08f8`）；Batch 2 迁移实现经官方模拟器走通后以 `293f8fb` 合入并推送，当前与远端同步。 |
+| 本地稳定分支 | `qianduan` 跟踪 `origin/qianduan`。Batch 0/1 已验证推送；Batch 2 迁移实现以 `293f8fb` 合入并推送；Batch 3 本地设备/方案页经官方模拟器验收后以 `d042142` 合入并推送，当前与远端同步。 |
 | 主工作区 | `D:\projects\Agent_test\trae\songbo_proj_rebuild\草稿箱\songbo-qianduan` 当前检出 `qianduan`，工作树干净。只用于基线同步与最终集成，不在其上直接做功能开发。 |
 | 本地提交身份 | 仅在本仓库设置 `Vclown0309 <126952147+Vclown0309@users.noreply.github.com>`。 |
 
@@ -108,7 +108,7 @@ MCP 查询工具：`aoci_search(keyword, scope="code")`、`aoci_get_entries(path
 | T0 方案/文案/索引文档 | `docs-plan` | `docs/prototype-plan` | `02_文档中心/04_设计与原型/原型改造/**`（`EXECUTION_PLAN.md`、`PENDING_COPY.md` 由 T0/Lead 维护，各批只新增自己的 `BATCH_0N.md`） | 无 | P0 已交付并合入本地 `qianduan` |
 | T1 Batch1 视觉基座+五入口 | `mvp-01-shell` | `feat/mvp-01-shell` | `app.{json,wxss}`（必要部分）、`custom-tab-bar/**`、`styles/prototype.wxss`、`utils/prototype-{data,store,preview}.js`、`pages/{home,explore,nature,favorites,profile}/**`、`assets/prototype/**`（Batch1 素材）、`tests/prototype-shell.test.js`、`tests/profile-record-stats.test.js`、`02_文档中心/04_设计与原型/原型改造/BATCH_01.md` | T0 方案 | P0 已完成，经 `8eb31bf` 合入并推送 |
 | T2 Batch2 当下感受/时长/完成样稿 | `mvp-02-survey` | `feat/mvp-02-survey` | `pages/survey/**`、`utils/prototype-survey.js`、`assets/prototype/survey-*`、`assets/prototype/icons/survey-*`、`tests/prototype-survey.test.js`、`02_文档中心/04_设计与原型/原型改造/BATCH_02.md` | T1 合并后（需要共享样式/试听工具） | P0 已完成并随 `293f8fb` 推送 |
-| T3 Batch3 设备与五音方案（本地演示） | `mvp-03-device-plan` | `feat/mvp-03-device-plan` | `pages/devices/**`、`pages/plan/**`、`utils/prototype-device-plan.js`、新增本批素材、本批测试、`02_文档中心/04_设计与原型/原型改造/BATCH_03.md` | T2 | P1 待开始 |
+| T3 Batch3 设备与五音方案（本地演示） | `mvp-03-device-plan` | `feat/mvp-03-device-plan` | `pages/devices/**`、`pages/plan/**`、`utils/prototype-device-plan.js`、新增本批素材、本批测试、`02_文档中心/04_设计与原型/原型改造/BATCH_03.md` | T2 | P1 已完成并随 `d042142` 推送 |
 | T4 Batch4 声浴播放视图与本地状态机 | `mvp-04-player` | `feat/mvp-04-player` | `pages/player/**`、`utils/prototype-player.js`（新增）；仅必要时改 `utils/player-visuals.js`，改前报备；本批素材/测试、`02_文档中心/04_设计与原型/原型改造/BATCH_04.md` | T3；保留现有真实链路代码边界 | P1 待开始 |
 | T5 Batch5 档案/复测/反馈 | `mvp-05-records` | `feat/mvp-05-records` | `pages/records/**`、`pages/review/**`、`utils/prototype-records.js`、本批素材/测试、`02_文档中心/04_设计与原型/原型改造/BATCH_05.md` | T1 后可先做视觉；数据衔接依赖 T4 | P1 待开始 |
 | T6 Batch6 探索子页/搜索/内容 | `mvp-06-discovery` | `feat/mvp-06-discovery` | 新页面 `pages/{scene-match,soundbowl,natural-sounds,meditation,search,about,knowledge}/**`、`utils/prototype-discovery.js`、本批素材/测试、`02_文档中心/04_设计与原型/原型改造/BATCH_06.md`；`app.json` 仅在本分支 rebase 到包含 T1 的基线后由本任务登记（不与 T1 同时改） | T1；02b 五志场景需先确认路由归属 | P2，可在 T3/T4 期间并行 |
@@ -150,7 +150,7 @@ git push origin qianduan     # 仅普通 fast-forward push，绝不 force
 | Batch 0 | — | SSH/权限、基线/worktree/AOCI 核验、MCP 诊断、执行方案与待确认文案台账 | 已完成并合入本地 `qianduan`（未 push） |
 | Batch 1 | 01、02 首页；25/25b 探索；26 自然；27 收藏；28 我的 | 暖米/墨绿/铜棕视觉基座；五入口自定义 tabBar；五页原生 WXML/WXSS 重构；本地演示数据、本地试听/收藏/移除；不接后端/硬件；旧页保留但非默认路由。详见 `BATCH_01.md`。 | 已完成并随 `8d33870` 推送；4 个 Node 测试 exit 0、语法/JSON/AOCI 对齐；微信开发者工具官方模拟器五屏截图通过、console 无错误 |
 | Batch 2 | 02b 待定；03-1～03-8；04、05、06、自定时长、放松减压/恢复专注/舒缓助眠/静心冥想状态 | 同路由问卷状态机；逐字采用原型题目/选项；时长与午休/自定义弹层；固定匹配样稿；纯本地，不调用 `/api/questionnaire-plan` 或 session。 | 已完成并随 `293f8fb` 推送；迁入旧转换 Batch2 可用成果并适配目标 Batch1；5 个 Node 测试 exit 0；官方模拟器完整点击走通 Q1→Q8→午休40→完成，console 无错误。详见 `BATCH_02.md`。 |
-| Batch 3 | 07 设备与数据、08 选择手环、09 已连接、10 同步手环、11 五音方案 | 用本地状态模拟扫描/连接/同步/同意，不调用 `wx.request`/硬件；显著标明演示性质；无设备路径可继续。 | 待开始 |
+| Batch 3 | 07 设备与数据、08 选择手环、09 已连接、10 同步手环、11 五音方案 | 用本地状态模拟扫描/连接/同步/同意，不调用 `wx.request`/硬件；显著标明演示性质；无设备路径可继续。 | 已完成并随 `d042142` 推送；设备三态、同意拦截、本地同步、跳过→plan、方案 2×2 引导选择与继续设置设备已官方模拟器核对；5 个 Node 测试 exit 0；console 无错误。详见 `BATCH_03.md`。 |
 | Batch 4 | 12 等待信号、13 静息基线、14 声浴开始、15 暂停聆听、16 进行中、17 五音声浴、17b 静默收尾、18 结束确认，及音量/开场引导/切换声音/无设备播放/引导字幕 | 新视觉与本地状态机；保留现有 `player.js` 单飞轮询、旧音轨、急停、引导边界；不伪造真实测量；是否长期保留真实联调分支在合入前确认。 | 待开始 |
 | Batch 5 | 19 复测报告（样稿）、19b 未接入体征（样稿）、20 保存趋势（样稿）、21 感受反馈（样稿）、22 五音档案、23 心率回放、24 趋势详情 | 本地演示报告/图表明确标注模拟；保持 `records-store.js` 本地优先与账号隔离；不上传/不生成真实报告。 | 待开始 |
 | Batch 6 | 02b 五志场景、29 五音颂钵、30 自然之声、31 引导冥想、32 搜索、关于、五音小知识 | 独立子页、本地筛选/播放演示、语义路由；替换首页过渡入口。 | 待开始 |
