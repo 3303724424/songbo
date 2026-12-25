@@ -35,6 +35,7 @@
 - `songbo-miniprogram/tests/prototype-listening.test.js`（新增）：纯状态机、页面运行时、定时器、音频、弹层与边界。
 - `songbo-miniprogram/tests/hardware-routing.test.js`：设备同步/跳过目标改为新本地播放器。
 - `02_文档中心/04_设计与原型/原型改造/BATCH_04.md`（本文件）。
+- AOCI 已由独立 `chore(aoci)` 提交维护：87→**93 条 Entry**，覆盖 96 个基线文件，本批修改/新增 9 条，治理对齐。
 
 ## 验证结果
 
@@ -47,6 +48,7 @@
 | `node tests/player-polling.test.js` | exit 0（旧播放器未改，兼容保留）。 |
 | `node tests/profile-record-stats.test.js`、`prototype-shell.test.js`、`prototype-survey.test.js` | 均 exit 0。 |
 | `git diff --check` | 提交前通过。 |
+| `aoci status` / `aoci check` | 93 条 Entry 覆盖 96 个基线文件；治理已对齐；E 规模不符 0/93；C7+ 条目 S 覆盖 27/27。 |
 | 微信开发者工具官方模拟器 | **通过**：在 `mvp-04-player` worktree 打开真实项目；注入模拟已同步设备并 reLaunch 新播放器，截图核对深绿主视觉/心率卡/进度/控制；观察 3 秒后 BPM 由 `—`→`73`；实际点阶段文字切到五音声浴（72 bpm、2/3、剩余10:00），实际点主按钮进入暂停（三角图标/暂停状态句）；实际点音量显示滑块；实际点结束体验弹出原型确认框，点“继续体验”关闭；再次打开点“结束”返回首页并写 `globalData.session` 为本地摘要（`heartRateRecorded:false`、`backendSessionId:null`）；再次以未连接状态进入验证直接 2/3、BPM `--`、未连接/仅聆听文案；`wechatide_logs` console errors 为空。 |
 
 ## 当前已知边界与待确认
@@ -58,6 +60,7 @@
 5. **引导字幕**：左小圆钮提供本地引导卡片（原型引导句），默认隐藏；未实现逐句滚动字幕/语音引导/多语言；引导选择取 `globalData.plan.guideId`，缺省晨光入林。
 6. **结束后的流程**：目前写本地 `globalData.session`/`lastPrototypeSession` 并返回；Batch 5 复盘/记录页尚未接入，不跳旧 `review`；`beforeLevel/afterLevel` 留空，不伪造前后测量。
 7. **旧播放器兼容**：旧 `pages/player/player`、`utils/player-visuals` 与旧 `player-polling` 测试保留不动；新流程不经过旧后端/硬件链路，未来真实联调需明确恢复开关，不在本批范围。
+8. **AOCI 已收尾**：本批 9 个受影响源码文件已通过机器签发批次更新，最终 93 条 Entry 覆盖 96 个基线文件，治理对齐；文档与素材不纳入前端语义索引。
 
 ## 下一批计划
 
