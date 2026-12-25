@@ -1,9 +1,23 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-data/sessions/
+.pytest_tmp/
 *.egg-info/
 .venv/
-backend/data/sessions/
 .env
 *.log
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.pwd
+mysql-local-setup.status
+backend_heart/backend/data/sessions/
+backend_heart/backend/data/audio_cache/
+songbo-miniprogram/project.private.config.json
+07_临时与调试/
+99_历史代码/
+# 运行用大体积音频保存在本机，勿直接提交到普通 Git。
+backend_heart/故事/
+backend_heart/自然/
+backend_heart/音频001_拍频分区/
+backend_heart/人声引导.mp3

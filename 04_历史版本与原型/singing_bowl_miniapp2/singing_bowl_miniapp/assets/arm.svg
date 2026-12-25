@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="540" viewBox="0 0 640 540">
+<defs><linearGradient id="sleeve" x2="0" y2="1"><stop stop-color="#fff4d5"/><stop offset="1" stop-color="#dfba80"/></linearGradient></defs>
+<!-- Anatomical shoulder (240,252) -> bent elbow (184,288) -> wrist (169,326). -->
+<path d="M245 253 Q222 243 203 264 Q186 279 173 298 Q163 312 168 325 L193 334 Q206 312 218 297 Q236 277 256 274 Z" fill="url(#sleeve)" stroke="#e3c18b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M168 317 Q179 324 195 325" fill="none" stroke="#9ebdda" stroke-width="9" stroke-linecap="round"/>
+<!-- Hand clearly wraps the narrow handle; thumb visible on top. -->
+<path d="M172 323 Q159 326 160 340 Q159 351 169 357 Q180 361 186 349 L182 335 Q179 327 172 323 Z" fill="#f3cda9" stroke="#eab994" stroke-width="2"/>
+<!-- Mallet diagonal toward the LEFT rim of the singing bowl, not through the bowl body. -->
+<path d="M172 345 L189 373" stroke="#956433" stroke-width="10" stroke-linecap="round"/>
+<path d="M173 346 L189 373" stroke="#e2b474" stroke-width="3" stroke-linecap="round"/>
+<rect x="181" y="364" width="22" height="30" rx="9" transform="rotate(-32 192 379)" fill="#f3dfae" stroke="#e7ca94" stroke-width="3"/>
+<path d="M163 340 Q170 331 176 341" fill="none" stroke="#dfac88" stroke-width="3" stroke-linecap="round"/>
+</svg>

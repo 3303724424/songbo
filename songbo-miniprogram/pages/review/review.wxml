@@ -1,1 +1,18 @@
-<view class="page"><view class="eyebrow">体验复测 · 算法记录</view><view class="title">本次紧绷程度变化</view><view class="desc">紧绷程度由后台数据自动估计，不需要手动打分。</view><view class="card"><view class="card-title">当前算法估计（0–10）</view><view class="big-num">{{currentTension}}<text wx:if="{{hasDevice}}" style="font-size:28rpx;color:#71809A"> / 10</text></view><view class="trend-wrap"><canvas canvas-id="reviewTrend" class="trend-canvas" style="width:100%;height:220rpx"/><view wx:if="{{!hasDevice}}" class="trend-mask"><view class="trend-mask-title">连接手环后可识别</view><view class="trend-mask-desc">当前未连接设备，暂不展示生理紧绷曲线</view></view></view><view class="card-desc">{{hasDevice?'0 表示接近基线，10 表示当前算法估计的紧绷程度较高':'连接手环后，后台将记录并绘制紧绷程度变化'}}</view><view class="badge">{{hasDevice?'生理数据估计（模拟手环为演示数据）':'等待连接手环'}}</view></view><view class="card"><view class="card-title">体验后，你感觉如何？</view><view class="feedback-row"><button wx:for="{{feedbacks}}" wx:key="*this" class="choice {{feedback===item?'active':''}}" data-value="{{item}}" bindtap="selectFeedback">{{item}}</button></view><label class="card-desc" style="display:block;margin-top:17rpx" bindtap="toggleSave"><checkbox checked="{{save}}" color="#2864C7"/>保存本次记录与汇总趋势；不保存原始传感器数据。</label></view><button class="primary" bindtap="done">{{actionLabel}}</button></view>
+<view class="page">
+  <view class="eyebrow">体验总结 · 本次记录</view>
+  <view class="title">本次紧绷程度变化</view>
+  <view class="desc">紧绷程度由后台数据自动估计，不需要手动打分。</view>
+  <view class="card">
+    <view class="card-title">当前算法估计（0–10）</view>
+    <view class="big-num">{{currentTension}}<text wx:if="{{hasDevice}}" style="font-size:28rpx;color:#71809A"> / 10</text></view>
+    <view class="trend-wrap"><canvas canvas-id="reviewTrend" class="trend-canvas" style="width:100%;height:220rpx"/><view wx:if="{{!hasDevice}}" class="trend-mask"><view class="trend-mask-title">连接手环后可识别</view><view class="trend-mask-desc">当前未连接设备，暂不展示生理紧绷曲线</view></view></view>
+    <view class="card-desc">{{hasDevice?'0 表示接近基线，10 表示当前算法估计的紧绷程度较高':'连接手环后，后台将记录并绘制紧绷程度变化'}}</view>
+    <view class="badge">{{hasDevice?'生理数据估计（模拟手环为演示数据）':'等待连接手环'}}</view>
+  </view>
+  <view class="card"><view class="card-title">体验后，你感觉如何？</view><view class="feedback-row"><button wx:for="{{feedbacks}}" wx:key="*this" class="choice {{feedback===item?'active':''}}" data-value="{{item}}" bindtap="selectFeedback">{{item}}</button></view></view>
+  <view wx:if="{{saveStatus}}" class="card-desc" style="text-align:center;margin:20rpx 0">{{saveStatus}}</view>
+  <button class="primary" bindtap="saveExperience" disabled="{{syncing}}">保存本次体验</button>
+  <button class="primary" bindtap="downloadReport" disabled="{{syncing}}">下载个人报告（PDF）</button>
+  <view class="card-desc" style="text-align:center">下载报告时会先保存本次体验记录。</view>
+  <button class="primary" bindtap="done" disabled="{{syncing}}">返回首页</button>
+</view>

@@ -51,7 +51,7 @@ $env:SONGBO_MYSQL_DATABASE = 'songbo'
 上线时还需设置 `SONGBO_ENV=production`、`WECHAT_APPID`、`WECHAT_SECRET` 和足够随机且固定的 `SONGBO_AUTH_SECRET`。生产模式未选择 MySQL 会拒绝启动。密钥不可写入仓库；更换签名密钥会使已登录用户需要重新登录。当前会话事件虽已存入 MySQL，运行中会话状态仍在内存，用户归属校验与重启恢复能力仍需完善。
 
 ```powershell
-cd D:\project\songbo\backend_heart\backend
+cd D:\git\songbo\backend_heart\backend
 .\scripts\run.ps1 -Task dev -Port 8005
 ```
 
@@ -121,3 +121,4 @@ python -m pytest -q
 ```
 
 系统用于放松辅助，不提供医疗诊断，也不承诺颂钵音频的治疗效果。
+

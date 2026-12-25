@@ -24,12 +24,13 @@ def score(answers: dict, at: datetime | None = None) -> dict:
     scene = {"A": "explore", "B": "meditate", "C": "focus", "D": "relax", "E": "recharge", "F": "sleep"}
     energy = {"A": "excess", "B": "balanced", "C": "low"}
     timbre = {"A": "deep_low", "B": "bright_harm", "C": "nature_mix"}
-    if answers.get("Q1") not in scene or answers.get("Q7") not in energy or answers.get("Q8") not in timbre:
+    if any(not isinstance(answers.get(key), str) or answers[key] not in choices
+           for key, choices in (("Q1", scene), ("Q7", energy), ("Q8", timbre))):
         raise ValueError("Q1、Q7、Q8 答案不完整")
     base = {}
     for index, element in enumerate(ELEMENTS, 2):
         choice = answers.get(f"Q{index}")
-        if choice not in "ABCDE" or not isinstance(choice, str):
+        if not isinstance(choice, str) or choice not in "ABCDE":
             raise ValueError(f"Q{index} 答案不完整")
         base[element] = float(ord(choice) - ord("A") + 1)
     qi_element, qi_name = _six_qi(at.strftime("%m-%d"))

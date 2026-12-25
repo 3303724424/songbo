@@ -1,0 +1,23 @@
+{
+  "style": "strike",
+  "beat_range": "0.5-4Hz",
+  "rank": 1,
+  "seed": 1007,
+  "prompt": "A struck Tibetan singing bowl with a slow amplitude-modulation beat of 0.5 to 4 beats per second (Hz), clear fundamental, singing rim.",
+  "metrics": {
+    "beat_peak_hz": 2.0,
+    "beat_ratio": 0.9796192976861995,
+    "beat_depth": 4.537542718307649,
+    "exact_in_range": true,
+    "tol_in_range": true,
+    "rms_dbfs": -21.115832260311862,
+    "peak": 0.890999972820282,
+    "flatness": 0.1960187485614944,
+    "score": 3.549264729617474
+  },
+  "lora": "E:\\songbo\\按拍频训练\\songbo_output_strong\\epoch=2-step=1000.ckpt",
+  "lora_strength": 1.0,
+  "steps": 24,
+  "cfg_scale": 2.5,
+  "duration": 20.0
+}

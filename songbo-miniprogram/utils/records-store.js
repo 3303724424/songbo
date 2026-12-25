@@ -26,9 +26,10 @@ async function save(record) {
   const next = merge(local(), [record]);
   wx.setStorageSync(key(), next.slice(-50));
   if (user() && wx.getStorageSync('songbo_auth_token')) {
-    try { await api.saveRecord(record); }
-    catch (error) { console.warn('记录待同步：', error.message); }
+    try { await api.saveRecord(record); return { storage: 'synced' }; }
+    catch (error) { console.warn('记录待同步：', error.message); return { storage: 'local', reason: error.message }; }
   }
+  return { storage: 'local', reason: '登录后可同步到账号' };
 }
 async function syncPending() {
   if (!user() || !wx.getStorageSync('songbo_auth_token')) return;

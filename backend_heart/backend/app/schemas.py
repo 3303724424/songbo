@@ -130,7 +130,7 @@ class SessionCreateRequest(BaseModel):
     questionnaire: dict[str, Any] = Field(default_factory=dict)
     backgroundKind: Literal["nature", "story", "mixed", "random"] = "nature"
     backgroundVolume: float = Field(default=0.22, ge=0.0, le=1.0)
-    totalSeconds: float | None = Field(default=None, ge=60, le=3600)
+    totalSeconds: float | None = Field(default=None, ge=60, le=3780)
 
 
 class SessionView(BaseModel):

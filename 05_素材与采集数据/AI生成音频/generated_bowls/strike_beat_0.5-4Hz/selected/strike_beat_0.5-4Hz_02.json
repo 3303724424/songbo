@@ -1,0 +1,23 @@
+{
+  "style": "strike",
+  "beat_range": "0.5-4Hz",
+  "rank": 2,
+  "seed": 1005,
+  "prompt": "A struck Tibetan singing bowl with a slow amplitude-modulation beat of 0.5 to 4 beats per second (Hz), close-miked recording, natural sustain.",
+  "metrics": {
+    "beat_peak_hz": 1.0,
+    "beat_ratio": 0.8470008025057242,
+    "beat_depth": 2.669687173785666,
+    "exact_in_range": true,
+    "tol_in_range": true,
+    "rms_dbfs": -14.425475575271596,
+    "peak": 0.890999972820282,
+    "flatness": 0.033046411856094283,
+    "score": 2.8297706181101456
+  },
+  "lora": "E:\\songbo\\按拍频训练\\songbo_output_strong\\epoch=2-step=1000.ckpt",
+  "lora_strength": 1.0,
+  "steps": 24,
+  "cfg_scale": 2.5,
+  "duration": 20.0
+}

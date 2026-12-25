@@ -20,12 +20,12 @@ Page({
     try {
       const p = app.globalData.preferences || {}; const survey = app.globalData.survey || {}; const bg = backgroundPlan(p);
       // 紧绷程度由后台/算法估计，不再把用户自填分数发送为 tension。
-      const questionnaire = { goal: p.goal, duration: p.duration, sound: p.sound, event: survey.event, discomfort: survey.discomfort };
+      const questionnaire = { goal: p.goal, duration: p.duration, sound: p.sound, event: survey.event, discomfort: survey.discomfort, ...(survey.answers || {}) };
       const initial = await api.request('/api/questionnaire-plan', { method: 'POST', data: questionnaire });
-      const base = { output: app.globalData.session.output || '外放', ...bg, durationMinutes: parseInt(p.duration, 10) || 10, preferences: { ...p }, beforeLevel: null, questionnaire, recommendation: null, timeline: [] };
+      const base = { output: app.globalData.session.output || '外放', ...bg, recordId: `local-${Date.now()}`, durationMinutes: parseInt(p.duration, 10) || 10, preferences: { ...p }, beforeLevel: null, questionnaire, recommendation: null, timeline: [] };
       if (!(app.globalData.devices && app.globalData.devices.heartRate)) {
         // 无手环时仍按问卷内容做算法初步分类，前端不展示或要求用户填写分数。
-        app.globalData.session = { ...base, mode: 'questionnaire', dataMode: 'questionnaire', backendSessionId: null, genericAudioId: initial.audioId, trackTitle: initial.title };
+        app.globalData.session = { ...base, mode: 'questionnaire', dataMode: 'questionnaire', backendSessionId: null, genericAudioId: initial.audioId, trackTitle: initial.title, initialRecommendation: initial };
       } else {
         const dataMode = app.globalData.devices.dataMode === 'real_device' ? 'real_device' : 'simulated_device';
         const session = await api.createSession({ durationMinutes: parseInt(p.duration, 10) || 10, beforeLevel: null, goal: p.goal, questionnaire, backgroundKind: bg.backgroundKind, backgroundVolume: bg.backgroundVolume, dataMode });

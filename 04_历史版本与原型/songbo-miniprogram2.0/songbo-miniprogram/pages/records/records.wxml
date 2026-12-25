@@ -1,0 +1,39 @@
+<view class="page records-page">
+  <view class="records-head">
+    <image class="records-logo" src="/assets/boyu-logo.svg" mode="aspectFit"/>
+    <view><view class="records-kicker">钵语知心</view><view class="records-title">体验记录</view></view>
+  </view>
+
+  <view class="records-panel">
+    <view class="panel-kicker">你的安静档案</view>
+    <view class="panel-title">每一次停下来，<br/>都值得被看见</view>
+    <view class="records-metrics">
+      <view><view class="metric-value">{{stats.total}}</view><text>已保存体验</text></view>
+      <view><view class="metric-value">{{stats.minutes}}</view><text>累计聆听 / 分钟</text></view>
+      <view><view class="metric-value">{{stats.average}}</view><text>平均放松幅度</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{latest && trendValues.length}}" class="trend-card">
+    <view class="trend-head"><view><view class="trend-title">最近一次感受变化</view><text>{{latest.trackTitle}}</text></view><view class="trend-badge">主观自评</view></view>
+    <view class="trend-chart"><canvas canvas-id="trendCanvas" class="trend-canvas" width="640" height="210"></canvas></view>
+    <view class="trend-foot"><text>体验前 {{latest.before}}</text><text>体验后 {{latest.after}}</text></view>
+    <view class="trend-source">仅展示你填写的自评分，不是医疗或生理测量结果</view>
+  </view>
+
+  <view wx:if="{{!hasDevice}}" class="device-entry" bindtap="goDevices"><view class="device-entry-icon">⌁</view><view><view>连接智能手环</view><text>可选 · 体验中查看心率趋势</text></view><view>›</view></view>
+
+  <view wx:if="{{records.length}}" class="history-card">
+    <view class="history-title">最近体验</view>
+    <view wx:for="{{records}}" wx:key="id" class="history-row">
+      <view class="history-icon">✦</view>
+      <view class="history-copy"><view>{{item.trackTitle}}</view><text>{{item.dateLabel}} · {{item.durationMinutes}} 分钟 · {{item.feedback}}</text></view>
+      <view wx:if="{{item.before!==null && item.after!==null}}" class="history-score">{{item.before}} → {{item.after}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!records.length}}" class="empty-records"><view class="empty-icon">◌</view><view>还没有保存的体验</view><text>完成一次体验后，可由你决定是否留下记录</text></view>
+
+  <view wx:if="{{!loggedIn}}" class="sync-note">记录当前保存在本机。登录后可在个人中心查看体验档案。</view>
+  <button class="records-start" bindtap="start">开始一次新的体验</button>
+</view>

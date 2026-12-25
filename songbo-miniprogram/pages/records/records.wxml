@@ -3,6 +3,7 @@
   <view class="records-panel"><view class="panel-kicker">你的安静档案</view><view class="panel-title">每一次停下来，都值得被看见</view><view class="records-metrics"><view><view class="metric-value">{{recordCount}}</view><text>已保存体验</text></view><view><view class="metric-value">{{loggedIn?'已登录':'未登录'}}</view><text>账户状态</text></view><view><view class="metric-value">本机</view><text>记录保存位置</text></view></view></view>
   <view wx:for="{{records}}" wx:key="canvasId" class="trend-card">
     <view class="trend-head"><view><view class="trend-title">{{item.title}}</view><text>{{item.date}}</text></view><view class="trend-badge">{{item.source}}</view></view>
+    <button class="text-button" data-id="{{item.id}}" bindtap="downloadReport">查看并下载本次报告</button>
     <view wx:if="{{item.showChart}}"><canvas id="{{item.canvasId}}" canvas-id="{{item.canvasId}}" style="width:100%;height:240rpx"></canvas><view class="trend-foot"><text>首次有效评估</text><text>紧绷指标 0–10</text><text>最后有效评估</text></view></view>
     <view wx:else class="empty-records">{{item.emptyText}}</view>
     <view wx:if="{{item.feedback}}" class="records-tip">{{item.feedback}}</view>
@@ -17,3 +18,5 @@
   <button wx:if="{{!loggedIn}}" class="login-action" bindtap="login">前往登录</button>
   <button class="records-start" bindtap="start">开始一次新的体验</button>
 </view>
+
+

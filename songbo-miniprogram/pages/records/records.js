@@ -23,7 +23,7 @@ Page({
         else heartSource = '历史记录 · 心率来源未细分';
       }
       return {...r, canvasId: 'recordTrend' + index, date: new Date(r.at).toLocaleString(),
-        title: device || r.dataMode === 'questionnaire' ? '个性化定制颂钵' : (r.title || '体验记录'), points, heartCanvasId: 'heartTrend' + index,
+        title: r.fiveTonePlan && r.fiveTonePlan.trackTitle ? `${r.fiveTonePlan.trackTitle} · 个性化定制颂钵` : (device || r.dataMode === 'questionnaire' ? '个性化定制颂钵' : (r.title || '体验记录')), points, heartCanvasId: 'heartTrend' + index,
         hasHeart: device && heartPoints.length > 0, heartSource,
         source: r.dataMode === 'simulated_device' ? '模拟手环' : r.dataMode === 'real_device' ? '手环数据' : r.dataMode ? '未使用手环' : '历史记录（来源未标注）',
         showChart: device && points.length > 0,
@@ -61,6 +61,22 @@ Page({
     });
   },
   login() { wx.switchTab({url:'/pages/profile/profile'}); },
+  downloadReport(e) {
+    const record = this.data.records.find(r => r.id === e.currentTarget.dataset.id);
+    if (!record) return;
+    const api = require('../../utils/api');
+    wx.showLoading({ title: '正在生成报告' });
+    wx.request({ url: `${api.baseUrl()}/api/reports/pdf`, method: 'POST', data: record,
+      responseType: 'arraybuffer', header: { 'content-type': 'application/json' }, timeout: 30000,
+      success: response => {
+        if (response.statusCode !== 200) { wx.hideLoading(); wx.showToast({ title: '报告生成失败', icon: 'none' }); return; }
+        const filePath = `${wx.env.USER_DATA_PATH}/songbo-report-${Date.now()}.pdf`;
+        wx.getFileSystemManager().writeFile({ filePath, data: response.data,
+          success: () => { wx.hideLoading(); wx.openDocument({ filePath, fileType: 'pdf', showMenu: true,
+            fail: () => wx.showToast({ title: '打开报告失败', icon: 'none' }) }); },
+          fail: () => { wx.hideLoading(); wx.showToast({ title: '报告保存失败', icon: 'none' }); } });
+      }, fail: () => { wx.hideLoading(); wx.showToast({ title: '无法连接报告服务', icon: 'none' }); } });
+  },
   drawHeart(r, requested = false) {
     const animate = requested || (!this.replayId && r === this.data.records.find(item => item.hasHeart));
     if (animate) this.replayId = r.heartCanvasId;

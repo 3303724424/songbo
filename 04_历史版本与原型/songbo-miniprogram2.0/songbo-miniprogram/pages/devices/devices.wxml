@@ -1,0 +1,27 @@
+<view class="page devices-page">
+  <view wx:if="{{!isManage}}" class="step"><text>第 2 步 / 共 2 步</text><text>设备与数据</text></view>
+  <view wx:if="{{!isManage}}" class="progress"><view class="progress-fill done"></view><view class="progress-fill active"></view></view>
+  <view class="title">{{isManage?'管理智能手环':'是否连接智能手环？'}}</view>
+  <view class="desc">{{isManage?'管理设备连接与数据授权。':'连接后可查看心率趋势。不连接也能完整体验。'}}</view>
+
+  <view class="card device-card">
+    <view class="device">
+      <view class="device-icon">⌁</view>
+      <view class="device-main"><view class="device-name">智能手环</view><view class="device-detail">体验中显示心率趋势</view></view>
+      <view class="status {{heartRate?'':'muted'}}">{{heartRate?'已连接':'未连接'}}</view>
+    </view>
+    <button class="secondary full-button" bindtap="toggleConnection">{{heartRate?'断开连接':'连接演示手环'}}</button>
+    <view class="device-note">当前为交互演示，不会读取真实设备数据。</view>
+  </view>
+
+  <view wx:if="{{heartRate}}" class="card consent-card">
+    <view class="card-title">数据用途说明</view>
+    <view class="card-desc">手环心率仅用于生成本次体验的趋势展示，属于非医疗指标，不用于医疗诊断，也不会保存原始传感器数据。</view>
+    <view class="consent-row" bindtap="toggleConsent"><view class="consent-box {{consent?'checked':''}}">{{consent?'✓':''}}</view><text>我已阅读并同意以上数据用途</text></view>
+  </view>
+
+  <view wx:if="{{!heartRate}}" class="privacy-note">不连接手环时，仅使用你在问卷中填写的感受。</view>
+  <button wx:if="{{!isManage}}" class="primary" bindtap="continueExperience">{{heartRate?(consent?'使用手环数据，继续':'请先确认数据用途'):'不连接手环，继续'}}</button>
+  <button wx:if="{{isManage}}" class="primary" bindtap="continueExperience">保存设备设置</button>
+  <button wx:if="{{heartRate && !isManage}}" class="secondary full-button" bindtap="manual">暂不使用手环数据</button>
+</view>

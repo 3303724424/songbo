@@ -4,7 +4,7 @@
 
 ## 联调启动
 
-1. 在 `D:\project\songbo\backend_heart\backend` 执行 `./scripts/run.ps1 -Task dev -Port 8005`。
+1. 在 `D:\git\songbo\backend_heart\backend` 执行 `./scripts/run.ps1 -Task dev -Port 8005`。
 2. 导入本目录到微信开发者工具；本地调试请在详情里勾选「不校验合法域名」。
 3. 真机或局域网调试时，将后端启动命令中的 `--host 127.0.0.1` 改为 `--host 0.0.0.0`，并在开发者工具 Console 执行 `wx.setStorageSync('songbo_api_base_url', 'http://电脑局域网IP:8005')`。生产环境必须配置已备案的 HTTPS 域名到微信公众平台合法请求域名。
 
@@ -16,3 +16,4 @@
 - 连接模拟手环：使用后端模拟心率场景演示生理数据链路；建立基线后推荐拍频，每 3 分钟复测并在需要时切换颂钵，背景声不中断。后续接入真实手环时沿用同一接口。
 
 真实硬件接入时，建议将 `pages/devices` 中的模拟状态替换为蓝牙设备扫描、配对和订阅逻辑；将 `pages/player` 中的趋势替换为经过数据质量校验的实时数据。原始人脸、生理与健康相关数据应最小化采集并明确获得授权。
+

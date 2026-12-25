@@ -1,0 +1,23 @@
+{
+  "style": "strike",
+  "beat_range": "8-13Hz",
+  "rank": 1,
+  "seed": 1208,
+  "prompt": "A struck Tibetan singing bowl with a fast amplitude-modulation beat of 8 to 13 beats per second (Hz), aged bronze, dark and full-bodied.",
+  "metrics": {
+    "beat_peak_hz": 10.75,
+    "beat_ratio": 0.215913182015107,
+    "beat_depth": 1.270196952165721,
+    "exact_in_range": true,
+    "tol_in_range": true,
+    "rms_dbfs": -20.55032532312175,
+    "peak": 0.890999972820282,
+    "flatness": 0.29328594009310405,
+    "score": 0.4882159657215794
+  },
+  "lora": "E:\\songbo\\按拍频训练\\songbo_output_strong\\epoch=2-step=1000.ckpt",
+  "lora_strength": 1.0,
+  "steps": 24,
+  "cfg_scale": 2.5,
+  "duration": 20.0
+}

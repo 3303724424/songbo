@@ -1,0 +1,59 @@
+<view class="page survey-page">
+  <view wx:if="{{showNotice}}" class="notice-mask" catchtap="stopTap">
+    <view class="notice-card">
+      <view class="notice-dot">✦</view><view class="notice-title">体验前，请先了解</view><view class="notice-rule"></view>
+      <view class="notice-content">
+        <view>用约 20–30 秒告诉我们你的目标、时长和当下感受，以便调整声音体验。</view>
+        <view>本问卷不用于医疗诊断，也不会判断你的心理状态。</view>
+        <view>请从偏低音量开始，在安全、舒适的环境中聆听。一旦感到不适，可立即暂停或改用自然声。</view>
+        <view>若不适持续或影响生活，请寻求专业支持。</view>
+      </view>
+      <button class="notice-start" bindtap="startSurvey">我知道了，开始定制</button>
+    </view>
+  </view>
+
+  <view class="survey-brand"><image src="/assets/boyu-logo.svg" mode="aspectFit"/><view>钵语知心</view></view>
+  <view class="survey-step"><text>第 1 步 / 共 2 步</text><text>约 20–30 秒</text></view>
+  <view class="survey-progress"><view class="is-active"></view><view></view></view>
+  <view class="survey-title">先为此刻，<br/>选一个方向。</view>
+  <view class="survey-desc">回答 3 个必答题，其余可按需补充。</view>
+
+  <view class="survey-core">
+    <view class="question-title">此刻最希望获得什么？</view>
+    <view class="goal-options"><button wx:for="{{goals}}" wx:key="*this" class="goal-option {{goal===item?'active':''}}" data-value="{{item}}" bindtap="selectGoal">{{item}}</button></view>
+
+    <view class="level-head"><view class="question-title">现在的紧绷程度</view><view>{{level}} <text>/ 10</text></view></view>
+    <slider min="0" max="10" value="{{level}}" activeColor="#2864C7" backgroundColor="#DCE5F3" blockColor="#2864C7" blockSize="22" bindchange="levelChange"/>
+    <view class="slider-labels"><text>完全放松</text><text>非常紧绷</text></view>
+
+    <view class="duration-section">
+      <view class="question-title">这次有多长时间？</view>
+      <view class="duration-options duration-options-polished"><button wx:for="{{durations}}" wx:key="*this" class="duration-option {{duration===item?'active':''}}" data-value="{{item}}" bindtap="selectDuration">{{item}}</button></view>
+      <button class="custom-duration-entry" bindtap="openDurationPicker">自定义时长 <text>{{isCustomDuration?duration:'1–60 分钟'}} ›</text></button>
+    </view>
+  </view>
+
+  <view class="detail-section">
+    <view class="detail-head" bindtap="toggleDetails"><view><view class="question-title">进一步调整声音</view><view>选填 · 帮助我们避开不舒服的声音</view></view><text>{{showDetails?'收起':'展开'}}</text></view>
+    <view wx:if="{{showDetails}}" class="detail-body">
+      <view class="detail-label">最近更接近哪种状态？</view>
+      <view class="tag-options"><button wx:for="{{events}}" wx:key="*this" class="tag-option {{event===item?'active':''}}" data-value="{{item}}" bindtap="selectEvent">{{item}}</button></view>
+      <view class="detail-label">过去听类似声音时，你是否感到不适？</view>
+      <view class="sound-options"><button wx:for="{{discomforts}}" wx:key="*this" class="sound-option {{discomfort===item?'active':''}}" data-value="{{item}}" bindtap="selectDiscomfort">{{item}}</button></view>
+      <view><view class="detail-label">你更喜欢怎样的声音？</view><view class="sound-options"><button wx:for="{{sounds}}" wx:key="*this" class="sound-option {{sound===item?'active':''}}" data-value="{{item}}" bindtap="selectSound">{{item}}</button></view></view>
+    </view>
+  </view>
+  <button class="survey-next" bindtap="next">{{discomfort==='明显不适，不想继续'?'查看自然声替代方案':'下一步：选择设备'}}</button>
+  <view class="survey-privacy">感受仅用于调整本次体验；原始生理数据不会保存</view>
+
+  <view wx:if="{{showDurationPicker}}" class="duration-mask" bindtap="closeDurationPicker">
+    <view class="duration-sheet" catchtap="stopTap">
+      <view class="sheet-head"><view>自定义体验时长</view><text bindtap="closeDurationPicker">×</text></view>
+      <view class="minute-number">{{customMinutes}}<text> 分钟</text></view>
+      <slider min="1" max="60" step="1" value="{{customMinutes}}" activeColor="#2864C7" backgroundColor="#DCE5F3" blockColor="#2864C7" blockSize="22" bindchanging="customMinuteChange" bindchange="customMinuteChange"/>
+      <view class="slider-labels duration-labels"><text>1 分钟</text><text>60 分钟</text></view>
+      <view class="minute-presets"><button data-value="5" bindtap="chooseQuickMinute">5 分钟</button><button data-value="15" bindtap="chooseQuickMinute">15 分钟</button><button data-value="30" bindtap="chooseQuickMinute">30 分钟</button></view>
+      <button class="confirm-duration" bindtap="confirmCustomDuration">确定为 {{customMinutes}} 分钟</button>
+    </view>
+  </view>
+</view>

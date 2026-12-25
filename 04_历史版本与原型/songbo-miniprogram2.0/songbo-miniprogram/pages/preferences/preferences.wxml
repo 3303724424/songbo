@@ -1,0 +1,20 @@
+<view class="page preferences-page">
+  <view class="preference-kicker">体验偏好</view>
+  <view class="title">你希望怎样被陪伴？</view>
+  <view class="desc">这些偏好会用于调整内容强度与节奏，你可以随时修改。</view>
+
+  <view class="card">
+    <view class="card-title">本次目标</view>
+    <view class="choice-grid single"><button wx:for="{{goals}}" wx:key="*this" class="choice {{goal===item?'active':''}}" data-value="{{item}}" bindtap="selectGoal">{{item}}</button></view>
+  </view>
+  <view class="card">
+    <view class="card-title">你有多长时间？</view>
+    <view class="choice-grid duration-grid"><button wx:for="{{durations}}" wx:key="*this" class="choice {{duration===item?'active':''}}" data-value="{{item}}" bindtap="selectDuration">{{item}}</button></view>
+  </view>
+  <view class="card">
+    <view class="card-title">对声音的偏好</view>
+    <view class="choice-grid single"><button wx:for="{{sounds}}" wx:key="*this" class="choice {{sound===item?'active':''}}" data-value="{{item}}" bindtap="selectSound">{{item}}</button></view>
+    <view class="preference-tip">不确定时，建议选择“轻柔、留白多”。</view>
+  </view>
+  <button class="primary" bindtap="next">下一步：选择设备</button>
+</view>
