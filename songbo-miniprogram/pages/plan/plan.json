@@ -1,1 +1,6 @@
-{"navigationBarTitleText":"你的体验方案"}
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "你的五音方案",
+  "backgroundColor": "#F7F0E4",
+  "backgroundTextStyle": "light"
+}

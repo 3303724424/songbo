@@ -1,1 +1,72 @@
-<view class="page plan-page"><view class="plan-top"><image src="/assets/boyu-logo.svg" mode="aspectFit"/><view>你的声音方案</view></view><view class="plan-visual"><image src="/assets/singing-bowl-home.jpg" mode="aspectFill"/><view class="visual-shade"></view><view class="ring ring-one"></view><view class="ring ring-two"></view><view class="plan-copy"><view>{{isAlternative?'自然声呼吸':'个性化定制颂钵'}}</view><text>{{preferences.duration}}</text></view><view class="visual-wave"><view></view><view></view><view></view><view></view><view></view><view></view><view></view><view></view><view></view></view></view><view class="plan-chips"><view><image class="chip-icon" src="/assets/shield.svg" mode="aspectFit"/>低刺激</view><view><image class="chip-icon" src="/assets/play.svg" mode="aspectFit"/>可暂停</view><view><image class="chip-icon" src="/assets/evaluate.svg" mode="aspectFit"/>算法评估</view></view><view class="output-card"><view>背景声</view><view class="output-row" style="flex-wrap:wrap"><button wx:for="{{backgroundOptions}}" wx:key="id" class="output {{backgroundKind===item.id?'active':''}}" style="flex:1 0 40%" data-value="{{item.id}}" bindtap="chooseBackground">{{item.name}}</button></view><view style="font-size:24rpx;margin-top:12rpx">整段背景持续播放，复测与颂钵切换时保持不中断。</view></view><button class="primary plan-start" style="padding:0;display:flex;align-items:center;justify-content:center;line-height:1" bindtap="start">{{isAlternative?'开始体验':'开始聆听'}}</button><button wx:if="{{isAlternative}}" class="secondary" bindtap="skip">暂时跳过</button></view>
+<view class="proto-page plan-page">
+  <view class="proto-hero plan-hero">
+    <image class="proto-hero-bg plan-bg" src="/assets/cover-focus-echo.jpg" mode="aspectFill" />
+    <view class="proto-hero-shade plan-shade"></view>
+
+    <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn" bindtap="goBack" hover-class="plan-pressed">
+        <text class="back-glyph">‹</text>
+      </view>
+      <view class="proto-topbar-center" style="top: {{statusBarHeight}}px;">{{copy.title}}</view>
+      <view class="proto-topbar-right">
+        <view class="proto-brand">
+          <text class="proto-brand-cn">{{copy.brand}}</text>
+          <text class="proto-brand-en">{{copy.brandEn}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="proto-hero-copy plan-copy">
+      <view class="proto-kicker">{{copy.kicker}}</view>
+      <view class="plan-title">{{copy.trackTitle}}</view>
+      <view class="proto-hero-rule plan-rule"></view>
+      <view class="plan-meta">{{copy.meta}}</view>
+    </view>
+
+    <view class="plan-metrics">
+      <view wx:for="{{metrics}}" wx:key="id" class="metric-card">
+        <view class="metric-glyph">
+          <text wx:if="{{item.icon === 'leaf'}}" class="metric-leaf">❧</text>
+          <view wx:elif="{{item.icon === 'pause'}}" class="metric-pause"><text></text><text></text></view>
+          <view wx:else class="metric-wave">
+            <text class="w1"></text><text class="w2"></text><text class="w3"></text><text class="w4"></text><text class="w5"></text>
+          </view>
+        </view>
+        <text class="metric-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="proto-panel plan-panel">
+    <view class="plan-guide-head">
+      <text class="plan-guide-title">{{copy.guideTitle}}</text>
+      <text class="plan-guide-en">{{copy.guideEn}}</text>
+    </view>
+
+    <view class="plan-guide-grid">
+      <view
+        wx:for="{{guides}}"
+        wx:key="id"
+        class="plan-guide {{item.selected ? 'is-selected' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectGuide"
+        hover-class="plan-pressed"
+      >
+        <text>{{item.label}}</text>
+        <text wx:if="{{item.selected}}" class="plan-guide-check">✓</text>
+      </view>
+    </view>
+
+    <view class="plan-reasoning">{{copy.reasoning}}</view>
+    <view class="plan-device-note">{{copy.deviceNote}}</view>
+
+    <view class="plan-continue" bindtap="openDevices" hover-class="plan-pressed">
+      <view class="plan-continue-glyph">
+        <text class="cg1"></text><text class="cg2"></text><text class="cg3"></text><text class="cg4"></text><text class="cg5"></text>
+      </view>
+      <text>{{copy.devicesLabel}}</text>
+    </view>
+
+    <view class="proto-demo-note">{{copy.demoNote}}</view>
+  </view>
+</view>
