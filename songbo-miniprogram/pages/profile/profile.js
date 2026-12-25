@@ -36,11 +36,14 @@ Page({
       wx.navigateTo({ url: '/pages/records/records' });
       return;
     }
-    if (key === 'devices') {
-      wx.navigateTo({ url: '/pages/devices/devices' });
-      return;
-    }
-    wx.showToast({ title: '关于页将在后续批次开放', icon: 'none' });
+      if (key === 'devices') {
+        wx.navigateTo({ url: '/pages/devices/devices' });
+        return;
+      }
+      if (key === 'about') {
+        wx.navigateTo({ url: '/pages/about/about' });
+        return;
+      }
   },
 
   goBack() {

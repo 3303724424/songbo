@@ -1,0 +1,29 @@
+@import "../../styles/discovery.wxss";
+
+.search-hero { min-height: 530rpx; padding-bottom: 86rpx; }
+.search-hero-bg { height: 546rpx; filter: brightness(.8) sepia(.12) saturate(.86); }
+.search-hero .disc-hero-shade { height: 546rpx; background: linear-gradient(180deg, rgba(25, 45, 34, .76) 0%, rgba(40, 58, 45, .48) 38%, rgba(56, 70, 57, .38) 62%, rgba(47, 65, 52, .72) 100%); }
+.search-copy { padding-top: 24rpx; }
+.search-heading { margin-top: 10rpx; font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 52rpx; font-weight: 500; letter-spacing: 3rpx; color: #FFF7E7; }
+.search-short-rule { width: 56rpx; height: 3rpx; margin-top: 20rpx; background: #EAD9B9; }
+.search-desc { margin-top: 24rpx; font-size: 25rpx; color: #F4E7D0; letter-spacing: .5rpx; }
+.search-panel { margin-top: -44rpx; padding-top: 40rpx; min-height: 1070rpx; }
+.search-box { height: 78rpx; padding: 0 24rpx; border-radius: 999rpx; display: flex; align-items: center; gap: 14rpx; background: rgba(252, 246, 235, .92); border: 1rpx solid rgba(157, 128, 94, .16); box-shadow: 0 8rpx 20rpx rgba(98, 70, 42, .06); box-sizing: border-box; }
+.search-icon { width: 36rpx; height: 36rpx; flex: none; opacity: .8; }
+.search-input { flex: 1; min-width: 0; height: 78rpx; font-size: 27rpx; color: #403D33; }
+.search-placeholder { color: #998979; font-size: 26rpx; }
+.search-clear { flex: none; padding: 12rpx 6rpx 12rpx 14rpx; font-size: 23rpx; color: #9A603D; }
+.search-block-head { display: flex; align-items: baseline; justify-content: space-between; margin: 48rpx 2rpx 24rpx; }
+.search-block-head--list { margin-top: 46rpx; }
+.search-block-title { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 34rpx; font-weight: 500; color: #2E4438; letter-spacing: 1rpx; }
+.search-block-en { font-family: Georgia, serif; font-size: 18rpx; letter-spacing: 2rpx; color: #A56845; }
+.search-chips { display: flex; justify-content: space-between; gap: 14rpx; }
+.search-chip { flex: 1; height: 74rpx; border-radius: 20rpx; display: flex; align-items: center; justify-content: center; background: #F8EEE1; border: 1rpx solid rgba(156, 125, 90, .22); color: #465045; font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 27rpx; letter-spacing: 1rpx; box-sizing: border-box; }
+.search-chip.is-active { background: #244D3F; border-color: #244D3F; color: #FFF5E1; box-shadow: 0 8rpx 18rpx rgba(23, 59, 45, .18); }
+.search-rule { height: 1rpx; margin-top: 42rpx; background: rgba(151, 123, 90, .22); }
+.search-result { margin-bottom: 18rpx; }
+.search-empty { padding: 40rpx 32rpx 30rpx; text-align: center; border-radius: 28rpx; background: rgba(248, 236, 220, .62); border: 1rpx solid rgba(154, 122, 86, .12); }
+.search-empty-icon { font-family: Georgia, serif; font-size: 72rpx; color: #B49B7D; transform: rotate(-15deg); line-height: 1; }
+.search-empty-text { margin-top: 18rpx; font-size: 26rpx; line-height: 1.75; color: #7A6958; }
+.search-empty-action { margin-top: 22rpx; height: 66rpx; border-radius: 999rpx; display: flex; align-items: center; justify-content: center; background: #E9DDC8; color: #2D4A3D; font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 26rpx; }
+.search-demo-note { margin-top: 28rpx; }

@@ -1,0 +1,51 @@
+<view class="disc-page">
+  <view class="disc-hero">
+    <image class="disc-hero-bg" src="{{view.heroImage}}" mode="aspectFill" />
+    <view class="disc-hero-shade"></view>
+    <view class="proto-topbar disc-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn disc-back" bindtap="goBack" hover-class="disc-pressed"><text class="disc-back-glyph">‹</text></view>
+      <view class="proto-topbar-center disc-topbar-center" style="top: {{statusBarHeight}}px;">{{view.navTitle}}</view>
+      <view class="proto-topbar-right"><view class="proto-brand"><text class="proto-brand-cn">知心</text><text class="proto-brand-en">ZHIXIN</text></view></view>
+    </view>
+    <view class="disc-hero-copy">
+      <view class="disc-kicker">{{view.kicker}}</view>
+      <view class="disc-title">{{view.title}}</view>
+      <view class="disc-subtitle">{{view.subtitle}}</view>
+      <view class="disc-hero-actions">
+        <view class="disc-try" bindtap="toggleHero" hover-class="disc-pressed">
+          <view wx:if="{{heroPlaying}}" class="disc-mini-pause"><text></text><text></text></view>
+          <view wx:else class="disc-play-triangle"></view>
+          <text>{{heroPlaying ? '暂停' : '试听'}}</text>
+        </view>
+        <view class="disc-heart {{hearted ? 'is-on' : ''}}" bindtap="toggleFavorite" hover-class="disc-pressed">{{hearted ? '♥' : '♡'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="disc-panel">
+    <view class="disc-section-head">
+      <text class="disc-section-title">{{view.sectionTitle}}</text>
+      <text class="disc-section-en">{{view.sectionEn}}</text>
+    </view>
+    <view wx:for="{{tracks}}" wx:key="id" class="disc-track" data-id="{{item.id}}" bindtap="toggleTrack" hover-class="disc-pressed">
+      <view class="disc-thumb">
+        <image class="disc-thumb-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="disc-thumb-play">
+          <view wx:if="{{item.playing}}" class="disc-mini-pause"><text></text><text></text></view>
+          <view wx:else class="disc-play-triangle"></view>
+        </view>
+      </view>
+      <view class="disc-track-info">
+        <view class="disc-track-title">{{item.title}}</view>
+        <view class="disc-track-sub">{{item.subtitle}}</view>
+        <view class="disc-track-stats">{{item.stats}}</view>
+      </view>
+      <text class="disc-arrow">›</text>
+    </view>
+    <view class="disc-cta" bindtap="goSurvey" hover-class="disc-pressed">
+      <view class="disc-cta-icon"><text class="c1"></text><text class="c2"></text><text class="c3"></text><text class="c4"></text><text class="c5"></text></view>
+      <text>五音定制   ·   开始匹配</text>
+    </view>
+    <view class="disc-demo-note">本地演示：试听共用通用短示例音频，曲目与统计为原型样稿</view>
+  </view>
+</view>
