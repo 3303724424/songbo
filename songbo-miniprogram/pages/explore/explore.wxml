@@ -1,6 +1,6 @@
 <view class="proto-page explore-page">
   <view class="proto-hero explore-hero">
-    <image class="proto-hero-bg explore-bg" src="/assets/cover-pine-wind.jpg" mode="aspectFill" />
+    <image class="proto-hero-bg explore-bg" src="/assets/prototype/original/hero-explore.jpg" mode="aspectFill" />
     <view class="proto-hero-shade explore-shade"></view>
 
     <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
@@ -67,6 +67,5 @@
       </view>
     </view>
 
-    <view class="proto-demo-note">三条音轨共用同一段本地短音频试听；音名、时长与人数均为原型演示数据</view>
   </view>
 </view>

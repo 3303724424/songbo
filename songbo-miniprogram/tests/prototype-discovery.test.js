@@ -105,7 +105,7 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
   assert.equal(page.data.tracks.length, 2);
   assert.equal(page.data.tracks[0].contentId, 'morning');
   assert.equal(page.data.heroPlaying, false);
-  assert.equal(page.data.hearted, true, '默认收藏中的宫音归心应在详情页同步实心');
+  assert.equal(page.data.hearted, false, '详情页首屏按原稿显示空心收藏');
   page.toggleHero();
   assert.equal(page.data.heroPlaying, true);
   assert.equal(wx.calls.includes('play'), true);
@@ -119,11 +119,13 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
   assert.equal(page.data.tracks[0].playing, false);
   assert.equal(page.data.tracks[1].playing, true);
   page.toggleFavorite();
+  assert.equal(page.data.hearted, true);
+  assert.match(wx.toasts[wx.toasts.length - 1].title, /已收藏/);
+  page.toggleFavorite();
   assert.equal(page.data.hearted, false);
   assert.equal(wx.toasts[wx.toasts.length - 1].title, '已取消收藏');
   page.toggleFavorite();
   assert.equal(page.data.hearted, true);
-  assert.match(wx.toasts[wx.toasts.length - 1].title, /已收藏/);
   page.onShow();
   assert.equal(page.data.hearted, true);
   page.goSurvey();
@@ -189,7 +191,8 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
   page.chooseEmotion({ currentTarget: { dataset: { id: 'sad' } } });
   page.startMatching();
   assert.equal(app.globalData.emotionPreset, 'sad');
-  assert.equal(app.globalData.surveyPreset, null);
+  assert.equal(app.globalData.surveyPreset.emotionId, 'sad');
+  assert.equal(app.globalData.surveyPreset.directionId, 'relax');
   assert.equal(wx.calls.includes('navigateTo:/pages/survey/survey'), true);
   page.goBack();
   assert.equal(wx.calls.includes('navigateBack'), true);

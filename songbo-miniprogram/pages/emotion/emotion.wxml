@@ -1,6 +1,6 @@
 <view class="disc-page emotion-page">
   <view class="disc-hero emotion-hero">
-    <image class="disc-hero-bg emotion-hero-bg" src="/assets/cover-pine-wind.jpg" mode="aspectFill" />
+    <image class="disc-hero-bg emotion-hero-bg" src="/assets/prototype/original/hero-forest-bowl.jpg" mode="aspectFill" />
     <view class="disc-hero-shade"></view>
     <view class="proto-topbar disc-topbar" style="padding-top: {{statusBarHeight}}px;">
       <view class="proto-round-btn disc-back" bindtap="goBack" hover-class="disc-pressed"><text class="disc-back-glyph">‹</text></view>
@@ -33,6 +33,5 @@
     </view>
     <view class="emotion-note">{{copy.note}}</view>
     <view class="disc-cta emotion-cta" bindtap="startMatching" hover-class="disc-pressed">{{copy.cta}}</view>
-    <view class="disc-demo-note">{{copy.demoNote}}</view>
   </view>
 </view>

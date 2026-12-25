@@ -1,6 +1,6 @@
 <view class="disc-page search-page">
   <view class="disc-hero search-hero">
-    <image class="disc-hero-bg search-hero-bg" src="/assets/cover-focus-echo.jpg" mode="aspectFill" />
+    <image class="disc-hero-bg search-hero-bg" src="/assets/prototype/original/hero-search.jpg" mode="aspectFill" />
     <view class="disc-hero-shade"></view>
     <view class="proto-topbar disc-topbar" style="padding-top: {{statusBarHeight}}px;">
       <view class="proto-round-btn disc-back" bindtap="goBack" hover-class="disc-pressed"><text class="disc-back-glyph">‹</text></view>
@@ -55,6 +55,5 @@
       </view>
       <text class="disc-arrow">›</text>
     </view>
-    <view class="disc-demo-note search-demo-note">{{copy.demoNote}}</view>
   </view>
 </view>

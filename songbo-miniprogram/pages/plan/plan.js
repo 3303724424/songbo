@@ -1,17 +1,19 @@
 const app = getApp();
 const {
   PLAN_PAGE_COPY: COPY,
-  PLAN_METRICS,
   guideOptions,
   nextGuideId,
-  buildLocalPlanState
+  buildLocalPlanState,
+  buildPlanMetrics,
+  buildPlanNote
 } = require('../../utils/prototype-device-plan');
+const persistence = require('../../utils/prototype-persistence');
 
 Page({
   data: {
     statusBarHeight: 20,
     copy: COPY,
-    metrics: PLAN_METRICS,
+    metrics: buildPlanMetrics({ nominalBaselineMinutes: 3, bathMinutes: 10, closingMinutes: 5 }),
     selectedGuideId: 'morning',
     guides: guideOptions('morning'),
     deviceConnected: false,
@@ -23,19 +25,16 @@ Page({
       const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
       if (info && info.statusBarHeight) this.setData({ statusBarHeight: info.statusBarHeight });
     } catch (error) { /* default height */ }
+    persistence.hydrateApp(app, { sessions: false });
     const existingPlan = app.globalData.plan || {};
     const guideId = nextGuideId('morning', existingPlan.guideId);
-    const preferences = app.globalData.preferences || {};
-    this.setData({
-      selectedGuideId: guideId,
-      guides: guideOptions(guideId),
-      selectedDurationText: preferences.duration || '10 分钟'
-    });
+    this.setData({ selectedGuideId: guideId, guides: guideOptions(guideId) });
     this.refreshDevice();
   },
 
   onShow() {
     this.refreshDevice();
+    this.rebuildPlan();
   },
 
   refreshDevice() {
@@ -43,22 +42,37 @@ Page({
     this.setData({ deviceConnected: Boolean(devices.connected && devices.simulated) });
   },
 
+  rebuildPlan() {
+    const globalData = app.globalData || {};
+    const preferences = globalData.preferences || {};
+    const existingPlan = globalData.plan || {};
+    const plan = buildLocalPlanState({
+      guideId: this.data.selectedGuideId || existingPlan.guideId,
+      deviceConnected: this.data.deviceConnected,
+      durationText: preferences.duration || existingPlan.durationText || '10 分钟',
+      durationId: preferences.durationId || existingPlan.durationId || '',
+      emotionId: preferences.emotionId || existingPlan.emotionId || ''
+    });
+    globalData.plan = plan;
+    persistence.savePlan(plan);
+    this.setData({
+      selectedGuideId: plan.guideId,
+      guides: guideOptions(plan.guideId),
+      selectedDurationText: plan.durationText,
+      metrics: buildPlanMetrics(plan),
+      copy: Object.assign({}, COPY, { deviceNote: buildPlanNote(plan) })
+    });
+    return plan;
+  },
+
   selectGuide(e) {
     const id = nextGuideId(this.data.selectedGuideId, e.currentTarget.dataset.id);
     this.setData({ selectedGuideId: id, guides: guideOptions(id) });
-    app.globalData.plan = buildLocalPlanState({
-      guideId: id,
-      deviceConnected: this.data.deviceConnected,
-      durationText: this.data.selectedDurationText
-    });
+    this.rebuildPlan();
   },
 
   openDevices() {
-    app.globalData.plan = buildLocalPlanState({
-      guideId: this.data.selectedGuideId,
-      deviceConnected: this.data.deviceConnected,
-      durationText: this.data.selectedDurationText
-    });
+    this.rebuildPlan();
     wx.navigateTo({ url: '/pages/devices/devices' });
   },
 

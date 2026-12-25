@@ -1,6 +1,6 @@
 <view class="proto-page favorites-page">
   <view class="proto-hero favorites-hero">
-    <image class="proto-hero-bg favorites-bg" src="/assets/cover-rain-eaves.jpg" mode="aspectFill" />
+    <image class="proto-hero-bg favorites-bg" src="/assets/prototype/original/hero-flowers.jpg" mode="aspectFill" />
     <view class="proto-hero-shade favorites-shade"></view>
 
     <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
@@ -64,6 +64,5 @@
       <view class="empty-action" bindtap="goExplore">去探索</view>
     </view>
 
-    <view class="proto-demo-note">收藏只保存在本机，不登录、不同步账户；初始三条与统计数字来自原型演示</view>
   </view>
 </view>

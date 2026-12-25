@@ -1,5 +1,6 @@
 const app = getApp();
 const records = require('../../utils/prototype-records');
+const persistence = require('../../utils/prototype-persistence');
 
 Page({
   data: {
@@ -10,7 +11,8 @@ Page({
     feedback: '',
     checked: false,
     primaryLabel: records.REVIEW_COPY.saveOff,
-    saved: false
+    saved: false,
+    saveError: ''
   },
 
   onLoad() {
@@ -18,6 +20,7 @@ Page({
       const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
       if (info && info.statusBarHeight) this.setData({ statusBarHeight: info.statusBarHeight });
     } catch (error) { /* default height */ }
+    persistence.hydrateApp(app);
     const raw = app.globalData.lastPrototypeSession || app.globalData.session || null;
     const session = records.resolveReviewSession(raw);
     this._session = session;
@@ -26,7 +29,8 @@ Page({
     this.setData({
       connected,
       checked: !connected,
-      primaryLabel: connected ? records.REVIEW_COPY.saveOff : records.REVIEW_COPY.saveOn
+      primaryLabel: connected ? records.REVIEW_COPY.saveOff : records.REVIEW_COPY.saveOn,
+      copy: Object.assign({}, records.REVIEW_COPY, { subtitle: records.buildReviewSubtitle(session) })
     });
   },
 
@@ -67,10 +71,15 @@ Page({
       now: Date.now()
     });
     const result = records.saveReview(record);
+    if (!result || !result.ok) {
+      this.setData({ saved: false, saveError: '保存失败，请检查本机存储后重试。' });
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' });
+      return;
+    }
     this.savedRecord = result.record;
     app.globalData.lastReviewRecord = result.record;
-    this.setData({ saved: true });
-    wx.showToast({ title: '已保存到本机（本地演示）', icon: 'none' });
+    this.setData({ saved: true, saveError: '' });
+    wx.showToast({ title: '已保存到本机', icon: 'none' });
     this.goHome();
   },
 

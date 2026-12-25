@@ -13,12 +13,12 @@ const COLLECTION_VIEWS = {
     kicker: 'SOUND BOWL',
     heroTrackId: 'guixin',
     heroSubtitle: '10 分钟   ·   土 · 脾 · 思   ·   C3 130.81 Hz',
-    heroImage: '/assets/cover-morning-light.jpg',
+    heroImage: '/assets/prototype/original/hero-soundbowl.jpg',
     sectionTitle: '五音曲库',
     sectionEn: 'MORE TO EXPLORE',
     tracks: [
-      { id: 'morning-bowl', contentId: 'morning', subtitle: '5 分钟   ·   开启清晨', image: '/assets/prototype/audio-morning.png' },
-      { id: 'focus-bowl', contentId: 'focus-echo', subtitle: '15 分钟   ·   恢复专注', image: '/assets/prototype/audio-focus.png' }
+      { id: 'morning-bowl', contentId: 'morning', subtitle: '5 分钟   ·   开启清晨', image: '/assets/prototype/audio-morning.jpg' },
+      { id: 'focus-bowl', contentId: 'focus-echo', subtitle: '15 分钟   ·   恢复专注', image: '/assets/prototype/audio-focus.jpg' }
     ]
   },
   natural: {
@@ -27,12 +27,12 @@ const COLLECTION_VIEWS = {
     kicker: 'NATURAL SOUND',
     heroTrackId: 'jue-nature',
     heroSubtitle: '8 分钟   ·   叶间微风，溪水潺潺',
-    heroImage: '/assets/cover-pine-wind.jpg',
+    heroImage: '/assets/prototype/original/hero-natural-sounds.jpg',
     sectionTitle: '自然声库',
     sectionEn: 'MORE TO EXPLORE',
     tracks: [
-      { id: 'rain-bowl', contentId: 'rain-bowl', subtitle: '12 分钟   ·   春日微雨', image: '/assets/cover-rain-eaves.jpg' },
-      { id: 'moon-water', contentId: 'moonlight', subtitle: '20 分钟   ·   月下湖水', image: '/assets/prototype/audio-moon.png' }
+      { id: 'rain-bowl', contentId: 'rain-bowl', subtitle: '12 分钟   ·   春日微雨', image: '/assets/prototype/original/thumb-rain.jpg' },
+      { id: 'moon-water', contentId: 'moonlight', subtitle: '20 分钟   ·   月下湖水', image: '/assets/prototype/audio-moon.jpg' }
     ]
   },
   meditation: {
@@ -41,12 +41,12 @@ const COLLECTION_VIEWS = {
     kicker: 'MEDITATION',
     heroTrackId: 'quiet-lamp',
     heroSubtitle: '20 分钟   ·   沉静呼吸，慢慢入睡',
-    heroImage: '/assets/cover-focus-echo.jpg',
+    heroImage: '/assets/prototype/original/hero-meditation.jpg',
     sectionTitle: '引导冥想',
     sectionEn: 'MORE TO EXPLORE',
     tracks: [
-      { id: 'candle-dream', contentId: 'candle-dream', subtitle: '15 分钟   ·   入睡准备', image: '/assets/prototype/audio-still-water.png' },
-      { id: 'morning-meditate', contentId: 'morning', subtitle: '5 分钟   ·   晨间冥想', image: '/assets/prototype/audio-morning.png' }
+      { id: 'candle-dream', contentId: 'candle-dream', subtitle: '15 分钟   ·   入睡准备', image: '/assets/prototype/audio-morning.jpg' },
+      { id: 'morning-meditate', contentId: 'morning', subtitle: '5 分钟   ·   晨间冥想', image: '/assets/prototype/audio-morning.jpg' }
     ]
   }
 };
@@ -101,13 +101,13 @@ const SEARCH_COPY = {
 
 const SEARCH_CHIPS = ['清晨', '睡前', '专注', '放松'];
 const SEARCH_ITEMS = [
-  { id: 'gui', contentId: 'guixin', subtitle: '10 分钟   ·   放松安定', image: '/assets/prototype/audio-quiet.png', tags: ['放松'] },
-  { id: 'morning-bowl', contentId: 'morning', subtitle: '5 分钟   ·   开启清晨', image: '/assets/prototype/audio-morning.png', tags: ['清晨', '放松'] },
-  { id: 'jue-nature', contentId: 'jue-nature', subtitle: '8 分钟   ·   叶间微风，溪水潺潺', image: '/assets/cover-pine-wind.jpg', tags: ['清晨', '放松'] },
-  { id: 'rain-bowl', contentId: 'rain-bowl', subtitle: '12 分钟   ·   春日微雨', image: '/assets/cover-rain-eaves.jpg', tags: ['清晨', '放松'] },
-  { id: 'moon-water', contentId: 'moonlight', subtitle: '20 分钟   ·   月下湖水', image: '/assets/prototype/audio-moon.png', tags: ['睡前'] },
-  { id: 'focus-bowl', contentId: 'focus-echo', subtitle: '15 分钟   ·   恢复专注', image: '/assets/prototype/audio-focus.png', tags: ['专注'] },
-  { id: 'candle-dream', contentId: 'candle-dream', subtitle: '15 分钟   ·   入睡准备', image: '/assets/prototype/audio-still-water.png', tags: ['睡前'] }
+  { id: 'gui', contentId: 'guixin', subtitle: '10 分钟   ·   放松安定', image: '/assets/prototype/audio-still-water.jpg', tags: ['放松'] },
+  { id: 'morning-bowl', contentId: 'morning', subtitle: '5 分钟   ·   开启清晨', image: '/assets/prototype/audio-morning.jpg', tags: ['清晨', '放松'] },
+  { id: 'jue-nature', contentId: 'jue-nature', subtitle: '8 分钟   ·   叶间微风，溪水潺潺', image: '/assets/prototype/original/nature-stream.jpg', tags: ['清晨', '放松'] },
+  { id: 'rain-bowl', contentId: 'rain-bowl', subtitle: '12 分钟   ·   春日微雨', image: '/assets/prototype/original/thumb-rain.jpg', tags: ['清晨', '放松'] },
+  { id: 'moon-water', contentId: 'moonlight', subtitle: '20 分钟   ·   月下湖水', image: '/assets/prototype/audio-moon.jpg', tags: ['睡前'] },
+  { id: 'focus-bowl', contentId: 'focus-echo', subtitle: '15 分钟   ·   恢复专注', image: '/assets/prototype/audio-focus.jpg', tags: ['专注'] },
+  { id: 'candle-dream', contentId: 'candle-dream', subtitle: '15 分钟   ·   入睡准备', image: '/assets/prototype/audio-morning.jpg', tags: ['睡前'] }
 ];
 const SEARCH_TRACKS = SEARCH_ITEMS.map(item => {
   const track = catalog.getTrack(item.contentId);
@@ -243,7 +243,8 @@ function createDetailPageDefinition(key, app) {
     },
     onLoad() {
       this.setData({ statusBarHeight: readStatusBarHeight() });
-      this.refreshFavorite();
+      this._hearted = false;
+      this.setData({ hearted: false });
       this.preview = createPreviewController(
         ({ playingId }) => {
           const tracks = (initial ? initial.tracks : []).map(item => ({ ...item, playing: playingId === `${key}-${item.id}` }));
@@ -252,13 +253,10 @@ function createDetailPageDefinition(key, app) {
         () => wx.showToast({ title: '试听暂不可用，请稍后重试', icon: 'none' })
       );
     },
-    onShow() { this.refreshFavorite(); },
+    onShow() { this.setData({ hearted: Boolean(this._hearted) }); },
     onHide() { if (this.preview) this.preview.pause(); },
     onUnload() { if (this.preview) this.preview.destroy(); },
-    refreshFavorite() {
-      if (!heroTrackId) return;
-      this.setData({ hearted: favoriteState() });
-    },
+    refreshFavorite() { this.setData({ hearted: Boolean(this._hearted) }); },
     toggleHero() {
       if (!this.preview) return;
       const started = this.preview.toggle(`${key}-hero`);
@@ -274,10 +272,16 @@ function createDetailPageDefinition(key, app) {
     },
     toggleFavorite() {
       if (!heroTrackId) return;
-      const result = store.toggleFavorite(heroTrackId);
-      if (!result.changed) return;
-      this.setData({ hearted: result.favorited });
-      wx.showToast({ title: result.favorited ? '已收藏（本地演示）' : '已取消收藏', icon: 'none' });
+      const next = !this._hearted;
+      if (next) {
+        const ids = [heroTrackId].concat(store.readFavorites().filter(id => id !== heroTrackId));
+        store.writeFavorites(ids);
+      } else {
+        store.removeFavorite(heroTrackId);
+      }
+      this._hearted = next;
+      this.setData({ hearted: next });
+      wx.showToast({ title: next ? '已收藏' : '已取消收藏', icon: 'none' });
     },
     goSurvey() {
       if (app && app.globalData) app.globalData.surveyPreset = null;

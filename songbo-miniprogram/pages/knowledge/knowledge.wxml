@@ -1,6 +1,6 @@
 <view class="info-page">
   <view class="info-hero">
-    <image class="info-hero-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <image class="info-hero-bg" src="/assets/prototype/original/hero-flowers.jpg" mode="aspectFill" />
     <view class="info-hero-shade"></view>
     <view class="proto-topbar info-topbar" style="padding-top: {{statusBarHeight}}px;">
       <view class="proto-round-btn info-back" bindtap="goBack" hover-class="info-pressed"><text class="info-back-glyph">‹</text></view>

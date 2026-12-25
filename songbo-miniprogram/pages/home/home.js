@@ -49,6 +49,11 @@ Page({
     if (started) recordRecent(featured.contentId || featured.id);
   },
 
+  goFeatured() {
+    if (this.preview) this.preview.pause();
+    wx.navigateTo({ url: '/pages/soundbowl/soundbowl' });
+  },
+
   goGoal(e) {
     const { key, goal } = e.currentTarget.dataset;
     if (!key) return;

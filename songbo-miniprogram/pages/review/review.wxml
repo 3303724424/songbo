@@ -1,6 +1,6 @@
 <view class="review-page">
   <view class="review-hero">
-    <image class="review-hero-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <image class="review-hero-bg" src="/assets/prototype/original/hero-review.jpg" mode="aspectFill" />
     <view class="review-hero-shade"></view>
 
     <view class="proto-topbar review-topbar" style="padding-top: {{statusBarHeight}}px;">
@@ -53,6 +53,7 @@
     <view wx:else class="review-offline">
       <view class="review-tension-head review-tension-head--offline">
         <text class="review-tension-title">{{copy.tensionTitle}}</text>
+        <text class="review-tension-en">{{copy.tensionEn}}</text>
       </view>
       <view class="review-offline-title">{{copy.offlineTitle}}</view>
       <view class="review-offline-line">{{copy.offlineLine1}}</view>
@@ -78,7 +79,7 @@
       <text class="review-consent-text">{{connected ? copy.consentConnected : copy.consentOffline}}</text>
     </view>
 
-    <view class="review-demo-note">{{copy.demoNote}}</view>
+    <view wx:if="{{saveError}}" class="review-save-error" aria-role="alert">{{saveError}}</view>
     <view class="review-primary" bindtap="pressPrimary" hover-class="review-primary-pressed">{{primaryLabel}}</view>
   </view>
 </view>

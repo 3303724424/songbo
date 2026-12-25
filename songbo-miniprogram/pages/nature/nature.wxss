@@ -1,27 +1,31 @@
 @import "../../styles/prototype.wxss";
 
-.nature-hero { min-height: 590rpx; padding-bottom: 104rpx; }
-.nature-bg { height: 100%; }
-.nature-shade { background: linear-gradient(100deg, rgba(6, 38, 29, .72) 0%, rgba(10, 48, 36, .45) 48%, rgba(16, 66, 49, .28) 100%), linear-gradient(180deg, rgba(5, 30, 24, .4) 0%, rgba(10, 45, 34, .12) 52%, rgba(11, 47, 36, .76) 100%); }
-.back-glyph { margin-top: -4rpx; font-family: Georgia, serif; font-size: 58rpx; font-weight: 300; line-height: 1; color: #FFF4DD; }
-.nature-copy { padding-top: 28rpx; padding-left: 46rpx; }
-.nature-copy .proto-hero-title { font-size: 62rpx; }
-.nature-panel { margin-top: -46rpx; padding-top: 40rpx; min-height: 970rpx; }
-.nature-row { display: flex; justify-content: space-between; gap: 12rpx; padding: 8rpx 2rpx 0; }
+.nature-page { background: #F3E7D7; }
+.nature-hero { height: 525rpx; min-height: 0; padding: 0; background: #1E3A2D; }
+.nature-bg { height: 525rpx; }
+.nature-shade { height: 525rpx; background: linear-gradient(90deg, rgba(7, 34, 24, .46) 0%, rgba(10, 43, 30, .18) 58%, rgba(12, 47, 33, .08) 100%), linear-gradient(180deg, rgba(7, 28, 20, .26) 0%, rgba(10, 37, 26, .06) 50%, rgba(12, 40, 28, .22) 100%); }
+.back-glyph { margin-top: -5rpx; font-family: Georgia, serif; font-size: 54rpx; font-weight: 300; line-height: 1; color: #FFF4DD; }
+.nature-copy { padding: 44rpx 42rpx 0; }
+.nature-copy .proto-hero-title { font-size: 42rpx; }
+.nature-copy .proto-kicker { margin-bottom: 20rpx; }
+.nature-copy .proto-hero-desc { font-size: 23rpx; line-height: 1.6; }
+.nature-panel { margin-top: -44rpx; padding: 46rpx 38rpx calc(42rpx + env(safe-area-inset-bottom)); min-height: 1040rpx; }
+.nature-panel .proto-panel-title-row { margin-bottom: 58rpx; }
+.nature-row { display: flex; justify-content: space-around; gap: 12rpx; padding: 0 4rpx; }
 .nature-item { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
-.nature-circle { position: relative; width: 190rpx; height: 190rpx; border-radius: 50%; background: #D9CCB8; }
-.nature-circle > image { width: 190rpx; height: 190rpx; border-radius: 50%; display: block; }
+.nature-circle { position: relative; width: 184rpx; height: 184rpx; border-radius: 50%; background: #D9CCB8; }
+.nature-circle > image { width: 184rpx; height: 184rpx; border-radius: 50%; }
 .nature-play {
-  position: absolute; right: 4rpx; bottom: 4rpx; width: 58rpx; height: 58rpx; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #D68A4A, #A95332); border: 2rpx solid #F7F0E4;
+  position: absolute; right: 3rpx; bottom: 3rpx; width: 52rpx; height: 52rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #D68A4A, #A95332); border: 2rpx solid #F3E7D7;
 }
-.play-triangle.tiny { border-top-width: 8rpx; border-bottom-width: 8rpx; border-left-width: 13rpx; margin-left: 4rpx; }
+.play-triangle.tiny { border-top-width: 7rpx; border-bottom-width: 7rpx; border-left-width: 12rpx; margin-left: 3rpx; }
 .pause-bars.small { gap: 4rpx; }
-.pause-bars.small text { width: 5rpx; height: 18rpx; }
-.nature-name { margin-top: 16rpx; font-family: "Songti SC", "STSong", serif; font-size: 28rpx; font-weight: 600; letter-spacing: 2rpx; color: #5E4C3B; }
-.nature-divider { height: 1rpx; margin: 36rpx 2rpx 0; background: rgba(144, 104, 68, .18); }
-.nature-still-head { margin-top: 32rpx; }
-.still-track { margin-top: 4rpx; }
-.still-cover { width: 214rpx; height: 176rpx; }
+.pause-bars.small text { width: 5rpx; height: 17rpx; }
+.nature-name { margin-top: 34rpx; font-family: "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 25rpx; font-weight: 400; letter-spacing: 1rpx; line-height: 34rpx; color: #30261E; }
+.nature-divider { height: 1rpx; margin: 54rpx 2rpx 0; background: rgba(144, 104, 68, .18); }
+.nature-still-head { margin: 54rpx 2rpx 22rpx; }
+.still-track { margin-top: 14rpx; margin-bottom: 0; }
+.still-cover { width: 192rpx; height: 155rpx; }
 .nature-hover { opacity: .86; }
 .proto-btn-hover { opacity: .72; }
