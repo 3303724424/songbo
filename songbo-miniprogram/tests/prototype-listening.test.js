@@ -165,6 +165,7 @@ function makeRuntime(app) {
       createInnerAudioContext: () => audio,
       showToast(opts) { toasts.push(opts); calls.push(`toast:${opts.title}`); },
       navigateBack() { calls.push('navigateBack'); },
+      redirectTo(opts) { calls.push(`redirectTo:${opts.url}`); },
       reLaunch(opts) { calls.push(`reLaunch:${opts.url}`); },
       navigateTo(opts) { calls.push(`navigateTo:${opts.url}`); },
       switchTab(opts) { calls.push(`switchTab:${opts.url}`); },
@@ -282,7 +283,7 @@ function makeRuntime(app) {
   assert.equal(app.globalData.session.elapsedSeconds, 72);
   assert.equal(app.globalData.session.heartRateRecorded, false);
   assert.equal(app.globalData.lastPrototypeSession.guideId, 'moon');
-  assert.equal(rt.calls.includes('navigateBack'), true);
+  assert.equal(rt.calls.includes('redirectTo:/pages/review/review'), true);
   assert.match(rt.toasts[rt.toasts.length - 1].title, /已记录（本地演示）/);
   assert.equal(rt.liveTimers().length, 0);
   rt.page.onUnload();
