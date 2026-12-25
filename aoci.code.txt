@@ -1,0 +1,102 @@
+#AOCI-CODE-VOLUME: 1
+
+===/<repository>/===
+
+===/<repository>/songbo-miniprogram/===
+README.md[SG4T]: F:说明小程序联调启动、两种体验模式与真实硬件接入边界 | R:code:songbo-miniprogram/app.json,code:songbo-miniprogram/pages/player/player.js,code:songbo-miniprogram/utils/api.js | A:- | S:文档描述当前MVP，部分现状落后于最新设计而非执行契约
+app.js[EW6T]: F:注册小程序并初始化全局用户、问卷、偏好、设备与会话共享状态 | R:code:songbo-miniprogram/pages/home/home.js,code:songbo-miniprogram/pages/plan/plan.js,code:songbo-miniprogram/pages/player/player.js | A:onLaunch,globalData | S:globalData为进程内共享状态，仅user从songbo_user本地存储恢复
+app.json[FC7T]: F:声明十二个页面路由、全局导航外观与四个自定义tabBar入口 | R:code:songbo-miniprogram/custom-tab-bar/index.js,code:songbo-miniprogram/pages/home/home.js,code:songbo-miniprogram/pages/experience/experience.js,code:songbo-miniprogram/pages/records/records.js,code:songbo-miniprogram/pages/profile/profile.js | A:- | S:tabBar.custom为true；四个tab入口由自定义栏按路由同步，页面文件与路由必须一致
+app.wxss[CU7T]: F:定义全小程序共享页面底色、字体、卡片、按钮、问卷步骤与深色播放器基础样式 | R:code:songbo-miniprogram/pages/home/home.wxss,code:songbo-miniprogram/pages/player/player.wxss,code:songbo-miniprogram/custom-tab-bar/index.wxss | A:- | S:当前是#2864C7蓝色主色旧视觉基线，页面可局部覆盖，主题重构需同步检查全局类
+project.config.json[FC5T]: F:声明微信开发者工具的小程序编译类型、源码根、ES6及增强编译等设置 | R:code:songbo-miniprogram/app.json,code:songbo-miniprogram/sitemap.json | A:- | S:compileType为miniprogram且miniprogramRoot为./，appid指向当前体验项目；改源码根或编译开关会影响导入和构建
+sitemap.json[FC2T]: F:声明小程序全部页面允许被微信搜索索引 | R:code:songbo-miniprogram/app.json | A:- | S:规则仅allow通配页面；页面可搜索性不由各页面JS控制
+
+===/<repository>/songbo-miniprogram/custom-tab-bar/===
+index.js[AU5T]: F:实现四入口自定义底部导航的选中态同步与switchTab跳转 | R:code:songbo-miniprogram/app.json,code:songbo-miniprogram/custom-tab-bar/index.wxml | A:syncSelected,switchTab | S:list中的页面路径与app.json.tabBar绑定，selected只在当前路由命中四个入口时更新
+index.json[FC1T]: F:声明自定义底部导航为小程序组件 | R:code:songbo-miniprogram/custom-tab-bar/index.js | A:- | S:-
+index.wxml[EU5T]: F:渲染可隐藏的四入口底部导航及当前项高亮 | R:code:songbo-miniprogram/custom-tab-bar/index.js | A:- | S:hidden由宿主页面控制，默认显示全部四个文字入口
+index.wxss[CU4T]: F:定义旧版浅色胶囊式底部导航的配色、间距与安全区留白 | R:code:songbo-miniprogram/custom-tab-bar/index.wxml | A:- | S:-
+
+===/<repository>/songbo-miniprogram/pages/article/===
+article.js[DU4T]: F:内置三篇声音放松与安全提示文章并按查询id装载页面内容 | R:code:songbo-miniprogram/pages/article/article.wxml | A:onShow,onLoad | S:未知id回退sound，正文是静态前端内容且不构成医疗建议
+article.json[FC1T]: F:设置文章页的导航标题 | R:code:songbo-miniprogram/pages/article/article.js | A:- | S:-
+article.wxml[EU4T]: F:渲染文章标签、标题、导语、封面、分节正文与参考提示 | R:code:songbo-miniprogram/pages/article/article.js | A:- | S:模板依赖article.js装载的tag、title、lead、cover、sections字段
+article.wxss[CU4T]: F:定义文章阅读页的浅色背景、标题层级、封面与正文排版 | R:code:songbo-miniprogram/pages/article/article.wxml | A:- | S:-
+
+===/<repository>/songbo-miniprogram/pages/devices/===
+devices.js[IH6T]: F:管理设备页手环连接、模拟与真实模式切换、数据用途同意及后续路由 | R:code:songbo-miniprogram/utils/api.js,code:songbo-miniprogram/pages/devices/devices.wxml,code:songbo-miniprogram/pages/plan/plan.js | A:onShow,toggleConsent,connect,connectReal,continueExperience,manual | S:真实模式先查/api/devices/ppg，连接失败记录未连接；无手环时绕过同意条件进入无设备路径
+devices.json[FC1T]: F:设置设备与数据页的导航标题 | R:code:songbo-miniprogram/pages/devices/devices.js | A:- | S:-
+devices.wxml[EU6T]: F:渲染三步进度、手环状态、数据用途同意与分路径继续按钮 | R:code:songbo-miniprogram/pages/devices/devices.js | A:- | S:heartRate与consent共同决定主按钮可执行条件，未连接时展示不连接手环继续入口
+devices.wxss[CU4T]: F:定义设备页数据用途同意勾选框的选中与未选中样式 | R:code:songbo-miniprogram/pages/devices/devices.wxml | A:- | S:-
+
+===/<repository>/songbo-miniprogram/pages/experience/===
+experience.js[AU5T]: F:提供旧版体验库的分类筛选、曲目卡片导航与定制入口 | R:code:songbo-miniprogram/utils/catalog.js,code:songbo-miniprogram/app.js,code:songbo-miniprogram/pages/experience/experience.wxml | A:onShow,selectCategory,startTrack,customize | S:体验tab高亮索引为1，曲目点击写globalData.session.mode为generic后进入player
+experience.json[FC1T]: F:设置声音体验页的导航标题 | R:code:songbo-miniprogram/pages/experience/experience.js | A:- | S:-
+experience.wxml[EU5T]: F:渲染旧版声音库的推荐位、分类胶囊、曲目网格与定制横幅 | R:code:songbo-miniprogram/pages/experience/experience.js | A:- | S:首推与曲目点击均绑定startTrack，分类项由selectedCategory与filteredTracks驱动
+experience.wxss[CU5T]: F:定义旧版声音体验库的推荐卡、分类条、声音网格与底部提示样式 | R:code:songbo-miniprogram/pages/experience/experience.wxml,code:songbo-miniprogram/app.wxss | A:- | S:依赖app.wxss基础样式且页面为自定义底部导航保留底部内边距
+
+===/<repository>/songbo-miniprogram/pages/home/===
+home.js[AU6T]: F:首页负责问候语、推荐曲目试听切换以及目标和内容入口导航 | R:code:songbo-miniprogram/utils/catalog.js,code:songbo-miniprogram/app.js,code:songbo-miniprogram/pages/survey/survey.js,code:songbo-miniprogram/pages/player/player.js | A:onShow,onUnload,onHide,togglePreview,goNeed,startTrack | S:试听使用assets内的wav并需离开时释放；普通曲目以mode=generic直接进入player
+home.json[FC1T]: F:设置首页的导航标题 | R:code:songbo-miniprogram/pages/home/home.js | A:- | S:-
+home.wxml[EU6T]: F:渲染首页品牌区、推荐试听卡、需求入口、场景横滑与声音小知识 | R:code:songbo-miniprogram/pages/home/home.js | A:- | S:试听按钮用catchtap阻止触发卡片跳转，其余入口通过data-*向home.js传值
+home.wxss[CU5T]: F:定义旧版首页的品牌头部、推荐卡、快捷需求与内容列表布局样式 | R:code:songbo-miniprogram/pages/home/home.wxml,code:songbo-miniprogram/app.wxss | A:- | S:依赖app.wxss的全局基础样式并以rpx适配，底部为自定义导航预留空间
+
+===/<repository>/songbo-miniprogram/pages/plan/===
+plan.js[AW8T]: F:汇总问卷偏好并按是否佩戴手环生成问卷方案或创建后端会话后进入播放器 | R:code:songbo-miniprogram/utils/api.js,code:songbo-miniprogram/pages/devices/devices.js,code:songbo-miniprogram/pages/player/player.js,code:songbo-miniprogram/pages/review/review.js | A:backgroundPlan,questionnaireEstimate,onShow,chooseBackground,start,skip | S:无设备仅调用/api/questionnaire-plan并设置mode=questionnaire；有设备走api.createSession且不发送自填紧绷度，失败提示检查后端
+plan.json[FC1T]: F:设置体验方案页的导航标题 | R:code:songbo-miniprogram/pages/plan/plan.js | A:- | S:-
+plan.wxml[EU6T]: F:渲染旧版声音方案页的主视觉、特性徽章、背景声选项与开始按钮 | R:code:songbo-miniprogram/pages/plan/plan.js | A:- | S:isAlternative控制标题文案与暂跳按钮；背景声按钮绑定chooseBackground且整段背景承诺不中断
+plan.wxss[CU5T]: F:定义旧版方案页的蓝调主视觉、动效声波、徽章与背景选项样式 | R:code:songbo-miniprogram/pages/plan/plan.wxml,code:songbo-miniprogram/app.wxss | A:- | S:主视觉依赖图片滤镜、渐变叠层和plan-wave关键帧，基础控件沿用app.wxss
+
+===/<repository>/songbo-miniprogram/pages/player/===
+player.js[AW9L]: F:驱动定制颂钵、问卷方案与通用试听三类播放，轮询后端状态并管理引导、颂钵、背景声、倒计时、音量、续播、结束及紧急停止 | R:code:songbo-miniprogram/utils/api.js,code:songbo-miniprogram/utils/player-visuals.js,code:songbo-miniprogram/pages/plan/plan.js,code:songbo-miniprogram/pages/review/review.js | A:onShow,refreshStatus,playBowl,toggle,finish,emergency | S:后端会话由poll驱动且本地时钟最多外推6秒；引导暂停不调用resume，resume表示引导结束；新颂钵加载失败保留或回退旧音轨；404会话仅重建一次；立即静音停止并关闭会话
+player.json[FC1T]: F:设置播放体验页的导航标题 | R:code:songbo-miniprogram/pages/player/player.js | A:- | S:-
+player.wxml[EU8T]: F:渲染深色沉浸播放器的标题、可视化画布、切换动效、进度、音量弹层与播放结束急停操作 | R:code:songbo-miniprogram/pages/player/player.js,code:songbo-miniprogram/pages/player/player.wxss | A:- | S:isCustomized挂载id为playerVisuals的2D canvas；颂钵和背景声各自弹出slider并触发onVolumeChanging，主按钮绑定toggle，急停绑定emergency
+player.wxss[CU6T]: F:定义深蓝渐变沉浸播放器、音频画布、悬浮音量条及颂钵切换金色涟漪动效的样式 | R:code:songbo-miniprogram/pages/player/player.wxml,code:songbo-miniprogram/app.wxss | A:- | S:音频可视化画布绝对铺满封面并禁用事件；播放器继承app.wxss的深色player-page基线，在低高度屏幕有专门媒体查询
+
+===/<repository>/songbo-miniprogram/pages/preferences/===
+preferences.js[AU5T]: F:维护旧版体验偏好的目标、时长与声音选项并在确认后进入设备页 | R:code:songbo-miniprogram/app.js,code:songbo-miniprogram/pages/preferences/preferences.wxml,code:songbo-miniprogram/pages/devices/devices.js | A:selectGoal,selectDuration,selectSound,next | S:默认选择尽快安静下来、10分钟、轻柔留白多；next整体覆盖globalData.preferences后navigateTo设备页
+preferences.json[FC1T]: F:设置体验偏好页的导航标题 | R:code:songbo-miniprogram/pages/preferences/preferences.js | A:- | S:-
+preferences.wxml[EU4T]: F:渲染旧版偏好页的目标、时长和声音偏好单选按钮组与确认按钮 | R:code:songbo-miniprogram/pages/preferences/preferences.js,code:songbo-miniprogram/app.wxss | A:- | S:完全复用全局page、step、card和choice样式，无独立局部样式或页面私有视觉资产
+preferences.wxss[CU1T]: F:仅保留使用全局样式的注释占位 | R:code:songbo-miniprogram/app.wxss,code:songbo-miniprogram/pages/preferences/preferences.wxml | A:- | S:无有效局部规则，外观完全由app.wxss决定
+
+===/<repository>/songbo-miniprogram/pages/profile/===
+profile.js[II7T]: F:管理我的页登录授权与设备标识、档案统计与常用服务分流、手环模拟配对和退出登录 | R:code:songbo-miniprogram/utils/api.js,code:songbo-miniprogram/utils/records-store.js,code:songbo-miniprogram/pages/profile/profile.wxml | A:onShow,refresh,allowLogin,handleService,logout,connect | S:微信登录前生成持久deviceId；用户和令牌分别写songbo_user与songbo_auth_token；登录后导入旧本机记录并同步待上传项；同步失败保留本地状态
+profile.json[FC1T]: F:设置我的页导航标题 | R:code:songbo-miniprogram/pages/profile/profile.js | A:- | S:-
+profile.wxml[EU6T]: F:渲染个人档案头部、体验指标、常用服务网格、退出及登录和配对设备弹层 | R:code:songbo-miniprogram/pages/profile/profile.js | A:- | S:登录采用自绘遮罩而非原生授权框；图标路径按exp索引和service.key拼接静态asset；配对按钮绑定connect
+profile.wxss[CU5T]: F:定义旧版个人中心白底布局、蓝色档案横幅、服务图标网格和弹层局部样式 | R:code:songbo-miniprogram/pages/profile/profile.wxml,code:songbo-miniprogram/app.wxss | A:- | S:依赖app.wxss全局弹层与按钮并多处局部覆盖profile-glyph和注销按钮边框，底部预留自定义导航区
+
+===/<repository>/songbo-miniprogram/pages/records/===
+records.js[AD8S]: F:汇总本地与云端档案，派生展示来源与曲线状态，绘制紧绷及心率趋势并导出单次PDF报告 | R:code:songbo-miniprogram/utils/records-store.js,code:songbo-miniprogram/utils/api.js,code:songbo-miniprogram/pages/records/records.wxml | A:onShow,drawCharts,drawHeart,replayHeart,downloadReport,stopReplay | S:紧绷曲线仅对手环类有tension点的记录显示；心率回放以4倍速定时重绘并须在hide/unload停止；来源区分设备上报、PPG估算与未标注；报告POST /api/reports/pdf后写临时文件并打开
+records.json[FC1T]: F:设置体验记录页的导航标题 | R:code:songbo-miniprogram/pages/records/records.js | A:- | S:-
+records.wxml[EU7T]: F:渲染体验档案摘要、逐条趋势卡、PDF入口、心率回放与空状态和登录入口 | R:code:songbo-miniprogram/pages/records/records.js | A:- | S:每个记录依赖动态canvasId与heartCanvasId，showChart和hasHeart决定图表与空提示；心率回放按钮传heartCanvasId触发重绘
+records.wxss[CU5T]: F:定义旧蓝色档案汇总、趋势卡、标签和报告操作的样式 | R:code:songbo-miniprogram/pages/records/records.wxml,code:songbo-miniprogram/app.wxss | A:- | S:档案横幅沿用旧主色渐变，画布高度由wxml内联240rpx约束
+
+===/<repository>/songbo-miniprogram/pages/review/===
+review.js[AW8S]: F:把播放会话整理为记录，绘制终末紧绷曲线，保存体验反馈并关闭后端会话，再生成PDF或确认后返回首页 | R:code:songbo-miniprogram/utils/api.js,code:songbo-miniprogram/utils/records-store.js,code:songbo-miniprogram/pages/player/player.js,code:songbo-miniprogram/pages/review/review.wxml | A:onShow,drawTrend,reportRecord,saveExperience,downloadReport,done | S:仅模拟或真实手环且非generic才展示算法曲线；保存用savedRecord去重；反馈更放松映射8、不适映射2、其余5，后端报送或关闭失败不阻断本机保存；下载PDF前先幂等保存
+review.json[FC1T]: F:设置体验复测页的导航标题 | R:code:songbo-miniprogram/pages/review/review.js | A:- | S:-
+review.wxml[EU6T]: F:渲染算法估计值、紧绷曲线或未连接遮罩、体验后反馈选择、保存与PDF及返回按钮 | R:code:songbo-miniprogram/pages/review/review.js,code:songbo-miniprogram/app.wxss | A:- | S:canvas固定canvas-id为reviewTrend；无设备时显示不展示生理曲线遮罩；三个主要操作按钮在syncing时禁用
+review.wxss[CU4T]: F:定义复测页三列反馈选项与趋势图未连接遮罩的局部样式 | R:code:songbo-miniprogram/pages/review/review.wxml,code:songbo-miniprogram/app.wxss | A:- | S:-
+
+===/<repository>/songbo-miniprogram/pages/splash/===
+splash.js[AU3T]: F:启动动画后延时重定向到首页并清理计时器 | R:code:songbo-miniprogram/pages/splash/splash.wxml,code:songbo-miniprogram/pages/home/home.js,code:songbo-miniprogram/app.json | A:onLoad,onUnload | S:2300毫秒后reLaunch首页以清空页面栈，onUnload清理计时器
+splash.json[FC2T]: F:为启动页启用自定义导航并禁止页面滚动 | R:code:songbo-miniprogram/pages/splash/splash.wxml,code:songbo-miniprogram/pages/splash/splash.wxss | A:- | S:固定为navigationStyle custom且disableScroll true
+splash.wxml[EU3T]: F:渲染启动页的环绕光环、品牌Logo光晕、应用名称与副标题 | R:code:songbo-miniprogram/pages/splash/splash.js,code:songbo-miniprogram/pages/splash/splash.wxss | A:- | S:品牌图引用/assets/boyu-logo.svg，纯展示无交互控件
+splash.wxss[CU3T]: F:定义启动页深蓝径向背景与Logo、光环、文案的入场离场动画 | R:code:songbo-miniprogram/pages/splash/splash.wxml | A:- | S:动画时长与splash.js的2300毫秒跳转同步
+
+===/<repository>/songbo-miniprogram/pages/survey/===
+survey.js[AU7T]: F:维护旧版八题问卷与聆听时长选择并将会话输入写入全局状态后导航至设备页 | R:code:songbo-miniprogram/pages/survey/survey.wxml,code:songbo-miniprogram/pages/devices/devices.js,code:songbo-miniprogram/app.js | A:onShow,startSurvey,choose,next,back,confirmCustomDuration | S:notice由用户确认后关闭；Q1映射goal，Q8为B时将sound设为节奏更清晰；第9步为时长且自定义滑块1到60分钟；next写globalData.survey与preferences并清空beforeLevel；此旧题库不等同最新设计稿
+survey.json[FC1T]: F:设置问卷页的导航标题 | R:code:songbo-miniprogram/pages/survey/survey.js | A:- | S:-
+survey.wxml[EU5T]: F:渲染旧版问卷的体验须知遮罩、进度、单选列表、时长选项与自定义时长底部抽屉 | R:code:songbo-miniprogram/pages/survey/survey.js,code:songbo-miniprogram/pages/survey/survey.wxss | A:- | S:showNotice控制遮罩；current来自JS；点选项与继续分别绑定choose和next；slider范围1到60并绑定customMinuteChange；遮罩用catchtap阻止冒泡
+survey.wxss[CU5T]: F:定义旧版问卷蓝白卡片、须知弹层、选项选中态与自定义时长底部抽屉 | R:code:songbo-miniprogram/pages/survey/survey.wxml,code:songbo-miniprogram/app.wxss | A:- | S:主色仍为#2864C7；v31-card和v31-option覆盖旧问卷样式；时长滑块颜色在WXML内联设置
+
+===/<repository>/songbo-miniprogram/tests/===
+hardware-routing.test.js[TQ7T]: F:回归验证设备连接真实性、三种数据模式路由及会话sourceMode映射 | R:code:songbo-miniprogram/pages/devices/devices.js,code:songbo-miniprogram/pages/plan/plan.js,code:songbo-miniprogram/utils/api.js | A:- | S:用node:assert与vm桩替代小程序全局；连接接口未确认connected时不得置heartRate；无手环不创建生理会话；real_device与simulated_device分别映射ppg与simulation
+player-polling.test.js[TQ8S]: F:回归验证播放器轮询单飞、生命周期取消、心率来源选择、引导顺序、颂钵切换、混合背景声与基线释放 | R:code:songbo-miniprogram/pages/player/player.js | A:- | S:用vm桩与延迟Promise复现并发及取消竞态；只允许一个状态请求在途，隐藏页不得再排程；模拟模式画模拟心率，真实模式只画实时心率；引导只播一次且结束只启动一次颂钵；下载期间保留旧音轨，重复启动不重建背景；基线音频先释放再引导
+profile-record-stats.test.js[TQ6T]: F:回归验证我的页摘要指标从与记录相同的本地存储集合派生 | R:code:songbo-miniprogram/pages/profile/profile.js,code:songbo-miniprogram/pages/profile/profile.wxml | A:- | S:以vm加载页面并注入两条本地记录，验证体验次数、分钟合计、最近反馈及次数展示；兼容durationSeconds与durationMinutes两种字段
+
+===/<repository>/songbo-miniprogram/utils/===
+api.js[IN7T]: F:集中封装后端基础地址、请求错误归一化、会话创建、登录与档案接口及音频和陪伴资源URL | R:code:songbo-miniprogram/utils/records-store.js,code:songbo-miniprogram/pages/plan/plan.js,code:songbo-miniprogram/pages/player/player.js,code:songbo-miniprogram/pages/profile/profile.js | A:baseUrl,request,createSession,audioUrl,guideUrl,companionUrl | S:基础地址默认127.0.0.1:8005且由songbo_api_base_url覆盖；createSession依次POST会话、开始、再GET完整会话；real_device映射sourceMode为ppg否则simulation，totalSeconds为180加60到3600秒；记录接口带Bearer令牌；五音ID走专用文件路径
+bowl-preview-envelope.js[CG4T]: F:保存从内置颂钵预览WAV离线提取的归一化响度包络供播放器绘制涟漪 | R:code:songbo-miniprogram/utils/player-visuals.js | A:step,levels | S:step约0.05002秒，levels共80个0到255整数且峰值255；仅预览音频直接选用，运行时不重新解码该资产
+catalog.js[CG5T]: F:提供通用试听曲目和三篇知识文章的静态前端目录 | R:code:songbo-miniprogram/pages/home/home.js,code:songbo-miniprogram/pages/experience/experience.js,code:songbo-miniprogram/pages/article/article.js | A:tracks,articles | S:六首曲目按pure、nature、music分类，前端id与独立audioId不可混用；文章固定sound、volume、pause，未知id由文章页回退sound；目录是旧版静态数据而非新设计稿的内容源
+player-visuals.js[CU7M]: F:在播放器2D画布绘制最近60秒心率曲线、音频驱动的颂钵金色涟漪与暂停淡出并管理可视化生命周期 | R:code:songbo-miniprogram/pages/player/player.wxml,code:songbo-miniprogram/pages/player/player.js,code:songbo-miniprogram/utils/wav-envelope.js,code:songbo-miniprogram/utils/bowl-preview-envelope.js | A:show,hide,setHeart,watchBowl,redraw | S:show用递增canvasRequest丢弃过期异步选区；心率按宽度映射最近60秒且断点阈值为3秒；颂钵以80ms重绘并按音量与0到1包络生成椭圆涟漪，暂停350ms内淡出；只对player-hero-crop.jpg封面绘制颂钵
+records-store.js[PD6T]: F:提供登录态隔离的本地体验记录缓存、云端合并去重排序、待同步重试与旧记录确认导入 | R:code:songbo-miniprogram/utils/api.js,code:songbo-miniprogram/pages/records/records.js,code:songbo-miniprogram/pages/review/review.js,code:songbo-miniprogram/pages/profile/profile.js | A:list,save,local,syncPending,importLegacy | S:有用户id用songbo_records_<id>键否则songbo_saved_records；list与save保留最近50条并本地优先，登录且有songbo_auth_token才同步；云端失败回退缓存；merge按id去重并按at升序；旧记录导入须先经wx.showModal同意并写songbo_legacy_records_owner防止重复认领
+wav-envelope.js[CG5T]: F:解析WAV二进制RIFF块与PCM采样并计算以峰值为255归一化的RMS响度包络 | R:code:songbo-miniprogram/utils/player-visuals.js,code:songbo-miniprogram/utils/bowl-preview-envelope.js | A:wavEnvelope | S:接受PCM 8/16/24/32位、32位浮点以及EXTENSIBLE子格式；每rate/20帧算一块RMS并输出step与levels；非法RIFF、缺fmt或data、块越界、零采样率或align不符均返回null
