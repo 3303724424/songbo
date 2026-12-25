@@ -1,0 +1,13 @@
+﻿编号,角色,阶段,套号,标题,文件名,文稿,来源
+voice_baseline_1,voice,基线,1,基线引导·第1套,voice_baseline_1.mp3,"欢迎你。接下来的一分半钟，我们只做一件事：把注意力放回呼吸。吸气时，感觉空气从鼻尖进入；呼气时，让肩膀轻轻沉下去。不需要用力，也不需要评判，走神了就回来。",ai
+voice_baseline_2,voice,基线,2,基线引导·第2套,voice_baseline_2.mp3,"找一个舒服的姿势，脚掌踏实地面，双手放在腿上。先做三次深一点的呼吸，然后回到自然的节奏。留意身体和椅背接触的感觉，让它托住你。",ai
+voice_arrive_1,voice,进场,1,进场引导·第1套,voice_arrive_1.mp3,"现在，颂钵的声音会慢慢出现。它可能很轻，也可能在某个瞬间变得明显。你不用去抓住它，听见就好。",ai
+voice_arrive_2,voice,进场,2,进场引导·第2套,voice_arrive_2.mp3,"接下来这段时间，属于你自己。可以闭上眼睛，也可以让视线落在前方一个固定的点上。声音来了就听，走了也不用追。",ai
+voice_initial_relax_1,voice,初松,1,初松引导·第1套,voice_initial_relax_1.mp3,"颂钵的低音正在铺开。感觉一下，身体有没有哪个地方，比刚才松了一点点。",ai
+voice_initial_relax_2,voice,初松,2,初松引导·第2套,voice_initial_relax_2.mp3,"如果脑子里还有没做完的事，让它们先放在一边。它们不会跑掉，等会儿再处理也来得及。",ai
+voice_deep_immersion_1,voice,深浸,1,深浸引导·第1套,voice_deep_immersion_1.mp3,"接下来的时间，我不再多说什么。声音会替你继续。",ai
+voice_deep_immersion_2,voice,深浸,2,深浸引导·第2套,voice_deep_immersion_2.mp3,"保持自然的呼吸。如果困了，就允许自己睡一会儿。",ai
+voice_silence_1,voice,静默,1,静默·第1套,voice_silence_1.mp3,"只剩声音，和自己。",ai
+voice_silence_2,voice,静默,2,静默·第2套,voice_silence_2.mp3,"什么都不用做。",ai
+voice_closing_1,voice,收束,1,收束引导·第1套,voice_closing_1.mp3,"慢慢把注意力带回来。手指轻轻动一动，脚踝转一转。准备好的时候，再睁开眼睛。",ai
+voice_closing_2,voice,收束,2,收束引导·第2套,voice_closing_2.mp3,"先别急着起身。给自己十几秒，感受一下此刻的身体。然后带着这份安静，回到接下来的事情里。",ai

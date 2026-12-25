@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "voice_baseline_2",
+      "role": "voice",
+      "title": "基线引导·第2套",
+      "file": "voice_baseline_2.wav",
+      "tone": null,
+      "timbre": null,
+      "scene": null,
+      "stage": "baseline",
+      "setNo": 2,
+      "text": "找一个舒服的姿势，脚掌踏实地面，双手放在腿上。先做三次深一点的呼吸，然后回到自然的节奏。留意身体和椅背接触的感觉，让它托住你。",
+      "source": "ai",
+      "tags": [],
+      "durationSeconds": 21.2,
+      "enabled": true,
+      "createdAt": "2026-12-24 09:52:47"
+    },
+    {
+      "id": "voice_baseline_1",
+      "role": "voice",
+      "title": "基线引导·第1套",
+      "file": "voice_baseline_1.wav",
+      "tone": null,
+      "timbre": null,
+      "scene": null,
+      "stage": "baseline",
+      "setNo": 1,
+      "text": "欢迎你，先找一个让自己坐得稳、坐得住的姿势。接下来的一分半钟，我们只做一件事：把注意力放回呼吸。用鼻子慢慢吸气，数四拍；再用嘴缓缓呼气，数六拍。现在把注意力放到肩膀，呼气的时候让它们松一松。再往下，手臂、手掌、指尖，感觉它们的重量。最后把注意力放到腹部，吸气时微微鼓起，呼气时慢慢回落。就听着自己的呼吸，一声一声。",
+      "source": "ai",
+      "tags": [],
+      "durationSeconds": 94.2,
+      "enabled": true,
+      "createdAt": "2026-12-24 09:54:31"
+    }
+  ]
+}
