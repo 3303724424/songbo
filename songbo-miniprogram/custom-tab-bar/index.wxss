@@ -1,1 +1,56 @@
-.tab-shell{background:#fff;border-top:1rpx solid #DCE5F3;padding:16rpx 18rpx calc(16rpx + env(safe-area-inset-bottom));box-shadow:0 -8rpx 26rpx rgba(24,49,91,.08)}.tab-bar{display:flex;gap:12rpx}.tab-button{flex:1;min-height:76rpx;line-height:76rpx;border-radius:18rpx;background:#EFF4FC;color:#36547F;text-align:center;font-size:29rpx;font-weight:700;letter-spacing:1rpx}.tab-button.active{background:#2864C7;color:#fff;box-shadow:0 8rpx 18rpx rgba(40,100,199,.25)}
+.proto-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: calc(132rpx + env(safe-area-inset-bottom));
+  padding: 10rpx 16rpx env(safe-area-inset-bottom);
+  box-sizing: border-box;
+  background: #123B33;
+  border-top-left-radius: 34rpx;
+  border-top-right-radius: 34rpx;
+  box-shadow: 0 -10rpx 32rpx rgba(8, 34, 27, .24);
+}
+.tab-item {
+  flex: 1;
+  min-width: 0;
+  height: 108rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 8rpx;
+  box-sizing: border-box;
+  color: rgba(255, 246, 228, .58);
+}
+.tab-icon-wrap {
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6rpx;
+  opacity: .62;
+}
+.tab-icon { width: 42rpx; height: 42rpx; display: block; }
+.tab-label { font-size: 20rpx; line-height: 1.2; letter-spacing: 2rpx; }
+.tab-item.is-active { color: #F6E1AE; }
+.tab-item.is-active .tab-icon-wrap { opacity: 1; }
+.tab-item.is-center { transform: translateY(-20rpx); }
+.tab-item.is-center .center-wrap {
+  width: 96rpx;
+  height: 96rpx;
+  margin-bottom: 0;
+  border-radius: 50%;
+  opacity: 1;
+  background: linear-gradient(145deg, #E0A25D 0%, #C4713F 58%, #9C5633 100%);
+  border: 4rpx solid rgba(247, 240, 228, .92);
+  box-shadow: 0 8rpx 20rpx rgba(3, 24, 18, .35);
+}
+.tab-item.is-center .tab-icon { width: 52rpx; height: 52rpx; }
+.tab-item.is-center .tab-label { margin-top: 2rpx; color: #F8E7C4; }
+.tab-item.is-center.is-active .center-wrap { box-shadow: 0 0 0 4rpx rgba(246, 225, 174, .35), 0 8rpx 20rpx rgba(3, 24, 18, .35); }

@@ -1,0 +1,27 @@
+@import "../../styles/prototype.wxss";
+
+.nature-hero { min-height: 590rpx; padding-bottom: 104rpx; }
+.nature-bg { height: 100%; }
+.nature-shade { background: linear-gradient(100deg, rgba(6, 38, 29, .72) 0%, rgba(10, 48, 36, .45) 48%, rgba(16, 66, 49, .28) 100%), linear-gradient(180deg, rgba(5, 30, 24, .4) 0%, rgba(10, 45, 34, .12) 52%, rgba(11, 47, 36, .76) 100%); }
+.back-glyph { margin-top: -4rpx; font-family: Georgia, serif; font-size: 58rpx; font-weight: 300; line-height: 1; color: #FFF4DD; }
+.nature-copy { padding-top: 28rpx; padding-left: 46rpx; }
+.nature-copy .proto-hero-title { font-size: 62rpx; }
+.nature-panel { margin-top: -46rpx; padding-top: 40rpx; min-height: 970rpx; }
+.nature-row { display: flex; justify-content: space-between; gap: 12rpx; padding: 8rpx 2rpx 0; }
+.nature-item { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.nature-circle { position: relative; width: 190rpx; height: 190rpx; border-radius: 50%; background: #D9CCB8; }
+.nature-circle > image { width: 190rpx; height: 190rpx; border-radius: 50%; display: block; }
+.nature-play {
+  position: absolute; right: 4rpx; bottom: 4rpx; width: 58rpx; height: 58rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #D68A4A, #A95332); border: 2rpx solid #F7F0E4;
+}
+.play-triangle.tiny { border-top-width: 8rpx; border-bottom-width: 8rpx; border-left-width: 13rpx; margin-left: 4rpx; }
+.pause-bars.small { gap: 4rpx; }
+.pause-bars.small text { width: 5rpx; height: 18rpx; }
+.nature-name { margin-top: 16rpx; font-family: "Songti SC", "STSong", serif; font-size: 28rpx; font-weight: 600; letter-spacing: 2rpx; color: #5E4C3B; }
+.nature-divider { height: 1rpx; margin: 36rpx 2rpx 0; background: rgba(144, 104, 68, .18); }
+.nature-still-head { margin-top: 32rpx; }
+.still-track { margin-top: 4rpx; }
+.still-cover { width: 214rpx; height: 176rpx; }
+.nature-hover { opacity: .86; }
+.proto-btn-hover { opacity: .72; }
