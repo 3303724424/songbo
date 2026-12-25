@@ -1,5 +1,8 @@
-// 原型「钵语知心 · 五音交互版」Batch 1 的本地演示数据。
-// 所有统计、音名、频率均来自设计样稿，仅用于本地演示，不代表真实采集或推荐结果。
+// 原型「钵语知心 · 五音交互版」的本地演示数据投影。
+// Batch 7 起统一从 prototype-catalog 读取曲目标题/时长/统计/封面与默认收藏，
+// 各页面保留原有展示 id 与文案；所有统计、音名、频率均为设计样稿，不代表真实采集。
+
+const catalog = require('./prototype-catalog');
 
 const previewAudio = '/assets/singing-bowl-preview.wav';
 
@@ -15,18 +18,24 @@ const categories = [
   { key: 'meditation', title: '引导冥想', en: 'MEDITATION', cover: '/assets/cover-morning-light.jpg', route: '/pages/meditation/meditation' }
 ];
 
-const featured = {
-  id: 'guixin',
-  title: '宫音《归心》',
-  tag: '深度放松',
-  meta: '主音 宫 · 辅音 羽 ｜ 土 · 脾 · 思',
-  desc: '轻敲之间，听水声缓缓散开。',
-  duration: '10:00',
-  plays: '12.6k',
-  minutes: '10 min',
-  frequency: 'C3 130.81 Hz',
-  cover: '/assets/cover-still-water.jpg'
-};
+function buildFeatured() {
+  const track = catalog.getTrack('guixin');
+  return {
+    id: track.id,
+    contentId: track.id,
+    title: track.title,
+    tag: track.featured.tag,
+    meta: track.featured.meta,
+    desc: track.featured.desc,
+    duration: track.featured.duration,
+    plays: track.featured.plays,
+    minutes: track.featured.minutes,
+    frequency: track.featured.frequency,
+    cover: track.cover
+  };
+}
+
+const featured = buildFeatured();
 
 const exploreFilters = [
   { key: 'all', label: '全部' },
@@ -36,32 +45,28 @@ const exploreFilters = [
   { key: 'meditate', label: '冥想' }
 ];
 
-const exploreTracks = [
-  {
-    id: 'morning',
-    title: '徵音《晨间清音》',
-    meta: '5 分钟 · 开启清晨',
-    stats: '收藏 1326   喜欢 3582   收听 2.8万',
-    tags: ['relax'],
-    cover: '/assets/cover-morning-light.jpg'
-  },
-  {
-    id: 'moonlight',
-    title: '羽音《月色微光》',
-    meta: '20 分钟 · 准备入睡',
-    stats: '收藏 1675   喜欢 4286   收听 3.6万',
-    tags: ['sleep', 'meditate'],
-    cover: '/assets/cover-moonlight.jpg'
-  },
-  {
-    id: 'focus-echo',
-    title: '商音《专注回声》',
-    meta: '15 分钟 · 恢复专注',
-    stats: '收藏 852   喜欢 2140   收听 1.7万',
-    tags: ['focus'],
-    cover: '/assets/cover-focus-echo.jpg'
-  }
+const EXPLORE_VIEWS = [
+  { contentId: 'morning', id: 'morning', scene: '开启清晨', tags: ['relax'] },
+  { contentId: 'moonlight', id: 'moonlight', scene: '准备入睡', tags: ['sleep', 'meditate'] },
+  { contentId: 'focus-echo', id: 'focus-echo', scene: '恢复专注', tags: ['focus'] }
 ];
+
+function buildExploreTracks() {
+  return EXPLORE_VIEWS.map(view => {
+    const track = catalog.getTrack(view.contentId);
+    return {
+      id: view.id,
+      contentId: track.id,
+      title: track.title,
+      meta: `${track.durationMinutes} 分钟 · ${view.scene}`,
+      stats: track.stats,
+      tags: view.tags.slice(),
+      cover: track.cover
+    };
+  });
+}
+
+const exploreTracks = buildExploreTracks();
 
 const natureItems = [
   { id: 'stream', title: '林间溪流', cover: '/assets/cover-pine-wind.jpg' },
@@ -69,37 +74,20 @@ const natureItems = [
   { id: 'rain', title: '细雨落花', cover: '/assets/cover-rain-eaves.jpg' }
 ];
 
-const stillWater = {
-  id: 'still-water',
-  title: '静水流深',
-  meta: '10 分钟 · 林间溪流',
-  stats: '收藏 1216   喜欢 3248   收听 2.2万',
-  cover: '/assets/cover-still-water.jpg'
-};
+function buildStillWater() {
+  const track = catalog.getTrack('still-water');
+  return {
+    id: track.id,
+    contentId: track.id,
+    title: track.title,
+    meta: track.favoriteSubtitle,
+    stats: track.stats,
+    cover: track.cover
+  };
+}
 
-const defaultFavorites = [
-  {
-    id: 'guixin',
-    title: '宫音《归心》',
-    meta: '10 分钟 · 放松安定',
-    stats: '收藏 3842   喜欢 1.26万   收听 6.9万',
-    cover: '/assets/cover-still-water.jpg'
-  },
-  {
-    id: 'morning',
-    title: '徵音《晨间清音》',
-    meta: '5 分钟 · 开启清晨',
-    stats: '收藏 1326   喜欢 3582   收听 2.8万',
-    cover: '/assets/cover-morning-light.jpg'
-  },
-  {
-    id: 'quiet-lamp',
-    title: '羽音《一盏安静》',
-    meta: '20 分钟 · 睡前冥想',
-    stats: '收藏 2268   喜欢 5612   收听 4.2万',
-    cover: '/assets/cover-moonlight.jpg'
-  }
-];
+const stillWater = buildStillWater();
+const defaultFavorites = catalog.defaultFavoriteProjections();
 
 const homeKnowledge = {
   title: '五音小知识',
@@ -115,21 +103,41 @@ const profileEntries = [
 ];
 
 function filterExploreTracks(filterKey) {
-  if (!filterKey || filterKey === 'all') return exploreTracks.map(item => ({ ...item }));
-  return exploreTracks.filter(item => item.tags.indexOf(filterKey) >= 0).map(item => ({ ...item }));
+  const copy = item => ({ ...item, tags: item.tags.slice() });
+  if (!filterKey || filterKey === 'all') return exploreTracks.map(copy);
+  return exploreTracks.filter(item => item.tags.indexOf(filterKey) >= 0).map(copy);
 }
 
 function findTrack(id) {
+  const canonical = catalog.normalizeTrackId(id);
+  if (!canonical) return null;
   const all = [featured, ...exploreTracks, stillWater, ...defaultFavorites];
-  return all.find(item => item.id === id) || null;
+  const surface = all.find(item => item.contentId === canonical || item.id === canonical);
+  if (surface) return { ...surface };
+  const track = catalog.getTrack(canonical);
+  if (!track) return null;
+  return {
+    id: track.id,
+    contentId: track.id,
+    title: track.title,
+    meta: track.favoriteSubtitle,
+    stats: track.stats,
+    cover: track.cover
+  };
 }
 
-function buildProfileStats(favoriteCount) {
+// 兼容旧调用：无 overview 时仍为原型 13 次 / 10 分钟基线；Batch 7 的页面通过
+// prototype-profile 传入本地保存增量与最近方案分钟数。
+function buildProfileStats(favoriteCount, overview) {
   const count = Number.isFinite(Number(favoriteCount)) ? Math.max(0, Number(favoriteCount)) : 0;
+  const saved = overview && Number.isFinite(Number(overview.savedCount)) ? Math.max(0, Number(overview.savedCount)) : 0;
+  const latestPlan = overview && typeof overview.latestPlanLabel === 'string' && overview.latestPlanLabel
+    ? overview.latestPlanLabel
+    : '10 分钟';
   return [
-    { value: '13 次', label: '已保存体验', demo: true },
+    { value: `${13 + saved} 次`, label: '已保存体验', demo: true },
     { value: `${count} 段`, label: '收藏声音', demo: false },
-    { value: '10 分钟', label: '最近方案', demo: true }
+    { value: latestPlan, label: '最近方案', demo: true }
   ];
 }
 
