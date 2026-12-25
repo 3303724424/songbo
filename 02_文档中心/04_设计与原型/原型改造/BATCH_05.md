@@ -33,6 +33,7 @@
 - `songbo-miniprogram/assets/prototype/review-tension.svg`、`archive-heart.svg`（新增曲线样稿）。
 - `songbo-miniprogram/tests/prototype-records.test.js`（新增）。
 - `02_文档中心/04_设计与原型/原型改造/BATCH_05.md`（本文件）。
+- AOCI 已由独立 `chore(aoci)` 提交维护：93→**95 条 Entry**，覆盖 98 个基线文件，本批修改/新增 12 条，治理对齐。
 
 ## 验证结果
 
@@ -44,6 +45,7 @@
 | `node tests/prototype-listening.test.js` | exit 0：结束确认仍写本地摘要并 redirect 到 review。 |
 | `node tests/hardware-routing.test.js`、`player-polling.test.js`、`profile-record-stats.test.js`、`prototype-shell.test.js`、`prototype-survey.test.js` | 均 exit 0。 |
 | `git diff --check` | 提交前通过。 |
+| `aoci status` / `aoci check` | 95 条 Entry 覆盖 98 个基线文件；治理已对齐；E 规模不符 0/95；C7+ 条目 S 覆盖 32/32。 |
 | 微信开发者工具官方模拟器 | **通过**：在 `mvp-05-records` worktree 打开真实项目；①无会话默认进入 review 显示离线/未接入样稿并截图；②注入已连接模拟摘要进入 review 显示 5→2、模拟估计徽章、曲线与默认“不保存并返回”并截图；③实际点“更放松一些”chip 变深绿、点同意勾选变深绿、按钮变“保存并返回”并截图；④实际点保存后 return 首页，`wx.getStorageSync('songbo_prototype_reviews_v1')` 读到含 `feedback:'更放松一些', simulated:true, tensionBefore:5, tensionAfter:2` 的记录；⑤进入五音档案截图核对顶栏品牌、14次/4次/136分钟、模拟数据徽章、紧张曲线、心率区；⑥实际点“重新回放本次心率”来源变绿点“历史回放·4倍速0:19”，截图后等待自动停止，evaluate 确认 `replaying:false` 且恢复“模拟记录·21:48–21:53”；⑦`wechatide_logs` console errors 为空。 |
 
 ## 当前已知边界与待确认
@@ -55,6 +57,7 @@
 5. **旧记录能力**：原 `pages/records` 的账号记录列表、Canvas 张力/心率曲线、PDF 报告下载和 `pages/review` 的旧后端同步/保存逻辑已从原型默认页面替换；底层 `utils/records-store.js`、`utils/api.js`、旧 `pages/player` 等文件保留但新流程不调用。若后续需真实账号/报告功能，应以独立开关恢复并重新对接。
 6. **音律/图表**：紧张/心率 SVG 为手绘原型样稿，不是动态数据可视化；未接入更多记录详情路由，列表点击暂无独立详情页，仅展示首条主记录详情（26:498 以首条+列表形态覆盖）。
 7. **其它档案子页**：23 心率回放以主记录内联回放覆盖；24 趋势详情以主记录卡片+列表覆盖；未额外建独立路由。独立“更多记录详情/删除记录/导出”待后续确认。
+8. **AOCI 已收尾**：本批 12 个受影响源码文件已通过机器签发批次更新，最终 95 条 Entry 覆盖 98 个基线文件，治理对齐；文档与素材不纳入前端语义索引。
 
 ## 下一批计划
 
