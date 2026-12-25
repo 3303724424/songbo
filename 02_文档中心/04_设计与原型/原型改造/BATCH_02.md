@@ -38,7 +38,7 @@
 - `songbo-miniprogram/assets/prototype/survey-hero.png`、`survey-welcome-leaf.png`、`audio-quiet.png`、`icons/survey-*.svg`。
 - `songbo-miniprogram/tests/prototype-survey.test.js`（新增，适配目标首页 `goGoal` 与对象预选断言）。
 - `02_文档中心/04_设计与原型/原型改造/BATCH_02.md`（本文件）。
-- AOCI 维护将在本批稳定后由独立 `chore(aoci)` 提交记录。
+- AOCI 已通过独立 `chore(aoci)` 提交维护：67→84（Batch 1 后）→**86 条 Entry**，覆盖 89 个基线文件，本批修改/新增 9 条，治理对齐。
 
 ## 本地验证
 
@@ -52,6 +52,7 @@
 | `node tests/profile-record-stats.test.js` | exit 0。 |
 | `node tests/prototype-shell.test.js` | exit 0。 |
 | `git diff --check` | 提交前执行。 |
+| `aoci status` / `aoci check` | 最终 86 条 Entry 覆盖 89 个基线文件；治理已对齐；E 规模不符 0/86；C7+ 条目 S 覆盖 20/20。 |
 | 微信开发者工具官方模拟器 | **通过**：在 `mvp-02-survey` worktree 打开真实项目，`simulator_refresh` 后从首页进入问卷；实际点击走通 Q1→Q2→…→Q7→Q8→时长→完成。逐屏检查 Q1 默认、Q2、Q7、Q8、时长默认、午休 40 分钟重排、完成页（40 分钟数字位）；Q8 试听读取 `playingId=q8-low`，切换题目前自动清理。`wechatide_logs` console errors 为空。 |
 
 ## 当前边界与待确认
@@ -62,7 +63,7 @@
 - **时长语义**：常规“声浴时长不含 3 分钟静息基线”与午休“全程 40 分钟”口径不同；本地草稿保存 `durationId=40` 与 40 分钟兼容文本，未擅自换算成 22 分钟声浴。
 - **试听素材**：三种听感共用同一通用短 WAV，4 秒上限仅是界面节拍；真实音色素材待提供。
 - **正式 CTA 与旧字段**：plan/devices 新原型页属于 Batch 3，按钮目前只提示；`globalData` 的 A–E 字母映射是过渡兼容层，不是已确认的后端新契约。
-- **AOCI**：本批新增/修改前端源码后待维护；文档与素材不纳入前端语义索引。
+- **AOCI 已收尾**：本批 9 个受影响源码文件已通过机器签发批次更新；最终 86 条 Entry 覆盖 89 个基线文件，治理对齐；文档与素材不纳入前端语义索引。
 
 ## 下一批计划
 
