@@ -2,6 +2,7 @@
 const { defaultFavorites } = require('./prototype-data');
 
 const FAVORITES_KEY = 'songbo_prototype_favorites_v1';
+const SURVEY_DRAFT_KEY = 'songbo_prototype_survey_v1';
 
 function readFavorites() {
   try {
@@ -43,12 +44,32 @@ function resetFavorites() {
   return writeFavorites(defaultFavorites.map(item => item.id));
 }
 
+// 问卷草稿只保存在本机，读写均用深拷贝避免页面直接改到 storage 对象。
+function surveyDraft() {
+  try {
+    const stored = wx.getStorageSync(SURVEY_DRAFT_KEY);
+    if (!stored || typeof stored !== 'object') return null;
+    return JSON.parse(JSON.stringify(stored));
+  } catch (error) {
+    return null;
+  }
+}
+
+function saveSurveyDraft(draft) {
+  const copy = JSON.parse(JSON.stringify(draft));
+  try { wx.setStorageSync(SURVEY_DRAFT_KEY, copy); } catch (error) { /* ignore local storage failure */ }
+  return JSON.parse(JSON.stringify(copy));
+}
+
 module.exports = {
   FAVORITES_KEY,
+  SURVEY_DRAFT_KEY,
   readFavorites,
   writeFavorites,
   favoriteItems,
   favoriteCount,
   removeFavorite,
-  resetFavorites
+  resetFavorites,
+  surveyDraft,
+  saveSurveyDraft
 };

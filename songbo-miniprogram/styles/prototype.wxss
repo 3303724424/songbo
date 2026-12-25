@@ -66,3 +66,354 @@
 .proto-demo-note { margin: 22rpx 4rpx 0; font-size: 19rpx; line-height: 1.6; color: #9B8370; text-align: center; }
 .proto-fade-in { animation: protoFade .45s ease both; }
 @keyframes protoFade { from { opacity: 0; transform: translateY(14rpx); } to { opacity: 1; transform: translateY(0); } }
+
+/* Migrated from sibling prototype conversion: .zx-* shared styles used by Batch 2 survey. */
+/* 钵语知心 · 五音交互版：原型层的共享视觉语言。
+   旧页面仍使用 app.wxss 的兼容样式；这里仅服务已迁移的页面。 */
+page {
+  background: #f3e9db;
+  color: #30261e;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.zx-screen {
+  position: relative;
+  width: 750rpx;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #f3e7d7;
+  color: #30261e;
+  box-sizing: border-box;
+}
+
+.zx-serif {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-weight: 400;
+}
+
+.zx-en {
+  font-family: "Tinos", "Times New Roman", Georgia, serif;
+  font-weight: 400;
+}
+
+.zx-tab-page {
+  position: relative;
+  display: flow-root;
+  padding-bottom: 0;
+  background: #f3e7d7;
+}
+
+.zx-tab-hero {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 750rpx;
+  pointer-events: none;
+}
+
+.zx-tab-panel {
+  position: relative;
+  z-index: 1;
+  width: 750rpx;
+  min-height: 1120rpx;
+  padding-bottom: calc(82rpx + env(safe-area-inset-bottom));
+  overflow: hidden;
+  border-radius: 42rpx 42rpx 0 0;
+  background: linear-gradient(155deg, #f3e7d6 0%, #f6ebdf 58%, #f1e5d6 100%);
+  box-sizing: border-box;
+}
+
+.zx-back {
+  position: absolute;
+  z-index: 6;
+  top: 90rpx;
+  left: 34rpx;
+  width: 65rpx;
+  height: 65rpx;
+  border: 1.6rpx solid rgba(246, 235, 217, 0.28);
+  border-radius: 50%;
+  background: rgba(107, 125, 99, 0.32);
+  box-sizing: border-box;
+}
+
+.zx-back-chevron {
+  position: absolute;
+  top: 21rpx;
+  left: 22rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border-bottom: 2.4rpx solid #fff7e6;
+  border-left: 2.4rpx solid #fff7e6;
+  transform: rotate(45deg);
+}
+
+.zx-tab-title {
+  position: absolute;
+  z-index: 2;
+  top: 98rpx;
+  left: 343rpx;
+  width: 64rpx;
+  color: #fff7e6;
+  font-size: 31rpx;
+  line-height: 44rpx;
+  letter-spacing: 1rpx;
+  text-align: center;
+}
+
+.zx-tab-brand {
+  position: absolute;
+  z-index: 2;
+  top: 91rpx;
+  left: 630rpx;
+  color: #fff7e6;
+  font-size: 28rpx;
+  line-height: 39rpx;
+  letter-spacing: 4rpx;
+}
+
+.zx-tab-brand-en {
+  position: absolute;
+  z-index: 2;
+  top: 132rpx;
+  left: 629rpx;
+  color: #fff7e6;
+  font-size: 14rpx;
+  line-height: 20rpx;
+  letter-spacing: 3rpx;
+}
+
+.zx-tab-kicker {
+  position: absolute;
+  z-index: 2;
+  top: 203rpx;
+  left: 40rpx;
+  color: #efdabf;
+  font-size: 22rpx;
+  line-height: 29rpx;
+  letter-spacing: 3rpx;
+}
+
+.zx-tab-heading {
+  position: absolute;
+  z-index: 2;
+  top: 246rpx;
+  left: 36rpx;
+  color: #fff7e6;
+  font-size: 42rpx;
+  font-weight: 400;
+  line-height: 55rpx;
+  letter-spacing: 0;
+}
+
+.zx-tab-rule {
+  position: absolute;
+  z-index: 2;
+  top: 340rpx;
+  left: 40rpx;
+  width: 59rpx;
+  height: 1.5rpx;
+  background: #efdabf;
+}
+
+.zx-tab-lead {
+  position: absolute;
+  z-index: 2;
+  top: 371rpx;
+  left: 40rpx;
+  width: 660rpx;
+  color: #fff7e6;
+  font-size: 23rpx;
+  font-weight: 400;
+  line-height: 34rpx;
+  letter-spacing: 0.3rpx;
+}
+
+.zx-panel-title {
+  position: absolute;
+  top: 0;
+  left: 38rpx;
+  color: #253a23;
+  font-size: 31.5rpx;
+  font-weight: 400;
+  line-height: 46rpx;
+}
+
+.zx-panel-en {
+  position: absolute;
+  top: 12rpx;
+  right: 37rpx;
+  color: #995526;
+  font-size: 18rpx;
+  line-height: 26rpx;
+  letter-spacing: 1rpx;
+}
+
+.zx-chips {
+  display: flex;
+  gap: 14rpx;
+  width: 678rpx;
+  margin-left: 37rpx;
+}
+
+.zx-chip {
+  flex: 1;
+  height: 66rpx;
+  border: 1rpx solid rgba(135, 102, 69, 0.17);
+  border-radius: 21rpx;
+  background: #fffbf4;
+  color: #30261e;
+  font-size: 23rpx;
+  line-height: 66rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.zx-chip-active {
+  border-color: #2c4029;
+  background: #2c4029;
+  color: #fff6e7;
+}
+
+.zx-audio-card {
+  position: relative;
+  width: 684rpx;
+  height: 184rpx;
+  margin-left: 33rpx;
+  border: 1rpx solid rgba(178, 141, 96, 0.12);
+  border-radius: 31rpx;
+  background: linear-gradient(135deg, #f1e5d1 0%, #efdfca 100%);
+  box-shadow: 0 3rpx 8rpx rgba(89, 55, 24, 0.025);
+  box-sizing: border-box;
+}
+
+.zx-audio-cover {
+  position: absolute;
+  top: 14rpx;
+  left: 14rpx;
+  width: 192rpx;
+  height: 155rpx;
+  border-radius: 22rpx;
+}
+
+.zx-play {
+  position: absolute;
+  z-index: 2;
+  top: 62rpx;
+  left: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 61rpx;
+  height: 61rpx;
+  border: 1rpx solid rgba(255, 246, 231, 0.12);
+  border-radius: 50%;
+  background: rgba(30, 28, 19, 0.67);
+  box-sizing: border-box;
+}
+
+.zx-play-triangle {
+  width: 0;
+  height: 0;
+  margin-left: 6rpx;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  border-left: 17rpx solid #fff6e7;
+}
+
+.zx-play-pause {
+  display: flex;
+  gap: 6rpx;
+}
+
+.zx-play-pause-bar {
+  width: 6rpx;
+  height: 22rpx;
+  border-radius: 2rpx;
+  background: #fff6e7;
+}
+
+.zx-audio-title {
+  position: absolute;
+  top: 25rpx;
+  left: 235rpx;
+  max-width: 360rpx;
+  color: #253a23;
+  font-size: 28rpx;
+  line-height: 38rpx;
+  white-space: nowrap;
+}
+
+.zx-audio-sub {
+  position: absolute;
+  top: 69rpx;
+  left: 235rpx;
+  color: #776853;
+  font-size: 21rpx;
+  line-height: 31rpx;
+  white-space: nowrap;
+}
+
+.zx-audio-stats {
+  position: absolute;
+  top: 123rpx;
+  left: 235rpx;
+  color: #88491f;
+  font-size: 18.5rpx;
+  line-height: 29rpx;
+  white-space: nowrap;
+}
+
+.zx-chevron-right {
+  position: absolute;
+  top: 69rpx;
+  right: 34rpx;
+  width: 17rpx;
+  height: 17rpx;
+  border-top: 2rpx solid #995526;
+  border-right: 2rpx solid #995526;
+  transform: rotate(45deg);
+}
+
+.zx-tab-icon {
+  position: absolute;
+  top: 95rpx;
+  right: 41rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42rpx;
+  height: 42rpx;
+}
+
+.zx-wave-bars {
+  display: flex;
+  align-items: center;
+  gap: 5rpx;
+  height: 43rpx;
+}
+
+.zx-wave-bar {
+  width: 2.4rpx;
+  border-radius: 2rpx;
+  background: #995526;
+}
+
+.zx-heart-glyph {
+  color: #9a4a23;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 43rpx;
+  line-height: 43rpx;
+}
+
+.zx-empty {
+  margin: 70rpx 34rpx 0;
+  padding: 72rpx 28rpx;
+  border: 1rpx dashed rgba(153, 85, 38, 0.32);
+  border-radius: 30rpx;
+  color: #776853;
+  font-size: 25rpx;
+  text-align: center;
+}
