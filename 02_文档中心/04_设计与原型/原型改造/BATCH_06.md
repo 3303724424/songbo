@@ -45,6 +45,7 @@
 - 修改 `songbo-miniprogram/app.json`、`pages/home/home.js`、`pages/home/home.wxml`、`pages/profile/profile.js`。
 - 新增 `songbo-miniprogram/tests/prototype-discovery.test.js`。
 - `02_文档中心/04_设计与原型/原型改造/BATCH_06.md`（本文件）。
+- AOCI 已由独立 `chore(aoci)` 提交维护：95→**127 条 Entry**，覆盖 130 个基线文件，本批修改/新增两批共 36 条，治理对齐。
 
 ## 验证结果
 
@@ -55,6 +56,7 @@
 | `node tests/prototype-discovery.test.js` | exit 0：三套目录配置/素材存在、搜索最近与五音/场景/组合筛选/空结果、五志默认与换选/非法回退、关于/知识视图、详情工厂试听/收藏/问卷/清理、搜索页输入与 chip/清空/试听、五志进入问卷、信息页返回、7 条路由与入口接线/无旧占位/无网络依赖全部通过。 |
 | 既有 7 个测试（`hardware-routing`、`player-polling`、`profile-record-stats`、`prototype-listening`、`prototype-records`、`prototype-shell`、`prototype-survey`） | 全部 exit 0；其中 `prototype-shell` 未受新入口影响。 |
 | `git diff --check` | 提交前通过。 |
+| `aoci status` / `aoci check` | 127 条 Entry 覆盖 130 个基线文件；治理已对齐；E 规模不符 0/127；C7+ 条目 S 覆盖 39/39。 |
 | 微信开发者工具官方模拟器 | **通过**：在 `mvp-06-discovery` worktree 打开真实项目；①`pages/soundbowl/soundbowl` 截图核对 hero/试听/收藏/五音曲库两卡/CTA/演示小字；②`pages/search/search` 截图核对搜索框、四场景 chip、最近聆听两卡；实际在 `.search-input` 输入“商”，evaluate 确认 `query:'商', listTitle:'搜索结果', results:['商音《雨后清音》','商音《专注回声》']`；③`pages/emotion/emotion` 截图核对默认第三项深绿、五条场景/CTA/非医疗小字；④`pages/about/about` 截图核对五音列表/免责声明/返回首页，并修正顶栏长标题品牌重叠后复截确认；⑤`wechatide_logs` console errors 为空。 |
 
 ## 当前已知边界与待确认
@@ -66,6 +68,7 @@
 5. **关于/知识内容**：五音与五脏五志对应按原型列表呈现并附传统文化/非医疗声明；未扩展长文章或独立知识库；旧 `pages/article` 保留但首页不再跳它。
 6. **素材**：hero 复用既有封面/曲目缩略图并叠色，非原型逐像素摄影；缩略图来自旧转换成果，已按用户授权迁入目标分支。`自然/引导冥想/五音小知识` 与已截图页面共用模板/视图配置，由自动测试覆盖运行时断言；官方截图为抽样走查。
 7. **演示标识**：详情/搜索/五志底部的小字说明为诚实演示标识，非原型静态文案，已登记 `PENDING_COPY.md` K 节。
+8. **AOCI 已收尾**：本批 36 个受影响源码文件已通过机器签发两批（20+16）更新，最终 127 条 Entry 覆盖 130 个基线文件，治理对齐；文档与素材不纳入前端语义索引。
 
 ## 收尾
 
