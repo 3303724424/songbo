@@ -22,3 +22,5 @@ backend_heart/自然/
 05_素材与采集数据/
 06_原始备份/
 07_临时与调试/
+# 运行时会话数据（ljy 后端）
+backend_ljy/data/sessions/
