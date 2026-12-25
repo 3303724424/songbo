@@ -1,13 +1,62 @@
-<view class="page profile-page">
-  <view class="profile-nav"><view>个人中心</view><view class="nav-tool" bindtap="tip">•••</view></view>
-  <view class="identity-row" bindtap="identityTap"><view class="identity-avatar {{loggedIn?'active':''}}">{{loggedIn ? '钵' : '○'}}</view><view class="identity-copy"><view>{{loggedIn ? userName : '登录 / 注册'}}</view><text>{{loggedIn ? '体验记录已同步' : '登录后保存你的体验档案'}}</text></view><view wx:if="{{loggedIn}}" class="setting" catchtap="tip">⚙</view><view wx:else class="identity-next">›</view></view>
-  <view class="archive-banner" bindtap="archiveTap"><view class="archive-gem">✦</view><view><view>{{loggedIn ? '你的安心档案已开启' : '开启你的安心档案'}}</view><text>{{loggedIn ? '记录每一次安静下来的时刻' : '登录后同步体验记录与偏好'}}</text></view><view class="archive-action">{{loggedIn ? '查看档案' : '去登录'}}</view></view>
-  <view class="section-head"><view>我的体验</view><text bindtap="goRecords">查看全部 ›</text></view>
-  <view class="experience-grid"><view wx:for="{{experienceItems}}" wx:key="label" class="experience-item" bindtap="goRecords"><view class="experience-icon"><image class="profile-glyph" src="/assets/profile-icons/exp-{{index}}.svg" mode="aspectFit"/></view><view>{{item.value}}</view><text>{{item.label}}</text></view></view>
-  <view class="line"></view>
-  <view class="section-head services-head"><view>常用服务</view></view>
-  <view class="service-grid"><view wx:for="{{services}}" wx:key="key" class="service-item" data-key="{{item.key}}" bindtap="handleService"><view class="service-icon"><image class="profile-glyph" src="/assets/profile-icons/{{item.key}}.svg" mode="aspectFit"/></view><text>{{item.label}}</text></view></view>
-  <button class="logout-button" hover-class="logout-button-pressed" wx:if="{{loggedIn}}" bindtap="logout">退出登录</button>
-  <view wx:if="{{showLogin}}" class="mask login-mask" catchtap="closeLogin"><view class="login-sheet" catchtap="noop"><view class="login-top"><view class="login-logo">钵</view><view><view class="login-title">授权登录</view><view class="login-subtitle">钵语知心</view></view><view class="close-login" bindtap="closeLogin">×</view></view><view class="login-line"></view><view class="login-copy"><view>登录后可使用以下信息</view><text>用于同步你的体验记录与偏好设置</text></view><view class="permission-row"><view class="permission-icon">◉</view><view><view>微信昵称与头像</view><text>仅用于展示你的个人资料</text></view><view class="permission-check">✓</view></view><view class="privacy-note">我们会按照《隐私政策》保护你的信息。你可随时在“我的”中管理或退出登录。</view><view class="login-actions"><button class="cancel-login" bindtap="closeLogin">取消</button><button class="allow-login" bindtap="allowLogin">登录</button></view></view></view>
-  <view wx:if="{{showPair}}" class="mask" bindtap="closePair"><view class="pair-sheet" catchtap="noop"><view class="sheet-title">配对设备 <text bindtap="closePair">×</text></view><view wx:for="{{pairDevices}}" wx:key="key" class="pair-item"><view class="pair-icon">{{item.icon}}</view><view class="pair-copy"><view>{{item.name}}</view><view>{{item.desc}}</view></view><button class="pair-button" data-key="{{item.key}}" bindtap="connect">＋</button></view></view></view>
+<view class="proto-page profile-page">
+  <view class="proto-hero profile-hero">
+    <image class="proto-hero-bg profile-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <view class="proto-hero-shade profile-shade"></view>
+
+    <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn" bindtap="goBack" hover-class="proto-btn-hover">
+        <text class="back-glyph">‹</text>
+      </view>
+      <view class="proto-topbar-center">我的</view>
+      <view class="proto-topbar-right">
+        <view class="proto-brand">
+          <text class="proto-brand-cn">知心</text>
+          <text class="proto-brand-en">ZHIXIN</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="proto-hero-copy profile-copy">
+      <view class="profile-kicker">Z H I X I N</view>
+      <view class="proto-hero-title profile-title">钵语知心</view>
+      <view class="proto-hero-rule"></view>
+      <view class="proto-hero-desc">每一次停下来，都值得被看见。</view>
+    </view>
+  </view>
+
+  <view class="proto-panel profile-panel">
+    <view class="proto-panel-title-row">
+      <text class="proto-panel-title">我的聆听</text>
+      <text class="proto-panel-en">MY JOURNEY</text>
+    </view>
+
+    <view class="stats-row">
+      <block wx:for="{{stats}}" wx:key="label">
+        <view wx:if="{{index > 0}}" class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-value">{{item.value}}</text>
+          <text class="stats-label">{{item.label}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="profile-divider"></view>
+
+    <view class="entry-list">
+      <view
+        wx:for="{{entries}}"
+        wx:key="key"
+        class="entry-row"
+        data-key="{{item.key}}"
+        bindtap="handleEntry"
+        hover-class="entry-hover"
+      >
+        <view class="entry-glyph">{{item.glyph}}</view>
+        <text class="entry-title">{{item.title}}</text>
+        <text class="entry-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="proto-demo-note">体验次数与最近方案为原型演示数据；本阶段不登录、不接入云端或真实硬件</view>
+  </view>
 </view>

@@ -1,5 +1,14 @@
-<view wx:if="{{!hidden}}" class="tab-shell">
-  <view class="tab-bar">
-    <view wx:for="{{list}}" wx:key="pagePath" class="tab-button {{selected===index?'active':''}}" data-path="{{item.pagePath}}" bindtap="switchTab">{{item.text}}</view>
+<view wx:if="{{!hidden}}" class="proto-tabbar">
+  <view
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    class="tab-item {{selected === index ? 'is-active' : ''}} {{item.center ? 'is-center' : ''}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <view class="tab-icon-wrap {{item.center ? 'center-wrap' : ''}}">
+      <image class="tab-icon" src="{{item.icon}}" mode="aspectFit" />
+    </view>
+    <text class="tab-label">{{item.text}}</text>
   </view>
 </view>

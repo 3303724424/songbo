@@ -1,1 +1,119 @@
-<view class="page home-page"><view class="home-header"><view class="brand-lockup"><image src="/assets/boyu-logo.svg" mode="aspectFit"/><view><view class="brand-name">{{greeting}}</view><view class="brand-subtitle">钵语知心 · 给此刻一点安静</view></view></view><view class="header-library" bindtap="goLibrary">声音库</view></view><view class="featured-sound" bindtap="goFeatured"><image src="{{featured.cover}}" mode="aspectFill"/><view class="feature-shade"></view><view class="feature-copy"><view class="feature-tag">此刻推荐</view><view class="feature-title">{{featured.title}}</view><text>{{featured.duration}} · {{featured.description}}</text></view><button class="feature-play" catchtap="togglePreview">{{previewing?'Ⅱ':'▶'}}</button></view><view class="preview-hint">{{previewing?'正在试听，点按暂停':'点按播放按钮试听'}}</view><view class="quick-title">此刻想要</view><view class="need-grid"><view class="need-card calm" data-goal="放松安定" bindtap="goNeed"><view class="need-icon">⌁</view><text>放松</text></view><view class="need-card sleep" data-goal="准备入睡" bindtap="goNeed"><view class="need-icon">☾</view><text>入睡</text></view><view class="need-card focus" data-goal="恢复专注" bindtap="goNeed"><view class="need-icon">◌</view><text>专注</text></view><view class="need-card meditate" data-goal="冥想" bindtap="goNeed"><view class="need-icon">✧</view><text>冥想</text></view></view><view class="section-head"><view>按场景听</view><text bindtap="goLibrary">全部声音 ›</text></view><scroll-view class="scene-scroll" scroll-x="true" show-scrollbar="false"><view class="scene-list"><view wx:for="{{scenes}}" wx:key="id" class="scene-card" data-title="{{item.title}}" bindtap="goScene"><image src="{{item.cover}}" mode="aspectFill"/><view class="scene-copy"><view>{{item.title}}</view><text>{{item.duration}}</text></view></view></view></scroll-view><view class="section-head knowledge-head"><view>声音小知识</view><text data-id="sound" bindtap="readArticle">了解更多 ›</text></view><scroll-view class="knowledge-scroll" scroll-x="true" show-scrollbar="false"><view class="knowledge-list"><view wx:for="{{articles}}" wx:key="id" class="knowledge-mini" bindtap="readArticle" data-id="{{item.id}}"><image src="{{item.cover}}" mode="aspectFill"/><view class="knowledge-shade"></view><view class="knowledge-copy"><text>{{item.tag}}</text><view>{{item.title}}</view></view><view class="knowledge-arrow">›</view></view></view></scroll-view><button class="custom-call" bindtap="goSurvey">✦ 定制此刻的体验</button><view class="home-note">声音体验不替代医疗诊断或心理治疗</view></view>
+<view class="proto-page home-page">
+  <view class="home-hero">
+    <image class="proto-hero-bg home-hero-bg" src="/assets/cover-still-water.jpg" mode="aspectFill" />
+    <view class="proto-hero-shade home-hero-shade"></view>
+
+    <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-brand">
+        <text class="proto-brand-cn">知心</text>
+        <text class="proto-brand-en">ZHIXIN</text>
+      </view>
+      <view class="home-greeting">钵语知心 <text class="home-greeting-dot">·</text> {{greeting}}</view>
+      <view class="proto-topbar-right">
+        <view class="proto-round-btn" bindtap="tapSearch" hover-class="proto-btn-hover">
+          <image src="/assets/prototype/icons/search.svg" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+
+    <view class="proto-hero-copy home-hero-copy">
+      <view class="home-hero-title"><text class="hero-line">让声音</text><text class="hero-line">回归自然</text></view>
+      <view class="home-hero-en"><text class="hero-line">LET SOUND</text><text class="hero-line">RETURN TO NATURE</text></view>
+      <view class="proto-hero-rule"></view>
+      <view class="proto-hero-desc">在声音中，遇见更好的自己</view>
+    </view>
+
+    <view class="quick-row">
+      <view
+        wx:for="{{quickGoals}}"
+        wx:key="key"
+        class="quick-item"
+        data-key="{{item.key}}"
+        data-goal="{{item.goal}}"
+        bindtap="goGoal"
+        hover-class="quick-item-hover"
+      >
+        <image class="quick-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text class="quick-label">{{item.label}}</text>
+        <text class="quick-en">{{item.en}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="proto-panel home-panel">
+    <view class="category-row">
+      <view
+        wx:for="{{categories}}"
+        wx:key="key"
+        class="category-item"
+        data-key="{{item.key}}"
+        bindtap="goCategory"
+        hover-class="category-hover"
+      >
+        <view class="category-cover">
+          <image src="{{item.cover}}" mode="aspectFill" />
+          <view class="category-play"><view class="play-triangle small"></view></view>
+        </view>
+        <text class="category-title">{{item.title}}</text>
+        <text class="category-en">{{item.en}} →</text>
+      </view>
+    </view>
+
+    <view class="match-card" bindtap="goSurvey" hover-class="match-card-hover">
+      <view class="match-glow"></view>
+      <view class="match-leaf">❧</view>
+      <view class="match-copy">
+        <view class="match-kicker">WELCOME <text>·</text> ZHIXIN</view>
+        <view class="match-title">五音定制 <text>· 开始匹配</text></view>
+        <view class="match-desc">AI 智能匹配你的专属颂钵，约 40 秒完成。</view>
+      </view>
+    </view>
+
+    <view class="proto-section-head">
+      <text class="proto-section-title">今日五音推荐</text>
+      <text class="proto-section-en">TODAY’S RECOMMENDATION</text>
+    </view>
+
+    <view class="proto-track featured-track" bindtap="toggleFeatured" hover-class="track-hover">
+      <view class="proto-cover proto-track-cover featured-cover">
+        <image src="{{featured.cover}}" mode="aspectFill" />
+        <view class="play-badge featured-play">
+          <view wx:if="{{previewing}}" class="pause-bars"><text></text><text></text></view>
+          <view wx:else class="play-triangle"></view>
+        </view>
+        <text class="featured-duration">{{featured.duration}}</text>
+      </view>
+      <view class="proto-track-body featured-body">
+        <view class="featured-title-row">
+          <text class="proto-track-title">{{featured.title}}</text>
+          <text class="featured-tag">· {{featured.tag}}</text>
+        </view>
+        <view class="featured-meta">{{featured.meta}}</view>
+        <view class="featured-desc">{{featured.desc}}</view>
+        <view class="featured-stats">
+          <text>♡ {{featured.plays}}</text>
+          <text>◷ {{featured.minutes}}</text>
+          <text>♪ {{featured.frequency}}</text>
+        </view>
+      </view>
+      <text class="proto-arrow featured-arrow">›</text>
+    </view>
+
+    <view class="knowledge-card" bindtap="goKnowledge" hover-class="track-hover">
+      <view class="knowledge-mark">宫</view>
+      <view class="knowledge-copy">
+        <view class="knowledge-title">{{homeKnowledge.title}}</view>
+        <view class="knowledge-sub">{{homeKnowledge.subtitle}}</view>
+      </view>
+      <text class="proto-section-en">{{homeKnowledge.en}}</text>
+    </view>
+
+    <view wx:if="{{previewing}}" class="preview-tip">正在播放本地短音频试听</view>
+    <view class="proto-demo-note">页面数字与推荐内容为原型演示数据，仅作本地视觉展示</view>
+
+    <view class="want-row" bindtap="goSurvey" hover-class="track-hover">
+      <text class="want-title">此刻想要</text>
+      <text class="want-link">从五志场景开始匹配 ›</text>
+    </view>
+  </view>
+</view>
