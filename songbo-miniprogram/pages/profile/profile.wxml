@@ -57,6 +57,6 @@
       </view>
     </view>
 
-    <view class="proto-demo-note">体验次数与最近方案为原型演示数据；本阶段不登录、不接入云端或真实硬件</view>
+    <view class="proto-demo-note">统计含原型演示基线，本地保存与收藏仅存当前设备；不登录、不接入云端或真实硬件</view>
   </view>
 </view>

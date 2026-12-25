@@ -1,5 +1,6 @@
+const app = getApp();
 const { profileEntries, buildProfileStats } = require('../../utils/prototype-data');
-const { favoriteCount } = require('../../utils/prototype-store');
+const { buildProfileOverview } = require('../../utils/prototype-profile');
 
 Page({
   data: {
@@ -22,8 +23,9 @@ Page({
   },
 
   refresh() {
-    // 收藏数为本地真实状态；体验次数/最近方案当前为原型演示占位，Batch 5 再接本地记录。
-    this.setData({ stats: buildProfileStats(favoriteCount()), entries: profileEntries });
+    // 收藏数、体验次数增量与最近方案均来自本机状态；13 次与默认 10 分钟为原型演示基线。
+    const overview = buildProfileOverview(app);
+    this.setData({ stats: overview.stats, entries: profileEntries });
   },
 
   handleEntry(e) {

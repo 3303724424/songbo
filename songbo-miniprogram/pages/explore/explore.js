@@ -1,5 +1,6 @@
 const { exploreFilters, filterExploreTracks } = require('../../utils/prototype-data');
 const { createPreviewController } = require('../../utils/prototype-preview');
+const { recordRecent } = require('../../utils/prototype-store');
 
 Page({
   data: {
@@ -39,7 +40,9 @@ Page({
   toggleTrack(e) {
     const id = e.currentTarget.dataset.id;
     if (!id || !this.preview) return;
-    this.preview.toggle(id);
+    const track = this.data.tracks.find(item => item.id === id);
+    const started = this.preview.toggle(id);
+    if (started && track && track.contentId) recordRecent(track.contentId);
   },
 
   goBack() {

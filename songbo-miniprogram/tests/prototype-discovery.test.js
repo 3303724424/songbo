@@ -101,8 +101,11 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
   page.onLoad();
   assert.equal(page.data.statusBarHeight, 44);
   assert.equal(page.data.view.title, '宫音《归心》');
+  assert.equal(page.data.view.heroTrackId, 'guixin');
   assert.equal(page.data.tracks.length, 2);
+  assert.equal(page.data.tracks[0].contentId, 'morning');
   assert.equal(page.data.heroPlaying, false);
+  assert.equal(page.data.hearted, true, '默认收藏中的宫音归心应在详情页同步实心');
   page.toggleHero();
   assert.equal(page.data.heroPlaying, true);
   assert.equal(wx.calls.includes('play'), true);
@@ -116,11 +119,13 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
   assert.equal(page.data.tracks[0].playing, false);
   assert.equal(page.data.tracks[1].playing, true);
   page.toggleFavorite();
-  assert.equal(page.data.hearted, true);
-  assert.match(wx.toasts[wx.toasts.length - 1].title, /已收藏/);
-  page.toggleFavorite();
   assert.equal(page.data.hearted, false);
   assert.equal(wx.toasts[wx.toasts.length - 1].title, '已取消收藏');
+  page.toggleFavorite();
+  assert.equal(page.data.hearted, true);
+  assert.match(wx.toasts[wx.toasts.length - 1].title, /已收藏/);
+  page.onShow();
+  assert.equal(page.data.hearted, true);
   page.goSurvey();
   assert.equal(app.globalData.surveyPreset, null);
   assert.equal(wx.calls.includes('navigateTo:/pages/survey/survey'), true);
@@ -133,6 +138,7 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
 // ── 搜索页：默认最近、输入/场景组合筛选、清空、空结果、试听 ──────
 {
   const wx = makeWx(); global.wx = wx;
+  require('../utils/prototype-store').clearRecent();
   const page = loadPage('search/search.js', wx);
   page.onLoad();
   assert.equal(page.data.statusBarHeight, 44);

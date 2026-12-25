@@ -1,13 +1,13 @@
 {
   "version": 1,
   "created_at": "2026-12-25T08:12:52Z",
-  "updated_at": "2026-12-25T14:07:08Z",
+  "updated_at": "2026-12-25T14:28:10Z",
   "files": {
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "e754fcab75186dfbe8b95f8c90b627abda8bfda5c6aa0b0e0be48e2d991f6f3d",
-      "size": 49080,
-      "normalized_sha256": "e754fcab75186dfbe8b95f8c90b627abda8bfda5c6aa0b0e0be48e2d991f6f3d"
+      "sha256": "96b6835e94ebcf8d86f6f0eda754304ab864b27e939f6a144e66583927f0ac5a",
+      "size": 54483,
+      "normalized_sha256": "96b6835e94ebcf8d86f6f0eda754304ab864b27e939f6a144e66583927f0ac5a"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -191,9 +191,9 @@
     },
     "songbo-miniprogram/pages/explore/explore.js": {
       "role": "index",
-      "sha256": "f2d34890ea4d0f6cdec7ba787a7bb698f28fd3b776bfa419bef0fdb7a4d2f16e",
-      "size": 1573,
-      "normalized_sha256": "f2d34890ea4d0f6cdec7ba787a7bb698f28fd3b776bfa419bef0fdb7a4d2f16e"
+      "sha256": "c168f3093dc98c964ac16877e5d6c12436e9628dc2078836cb97d6b232201069",
+      "size": 1795,
+      "normalized_sha256": "c168f3093dc98c964ac16877e5d6c12436e9628dc2078836cb97d6b232201069"
     },
     "songbo-miniprogram/pages/explore/explore.json": {
       "role": "index",
@@ -215,9 +215,9 @@
     },
     "songbo-miniprogram/pages/favorites/favorites.js": {
       "role": "index",
-      "sha256": "78dc2cfa609a16ffa120adc4cdb7b7d86f920f5b19f94a140dc9e8973c03560e",
-      "size": 1631,
-      "normalized_sha256": "78dc2cfa609a16ffa120adc4cdb7b7d86f920f5b19f94a140dc9e8973c03560e"
+      "sha256": "29a1033be33a46ca16dc639ebf217a83cb77c9b152639f6b55e9e0e4f04954e7",
+      "size": 1710,
+      "normalized_sha256": "29a1033be33a46ca16dc639ebf217a83cb77c9b152639f6b55e9e0e4f04954e7"
     },
     "songbo-miniprogram/pages/favorites/favorites.json": {
       "role": "index",
@@ -239,9 +239,9 @@
     },
     "songbo-miniprogram/pages/home/home.js": {
       "role": "index",
-      "sha256": "f7ece252f3f71188d3792f692ec197a1c1ce370ca1ce5e580a9a52aa2eff6a85",
-      "size": 2562,
-      "normalized_sha256": "f7ece252f3f71188d3792f692ec197a1c1ce370ca1ce5e580a9a52aa2eff6a85"
+      "sha256": "6736a254a457d9dd2aa9a193634ebe64ab9b793a68a354fc23fa3dcf4cf537cc",
+      "size": 2709,
+      "normalized_sha256": "6736a254a457d9dd2aa9a193634ebe64ab9b793a68a354fc23fa3dcf4cf537cc"
     },
     "songbo-miniprogram/pages/home/home.json": {
       "role": "index",
@@ -359,9 +359,9 @@
     },
     "songbo-miniprogram/pages/nature/nature.js": {
       "role": "index",
-      "sha256": "c1e84b0d3ef841dc86ca4ddec101ba09a5c44e210b379da001ef276d0abda313",
-      "size": 1244,
-      "normalized_sha256": "c1e84b0d3ef841dc86ca4ddec101ba09a5c44e210b379da001ef276d0abda313"
+      "sha256": "ffcff6245aede84c069e7ab07b466efc68e1a3d1f1ca1bb143856a0538f4e95e",
+      "size": 1454,
+      "normalized_sha256": "ffcff6245aede84c069e7ab07b466efc68e1a3d1f1ca1bb143856a0538f4e95e"
     },
     "songbo-miniprogram/pages/nature/nature.json": {
       "role": "index",
@@ -455,9 +455,9 @@
     },
     "songbo-miniprogram/pages/profile/profile.js": {
       "role": "index",
-      "sha256": "77e9572b3705c8c06d2c5c1e9bc762219f9c2c183850b83080291f5505175b2f",
-      "size": 1556,
-      "normalized_sha256": "77e9572b3705c8c06d2c5c1e9bc762219f9c2c183850b83080291f5505175b2f"
+      "sha256": "da7c57d78f3af13c1ba8ac4dbf2aecf47c68cc9449bb2a2aaddc15a48d52fb1c",
+      "size": 1616,
+      "normalized_sha256": "da7c57d78f3af13c1ba8ac4dbf2aecf47c68cc9449bb2a2aaddc15a48d52fb1c"
     },
     "songbo-miniprogram/pages/profile/profile.json": {
       "role": "index",
@@ -467,9 +467,9 @@
     },
     "songbo-miniprogram/pages/profile/profile.wxml": {
       "role": "index",
-      "sha256": "08c649c038764c5af4cbc36b0e00ac33adb641584811d8e1e878fc18fc956484",
-      "size": 2255,
-      "normalized_sha256": "08c649c038764c5af4cbc36b0e00ac33adb641584811d8e1e878fc18fc956484"
+      "sha256": "74eb0e7eb8b668b842900feadec42bff4a69d03eabb6c275311852402d640bfb",
+      "size": 2267,
+      "normalized_sha256": "74eb0e7eb8b668b842900feadec42bff4a69d03eabb6c275311852402d640bfb"
     },
     "songbo-miniprogram/pages/profile/profile.wxss": {
       "role": "index",
@@ -527,9 +527,9 @@
     },
     "songbo-miniprogram/pages/search/search.js": {
       "role": "index",
-      "sha256": "18853ab8abd599bd457b5749cd1802d443eca2e9ef06bebb25c0934ede927c43",
-      "size": 2530,
-      "normalized_sha256": "18853ab8abd599bd457b5749cd1802d443eca2e9ef06bebb25c0934ede927c43"
+      "sha256": "e9951452777addd9b4e15e90a1ac76c79ca09ec326170877c1f2752464cf3ccf",
+      "size": 2999,
+      "normalized_sha256": "e9951452777addd9b4e15e90a1ac76c79ca09ec326170877c1f2752464cf3ccf"
     },
     "songbo-miniprogram/pages/search/search.json": {
       "role": "index",
@@ -665,21 +665,27 @@
     },
     "songbo-miniprogram/tests/profile-record-stats.test.js": {
       "role": "index",
-      "sha256": "03e434ffa55126c968d35b115cbaf2acb17f9fd41295f7bad29d119b706351b4",
-      "size": 1620,
-      "normalized_sha256": "03e434ffa55126c968d35b115cbaf2acb17f9fd41295f7bad29d119b706351b4"
+      "sha256": "5e13d6c408c17331461d90d7b1cb22fa6fcc32c553d15ef1d27dbabb21b0c31e",
+      "size": 3050,
+      "normalized_sha256": "5e13d6c408c17331461d90d7b1cb22fa6fcc32c553d15ef1d27dbabb21b0c31e"
     },
     "songbo-miniprogram/tests/prototype-discovery.test.js": {
       "role": "index",
-      "sha256": "04d027372f4df2648245201622dccf7fd3561fa45b09d0842611f682a7a28193",
-      "size": 13232,
-      "normalized_sha256": "04d027372f4df2648245201622dccf7fd3561fa45b09d0842611f682a7a28193"
+      "sha256": "2e6ed28f30184571b7b6263b1218fd0538d8fce23acb95b2b08e9c072e204598",
+      "size": 13557,
+      "normalized_sha256": "2e6ed28f30184571b7b6263b1218fd0538d8fce23acb95b2b08e9c072e204598"
     },
     "songbo-miniprogram/tests/prototype-listening.test.js": {
       "role": "index",
       "sha256": "cc4df9239c459f8aa3b1d4c127cf5ded72c9d83e01a1c107e14ce24d65825960",
       "size": 16358,
       "normalized_sha256": "cc4df9239c459f8aa3b1d4c127cf5ded72c9d83e01a1c107e14ce24d65825960"
+    },
+    "songbo-miniprogram/tests/prototype-local-data.test.js": {
+      "role": "index",
+      "sha256": "3d2e20dfd167f5b7c7b977036eebe5c86aa33874267d2ddfe90908c2b0ba7c3f",
+      "size": 17460,
+      "normalized_sha256": "3d2e20dfd167f5b7c7b977036eebe5c86aa33874267d2ddfe90908c2b0ba7c3f"
     },
     "songbo-miniprogram/tests/prototype-records.test.js": {
       "role": "index",
@@ -723,11 +729,17 @@
       "size": 7979,
       "normalized_sha256": "5fc180d9dc0014dcfb14e2e3115ada57ec270ee5b1ff4827c2862ddddeb02ad6"
     },
+    "songbo-miniprogram/utils/prototype-catalog.js": {
+      "role": "index",
+      "sha256": "d4bfb1f43615d237c8738fdc9be5e4776ad3f9d385d0015432c37ee0856ea27d",
+      "size": 5633,
+      "normalized_sha256": "d4bfb1f43615d237c8738fdc9be5e4776ad3f9d385d0015432c37ee0856ea27d"
+    },
     "songbo-miniprogram/utils/prototype-data.js": {
       "role": "index",
-      "sha256": "833eff14ac20fa11bc1e793bd4e949dddfd730830abac938f515fa319dd31171",
-      "size": 4964,
-      "normalized_sha256": "833eff14ac20fa11bc1e793bd4e949dddfd730830abac938f515fa319dd31171"
+      "sha256": "c9ccaedbc73e2fe9aa70559f5daae4d705bb1162e5a45aaa4b0ea560a0ab0f1e",
+      "size": 5624,
+      "normalized_sha256": "c9ccaedbc73e2fe9aa70559f5daae4d705bb1162e5a45aaa4b0ea560a0ab0f1e"
     },
     "songbo-miniprogram/utils/prototype-device-plan.js": {
       "role": "index",
@@ -737,9 +749,9 @@
     },
     "songbo-miniprogram/utils/prototype-discovery.js": {
       "role": "index",
-      "sha256": "df4eecaf473fdedf767bf7860c83e8209e479ceb8e0e849a219260283eb5a688",
-      "size": 10534,
-      "normalized_sha256": "df4eecaf473fdedf767bf7860c83e8209e479ceb8e0e849a219260283eb5a688"
+      "sha256": "013c09d4cd927e53475f41cdcf5171540acdf38d2a5aacd3defef266b86518d6",
+      "size": 12454,
+      "normalized_sha256": "013c09d4cd927e53475f41cdcf5171540acdf38d2a5aacd3defef266b86518d6"
     },
     "songbo-miniprogram/utils/prototype-listening.js": {
       "role": "index",
@@ -753,6 +765,12 @@
       "size": 3204,
       "normalized_sha256": "03b4fad6827efe1f84e247f3a0b682ae5a7fdd176b91e1c7239ee57a6ebfbb37"
     },
+    "songbo-miniprogram/utils/prototype-profile.js": {
+      "role": "index",
+      "sha256": "43cf5addc1508e9c7e9b0b0629255010ec7aa36c56bb1655813dff14babb1565",
+      "size": 2171,
+      "normalized_sha256": "43cf5addc1508e9c7e9b0b0629255010ec7aa36c56bb1655813dff14babb1565"
+    },
     "songbo-miniprogram/utils/prototype-records.js": {
       "role": "index",
       "sha256": "18da4b1e582701fb13efd30eef50e6ce36f267657dc648288bf6804a67f7b88d",
@@ -761,9 +779,9 @@
     },
     "songbo-miniprogram/utils/prototype-store.js": {
       "role": "index",
-      "sha256": "3358af65a4688edf1da3499e7bae86cb2acb01b0a5885022c1014bf8fe40cb6a",
-      "size": 2031,
-      "normalized_sha256": "3358af65a4688edf1da3499e7bae86cb2acb01b0a5885022c1014bf8fe40cb6a"
+      "sha256": "dfefeea324cbcd9d0f54cc975bb1f22cfbca86ad406243baa0b50f38d9b6ad74",
+      "size": 4691,
+      "normalized_sha256": "dfefeea324cbcd9d0f54cc975bb1f22cfbca86ad406243baa0b50f38d9b6ad74"
     },
     "songbo-miniprogram/utils/prototype-survey.js": {
       "role": "index",

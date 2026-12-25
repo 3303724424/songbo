@@ -1,5 +1,6 @@
 const { natureItems, stillWater } = require('../../utils/prototype-data');
 const { createPreviewController } = require('../../utils/prototype-preview');
+const { recordRecent } = require('../../utils/prototype-store');
 
 Page({
   data: {
@@ -30,7 +31,9 @@ Page({
 
   playItem(e) {
     const id = e.currentTarget.dataset.id;
-    if (id && this.preview) this.preview.toggle(id);
+    if (!id || !this.preview) return;
+    const started = this.preview.toggle(id);
+    if (started && stillWater && stillWater.contentId && id === stillWater.id) recordRecent(stillWater.contentId);
   },
 
   goBack() {

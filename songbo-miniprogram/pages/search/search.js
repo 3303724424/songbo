@@ -6,6 +6,7 @@ const {
   readStatusBarHeight
 } = require('../../utils/prototype-discovery');
 const { createPreviewController } = require('../../utils/prototype-preview');
+const { recordRecent } = require('../../utils/prototype-store');
 
 Page({
   data: {
@@ -33,6 +34,11 @@ Page({
       () => wx.showToast({ title: '试听暂不可用，请稍后重试', icon: 'none' })
     );
     this.refreshResults('', '');
+  },
+
+  onShow() {
+    // 从其他页面试听后返回时刷新“最近聆听”；输入或场景筛选期间不覆盖结果。
+    if (!String(this.data.query || '').trim() && !this.data.activeChip) this.refreshResults('', '');
   },
 
   onHide() { if (this.preview) this.preview.pause(); },
@@ -75,7 +81,10 @@ Page({
   toggleTrack(e) {
     if (!this.preview) return;
     const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
-    if (id) this.preview.toggle(id);
+    if (!id) return;
+    const item = this.data.results.find(result => result.id === id);
+    const started = this.preview.toggle(id);
+    if (started && item && item.contentId) recordRecent(item.contentId);
   },
 
   goBack() {

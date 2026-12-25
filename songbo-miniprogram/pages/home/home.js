@@ -1,6 +1,7 @@
 const app = getApp();
 const { quickGoals, categories, featured, homeKnowledge } = require('../../utils/prototype-data');
 const { createPreviewController } = require('../../utils/prototype-preview');
+const { recordRecent } = require('../../utils/prototype-store');
 
 Page({
   data: {
@@ -44,7 +45,8 @@ Page({
 
   toggleFeatured() {
     if (!this.preview) return;
-    this.preview.toggle(featured.id);
+    const started = this.preview.toggle(featured.id);
+    if (started) recordRecent(featured.contentId || featured.id);
   },
 
   goGoal(e) {

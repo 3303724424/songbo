@@ -1,4 +1,4 @@
-const { favoriteItems, removeFavorite } = require('../../utils/prototype-store');
+const { favoriteItems, removeFavorite, recordRecent } = require('../../utils/prototype-store');
 const { createPreviewController } = require('../../utils/prototype-preview');
 
 Page({
@@ -30,7 +30,9 @@ Page({
 
   toggleTrack(e) {
     const id = e.currentTarget.dataset.id;
-    if (id && this.preview) this.preview.toggle(id);
+    if (!id || !this.preview) return;
+    const started = this.preview.toggle(id);
+    if (started) recordRecent(id);
   },
 
   removeFavorite(e) {
