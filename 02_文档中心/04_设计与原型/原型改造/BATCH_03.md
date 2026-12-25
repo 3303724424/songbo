@@ -28,7 +28,7 @@
 - `songbo-miniprogram/tests/prototype-survey.test.js`：完成页 CTA 断言改为跳新本地页面。
 - `songbo-miniprogram/utils/prototype-survey.js`：移除不再使用的 planNext/devicesNext 提示字段。
 - `02_文档中心/04_设计与原型/原型改造/BATCH_03.md`（本文件）。
-- AOCI 将在本批稳定后由独立 `chore(aoci)` 提交维护。
+- AOCI 已由独立 `chore(aoci)` 提交维护：86→**87 条 Entry**，覆盖 90 个基线文件，本批修改/新增 13 条，治理对齐。
 
 ## 验证结果
 
@@ -42,6 +42,7 @@
 | `node tests/prototype-shell.test.js` | exit 0（五入口不变）。 |
 | `node tests/prototype-survey.test.js` | exit 0（完成 CTA 改为跳新本地 plan/devices）。 |
 | `git diff --check` | 提交前通过。 |
+| `aoci status` / `aoci check` | 87 条 Entry 覆盖 90 个基线文件；治理已对齐；E 规模不符 0/87；C7+ 条目 S 覆盖 22/22。 |
 | 微信开发者工具官方模拟器 | **通过**：在 `mvp-03-device-plan` worktree 打开真实项目，实际点击/调用验证：①设备未连接首页截图核对；②点连接手环弹出三行底部弹层并截图；③点模拟手环连接后标题变已连接、按钮禁用并要求同意；④点同意后实心勾选、同步按钮深绿，实际点同步后 `globalData.devices` 为本地 `simulated:true, consent:true, synced:true, heartRate:false`；⑤重新加载方案页，修正引导选项为两列 2×2 后截图核对，调用 `selectGuide('moon')` 后仅月色沉湖选中且 `globalData.plan` 更新、无设备 totalMinutes=15；⑥实际点“继续设置设备”成功导航到 `pages/devices/devices`；⑦`wechatide_logs` console errors 为空。 |
 
 ## 当前已知边界与待确认
@@ -52,6 +53,7 @@
 4. **不构成医疗/算法承诺**：界面说明数据不用于医疗诊断；不进行心率采集、HRV 计算、压力/疗效判断或 AI 推导；仅展示本地模拟设备状态和固定方案。
 5. **演示标识**：设计稿未包含底部演示小字；为符合纯前端本地演示边界，两页各加一行小号说明。若产品确认正式演示标识文案，可统一移入 `PENDING_COPY.md` 定稿。
 6. **流程重复进入**：完成页可分别进入 plan 或 devices；plan 底部进入 devices；devices 同步/跳过不跳旧页。Batch 4 接入 player 后需统一回退栈与“已同步/未连接”会话状态。
+7. **AOCI 已收尾**：本批 13 个受影响源码文件已通过机器签发批次更新，最终 87 条 Entry 覆盖 90 个基线文件，治理对齐；文档与素材不纳入前端语义索引。
 
 ## 下一批计划
 
