@@ -10,6 +10,7 @@
     "pages/preferences/preferences",
     "pages/devices/devices",
     "pages/plan/plan",
+    "pages/listening/listening",
     "pages/player/player",
     "pages/article/article",
     "pages/review/review",

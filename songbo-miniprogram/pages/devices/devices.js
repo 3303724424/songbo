@@ -106,6 +106,7 @@ Page({
       dataMode: 'simulated_device'
     };
     wx.showToast({ title: '已记录本地同步状态（不采集真实数据）', icon: 'none' });
+    wx.navigateTo({ url: '/pages/listening/listening' });
   },
 
   skipDevice() {
@@ -117,7 +118,7 @@ Page({
       dataMode: 'local-demo'
     };
     wx.showToast({ title: '未连接手环，继续生成本地五音方案', icon: 'none' });
-    wx.redirectTo({ url: '/pages/plan/plan' });
+    wx.redirectTo({ url: '/pages/listening/listening' });
   },
 
   goBack() {
