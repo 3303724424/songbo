@@ -10,7 +10,7 @@
 | 仓库权限 | `gh api repos/3303724424/songbo`：`pull=true`、`push=true`、`triage=true`、`admin=false`，可作为协作者推送分支。 |
 | 写入探测 | `git push --dry-run origin origin/qianduan:refs/heads/chore/write-access-probe-do-not-keep` 成功；未实际创建远端分支。 |
 | 远端基线 | `origin/qianduan = bbc0f09669a88283044d6631c77cb593dbebc8f1`（`baogao`）。 |
-| 本地稳定分支 | `qianduan` 跟踪 `origin/qianduan`。Batch 0–4 已推送；Batch 5 重做本地复测/五音档案并接播放器结束跳转，以 `5a64163` 合入并推送，当前与远端同步。 |
+| 本地稳定分支 | `qianduan` 跟踪 `origin/qianduan`。Batch 0–6 均已完成实现、测试/模拟器验收并经 fetch+merge+普通 push 送达远端。Batch 6 以 `ae5d977` 合入，当前与 `origin/qianduan` 同步；纯本地原型 MVP 核心工作已收尾。 |
 | 主工作区 | `D:\projects\Agent_test\trae\songbo_proj_rebuild\草稿箱\songbo-qianduan` 当前检出 `qianduan`，工作树干净。只用于基线同步与最终集成，不在其上直接做功能开发。 |
 | 本地提交身份 | 仅在本仓库设置 `Vclown0309 <126952147+Vclown0309@users.noreply.github.com>`。 |
 
@@ -111,7 +111,7 @@ MCP 查询工具：`aoci_search(keyword, scope="code")`、`aoci_get_entries(path
 | T3 Batch3 设备与五音方案（本地演示） | `mvp-03-device-plan` | `feat/mvp-03-device-plan` | `pages/devices/**`、`pages/plan/**`、`utils/prototype-device-plan.js`、新增本批素材、本批测试、`02_文档中心/04_设计与原型/原型改造/BATCH_03.md` | T2 | P1 已完成并随 `d042142` 推送 |
 | T4 Batch4 声浴播放视图与本地状态机 | `mvp-04-player` | `feat/mvp-04-player` | 实际实现：新增 `pages/listening/**`、`utils/prototype-listening.js`、3 个线性图标、`tests/prototype-listening.test.js`、`app.json` 路由、`pages/devices/devices.js` 接入、`BATCH_04.md`；旧 `pages/player/**`、`utils/player-visuals.js` 原样保留不改 | T3；保留现有真实链路代码边界 | P1 已完成并随 `7ceee75` 推送 |
 | T5 Batch5 档案/复测/反馈 | `mvp-05-records` | `feat/mvp-05-records` | `pages/records/**`、`pages/review/**`、`utils/prototype-records.js`、2个曲线SVG/测试、`02_文档中心/04_设计与原型/原型改造/BATCH_05.md` | T1 后可先做视觉；数据衔接依赖 T4 | P1 已完成并随 `5a64163` 推送 |
-| T6 Batch6 探索子页/搜索/内容 | `mvp-06-discovery` | `feat/mvp-06-discovery` | 新页面 `pages/{scene-match,soundbowl,natural-sounds,meditation,search,about,knowledge}/**`、`utils/prototype-discovery.js`、本批素材/测试、`02_文档中心/04_设计与原型/原型改造/BATCH_06.md`；`app.json` 仅在本分支 rebase 到包含 T1 的基线后由本任务登记（不与 T1 同时改） | T1；02b 五志场景需先确认路由归属 | P2，可在 T3/T4 期间并行 |
+| T6 Batch6 探索子页/搜索/内容 | `mvp-06-discovery` | `feat/mvp-06-discovery` | 实际实现：`pages/{emotion,soundbowl,natural-sounds,meditation,search,about,knowledge}/**`、`utils/prototype-discovery.js`、`styles/{discovery,info}.wxss`、曲目缩略图/搜索图标、`tests/prototype-discovery.test.js`、`app.json`、`pages/home/home.{js,wxml}`、`pages/profile/profile.js`、`BATCH_06.md`；五志页路由为 `pages/emotion/emotion` | T1；02b 五志场景需先确认路由归属 | 已完成并随 `ae5d977` 推送 |
 
 共享只读/锁定文件：`app.json`、`app.js`、`app.wxss`、`styles/prototype.wxss`、`utils/prototype-{data,store,preview}.js`、`custom-tab-bar/**`、`02_文档中心/04_设计与原型/原型改造/{EXECUTION_PLAN,PENDING_COPY}.md`、`aoci*.txt`、`.aoci/**`、`AGENTS.md`、`backend_heart/**`、既有 `utils/api.js` 与真实硬件/后端测试契约。任何任务需要改锁定文件时先通知 Lead，由 Lead 重新排序/合并后再改；禁止两个并行 worktree 同时写同一文件。
 
@@ -153,7 +153,7 @@ git push origin qianduan     # 仅普通 fast-forward push，绝不 force
 | Batch 3 | 07 设备与数据、08 选择手环、09 已连接、10 同步手环、11 五音方案 | 用本地状态模拟扫描/连接/同步/同意，不调用 `wx.request`/硬件；显著标明演示性质；无设备路径可继续。 | 已完成并随 `d042142` 推送；设备三态、同意拦截、本地同步、跳过→plan、方案 2×2 引导选择与继续设置设备已官方模拟器核对；5 个 Node 测试 exit 0；console 无错误。详见 `BATCH_03.md`。 |
 | Batch 4 | 12 等待信号、13 静息基线、14 声浴开始、15 暂停聆听、16 进行中、17 五音声浴、17b 静默收尾、18 结束确认，及音量/开场引导/切换声音/无设备播放/引导字幕 | 新视觉与本地状态机；保留现有 `player.js` 单飞轮询、旧音轨、急停、引导边界；不伪造真实测量；是否长期保留真实联调分支在合入前确认。 | 已完成并随 `7ceee75` 推送：新路由 `pages/listening/listening` 纯本地状态机/音频/音量/引导/结束确认；旧 `pages/player/player` 与 `utils/player-visuals.js`、`player-polling.test.js` 原样保留；6 个 Node 测试 exit 0；官方模拟器实测基线→声浴→暂停→音量→结束确认→本地摘要，以及无设备跳过，console 无错误。详见 `BATCH_04.md`。 |
 | Batch 5 | 19 复测报告（样稿）、19b 未接入体征（样稿）、20 保存趋势（样稿）、21 感受反馈（样稿）、22 五音档案、23 心率回放、24 趋势详情 | 本地演示报告/图表明确标注模拟；保持 `records-store.js` 本地优先与账号隔离；不上传/不生成真实报告。 | 已完成并随 `5a64163` 推送：重写 review/records 两页，本地 storage `songbo_prototype_reviews_v1`，模拟/离线复测、反馈门禁、保存统计、档案内联回放与列表；旧 records-store/api 保留但新页面不调用；7 个 Node 测试 exit 0；官方模拟器实测复测保存→档案统计递增→回放自动停止，console 无错误。详见 `BATCH_05.md`。 |
-| Batch 6 | 02b 五志场景、29 五音颂钵、30 自然之声、31 引导冥想、32 搜索、关于、五音小知识 | 独立子页、本地筛选/播放演示、语义路由；替换首页过渡入口。 | 待开始 |
+| Batch 6 | 02b 五志场景、29 五音颂钵、30 自然之声、31 引导冥想、32 搜索、关于、五音小知识 | 独立子页、本地筛选/播放演示、语义路由；替换首页过渡入口。 | 已完成并随 `ae5d977` 推送：7 个独立页面+共享详情/信息模板，搜索真实输入/场景 chip 组合本地筛选、详情本地试听收藏、五志场景与问卷跳转、关于/知识页、首页/个人页入口接线；8 个 Node 测试 exit 0；AOCI 127 条；官方模拟器抽样核对并 console 无错误。详见 `BATCH_06.md`。 |
 
 每批结束必须交付：完成项、`git diff --stat`/改动文件清单、实际验证命令与结果（含失败/未执行项，不虚报）、未确认事项更新、下一批计划与基线 commit。`PENDING_COPY.md` 记录位置、当前逐字采用文案、待确认口径；未确认不阻塞按原型先实现。
 
