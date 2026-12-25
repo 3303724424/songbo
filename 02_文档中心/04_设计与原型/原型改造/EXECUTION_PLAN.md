@@ -10,7 +10,7 @@
 | 仓库权限 | `gh api repos/3303724424/songbo`：`pull=true`、`push=true`、`triage=true`、`admin=false`，可作为协作者推送分支。 |
 | 写入探测 | `git push --dry-run origin origin/qianduan:refs/heads/chore/write-access-probe-do-not-keep` 成功；未实际创建远端分支。 |
 | 远端基线 | `origin/qianduan = bbc0f09669a88283044d6631c77cb593dbebc8f1`（`baogao`）。 |
-| 本地稳定分支 | `qianduan` 跟踪 `origin/qianduan`。Batch 0–6 均已完成实现、测试/模拟器验收并经 fetch+merge+普通 push 送达远端。Batch 6 以 `ae5d977` 合入，当前与 `origin/qianduan` 同步；纯本地原型 MVP 核心工作已收尾。 |
+| 本地稳定分支 | `qianduan` 跟踪 `origin/qianduan`。Batch 0–6 均已完成实现、测试/模拟器验收并经 fetch+merge+普通 push 送达远端；Batch 6 以 `ae5d977` 合入。Batch 7（全站本地数据闭环）在 `feat/mvp-07-local-data` 完成验证并随本次收尾合入，当前分支以本地 `qianduan` 与远端核对结果为准。 |
 | 主工作区 | `D:\projects\Agent_test\trae\songbo_proj_rebuild\草稿箱\songbo-qianduan` 当前检出 `qianduan`，工作树干净。只用于基线同步与最终集成，不在其上直接做功能开发。 |
 | 本地提交身份 | 仅在本仓库设置 `Vclown0309 <126952147+Vclown0309@users.noreply.github.com>`。 |
 
@@ -154,6 +154,7 @@ git push origin qianduan     # 仅普通 fast-forward push，绝不 force
 | Batch 4 | 12 等待信号、13 静息基线、14 声浴开始、15 暂停聆听、16 进行中、17 五音声浴、17b 静默收尾、18 结束确认，及音量/开场引导/切换声音/无设备播放/引导字幕 | 新视觉与本地状态机；保留现有 `player.js` 单飞轮询、旧音轨、急停、引导边界；不伪造真实测量；是否长期保留真实联调分支在合入前确认。 | 已完成并随 `7ceee75` 推送：新路由 `pages/listening/listening` 纯本地状态机/音频/音量/引导/结束确认；旧 `pages/player/player` 与 `utils/player-visuals.js`、`player-polling.test.js` 原样保留；6 个 Node 测试 exit 0；官方模拟器实测基线→声浴→暂停→音量→结束确认→本地摘要，以及无设备跳过，console 无错误。详见 `BATCH_04.md`。 |
 | Batch 5 | 19 复测报告（样稿）、19b 未接入体征（样稿）、20 保存趋势（样稿）、21 感受反馈（样稿）、22 五音档案、23 心率回放、24 趋势详情 | 本地演示报告/图表明确标注模拟；保持 `records-store.js` 本地优先与账号隔离；不上传/不生成真实报告。 | 已完成并随 `5a64163` 推送：重写 review/records 两页，本地 storage `songbo_prototype_reviews_v1`，模拟/离线复测、反馈门禁、保存统计、档案内联回放与列表；旧 records-store/api 保留但新页面不调用；7 个 Node 测试 exit 0；官方模拟器实测复测保存→档案统计递增→回放自动停止，console 无错误。详见 `BATCH_05.md`。 |
 | Batch 6 | 02b 五志场景、29 五音颂钵、30 自然之声、31 引导冥想、32 搜索、关于、五音小知识 | 独立子页、本地筛选/播放演示、语义路由；替换首页过渡入口。 | 已完成并随 `ae5d977` 推送：7 个独立页面+共享详情/信息模板，搜索真实输入/场景 chip 组合本地筛选、详情本地试听收藏、五志场景与问卷跳转、关于/知识页、首页/个人页入口接线；8 个 Node 测试 exit 0；AOCI 127 条；官方模拟器抽样核对并 console 无错误。详见 `BATCH_06.md`。 |
+| Batch 7 | 无新增画框：复用 29/30/31 详情心形、27/收藏状态、32/搜索、28/我的、22/五音档案的数据口径 | 不新增页面与视觉结构；统一原型曲目目录、持久化收藏与最近聆听、跨页试听记录联动、搜索“最近聆听”读取本机实际记录、“我的”统计与五音档案口径一致；预留后端数据接入位，不虚构接口。 | 已完成并随本次合并推送：新增 `prototype-catalog.js` / `prototype-profile.js` / `prototype-local-data.test.js`，修改 store/data/discovery 与六页接线；9 个 Node 测试 exit 0；官方模拟器实测详情收藏添加/移除→收藏页同步→搜索最近记录→保存复测→我的统计 `14 次`，console 无错误。详见 `BATCH_07.md`。 |
 
 每批结束必须交付：完成项、`git diff --stat`/改动文件清单、实际验证命令与结果（含失败/未执行项，不虚报）、未确认事项更新、下一批计划与基线 commit。`PENDING_COPY.md` 记录位置、当前逐字采用文案、待确认口径；未确认不阻塞按原型先实现。
 
