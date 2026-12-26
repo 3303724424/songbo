@@ -26,6 +26,7 @@
         <view
           wx:for="{{question.options}}"
           wx:key="id"
+          id="direction-{{item.id}}"
           class="survey-direction {{selectedId===item.id?'is-selected':''}}"
           data-id="{{item.id}}"
           bindtap="choose"
@@ -72,6 +73,7 @@
         <view
           wx:for="{{question.options}}"
           wx:key="id"
+          id="scale-{{item.id}}"
           class="survey-choice survey-choice--scale {{selectedId===item.id?'is-selected':''}}"
           data-id="{{item.id}}"
           bindtap="choose"
@@ -89,30 +91,44 @@
       >{{copy.actions.previous}}</view>
     </block>
 
-    <!-- Q7 · 不适筛查。每个回答都只作本地记录，界面按原型进入下一题。 -->
+    <!-- Q7 · 不适筛查。选择“明显不适，不想继续”时立即停止本次匹配，不进入 Q8 或方案。 -->
     <block wx:if="{{kind==='discomfort'}}">
-      <view class="survey-qtitle zx-serif">{{question.title}}</view>
-      <view class="survey-qcount zx-en">{{counter}}</view>
-      <view class="survey-hint">{{question.hint}}</view>
-      <view class="survey-discomfort">
+      <block wx:if="{{halted}}">
+        <view class="survey-safety" aria-role="alert">
+          <view class="survey-safety__badge">{{copy.safety.badge}}</view>
+          <view class="survey-safety__title zx-serif">{{copy.safety.heading}}</view>
+          <view class="survey-safety__body">{{copy.safety.body}}</view>
+          <view class="survey-safety__actions">
+            <view class="survey-safety__btn survey-safety__btn--primary" bindtap="backHome" hover-class="survey-action--pressed" aria-role="button">{{copy.safety.home}}</view>
+            <view class="survey-safety__btn survey-safety__btn--ghost" bindtap="retrySafety" hover-class="survey-action--pressed" aria-role="button">{{copy.safety.retry}}</view>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="survey-qtitle zx-serif">{{question.title}}</view>
+        <view class="survey-qcount zx-en">{{counter}}</view>
+        <view class="survey-hint">{{question.hint}}</view>
+        <view class="survey-discomfort">
+          <view
+            wx:for="{{question.options}}"
+            wx:key="id"
+            id="discomfort-{{item.id}}"
+            class="survey-choice survey-choice--discomfort {{selectedId===item.id?'is-selected':''}}"
+            data-id="{{item.id}}"
+            bindtap="choose"
+            hover-class="survey-option--pressed"
+            aria-role="radio"
+            aria-checked="{{selectedId===item.id}}"
+          >{{item.label}}</view>
+        </view>
         <view
-          wx:for="{{question.options}}"
-          wx:key="id"
-          class="survey-choice survey-choice--discomfort {{selectedId===item.id?'is-selected':''}}"
-          data-id="{{item.id}}"
-          bindtap="choose"
-          hover-class="survey-option--pressed"
-          aria-role="radio"
-          aria-checked="{{selectedId===item.id}}"
-        >{{item.label}}</view>
-      </view>
-      <view
-        class="survey-action survey-action--outline survey-action--bottom"
-        bindtap="back"
-        hover-class="survey-action--pressed"
-        aria-role="button"
-        aria-label="{{copy.actions.previous}}"
-      >{{copy.actions.previous}}</view>
+          class="survey-action survey-action--outline survey-action--bottom"
+          bindtap="back"
+          hover-class="survey-action--pressed"
+          aria-role="button"
+          aria-label="{{copy.actions.previous}}"
+        >{{copy.actions.previous}}</view>
+      </block>
     </block>
 
     <!-- Q8 · 听感偏好；试听只是通用本地示例，4 秒后自动停。 -->
@@ -124,6 +140,7 @@
         <view wx:for="{{question.options}}" wx:key="id" class="survey-sound-row">
           <view
             class="survey-sound-main {{selectedId===item.id?'is-selected':''}}"
+            id="sound-{{item.id}}"
             data-id="{{item.id}}"
             bindtap="choose"
             hover-class="survey-option--pressed"
@@ -132,6 +149,7 @@
           >{{item.label}}</view>
           <view
             class="survey-sound-preview {{playingId==='q8-'+item.id?'is-playing':''}}"
+            id="preview-{{item.id}}"
             data-id="{{item.id}}"
             catchtap="previewTone"
             hover-class="survey-option--pressed"
@@ -164,6 +182,7 @@
         <view
           wx:for="{{durationOptions}}"
           wx:key="id"
+          id="duration-{{item.id}}"
           class="survey-duration-option {{item.kind==='lunch'?'is-wide':''}} {{selectedDurationId===item.id?'is-selected':''}}"
           data-id="{{item.id}}"
           bindtap="selectDuration"
@@ -249,6 +268,7 @@
         <view
           wx:for="{{customOptions}}"
           wx:key="minutes"
+          id="custom-{{item.minutes}}"
           class="survey-sheet-option {{sheetMinutes===item.minutes?'is-selected':''}}"
           data-minutes="{{item.minutes}}"
           bindtap="selectSheetPreset"

@@ -41,6 +41,7 @@ Page({
     sheetSelectedId: '',
     audioError: false,
     audioErrorMessage: '',
+    audioLoading: false,
     fitStyle: ''
   },
 
@@ -63,9 +64,12 @@ Page({
     const resolvedGuide = plannedGuide === 'random'
       ? ['morning', 'moon', 'fire'][Math.floor(Math.random() * 3)]
       : (plannedGuide || 'morning');
+    const guidedStart = ['morning', 'moon', 'fire'].indexOf(resolvedGuide) >= 0;
     const sessionConfig = {
       connected,
       guideId: resolvedGuide,
+      // 方案页选中的开场引导在声浴开始时生效；连接手环的静息基线阶段仍保持安静。
+      guideQueued: guidedStart,
       volume: 60,
       bathMinutes: plan.bathMinutes || 10,
       nominalBaselineMinutes: plan.nominalBaselineMinutes || 3,
@@ -170,6 +174,12 @@ Page({
       if (typeof audio.onError === 'function') {
         audio.onError(() => this.handleAudioError('音频播放失败，已暂停计时，请重试'));
       }
+      if (typeof audio.onPlay === 'function') {
+        audio.onPlay(() => this.hideAudioLoading());
+      }
+      if (typeof audio.onEnded === 'function') {
+        audio.onEnded(() => this.handleAudioEnded());
+      }
       this._audio = audio;
       return true;
     } catch (error) {
@@ -182,6 +192,7 @@ Page({
   handleAudioError(message) {
     this._audioError = true;
     this._playing = false;
+    this.hideAudioLoading();
     if (this._state && this._state.running && !this._state.finished) {
       this._state = { ...this._state, running: false };
     }
@@ -213,14 +224,15 @@ Page({
     }
   },
 
-  renderView() {
+  renderView(options) {
     const view = listening.deriveView(this._state);
     this.setData({
       view,
       volume: view.volume,
       soundMode: view.soundId
     });
-    if (this._persistReady) this.persistActiveSession();
+    // 每秒 tick 只更新界面；持久化由 tick 按 5 秒/阶段变化/暂停隐藏节流调用。
+    if (this._persistReady && !(options && options.persist === false)) this.persistActiveSession();
   },
 
   persistActiveSession() {
@@ -256,13 +268,22 @@ Page({
   startGuideTimer() {
     this.clearGuideTimer();
     if (!this._state || !this._state.guideVisible) return;
+    // 正常由 InnerAudioContext.onEnded 在引导音真正结束后切回伴奏。
+    // 只有播放器不提供 onEnded 时才用 12 秒兜底，避免 10 秒素材在 8 秒被腰斩。
+    if (this._audio && typeof this._audio.onEnded === 'function') return;
     this._guideTimer = setTimeout(() => {
       this._guideTimer = null;
       if (!this._state || !this._state.guideVisible || !this._state.running || this.data.showEndConfirm) return;
-      this._state = { ...this._state, guideVisible: false };
-      this.renderView();
-      if (!this._hidden) this.syncAudio(true);
-    }, 8000);
+      this.handleAudioEnded();
+    }, 12000);
+  },
+
+  handleAudioEnded() {
+    if (!this._state || this._state.finished || !this._state.guideVisible) return;
+    this._state = { ...this._state, guideVisible: false };
+    this.clearGuideTimer();
+    this.renderView();
+    if (!this._hidden && this._state.running) this.syncAudio(true);
   },
 
   tick() {
@@ -270,11 +291,15 @@ Page({
     const previousPhase = this._state.phaseId;
     const wasFinished = this._state.finished;
     this._state = listening.advance(this._state, 1);
-    this.renderView();
+    this.renderView({ persist: false });
+    if (previousPhase !== this._state.phaseId || this._state.finished || this._state.totalElapsed % 5 === 0) {
+      this.persistActiveSession();
+    }
     if (previousPhase !== this._state.phaseId) {
       this._playing = false;
       this.clearGuideTimer();
       this.syncAudio(true);
+      if (this._state.guideVisible) this.startGuideTimer();
     } else if (this._state.finished && !wasFinished) {
       this._playing = false;
       this.clearGuideTimer();
@@ -289,6 +314,16 @@ Page({
       try { this._audio.pause(); } catch (error) { /* ignore audio pause */ }
     }
     this._playing = false;
+    this.hideAudioLoading();
+  },
+
+  // 改编自 AnimationHandbook · Button Loading States：仅在真正发起 play 后显示，收到 onPlay / onError / pause 即收起；不延迟真实状态、不阻断再次点按。
+  showAudioLoading() {
+    if (!this.data.audioLoading) this.setData({ audioLoading: true });
+  },
+
+  hideAudioLoading() {
+    if (this.data.audioLoading) this.setData({ audioLoading: false });
   },
 
   syncAudio(restart) {
@@ -306,12 +341,15 @@ Page({
         changed = true;
       }
       this._audio.volume = Math.max(0, Math.min(1, (Number(this._state.volume) || 0) / 100));
+      this._audio.loop = !this._state.guideVisible;
       if (restart || changed) {
         try { this._audio.stop(); } catch (error) { /* optional stop */ }
         try { this._audio.seek(0); } catch (error) { /* optional seek */ }
+        this.showAudioLoading();
         this._audio.play();
         this._playing = true;
       } else if (!this._playing) {
+        this.showAudioLoading();
         this._audio.play();
         this._playing = true;
       }
@@ -416,10 +454,16 @@ Page({
     }
     if (kind === 'guide') {
       if (id === 'off') {
-        this._state = { ...this._state, guideId: 'off', guideVisible: false };
+        this._state = { ...this._state, guideId: 'off', guideVisible: false, guideQueued: false };
         this.clearGuideTimer();
       } else if (['morning', 'moon', 'fire'].indexOf(id) >= 0) {
-        this._state = { ...this._state, guideId: id, guideVisible: true };
+        const inBaseline = this._state.phaseId === 'baseline';
+        this._state = {
+          ...this._state,
+          guideId: id,
+          guideVisible: this._state.phaseId === 'bath',
+          guideQueued: inBaseline
+        };
       } else return;
       this.closeSheet();
       this.renderView();
@@ -429,7 +473,7 @@ Page({
     }
     if (kind === 'sound') {
       if (!listening.LISTENING_COPY.soundOptions.some(item => item.id === id)) return;
-      this._state = { ...this._state, soundId: id, guideVisible: false };
+      this._state = { ...this._state, soundId: id, guideVisible: false, guideQueued: false };
       this.clearGuideTimer();
       this.closeSheet();
       this.renderView();

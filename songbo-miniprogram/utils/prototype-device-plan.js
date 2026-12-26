@@ -135,6 +135,8 @@ function buildLocalPlanState({ guideId, deviceConnected, durationText, durationI
     totalMinutes: connected ? totalMinutesConnected : totalMinutesOffline,
     totalMinutesConnected,
     totalMinutesOffline,
+    timedMinutesConnected: selection.isLunch ? nominalBaselineMinutes + bathMinutes + closingMinutes : totalMinutesConnected,
+    timedMinutesOffline: selection.isLunch ? bathMinutes + closingMinutes : totalMinutesOffline,
     durationMinutes: selection.durationMinutes,
     durationText: `${selection.durationMinutes} 分钟`,
     durationId: selection.durationId,

@@ -42,7 +42,7 @@
         <view class="proto-cover proto-track-cover favorite-cover">
           <image src="{{item.cover}}" mode="aspectFill" />
           <view class="play-badge">
-            <view wx:if="{{activeTrackId === item.id}}" class="pause-bars"><text></text><text></text></view>
+            <view wx:if="{{activeTrackId === item.id}}" class="pause-bars is-eq"><text></text><text></text><text></text></view>
             <view wx:else class="play-triangle"></view>
           </view>
         </view>

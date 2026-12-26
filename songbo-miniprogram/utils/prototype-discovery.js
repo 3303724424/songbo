@@ -71,6 +71,7 @@ function buildCollection(view) {
         title: track.title,
         subtitle: item.subtitle,
         stats: track.stats,
+        audio: track.audio,
         image: item.image
       };
     })
@@ -95,8 +96,10 @@ const SEARCH_COPY = {
   recentTitle: '最近聆听',
   recentEn: 'RECENTLY PLAYED',
   resultTitle: '搜索结果',
+  sampleTitle: '示例推荐',
+  sampleEn: 'SAMPLES',
   empty: '没有找到相关声音，试试宫、商、角、徵、羽，或清晨 / 睡前 / 专注 / 放松。',
-  demoNote: '本地演示：试听共用一段短示例音频，最近聆听与收藏仅存本机，目录与统计为原型样稿'
+  demoNote: '本地演示：试听使用各曲目占位音频，最近聆听与收藏仅存本机，目录与统计为原型样稿'
 };
 
 const SEARCH_CHIPS = ['清晨', '睡前', '专注', '放松'];
@@ -205,6 +208,10 @@ function searchTracks(query, chip) {
   }).map(searchResultCopy);
 }
 
+function recentIsSample() {
+  return !store.readRecentIds().some(contentId => Boolean(SEARCH_ID_BY_CONTENT_ID[contentId]));
+}
+
 function emotionOptions(selectedId) {
   return EMOTIONS.map(item => ({ ...item, selected: item.id === selectedId }));
 }
@@ -243,8 +250,8 @@ function createDetailPageDefinition(key, app) {
     },
     onLoad() {
       this.setData({ statusBarHeight: readStatusBarHeight() });
-      this._hearted = false;
-      this.setData({ hearted: false });
+      this._hearted = favoriteState();
+      this.setData({ hearted: this._hearted });
       this.preview = createPreviewController(
         ({ playingId }) => {
           const tracks = (initial ? initial.tracks : []).map(item => ({ ...item, playing: playingId === `${key}-${item.id}` }));
@@ -253,10 +260,17 @@ function createDetailPageDefinition(key, app) {
         () => wx.showToast({ title: '试听暂不可用，请稍后重试', icon: 'none' })
       );
     },
-    onShow() { this.setData({ hearted: Boolean(this._hearted) }); },
+    onShow() {
+      this._hearted = favoriteState();
+      this.setData({ hearted: this._hearted });
+    },
     onHide() { if (this.preview) this.preview.pause(); },
     onUnload() { if (this.preview) this.preview.destroy(); },
-    refreshFavorite() { this.setData({ hearted: Boolean(this._hearted) }); },
+    refreshFavorite() {
+      this._hearted = favoriteState();
+      this.setData({ hearted: this._hearted });
+      return this._hearted;
+    },
     toggleHero() {
       if (!this.preview) return;
       const started = this.preview.toggle(`${key}-hero`);
@@ -267,21 +281,21 @@ function createDetailPageDefinition(key, app) {
       const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
       if (!id) return;
       const item = initial ? initial.tracks.find(track => track.id === id) : null;
-      const started = this.preview.toggle(`${key}-${id}`);
+      const started = this.preview.toggle(`${key}-${id}`, item && item.audio ? { src: item.audio } : undefined);
       if (started && item && item.contentId) store.recordRecent(item.contentId);
     },
     toggleFavorite() {
       if (!heroTrackId) return;
-      const next = !this._hearted;
+      const current = favoriteState();
+      const next = !current;
       if (next) {
-        const ids = [heroTrackId].concat(store.readFavorites().filter(id => id !== heroTrackId));
-        store.writeFavorites(ids);
+        store.toggleFavorite(heroTrackId);
       } else {
         store.removeFavorite(heroTrackId);
       }
-      this._hearted = next;
-      this.setData({ hearted: next });
-      wx.showToast({ title: next ? '已收藏' : '已取消收藏', icon: 'none' });
+      this._hearted = favoriteState();
+      this.setData({ hearted: this._hearted });
+      wx.showToast({ title: this._hearted ? '已收藏' : '已取消收藏', icon: 'none' });
     },
     goSurvey() {
       if (app && app.globalData) app.globalData.surveyPreset = null;
@@ -308,6 +322,7 @@ module.exports = {
   collectionKeys,
   collectionViewModel,
   searchTracks,
+  recentIsSample,
   emotionOptions,
   normalizeEmotion,
   infoViewModel,

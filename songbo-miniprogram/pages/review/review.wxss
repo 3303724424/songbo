@@ -39,6 +39,7 @@ page { background: #F4E9DA; }
 .review-feedback-row { display: flex; justify-content: space-between; gap: 12rpx; margin-top: 22rpx; }
 .review-feedback { flex: 1; min-width: 0; height: 66rpx; border-radius: 16rpx; display: flex; align-items: center; justify-content: center; text-align: center; background: #F8EEE1; border: 1rpx solid rgba(156, 125, 90, .24); color: #4C574C; font-size: 23rpx; letter-spacing: .2rpx; white-space: nowrap; box-sizing: border-box; }
 .review-feedback.is-selected { background: #244D3F; border-color: #244D3F; color: #FFF5E1; box-shadow: 0 8rpx 18rpx rgba(23, 59, 45, .18); }
+.review-advice { margin-top: 20rpx; padding: 18rpx 22rpx; border-radius: 16rpx; background: #F4E0CE; border: 1rpx solid rgba(153, 85, 38, .28); color: #69452F; font-size: 22rpx; line-height: 1.65; }
 .review-consent { display: flex; align-items: center; margin-top: 40rpx; padding: 4rpx 2rpx; }
 .review-consent-box { width: 32rpx; height: 32rpx; border-radius: 8rpx; border: 2rpx solid #9E8D79; display: flex; align-items: center; justify-content: center; font-size: 21rpx; color: #FFF8EA; flex: none; margin-right: 14rpx; box-sizing: border-box; }
 .review-consent-box.is-checked { background: #2B5040; border-color: #2B5040; }

@@ -249,8 +249,9 @@ function effectiveMinutes(saved) {
 function buildReviewSubtitle(session) {
   const source = session || {};
   const minutes = Number(source.durationMinutes) || 10;
+  const bathMinutes = Number(source.bathMinutes) > 0 ? Number(source.bathMinutes) : minutes;
   const completion = Number.isFinite(Number(source.completion)) ? Math.max(0, Math.min(100, Number(source.completion))) : 100;
-  return `个性化定制颂钵   ·   声浴 ${minutes} 分钟   ·   完成度 ${completion}%`;
+  return `个性化定制颂钵   ·   声浴 ${bathMinutes} 分钟   ·   完成度 ${completion}%`;
 }
 
 function buildArchive(savedReviews) {

@@ -38,7 +38,8 @@ Page({
   removeFavorite(e) {
     const id = e.currentTarget.dataset.id;
     if (!id) return;
-    if (this.preview) this.preview.pause();
+    // 只有移除正在试听的曲目才停止播放，移除其他收藏不打断当前声音。
+    if (this.preview && this.data.activeTrackId === id) this.preview.pause();
     const favorites = removeFavorite(id);
     this.setData({ favorites });
     wx.showToast({ title: '已取消收藏', icon: 'none' });

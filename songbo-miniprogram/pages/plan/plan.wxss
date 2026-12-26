@@ -35,4 +35,3 @@
 .plan-continue-glyph text { display: block; width: 4rpx; border-radius: 2rpx; background: #F1DDBB; }
 .plan-continue-glyph .cg1 { height: 9rpx; } .plan-continue-glyph .cg2 { height: 17rpx; } .plan-continue-glyph .cg3 { height: 28rpx; } .plan-continue-glyph .cg4 { height: 16rpx; } .plan-continue-glyph .cg5 { height: 10rpx; }
 .plan-pressed { opacity: .82; }
-.proto-demo-note { display: none; }

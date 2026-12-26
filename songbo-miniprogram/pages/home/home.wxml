@@ -43,6 +43,7 @@
       <view
         wx:for="{{categories}}"
         wx:key="key"
+        id="home-category-{{item.key}}"
         class="category-item"
         data-key="{{item.key}}"
         bindtap="goCategory"
@@ -76,7 +77,7 @@
       <view class="featured-cover" catchtap="toggleFeatured" aria-role="button" aria-label="试听今日推荐：{{featured.title}}">
         <image class="featured-cover-img" src="/assets/prototype/original/home-featured.jpg" mode="scaleToFill" />
         <view class="featured-play">
-          <view wx:if="{{previewing}}" class="pause-bars"><text></text><text></text></view>
+          <view wx:if="{{previewing}}" class="pause-bars is-eq"><text></text><text></text><text></text></view>
           <view wx:else class="play-triangle"></view>
         </view>
         <text class="featured-duration">{{featured.duration}}</text>

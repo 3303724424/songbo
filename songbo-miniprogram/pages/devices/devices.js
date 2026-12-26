@@ -72,16 +72,16 @@ Page({
       battery: 86,
       dataMode: 'simulated_device'
     });
-    wx.showToast({ title: '已选择模拟手环（本地演示）', icon: 'none' });
+    wx.showToast({ title: '已选择模拟手环', icon: 'none' });
   },
 
   connectOther() {
-    wx.showToast({ title: '本地演示仅提供模拟手环', icon: 'none' });
+    wx.showToast({ title: '当前提供模拟手环', icon: 'none' });
   },
 
   toggleConsent() {
     if (!this.data.connected) {
-      wx.showToast({ title: '请先连接模拟手环（本地演示）', icon: 'none' });
+      wx.showToast({ title: '请先连接模拟手环', icon: 'none' });
       return;
     }
     const next = toggleConsent(this._state);
@@ -96,7 +96,7 @@ Page({
 
   syncBaseline() {
     if (!this.data.connected) {
-      wx.showToast({ title: '请先连接模拟手环（本地演示）', icon: 'none' });
+      wx.showToast({ title: '请先连接模拟手环', icon: 'none' });
       return;
     }
     if (!this.data.consent) {
@@ -112,7 +112,7 @@ Page({
       battery: 86,
       dataMode: 'simulated_device'
     });
-    wx.showToast({ title: '已记录本地同步状态（不采集真实数据）', icon: 'none' });
+    wx.showToast({ title: '已同步手环，开始采集基线', icon: 'none' });
     wx.navigateTo({ url: '/pages/listening/listening' });
   },
 
@@ -126,7 +126,7 @@ Page({
       skipped: true,
       dataMode: 'local-demo'
     });
-    wx.showToast({ title: '未连接手环，继续生成本地五音方案', icon: 'none' });
+    wx.showToast({ title: '未连接手环，继续生成五音方案', icon: 'none' });
     wx.redirectTo({ url: '/pages/listening/listening' });
   },
 

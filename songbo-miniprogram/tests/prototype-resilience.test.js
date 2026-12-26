@@ -165,7 +165,7 @@ function makeListeningRuntime(app, options) {
 const OFFLINE_APP = () => ({
   globalData: {
     devices: { connected: false, simulated: false, synced: false, skipped: true },
-    plan: { bathMinutes: 10, nominalBaselineMinutes: 3, closingMinutes: 5, durationMinutes: 10, durationId: '10', isLunch: false },
+    plan: { guideId: 'off', bathMinutes: 10, nominalBaselineMinutes: 3, closingMinutes: 5, durationMinutes: 10, durationId: '10', isLunch: false },
     session: {}
   }
 });

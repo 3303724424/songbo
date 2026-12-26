@@ -55,6 +55,40 @@
 .play-triangle { width: 0; height: 0; margin-left: 5rpx; border-top: 10rpx solid transparent; border-bottom: 10rpx solid transparent; border-left: 16rpx solid #FFF8E9; }
 .pause-bars { display: flex; align-items: center; gap: 6rpx; }
 .pause-bars text { display: block; width: 6rpx; height: 21rpx; border-radius: 2rpx; background: #FFF8E9; }
+/* 改编自 AnimationHandbook · Button Press Scale：按下 80ms，松开 180ms 轻微回弹，只动 transform/opacity。 */
+.proto-round-btn, .quick-item, .category-item, .home-match, .home-featured, .home-knowledge, .want-row,
+.proto-track, .survey-action, .survey-choice, .device-action, .device-switch, .archive-back, .archive-replay-btn,
+.archive-prev-row, .review-feedback, .review-primary, .entry-row, .info-row {
+  transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), opacity 180ms ease;
+}
+.proto-btn-hover, .category-hover, .match-card-hover, .track-hover, .quick-item-hover, .survey-action--pressed,
+.survey-option--pressed, .survey-pressed, .device-pressed, .plan-pressed, .archive-pressed, .review-pressed,
+.review-primary-pressed, .entry-hover, .heart-hover, .disc-pressed, .info-pressed, .nature-hover {
+  opacity: .86 !important;
+  transform: scale(.96);
+  transition-duration: 80ms !important;
+  transition-timing-function: ease !important;
+}
+/* 改编自 ForeverAI · Equalizer Bars：正在试听时的三根 scaleY 音柱，固定错峰；低动效时退回静态。 */
+.pause-bars.is-eq { align-items: flex-end; height: 23rpx; }
+.pause-bars.is-eq text { transform-origin: center bottom; animation: protoEqBounce 1.05s cubic-bezier(.65, 0, .35, 1) infinite; }
+.pause-bars.is-eq text:nth-child(1) { height: 13rpx; animation-delay: -.35s; }
+.pause-bars.is-eq text:nth-child(2) { height: 22rpx; animation-delay: -.08s; }
+.pause-bars.is-eq text:nth-child(3) { height: 17rpx; animation-delay: -.58s; }
+@keyframes protoEqBounce { 0%, 100% { transform: scaleY(.34); } 50% { transform: scaleY(1); } }
+/* 改编自 AnimationHandbook · Button Loading States：音频起播时的延迟转圈，只在按钮内绘制，不改变布局。 */
+.u-spinner {
+  width: 34rpx; height: 34rpx; border-radius: 50%; box-sizing: border-box;
+  border: 4rpx solid rgba(154, 86, 54, .24); border-top-color: #9A5636;
+  animation: protoSpin .68s linear infinite;
+}
+@keyframes protoSpin { to { transform: rotate(360deg); } }
+@keyframes protoMaskIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes protoSpringUp { from { transform: translateY(56rpx) scale(.985); opacity: .55; } to { transform: translateY(0) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pause-bars.is-eq text, .u-spinner, .proto-fade-in { animation: none !important; }
+  .proto-round-btn, .quick-item, .category-item, .home-match, .home-featured, .home-knowledge, .want-row, .proto-track { transition: none; }
+}
 .proto-track { display: flex; align-items: center; margin-bottom: 18rpx; padding: 14rpx 18rpx 14rpx 14rpx; border-radius: 27rpx; background: linear-gradient(135deg, #F1E5D1 0%, #EFDFCA 100%); border: 1rpx solid rgba(178, 141, 96, .12); }
 .proto-track-cover { width: 192rpx; height: 155rpx; border-radius: 22rpx; margin-right: 19rpx; }
 .proto-track-body { flex: 1; min-width: 0; }
@@ -63,7 +97,6 @@
 .proto-track-stats { margin-top: 9rpx; font-size: 18.5rpx; line-height: 1.3; white-space: nowrap; color: #88491F; }
 .proto-arrow { margin-left: 8rpx; font-size: 32rpx; color: #995526; }
 .proto-pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 999rpx; }
-.proto-demo-note { margin: 22rpx 4rpx 0; font-size: 19rpx; line-height: 1.6; color: #9B8370; text-align: center; }
 .proto-fade-in { animation: protoFade .45s ease both; }
 @keyframes protoFade { from { opacity: 0; transform: translateY(14rpx); } to { opacity: 1; transform: translateY(0); } }
 

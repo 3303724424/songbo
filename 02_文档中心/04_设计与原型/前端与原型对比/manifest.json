@@ -1,0 +1,1784 @@
+{
+  "generatedAt": "2026-12-26T13:01:23+08:00",
+  "codeStage": "纯前端开发阶段源码（未对接后端及相关接口）；基线 79c0805 + 2026-12-26 1:1 复刻/Git 提交工作树",
+  "sourceScreenshotWindow": "2026-12-26 12:50–12:59 (Asia/Shanghai), WeChat DevTools 2.02.2609250 simulator iPhone 12/13 Pro",
+  "summary": {
+    "pairs": 32,
+    "routes": 18,
+    "actualOriginal": "348×752 PNG (simulator screenshot)",
+    "prototype": "889×1770 PNG"
+  },
+  "pairs": [
+    {
+      "id": "home",
+      "title": "首页 · 首屏",
+      "short": "首页首屏",
+      "group": "入口与导航",
+      "route": "/pages/home/home",
+      "status": "已对齐 · 首屏",
+      "summary": "左侧是 OpenPencil 画框 26:323，右侧是刷新后的小程序模拟器。森林铜钵主视觉、知心字标、三张快捷入口、三枚分类圆图、五音定制卡、今日推荐和五座底栏都在同一顺序和相对位置。",
+      "diffs": [
+        [
+          "原型",
+          "AI 智能匹配你的专属颂钵，约 40 秒完成；当前选中项用实心图标。"
+        ],
+        [
+          "现在",
+          "已恢复这句原型原文；首页选中态改为实心屋形图标，中心自然为浅杏圆底 + 铜棕实心叶。"
+        ],
+        [
+          "差别",
+          "状态栏时间、电量、微信胶囊由真实运行环境绘制；整机像素比例与原型画布不同。"
+        ],
+        [
+          "修改后效果",
+          "首屏信息层级、卡片文案、底栏选中态与原型一致，页面不再附加演示小字。"
+        ]
+      ],
+      "modules": [
+        "森林铜钵主视觉",
+        "知心/YOU 字标",
+        "三项快捷入口",
+        "分类入口",
+        "五音定制卡",
+        "今日推荐",
+        "底栏五入口"
+      ],
+      "actual": {
+        "path": "assets/actual/home.webp",
+        "original": "cap-home.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 42376,
+        "sha256": "967e0656b4b83afc392f6f6da688a5631e596a13f6708f5990f70c2abfb2aae3",
+        "sourceSha256": "3f19061c6e37a0480390530c7acb16be03ed4c9e2e5f64cc91e577442fe5b004",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/home.webp",
+        "original": "zhixin-ref-01.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 190796,
+        "sha256": "8eb60d0c478b377243cd0e1cd767bd2beb66d307da65c4bc8e130d9257ae3585",
+        "sourceSha256": "8c876fdb10d486aa09076889f58c5b22e97440ccf2c65293b3c3f982ff090b00",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "home-scroll",
+      "title": "首页 · 下滑后",
+      "short": "首页下滑",
+      "group": "入口与导航",
+      "route": "/pages/home/home",
+      "status": "已对齐 · 完整内容",
+      "summary": "下滑后依次是五音小知识、此刻想要、五音定制、推荐和底栏。上一轮加在“此刻想要”下的灰色说明条已删除，内容顺序恢复为原型布局。",
+      "diffs": [
+        [
+          "原型",
+          "从首页下滑可看到知识卡与“此刻想要 · 从五志场景开始匹配”。"
+        ],
+        [
+          "现在",
+          "相同入口全部保留，说明条已删除；底栏中心与选中态保持同一基线。"
+        ],
+        [
+          "差别",
+          "实际设备一屏较短，需要滚动才能看到完整内容；原型是一张长画布。"
+        ],
+        [
+          "修改后效果",
+          "滚动内容与原型对应，页面没有“本地演示”等额外小字。"
+        ]
+      ],
+      "modules": [
+        "五音小知识",
+        "此刻想要",
+        "五音定制卡",
+        "今日推荐",
+        "中心自然按钮"
+      ],
+      "actual": {
+        "path": "assets/actual/home-scroll.webp",
+        "original": "cap-home-scroll.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 33194,
+        "sha256": "d9e96da45c189be357ef1016f3d5d24fc562bf2a4d8565cbe758bf73ead7de3b",
+        "sourceSha256": "2680879557994aa6acc522051ac675550509a96d44d3be9ef280b570a0d8591e",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/home-scroll.webp",
+        "original": "zhixin-ref-02.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 187358,
+        "sha256": "7e77d01921572379d78457916b0fe698a178fa2376f8670af49502b98ed0e8fc",
+        "sourceSha256": "986f8510e55aab52ad0536d18c1b1e5baaf7c6016f343097e410e7600ca3a79c",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "survey-q1",
+      "title": "问卷 · Q1 体验方向",
+      "short": "Q1 体验方向",
+      "group": "问卷与方案",
+      "route": "/pages/survey/survey",
+      "status": "已对齐 · 含预选态",
+      "summary": "四张方向卡片的图标、标题与欢迎卡位置对齐原型。实际交互中，从首页快捷入口进入会预选对应方向，仍可改选；未选时按钮回到“返回首页”。",
+      "diffs": [
+        [
+          "原型",
+          "四个方向卡片 + 欢迎语，静态画框未区分未选/已选/带入。"
+        ],
+        [
+          "现在",
+          "未选与已选态清晰，选择后 180ms 自动进入下一题；预选可直接修改。"
+        ],
+        [
+          "差别",
+          "额外提供运行态选中反馈和微信胶囊。"
+        ],
+        [
+          "修改后效果",
+          "视觉与原型同构，操作有明确反馈且不会卡住。"
+        ]
+      ],
+      "modules": [
+        "问卷页头",
+        "进度指示",
+        "四方向选项",
+        "欢迎卡",
+        "底部操作"
+      ],
+      "actual": {
+        "path": "assets/actual/survey-q1.webp",
+        "original": "cap-survey-q1.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 21662,
+        "sha256": "c9671dab0c532254872c0642674022ec78c6c1024432b5c4046dd37d5462955e",
+        "sourceSha256": "11066be4314d2469dc2ac81323822263b485eeaaf53891ad1111c01d619b4b02",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/survey-q1.webp",
+        "original": "zhixin-ref-03.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 103000,
+        "sha256": "d0a8cc5d2508432b405a9755fca3d40949eac806db41b1a04dc1e673e4447992",
+        "sourceSha256": "8f186ab9655be9e78684a2bbbd2d2cf54b865eae5feb2159fbb19fcf7010dfb8",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "survey-q7-safety",
+      "title": "问卷 · Q7 明显不适时先停下",
+      "short": "Q7 安全停止",
+      "group": "问卷与方案",
+      "route": "/pages/survey/survey",
+      "status": "原型一致 + 安全守护",
+      "summary": "Q7 未触发时与原型一致展示三档选项；右侧是真实点选“明显不适，不想继续”后的运行态：立即停住，不试听、不进 Q8、不生成方案、不保存体验，提供休息/就医提示与返回首页、重新选择。",
+      "diffs": [
+        [
+          "原型",
+          "三档不适选项作为普通问答显示，没有定义明显不适后的拦截画面。"
+        ],
+        [
+          "现在",
+          "第三项触发安全停止卡；其他两项按原流程记录，重新选择可清除本条。"
+        ],
+        [
+          "差别",
+          "右侧安全卡是原型之外的保护性交互，不是静态原型已有画面。"
+        ],
+        [
+          "修改后效果",
+          "强烈不适信号不会被系统忽略或继续用于生成方案。"
+        ]
+      ],
+      "modules": [
+        "Q7 不适筛查",
+        "安全停止卡",
+        "休息/就医提示",
+        "返回首页/重新选择"
+      ],
+      "actual": {
+        "path": "assets/actual/survey-q7-safety.webp",
+        "original": "cap-survey-q7-safety.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 23134,
+        "sha256": "df5d66c664ac69460cf91fcc93cb6e17459c3c3f76b39254ba3de9d66406ee67",
+        "sourceSha256": "e74a138482f7fac6b5e7990b4c7d676ec38e4e7c41e35961633f5eb49cd7fd91",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/survey-q7-safety.webp",
+        "original": "zhixin-ref-03-7.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 78352,
+        "sha256": "b4bb28958d3f8ce0d12f612b75a7a08c16e637912e9f902d5c8291687361dbe8",
+        "sourceSha256": "04ca86e482042e1acff78d6bc776ae2fa5005a7599de1f967ed26536199c9477",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "survey-q8",
+      "title": "问卷 · Q8 听感偏好",
+      "short": "Q8 听感偏好",
+      "group": "问卷与方案",
+      "route": "/pages/survey/survey",
+      "status": "已对齐 · 可试听",
+      "summary": "三档听感、右侧试听胶囊、标题与底部“返回上一题”的位置与原型一致。试听使用本曲对应短音频，结束后自动停止。",
+      "diffs": [
+        [
+          "原型",
+          "低沉浑厚 / 温润柔和 / 清亮通透三行，各带试听按钮。"
+        ],
+        [
+          "现在",
+          "三行布局保留；试听可真实播放，播放中显示动态音柱，再点暂停。"
+        ],
+        [
+          "差别",
+          "静态原型不发声；占位音频长度短于正式音源，但交互路径已实现。"
+        ],
+        [
+          "修改后效果",
+          "用户可听到差异再选择，页面无额外演示说明条。"
+        ]
+      ],
+      "modules": [
+        "Q8 标题",
+        "三档听感",
+        "逐项试听",
+        "返回上一题"
+      ],
+      "actual": {
+        "path": "assets/actual/survey-q8.webp",
+        "original": "cap-survey-q8.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 20164,
+        "sha256": "daece051035ecaa510dca5bddd814ba17d17d04047db83a8ae2b6473e020c183",
+        "sourceSha256": "c191389acb7455b2a728cc20a0e395fbab9c4c683a8890131104be636270cf85",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/survey-q8.webp",
+        "original": "zhixin-ref-03-8.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 88994,
+        "sha256": "240e44bc0d0cafb2f21784def9abbc54564b390fe7a6bdaa5b611efaea331942",
+        "sourceSha256": "fc1a2d6e0643c4783e19b93ea2367a63b7a30e06c73ed7f73a74e7100643bed0",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "duration",
+      "title": "问卷 · 选择时长",
+      "short": "选择时长",
+      "group": "问卷与方案",
+      "route": "/pages/survey/survey",
+      "status": "已对齐 · 弹层可用",
+      "summary": "五档时长、午休说明、自定义入口和确认按钮回到原型排版。默认提示恢复“上次选择 · 10 分钟快速放松”，自定义入口显示原型“1–60 分钟 ›”；点开弹层提供 5/15/30/45 四个常用档，不需要键盘。",
+      "diffs": [
+        [
+          "原型",
+          "3 / 10 / 20 / 60 / 午休 40 分钟，选午休后置顶并显示全程拆分说明。"
+        ],
+        [
+          "现在",
+          "顺序、选中态与说明均保留；自定义弹层有上滑与按压反馈。"
+        ],
+        [
+          "差别",
+          "入口文字为原型原稿，实际快捷档为四个常用分钟数。"
+        ],
+        [
+          "修改后效果",
+          "与原型一致，选择后带入方案与本地计时口径。"
+        ]
+      ],
+      "modules": [
+        "五档时长",
+        "午休推荐与说明",
+        "自定义入口",
+        "上次选择摘要",
+        "确认时长"
+      ],
+      "actual": {
+        "path": "assets/actual/duration.webp",
+        "original": "cap-duration.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 22878,
+        "sha256": "9d464f1ed40103167873a4ca4e8128d3feeda615ca3ece5e80867bf6e630d767",
+        "sourceSha256": "a3fb5854e0e469179c124374129eb9f3f22a0e8b729d11c7c016ae33fa33ded8",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/duration.webp",
+        "original": "zhixin-ref-04.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 100562,
+        "sha256": "d87538d5c2ac64bd59e253de9987e375a4d51cf99314a01c0bfda03fcba24ef2",
+        "sourceSha256": "ab46988cc7ce3e5fbaab9f70b1a8917a24240997dcd3488c256b53338db68884",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "complete",
+      "title": "问卷 · 完成页",
+      "short": "完成页",
+      "group": "问卷与方案",
+      "route": "/pages/survey/survey",
+      "status": "已对齐 · 文案恢复",
+      "summary": "完成页恢复原型标题“你的五音方案已生成”、右上“8 / 8”、卡片“宫音《归心》”与反馈“你偏爱温润、安稳的听感，适合从宫音开始。”。截图来自真实点击 8 题后的当前运行态。",
+      "diffs": [
+        [
+          "原型",
+          "8/8 完成、宫音归心卡片、温润听感反馈、查看方案/继续设置设备。"
+        ],
+        [
+          "现在",
+          "版式与全部文案恢复原型；宫音卡片与两个操作按钮位置一致。"
+        ],
+        [
+          "差别",
+          "这是纯前端阶段的固定样稿展示，结果和反馈不随答卷计算；说明只放在文档与展示片叠加层。"
+        ],
+        [
+          "修改后效果",
+          "完成页视觉与原型一致，页面内没有额外小字说明。"
+        ]
+      ],
+      "modules": [
+        "完成页头",
+        "8/8 进度",
+        "宫音归心卡",
+        "匹配反馈",
+        "查看方案",
+        "继续设置设备"
+      ],
+      "actual": {
+        "path": "assets/actual/complete.webp",
+        "original": "fidelityflow-04-complete.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 22278,
+        "sha256": "0d0a1300f9c79fc045e12330ec617a6edab43115db5110e44466a10d8a6c95a4",
+        "sourceSha256": "909e013267d253723bf3c414f6aa2b7885d05a57b2d5d7307b73df5005d94b67",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/complete.webp",
+        "original": "zhixin-ref-06.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 101272,
+        "sha256": "bdd604adfb9b7875f63ecac367cc48ea0f8588aefe2f59fbc959c7bf97c03629",
+        "sourceSha256": "e16d8dce4d90037025baf399f17038856ff1fed217819362e43cc1d18f20b020",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "plan",
+      "title": "五音方案",
+      "short": "五音方案",
+      "group": "问卷与方案",
+      "route": "/pages/plan/plan",
+      "status": "已对齐 · 引导生效",
+      "summary": "方案头图、宫音《归心》标题、三项时长胶囊、四张开场引导、理由与设备说明对齐原型。理由恢复“你想放松下来，也偏爱温润的声音，为你匹配了宫音。”；所选引导在进入声浴时自动播放，播完真实切回颂钵循环。",
+      "diffs": [
+        [
+          "原型",
+          "宫音归心 + 三段时长 + 四个引导选项 + 理由/设备说明 + 继续设置设备。"
+        ],
+        [
+          "现在",
+          "文案逐字恢复；选中的引导有深绿勾选态，点击可切换。"
+        ],
+        [
+          "差别",
+          "辅助说明按所选时长动态计算；固定样稿不代表真实推荐算法。"
+        ],
+        [
+          "修改后效果",
+          "方案页与原型一致，后续聆听会兑现所选引导。"
+        ]
+      ],
+      "modules": [
+        "方案头图",
+        "宫音《归心》",
+        "三项时长",
+        "四项开场引导",
+        "理由与设备说明",
+        "主按钮"
+      ],
+      "actual": {
+        "path": "assets/actual/plan.webp",
+        "original": "cap-plan.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 25444,
+        "sha256": "da8570c766ffb3a4743cf2b96372ce79d2cc62b55d8a4c1de5c06cd27fc299e7",
+        "sourceSha256": "61dc5474eae4d9412157e12dc1c823a71e243d1d29cbdd4ab3e4a3059c699729",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/plan.webp",
+        "original": "zhixin-ref-11.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 111172,
+        "sha256": "6c80f084a0241dc32ccb8a54ede011b6d285d73fbde2f328808e5ba26db81fb0",
+        "sourceSha256": "687299b1b92789827771551586132d20a2b5651ba432ce129b676cb9821866d8",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "devices-idle",
+      "title": "设备与数据 · 未连接",
+      "short": "设备未连接",
+      "group": "设备与方案",
+      "route": "/pages/devices/devices",
+      "status": "已对齐 · 本地状态机",
+      "summary": "未连接设备页的标题、说明、数据用途卡、同意勾选与两个底部操作与原型一致。连接入口会打开带滑入动效的底部抽屉选择模拟手环。",
+      "diffs": [
+        [
+          "原型",
+          "连接智能手环；未连接状态；隐私说明与同意框。"
+        ],
+        [
+          "现在",
+          "布局与文案对齐；勾选同意后“同步手环，开始采集基线”变为可用态。"
+        ],
+        [
+          "差别",
+          "当前为纯前端阶段，连接/电量/同步仅为本地状态机演示。"
+        ],
+        [
+          "修改后效果",
+          "原型布局与操作反馈可用，无额外演示小字。"
+        ]
+      ],
+      "modules": [
+        "设备页头",
+        "未连接卡片",
+        "隐私说明",
+        "同意勾选",
+        "同步/暂不连接"
+      ],
+      "actual": {
+        "path": "assets/actual/devices-idle.webp",
+        "original": "cap-devices-idle.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 22926,
+        "sha256": "06554efeccaebd549ad34c767cb68f879d4b3bbd5f953d64c11ef1e39bb3b71b",
+        "sourceSha256": "445db74af35521937da7e57a79da0d121f9097d9b235d9c27bc7a86049995644",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/devices-idle.webp",
+        "original": "zhixin-ref-07.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 103222,
+        "sha256": "41b69f45fc0d3673ffbb80ba20c865a48b23cc689f74d6d127ea5b8653d9ce88",
+        "sourceSha256": "2f25d308792d32815aa3bcdaa85b253153372c0694c3b2f52a71188f03ff7d6e",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "devices-connected",
+      "title": "设备与数据 · 已连接并同意",
+      "short": "设备已连接",
+      "group": "设备与方案",
+      "route": "/pages/devices/devices",
+      "status": "已对齐 · 模拟连接",
+      "summary": "通过真实点击连接模拟手环并勾选同意后的界面：原型中的“模拟手环 · 01”“电量 86% · 下次自动连接”“已连接”“切换连接方式”均按原位置呈现。",
+      "diffs": [
+        [
+          "原型",
+          "模拟手环 01、电量 86%、已连接徽章与数据用途说明。"
+        ],
+        [
+          "现在",
+          "真实点击后进入该状态，文字与版式对齐；页面底部不再追加说明条。"
+        ],
+        [
+          "差别",
+          "连接、电量与后续基线为演示数据，未访问真实蓝牙或健康接口。"
+        ],
+        [
+          "修改后效果",
+          "连接前后状态清晰，与原型两张设备画框逐一对应。"
+        ]
+      ],
+      "modules": [
+        "模拟手环 01",
+        "电量 86%",
+        "已连接徽章",
+        "切换连接方式",
+        "同步/暂不连接"
+      ],
+      "actual": {
+        "path": "assets/actual/devices-connected.webp",
+        "original": "fidelityflow-07-device-connected.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 24128,
+        "sha256": "a2de7df528507621eb19591796f3dddbb95216cee4617ed62ae749a9e9a6b1f2",
+        "sourceSha256": "b61db6fca75754245dd0df786868271f0d23881d6616d9c8f9789918cb346bd1",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/devices-connected.webp",
+        "original": "zhixin-ref-09.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 106054,
+        "sha256": "f71f38d756d2e67b01d06dbe5bb33580c6ef430052fe5a788acad85225a9016e",
+        "sourceSha256": "133701fb50eac1b4f445707b117f622e5a5bfed5438aeff96d1ddc3368abdae5",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "listening-baseline",
+      "title": "聆听 · 静息基线等待",
+      "short": "静息基线",
+      "group": "聆听播放",
+      "route": "/pages/listening/listening",
+      "status": "已对齐 · 真实计时",
+      "summary": "聆听页在基线阶段显示静候提示、圆环进度与安静状态。全屏深绿 + 暖金铜钵水纹背景、心率卡、进度、三枚控制键和两枚操作按钮按原型摆放。",
+      "diffs": [
+        [
+          "原型",
+          "静息基线提示、0:00 进度、未开始的心率读数位。"
+        ],
+        [
+          "现在",
+          "基线阶段静音等待，进度与状态实时派生；连接模拟手环时基线计时 3 分钟。"
+        ],
+        [
+          "差别",
+          "真实时间/设备状态与固定画框数值变化属运行态，不是版式差异。"
+        ],
+        [
+          "修改后效果",
+          "基线阶段与原型对齐，状态文案随计时推进。"
+        ]
+      ],
+      "modules": [
+        "状态栏",
+        "铜钵水纹头图",
+        "阶段标题",
+        "心率卡",
+        "进度",
+        "播放控制",
+        "结束体验/音量"
+      ],
+      "actual": {
+        "path": "assets/actual/listening-baseline.webp",
+        "original": "cap-listening-baseline.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 22814,
+        "sha256": "70eb23a7c775ff290b4cf7a75c9096099a8b46e5aded999ef554f16f1662ce8f",
+        "sourceSha256": "dc70b84d6a0eba6c0572e52ba54e9ed6ee0c1e34d04b4c02a3b0978f11195cc6",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/listening-baseline.webp",
+        "original": "zhixin-ref-12.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 115046,
+        "sha256": "0acf35ba3e4297d700aec4b39f198c61b7818b141600c58b79fe68eff5c7c11b",
+        "sourceSha256": "abbab61ebd86fe428aec01d7336d3e27fa58cf7db1520001c5ce7e9230708df9",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "listening-bath",
+      "title": "聆听 · 五音声浴",
+      "short": "五音声浴",
+      "group": "聆听播放",
+      "route": "/pages/listening/listening",
+      "status": "已对齐 · 动态光效",
+      "summary": "声浴阶段显示五音声浴、宫音《归心》信息行、外放胶囊、模拟心率与剩余时长；控制键与主按钮配色对齐原型。运行时叠加很轻的暖金呼吸光与按钮按压回弹，不影响读数与点击。",
+      "diffs": [
+        [
+          "原型",
+          "五音声浴、2/3 阶段进度、暂停态主按钮、结束体验与音量。"
+        ],
+        [
+          "现在",
+          "版式与色彩对齐；暂停/继续、阶段切换与音频同步工作，播放时有克制的呼吸光。"
+        ],
+        [
+          "差别",
+          "心率/状态为标注的模拟数值；呼吸光为借鉴组件库后的动态增强，静态截图不一定明显。"
+        ],
+        [
+          "修改后效果",
+          "主要画面与原型一致，同时更有呼吸感与可操作性。"
+        ]
+      ],
+      "modules": [
+        "声浴标题",
+        "曲目/音名/自然声",
+        "外放胶囊",
+        "模拟心率卡",
+        "阶段进度",
+        "播放控制",
+        "底部按钮"
+      ],
+      "actual": {
+        "path": "assets/actual/listening-bath.webp",
+        "original": "cap-listening-bath.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 23490,
+        "sha256": "71ad8e0af71d66e6419c8d5d27aad621d52dfe3729fa4079ba9120b9dece1923",
+        "sourceSha256": "f78f8ad217040bb7587a2d0df61b67d91ab336e06ddbfb24554f2748436af540",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/listening-bath.webp",
+        "original": "zhixin-ref-14.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 118720,
+        "sha256": "6de94c27427fbb943c5998e927646f58619f1c95722d65c59c99cbb71126984c",
+        "sourceSha256": "4afbb41cce39216cdf0d3f38c14622c397807b87fc4b090f365f715b8ecb89ca",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "listening-guide",
+      "title": "聆听 · 开场引导字幕",
+      "short": "开场引导字幕",
+      "group": "聆听播放",
+      "route": "/pages/listening/listening",
+      "status": "已对齐 · 自动衔接",
+      "summary": "进入声浴后，方案中选择的开场引导自动出现：半透明磨砂字幕卡位于铜钵上方，文案与原型“引导字幕”一致，播放结束真实回调后自动切回纯颂钵伴奏并继续计时。",
+      "diffs": [
+        [
+          "原型",
+          "铜钵水纹上加一张磨砂字幕卡，显示引导语。"
+        ],
+        [
+          "现在",
+          "字幕卡按相同位置/层级显示；色沉湖引导音播完自动切回 bowl-gong 循环。"
+        ],
+        [
+          "差别",
+          "静态原型不演示音频结束；实际引导音为短占位素材。"
+        ],
+        [
+          "修改后效果",
+          "“选择引导→声浴自动播放→播完切回”整条交互可体验。"
+        ]
+      ],
+      "modules": [
+        "磨砂引导字幕卡",
+        "三阶段进度",
+        "播放控制",
+        "水纹背景"
+      ],
+      "actual": {
+        "path": "assets/actual/listening-guide.webp",
+        "original": "cap-listening-guide.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 24226,
+        "sha256": "6f73501897f9d594e167e1b5150aeebb8ec0b2dcbc15c5f8c147e64f746587a5",
+        "sourceSha256": "3be417dd85afcd6604ba01a905e6ea953a71ce52531746f65078a0a5a39c2c60",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/listening-guide.webp",
+        "original": "zhixin-ref-subtitle.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 115834,
+        "sha256": "cfc2e38b7870988a6b34e8976106b46d5ecaa7c13b47b8f576e75a5b55d7fb95",
+        "sourceSha256": "d6e360fad71814058509c19fc655f42d793179838bdbc58fe1bde95f71b57419",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "listening-volume",
+      "title": "聆听 · 音量抽屉",
+      "short": "音量抽屉",
+      "group": "聆听播放",
+      "route": "/pages/listening/listening",
+      "status": "已对齐 · 草稿确认",
+      "summary": "底部音量抽屉按原型显示标题、英文小标、四档选项、说明和完成按钮。遮罩淡入、面板 300ms 上滑回弹；点击选项只改草稿，点“完成”才写状态与 audio.volume。",
+      "diffs": [
+        [
+          "原型",
+          "音量抽屉列出四档音量与说明，底部深绿完成按钮。"
+        ],
+        [
+          "现在",
+          "结构与颜色对齐；选轻柔 30% 时草稿高亮，原音量仍保持到点击完成。"
+        ],
+        [
+          "差别",
+          "原型是静态面板；实际抽屉可打开、选择、完成并真实改音量。"
+        ],
+        [
+          "修改后效果",
+          "抽屉层级清楚、动效顺滑，草稿与生效值不会混淆。"
+        ]
+      ],
+      "modules": [
+        "遮罩",
+        "音量标题/英文标",
+        "四档选项",
+        "说明",
+        "完成按钮"
+      ],
+      "actual": {
+        "path": "assets/actual/listening-volume.webp",
+        "original": "cap-listening-volume.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 15326,
+        "sha256": "258185728b39dd5922617e2b11966a77ed895f31e45041afd3e7102c574f7295",
+        "sourceSha256": "41adb9d7e628e5cbffe9661df9e20bd40217b4e907011447fea908a6c0b8b9ce",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/listening-volume.webp",
+        "original": "zhixin-ref-volume.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 65986,
+        "sha256": "40e67ffec6b30ecde642e0590cc26e892af86f87d79f9348c1dfe37a08e6cd83",
+        "sourceSha256": "e393ad71df912839cfcad2f6dd7d24a287a8684ca3c7f07bdfc8ce630f91b3c3",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "listening-offline",
+      "title": "聆听 · 未连接手环",
+      "short": "未连接聆听",
+      "group": "聆听播放",
+      "route": "/pages/listening/listening",
+      "status": "已对齐 · 免设备模式",
+      "summary": "未连接手环时跳过基线，直接从声浴开始并显示“未连接手环 · 外放”等对应状态。版式与原型离线画框一致，底部不再出现演示说明条。",
+      "diffs": [
+        [
+          "原型",
+          "离线无心率读数，声浴从 1/2 开始，剩余时长按离线口径。"
+        ],
+        [
+          "现在",
+          "跳过基线、直接计时声浴；音频与暂停/继续正常。"
+        ],
+        [
+          "差别",
+          "未连接不读取真实体征；离线数据为本地状态。"
+        ],
+        [
+          "修改后效果",
+          "连接与离线两条路径都有与原型对应的完整界面。"
+        ]
+      ],
+      "modules": [
+        "离线状态行",
+        "无心率读数卡",
+        "阶段进度",
+        "播放控制"
+      ],
+      "actual": {
+        "path": "assets/actual/listening-offline.webp",
+        "original": "cap-listening-offline.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 22590,
+        "sha256": "3484694e4d4d115505574082ef1d91b76873cb22d6ce604b38cf02da1ab02f25",
+        "sourceSha256": "cd071694389d2f25818834823522464ba7a4d16e8849bb674357f61485a9563f",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/listening-offline.webp",
+        "original": "zhixin-ref-offline.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 111010,
+        "sha256": "c0c4d73edb4ed5a0f043f90b7fa577f271a103a7b9ea93055cfe4aa8b3e043e4",
+        "sourceSha256": "7f4a6e515b49a2cc960b280d0c58d883c199ae887574f0803b9969dc738e68b2",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "review-connected",
+      "title": "体验复测 · 连接模拟手环后",
+      "short": "复测（连接）",
+      "group": "复测与档案",
+      "route": "/pages/review/review",
+      "status": "已对齐 · 真实进入",
+      "summary": "提前结束体验后进入复测页，截图来自真实流程。标题、模拟心率估计徽章、紧张程度 5→2、基线/结束时间、三项感受与底部主按钮均恢复原型文案与布局。",
+      "diffs": [
+        [
+          "原型",
+          "复测报告样稿：宫音归心、紧张 5→2、模拟心率估计提示、反馈选项。"
+        ],
+        [
+          "现在",
+          "画面结构对齐；完成度按实际聆听秒数计算（本图 23%），保存前需勾选。"
+        ],
+        [
+          "差别",
+          "完成度随真实计时变化；数值与曲线为固定原型样稿，未接入真实体征或后端。"
+        ],
+        [
+          "修改后效果",
+          "复测页与原型一致，并能承接真实流程结果与保存动作。"
+        ]
+      ],
+      "modules": [
+        "复测页头",
+        "宫音《归心》",
+        "紧张 5→2",
+        "模拟心率徽章",
+        "感受选项",
+        "保存按钮"
+      ],
+      "actual": {
+        "path": "assets/actual/review-connected.webp",
+        "original": "fidelityflow-12-review-connected.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 21810,
+        "sha256": "3ce72df296f0946445c79b4171d41f426dafb0d75758265ae173743036a82545",
+        "sourceSha256": "005e08a379ff6f58040aa37ae3685e7cc809446f31d10763e2f4542bd425ccd0",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/review-connected.webp",
+        "original": "zhixin-ref-19.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 88794,
+        "sha256": "3e95d3d704dd0662d28f9bcd9db21306231dc6f00eb73135af8959698f44c88b",
+        "sourceSha256": "4bfebced2b19bc99c373c4f6f583e54023fa79203a918b6492b43241f4b44aa2",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "review-offline",
+      "title": "体验复测 · 未连接并选不适反馈",
+      "short": "复测（不适提醒）",
+      "group": "复测与档案",
+      "route": "/pages/review/review",
+      "status": "原型一致 + 安全反馈",
+      "summary": "未连接时显示“未接入体征数据”，仍可记录感受。选中“感到不适 / 想避开”后额外显示休息/就医提醒；这是功能性的安全反馈，不是演示声明。",
+      "diffs": [
+        [
+          "原型",
+          "离线复测提示与感受选项，不包含后续提醒。"
+        ],
+        [
+          "现在",
+          "离线布局对齐；选择不适时才展开照护建议，改选其他感受自动收起。"
+        ],
+        [
+          "差别",
+          "提醒卡是新增安全反馈，仅在触发时出现。"
+        ],
+        [
+          "修改后效果",
+          "不适反馈得到及时、克制的回应，同时不遮挡主要操作。"
+        ]
+      ],
+      "modules": [
+        "离线未接入提示",
+        "三项感受",
+        "不适照护建议卡",
+        "保存按钮"
+      ],
+      "actual": {
+        "path": "assets/actual/review-offline.webp",
+        "original": "cap-review-offline.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 26028,
+        "sha256": "832f57754a1dec261888902271750b752cfe7c54bd86824cce97e4ab69fc7b41",
+        "sourceSha256": "e2665b26e836b9c07bde8b42d6deb4b7cf33f9ecf83ecba07c7e704560cbbf9a",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/review-offline.webp",
+        "original": "zhixin-ref-19b.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 86728,
+        "sha256": "1de80ab29c959ca2b5e0584098b7517555753445f2b6ef057b3c8fee5368f5b5",
+        "sourceSha256": "47d78d3e4995e61543882d235876e160c02ef6f8871d32028d4dac9e61264cd9",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "records",
+      "title": "五音档案 · 本机新增记录",
+      "short": "五音档案",
+      "group": "复测与档案",
+      "route": "/pages/records/records",
+      "status": "已对齐 · 回放动效",
+      "summary": "档案页恢复原型结构：五志分布、四列统计、当前记录、模拟数据徽章、紧张变化、体验心率曲线与回放按钮。额外“含演示基线”徽章已删除；回放时状态点克制脉冲 3 次即停。",
+      "diffs": [
+        [
+          "原型",
+          "13 次 / 3 次 / 126 分钟 / 宫音，宫音归心记录与心率曲线。"
+        ],
+        [
+          "现在",
+          "默认基线与原型一致；保存本机新记录后累计为 14 次 / 4 次 / 130 分钟。"
+        ],
+        [
+          "差别",
+          "本机新增会累计到基线；模拟数据徽章保留，页面不追加小字说明。"
+        ],
+        [
+          "修改后效果",
+          "与原型对齐且能回放曲线、查看多条记录。"
+        ]
+      ],
+      "modules": [
+        "五志分布",
+        "四列统计",
+        "当前记录卡",
+        "模拟数据徽章",
+        "紧张变化",
+        "心率曲线/回放"
+      ],
+      "actual": {
+        "path": "assets/actual/records.webp",
+        "original": "cap-records.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 26876,
+        "sha256": "310554e56a1df48a55dbbe0c8f5da5f54b23a3bcdcd63a1f23f4413c35ab3c85",
+        "sourceSha256": "936079f6a0417fe1f48c122159123e0f334d8f9dcc404a99fcda2057e1a4eef6",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/records.webp",
+        "original": "zhixin-ref-22.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 108012,
+        "sha256": "2beee53f16c1df767de890f731410d3de3612a9c5fab63ec9c8c99da76bfe5ac",
+        "sourceSha256": "fe15252c713ca9cb341daf4e062072d7107b6898dc4232d9d489673fec55df37",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "records-footer",
+      "title": "五音档案 · 底部说明与切换记录",
+      "short": "档案底部",
+      "group": "复测与档案",
+      "route": "/pages/records/records",
+      "status": "已对齐 · 文案恢复",
+      "summary": "下滑到档案底部：来源行恢复原型“手环采集 · 15:14–15:32”，页脚恢复“登录后可跨设备同步，本机记录仅保存在当前设备。”；记录切换按钮恢复“上一条”。",
+      "diffs": [
+        [
+          "原型",
+          "底部显示来源、更多记录入口、上一条与同步说明。"
+        ],
+        [
+          "现在",
+          "文案逐字恢复；点“上一条”向更早记录移动，到最早一条停住并提示，不再循环。"
+        ],
+        [
+          "差别",
+          "页脚是原型原稿；当前纯前端阶段不提供真实账号、云同步或跨设备能力。"
+        ],
+        [
+          "修改后效果",
+          "档案底部与原型一致，页面内无新增说明条。"
+        ]
+      ],
+      "modules": [
+        "心率来源",
+        "更多记录",
+        "上一条",
+        "原型页脚同步说明"
+      ],
+      "actual": {
+        "path": "assets/actual/records-footer.webp",
+        "original": "cap-records-footer.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 24884,
+        "sha256": "02e810848d88e983c6af464defb79af73a2b8e6da1a7942e98f15b9e85e969b3",
+        "sourceSha256": "4a9d23c529740cee6853fbd413e5baa1da75c57057391d0492f0a1e301af3ccc",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/records-footer.webp",
+        "original": "zhixin-ref-22.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 108012,
+        "sha256": "2beee53f16c1df767de890f731410d3de3612a9c5fab63ec9c8c99da76bfe5ac",
+        "sourceSha256": "fe15252c713ca9cb341daf4e062072d7107b6898dc4232d9d489673fec55df37",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "explore",
+      "title": "探索 · 按场景听",
+      "short": "探索",
+      "group": "发现与内容",
+      "route": "/pages/explore/explore",
+      "status": "已对齐 · 试听音柱",
+      "summary": "探索页的深绿头图、按场景听标题、五个筛选胶囊与曲目列表与原型一致。上一轮的灰色说明条已删除，列表下方留白恢复；选中探索时底栏图标为高亮实心态，试听中封面出现三柱动态均衡器。",
+      "diffs": [
+        [
+          "原型",
+          "按场景听、全部/放松/入睡/专注/冥想筛选、三首曲目卡片。"
+        ],
+        [
+          "现在",
+          "结构与文案一致；筛选可用、整行或封面都可试听/暂停。"
+        ],
+        [
+          "差别",
+          "试听使用各曲短占位音频；播放中均衡器为动态增强。"
+        ],
+        [
+          "修改后效果",
+          "页面干净贴近原型，并有清晰的播放反馈。"
+        ]
+      ],
+      "modules": [
+        "头图/标题",
+        "筛选胶囊",
+        "三首曲目卡",
+        "试听按钮",
+        "底栏探索选中态"
+      ],
+      "actual": {
+        "path": "assets/actual/explore.webp",
+        "original": "cap-explore.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 25860,
+        "sha256": "1c38577129c8736a776ceb3eafcbddf29ac7828b59f8e435ca52fd98d7e72c2c",
+        "sourceSha256": "d28cecd99f8d66e92e62c020ba2e9ecea20233dbbce5ce926201554b273749c8",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/explore.webp",
+        "original": "zhixin-ref-25.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 114372,
+        "sha256": "81eef1433b6e919fcd26742f45d628f435a8723e30d615cf6cd896f34063c179",
+        "sourceSha256": "c6bbb23929f5bce165d133240b221466fc15b1cd4d270cd7b7013dd089e69a17",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "nature",
+      "title": "自然 · 听见林间",
+      "short": "自然",
+      "group": "发现与内容",
+      "route": "/pages/nature/nature",
+      "status": "已对齐 · 中心选中",
+      "summary": "自然页对应原型画框 26:500：听见林间标题、自然之声三卡、与颂钵一起听区域、底栏中心高亮自然。说明条删除，中心叶为铜棕实心、浅杏圆底。",
+      "diffs": [
+        [
+          "原型",
+          "林间溪流 / 风过树梢 / 细雨落花与颂钵试听入口。"
+        ],
+        [
+          "现在",
+          "版式、留白和底栏高亮一致；试听/暂停可操作，播放中音柱错峰律动。"
+        ],
+        [
+          "差别",
+          "真实系统状态栏与胶囊存在；内容数据为演示样稿。"
+        ],
+        [
+          "修改后效果",
+          "中心选中态与原型一致，自然页完整干净。"
+        ]
+      ],
+      "modules": [
+        "林间头图",
+        "自然之声列表",
+        "颂钵一起听",
+        "底栏中心选中态"
+      ],
+      "actual": {
+        "path": "assets/actual/nature.webp",
+        "original": "cap-nature.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 28392,
+        "sha256": "918fee7cd302596ae03072658a0ec8eb02ee2313697f44bad32807c76750b64b",
+        "sourceSha256": "15fbdf6f494cb605ef8020a359289df541bd4e52866ab6185a4b362dab28f714",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/nature.webp",
+        "original": "zhixin-ref-26.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 133394,
+        "sha256": "78bf566c0b099d8a07a4e26db193d1f236257302b7b4d0f8081e3490de8dbf7d",
+        "sourceSha256": "76463df4d24372fe9d107f5ff44a11441479401ebda910bcee5994c0b848eee1",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "favorites",
+      "title": "收藏 · 喜欢的声音",
+      "short": "收藏",
+      "group": "发现与内容",
+      "route": "/pages/favorites/favorites",
+      "status": "已对齐 · 本地收藏",
+      "summary": "收藏页的喜欢的声音头图、我的收藏列表、移出收藏按钮与底栏高亮对齐原型。移除一项收藏只保存在本机，且不会打断正在试听的另一首。",
+      "diffs": [
+        [
+          "原型",
+          "喜欢的声音 + 我的收藏，三条默认收藏曲目。"
+        ],
+        [
+          "现在",
+          "三条默认收藏与原型一致；移除后本机持久化，可重新收藏恢复。"
+        ],
+        [
+          "差别",
+          "页面无说明条；收藏数据来自本地存储而非账号云端。"
+        ],
+        [
+          "修改后效果",
+          "视觉贴近原型，收藏反馈即时且不会误停试听。"
+        ]
+      ],
+      "modules": [
+        "收藏头图",
+        "我的收藏标题",
+        "三条收藏卡",
+        "移出按钮",
+        "底栏选中"
+      ],
+      "actual": {
+        "path": "assets/actual/favorites.webp",
+        "original": "cap-favorites.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 24720,
+        "sha256": "82f8da735248dd2d068c1744b5373038396d5bdba7daeb9779fac0df385109c2",
+        "sourceSha256": "8ac00d8704434aff9e01af051c29e8b8c0357e0eb8500e1046e5dce43b08d10f",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/favorites.webp",
+        "original": "zhixin-ref-27.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 119706,
+        "sha256": "d6c4c5a98a96a97cc7f9862db78e443b978aabf7be635aecd2527f86d5a871d2",
+        "sourceSha256": "5b9ab9186d81c762af1a0293a1b4aae6fa70896869ceb4afd880114392734dbb",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "soundbowl",
+      "title": "五音颂钵 · 详情",
+      "short": "五音颂钵详情",
+      "group": "发现与内容",
+      "route": "/pages/soundbowl/soundbowl",
+      "status": "已对齐 · 收藏回显",
+      "summary": "五音颂钵头图、宫音《归心》信息、试听按钮、两首推荐、底部五音定制入口与原型一致。覆盖在头图的收藏心按真实状态回显：默认宫音为奶油实心心形、圆形深底，取消/恢复即时更新。",
+      "diffs": [
+        [
+          "原型",
+          "宫音归心详情头图、播放/试听胶囊、两首曲目列表、收藏心。"
+        ],
+        [
+          "现在",
+          "布局与文案对齐；列表两首歌分别播放各自音频；收藏心状态正确回显。"
+        ],
+        [
+          "差别",
+          "试听音频为短占位；详情页各曲可独立切换。"
+        ],
+        [
+          "修改后效果",
+          "视觉与交互均完整，不再出现空心/错音源问题。"
+        ]
+      ],
+      "modules": [
+        "颂钵头图",
+        "宫音归心信息",
+        "试听按钮",
+        "收藏心",
+        "推荐列表",
+        "五音定制入口"
+      ],
+      "actual": {
+        "path": "assets/actual/soundbowl.webp",
+        "original": "cap-soundbowl.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 24628,
+        "sha256": "3299090ac80dde6ff2bf23d263627792343069b0b1af48f12b8fac8aa65d7011",
+        "sourceSha256": "87d34b2fda50533df07b7493f7f04b6e1af74b34b852cc3d10c504b1ec32d4ca",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/soundbowl.webp",
+        "original": "zhixin-ref-29.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 100140,
+        "sha256": "6bfe107684adb47c062b67cb8f6cf1d395504ffcddd74bd70e535d1149b4377a",
+        "sourceSha256": "fb01ee2d3679c34765a4e492a22586fe13a2b296302a82dc6b9c8aedeec29999",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "natural-sounds",
+      "title": "自然之声 · 详情",
+      "short": "自然之声详情",
+      "group": "发现与内容",
+      "route": "/pages/natural-sounds/natural-sounds",
+      "status": "已对齐 · 文案与动效",
+      "summary": "自然之声详情页对应原型 26:504：清晨林间头图、角音《林间轻响》信息、试听按钮、两首自然颂钵推荐和底部五音定制入口。说明条删除，卡片试听反馈改为动态三柱音柱。",
+      "diffs": [
+        [
+          "原型",
+          "自然之声头图、角音曲目与两首推荐、试听胶囊和收藏心。"
+        ],
+        [
+          "现在",
+          "布局与文案对齐；头图/列表可试听，收藏状态按本地回显。"
+        ],
+        [
+          "差别",
+          "默认未收藏故为空心；音频短占位；环境光影由动态音柱增强。"
+        ],
+        [
+          "修改后效果",
+          "与原型对应且试听反馈清楚。"
+        ]
+      ],
+      "modules": [
+        "自然头图",
+        "角音曲目",
+        "试听/收藏",
+        "推荐列表",
+        "五音定制入口"
+      ],
+      "actual": {
+        "path": "assets/actual/natural-sounds.webp",
+        "original": "cap-natural-sounds.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 26064,
+        "sha256": "69d80f6b1e0673ac3feab098b6ffb7c784bf1260e3f6d92ed473353f9e2e7752",
+        "sourceSha256": "a62f4a1b891c83251451b608ebe5f4fe7bde4676e96a8fa1b3037fda05db9d63",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/natural-sounds.webp",
+        "original": "zhixin-ref-30.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 113272,
+        "sha256": "364ff454dfd741ef247783a6c4d7771b964c2b8c0762a105b7df7e7378a3d282",
+        "sourceSha256": "4444405798c096541e455dc62ed70526cae6b8f9f7b2600a1d52f23ea1405a7a",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "meditation",
+      "title": "引导冥想 · 详情",
+      "short": "引导冥想详情",
+      "group": "发现与内容",
+      "route": "/pages/meditation/meditation",
+      "status": "已对齐 · 文案与动效",
+      "summary": "引导冥想详情页对应原型 26:505：冥想头图、羽音《一盏安静》信息、试听按钮、两首推荐与五音定制入口。说明条删除，布局与配色保持原型。",
+      "diffs": [
+        [
+          "原型",
+          "引导冥想头图、羽音一盏安静、两首推荐、试听与收藏。"
+        ],
+        [
+          "现在",
+          "文字/间距对齐；默认为本地已收藏的实心心形，可切换。"
+        ],
+        [
+          "差别",
+          "音频为短占位；列表播放各曲使用对应音源。"
+        ],
+        [
+          "修改后效果",
+          "与原型一致，试听与收藏反馈正确。"
+        ]
+      ],
+      "modules": [
+        "冥想头图",
+        "羽音一盏安静",
+        "试听/收藏",
+        "推荐列表",
+        "五音定制入口"
+      ],
+      "actual": {
+        "path": "assets/actual/meditation.webp",
+        "original": "cap-meditation.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 27370,
+        "sha256": "6ae773154480bcfb85d0a53eaf0aaf6f6ce650265f41400307b27586e98f6dbb",
+        "sourceSha256": "0fd73979d2002a1d7310358b92359e80c47b8197eb5144eacf84cdef2596cd03",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/meditation.webp",
+        "original": "zhixin-ref-31.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 119986,
+        "sha256": "b7278131c30143e8ac64d409c7ce3cb484ccf7f1e19a546824c4de66691138fa",
+        "sourceSha256": "5e9fc7072b4c74dba824e74950ca13ff8851c4dde9eb03deb8aec0e3205c6c11",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "search",
+      "title": "搜索 · 无输入默认态",
+      "short": "搜索默认态",
+      "group": "发现与内容",
+      "route": "/pages/search/search",
+      "status": "已对齐 · 推荐口令恢复",
+      "summary": "搜索页头图、声音库标题、搜索框、四个场景胶囊、结果列表与原型一致。无输入时的标题恢复原型“最近聆听 / RECENTLY PLAYED”；输入关键词或点场景后切换为搜索结果。",
+      "diffs": [
+        [
+          "原型",
+          "声音库、搜索框、按场景查找四个胶囊、最近聆听两条。"
+        ],
+        [
+          "现在",
+          "恢复原型标题与列表布局；无本机记录时展示默认样稿，有试听后替换为实际最近。"
+        ],
+        [
+          "差别",
+          "“最近聆听”标题按原型保留；默认两条来自示例回退而非真实历史。"
+        ],
+        [
+          "修改后效果",
+          "静态画面贴合原型，搜索/筛选/试听均可运行。"
+        ]
+      ],
+      "modules": [
+        "搜索头图",
+        "搜索框",
+        "场景胶囊",
+        "最近聆听标题",
+        "结果卡片"
+      ],
+      "actual": {
+        "path": "assets/actual/search.webp",
+        "original": "cap-search.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 21456,
+        "sha256": "6340994e5aa6e7cf1fd794cc881bc10d3ea5fb8f1feee42cd077ffcaca10cf9d",
+        "sourceSha256": "d2857ee22212276e7415661125b34125067f0454cf0fbe0d567839c62a69b798",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/search.webp",
+        "original": "zhixin-ref-32.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 94334,
+        "sha256": "ff6e14b34cda664f4e6c0e0084626b8ccea82ca1fac71b9fdba613ca4e39c9b8",
+        "sourceSha256": "e3e235a99f544925ae570e9e195aa02e4aa6d3e3be7c8df06c982af3ceef3fe9",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "search-with-history",
+      "title": "搜索 · 有本机试听记录",
+      "short": "搜索有历史",
+      "group": "发现与内容",
+      "route": "/pages/search/search",
+      "status": "原型一致 · 运行态",
+      "summary": "首页真实试听过《归心》后再次进入搜索：原型的版式不变，列表首项仍为宫音《归心》，其余位置按实际试听记录/回退结果更新；无输入仍显示“最近聆听”。",
+      "diffs": [
+        [
+          "原型",
+          "最近聆听两条：宫音《归心》与徵音《晨间清音》。"
+        ],
+        [
+          "现在",
+          "首项同样为宫音《归心》，另外显示回退示例；筛掉当前试听曲时自动停音、清除高亮。"
+        ],
+        [
+          "差别",
+          "列表内容会随本机试听变化，属于真实运行态。"
+        ],
+        [
+          "修改后效果",
+          "静态结构与原型保持一致，搜索动态行为正确。"
+        ]
+      ],
+      "modules": [
+        "最近聆听标题",
+        "筛选/清除",
+        "试听高亮",
+        "动态结果"
+      ],
+      "actual": {
+        "path": "assets/actual/search-with-history.webp",
+        "original": "cap-search-with-history.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 17706,
+        "sha256": "14afae584dd93ed0896d6977393832d26bbb9c33b0e761e4d491ac32c0e2fe74",
+        "sourceSha256": "08f2bdcfc4c30c1fe5ab62a5341304132632a642a97746000fe7672b95400978",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/search-with-history.webp",
+        "original": "zhixin-ref-32.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 94334,
+        "sha256": "ff6e14b34cda664f4e6c0e0084626b8ccea82ca1fac71b9fdba613ca4e39c9b8",
+        "sourceSha256": "e3e235a99f544925ae570e9e195aa02e4aa6d3e3be7c8df06c982af3ceef3fe9",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "emotion",
+      "title": "此刻想要 · 五志场景",
+      "short": "五志场景",
+      "group": "我的与关于",
+      "route": "/pages/emotion/emotion",
+      "status": "已对齐 · 预选带入",
+      "summary": "五志场景页对应原型 26:467：林间头图、怒/喜/思/悲/恐五条场景与开始匹配按钮。已删除页面底部演示说明条；选择后带入 Q1 预选方向，仍可修改。",
+      "diffs": [
+        [
+          "原型",
+          "五志场景各一行，选中高亮，开始匹配。"
+        ],
+        [
+          "现在",
+          "与原型相同的五项与按钮；预选逻辑本地完成，不声称医疗诊断。"
+        ],
+        [
+          "差别",
+          "运行态增加选中反馈和带入问卷的预选。"
+        ],
+        [
+          "修改后效果",
+          "页面与原型一致，流程能继续到问卷。"
+        ]
+      ],
+      "modules": [
+        "情绪头图",
+        "五志选项",
+        "开始匹配",
+        "返回按钮"
+      ],
+      "actual": {
+        "path": "assets/actual/emotion.webp",
+        "original": "cap-emotion.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 23342,
+        "sha256": "8feed8a215351aef728801a016046ecb7af8abc5d90e946382b1cc16e31bf311",
+        "sourceSha256": "5087d9a9bd0bf033206f38626ee92a0b5678713cf023c6bfe1e6062cc7d0c346",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/emotion.webp",
+        "original": "zhixin-ref-02b.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 102282,
+        "sha256": "303cd1077b96589d31524c60bb3eba16d648aa446d22894cc492b0906fffe1af",
+        "sourceSha256": "07cd633f8a719aae08ce3d8543e8cbb184a14d9c3bfef22fd164ff3864d2028f",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "profile",
+      "title": "我的 · 我的聆听",
+      "short": "我的",
+      "group": "我的与关于",
+      "route": "/pages/profile/profile",
+      "status": "已对齐 · 本地统计",
+      "summary": "我的页头图、钵语知心标题、我的聆听四列统计、四个功能入口与底栏一致。展示数字为原型基线 + 本机新增，页面不再加演示小字。",
+      "diffs": [
+        [
+          "原型",
+          "13 次 / 3 段 / 10 分钟等统计与档案/收藏/设备/关于四入口。"
+        ],
+        [
+          "现在",
+          "版式与入口对齐；首次为本机原型基线，保存新体验后累计更新。"
+        ],
+        [
+          "差别",
+          "统计来自本地存储的演示基线+新增，不代表真实账号云端数据。"
+        ],
+        [
+          "修改后效果",
+          "「我的」首屏与原型一致，入口可正常跳转。"
+        ]
+      ],
+      "modules": [
+        "我的头图",
+        "钵语知心标题",
+        "四列统计",
+        "四个功能入口",
+        "底栏我的选中态"
+      ],
+      "actual": {
+        "path": "assets/actual/profile.webp",
+        "original": "cap-profile.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 18660,
+        "sha256": "b7032c3d20dba7d5fb3dd375631f832e31992c3a564ac2fdc5271bf8e8fd29c7",
+        "sourceSha256": "7de7679985d87929fbb5d397564f8200d48e351bbde530693ba55a71f115fd68",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/profile.webp",
+        "original": "zhixin-ref-28.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 87784,
+        "sha256": "307be16d867dc0a1b36bcfbc5a16bd2c66b27b163d1e455653f78780bf278e56",
+        "sourceSha256": "0cfc5d8a6c0311ba0acbd5e78d45d1dadf7aaa751b409771fa7ae5c88e026159",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "profile-footer",
+      "title": "我的 · 底部",
+      "short": "我的底部",
+      "group": "我的与关于",
+      "route": "/pages/profile/profile",
+      "status": "已对齐 · 清理小字",
+      "summary": "下滑到底部后不再出现“本地演示：13 次、126 分钟…”的灰色说明条，收尾干净；底栏我的选中态为实心人形。",
+      "diffs": [
+        [
+          "原型",
+          "长画布底部为功能入口与底栏，无额外说明。"
+        ],
+        [
+          "现在",
+          "说明条删除，底部恢复原型内容与留白。"
+        ],
+        [
+          "差别",
+          "实际一屏较短，滚动到底部才看到全部入口。"
+        ],
+        [
+          "修改后效果",
+          "无多余小字，底栏我的选中态清晰。"
+        ]
+      ],
+      "modules": [
+        "功能入口底部",
+        "底栏我的选中态",
+        "留白"
+      ],
+      "actual": {
+        "path": "assets/actual/profile-footer.webp",
+        "original": "cap-profile-footer.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 15092,
+        "sha256": "9c61e3dd4883089ed171bd02684f43ce325e803fe08c13d82d0453028335c56d",
+        "sourceSha256": "51e7141adfe4276721a70ef569be30c02566d2b1fca96909e3bd1d8da5e1f1ac",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/profile-footer.webp",
+        "original": "zhixin-ref-28.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 87784,
+        "sha256": "307be16d867dc0a1b36bcfbc5a16bd2c66b27b163d1e455653f78780bf278e56",
+        "sourceSha256": "0cfc5d8a6c0311ba0acbd5e78d45d1dadf7aaa751b409771fa7ae5c88e026159",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "about",
+      "title": "关于钵语知心",
+      "short": "关于",
+      "group": "我的与关于",
+      "route": "/pages/about/about",
+      "status": "已对齐 · 内容页",
+      "summary": "关于页沿用原型花枝香炉头图、知心字标、标题与正文排版；无演示说明小字，仅保留页面原有内容与返回首页操作。",
+      "diffs": [
+        [
+          "原型",
+          "花枝与香头图、关于钵语知心标题、正文与返回首页。"
+        ],
+        [
+          "现在",
+          "版式与文字层级与原型一致，页面可滚动。"
+        ],
+        [
+          "差别",
+          "真实状态栏与微信胶囊由运行环境决定。"
+        ],
+        [
+          "修改后效果",
+          "内容页视觉与原型对齐。"
+        ]
+      ],
+      "modules": [
+        "花枝头图",
+        "标题/正文",
+        "返回首页"
+      ],
+      "actual": {
+        "path": "assets/actual/about.webp",
+        "original": "cap-about.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 18756,
+        "sha256": "c347a224368f5d3402b604f5923122f6cd836a20550b90fc3b6d387f2c393541",
+        "sourceSha256": "33a158934187bf43ba5aa2773861fd59532f3115f6b036ca09f625f3c55f045c",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/about.webp",
+        "original": "zhixin-ref-about.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 82268,
+        "sha256": "034cbfbd9c03e3b941a3ff6ee0a0f9f616b5317a2db247ba251b189d2d55d3d2",
+        "sourceSha256": "64ceec78485601cfe6ecc5521e126244107668b1e6983a5f8d13810d2112065e",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    },
+    {
+      "id": "knowledge",
+      "title": "五音小知识",
+      "short": "五音小知识",
+      "group": "我的与关于",
+      "route": "/pages/knowledge/knowledge",
+      "status": "已对齐 · 内容页",
+      "summary": "五音小知识页沿用原型花枝香炉头图、知心字标与知识正文排版；无演示说明小字，返回首页可用。",
+      "diffs": [
+        [
+          "原型",
+          "五音小知识标题、五音对应内容、花枝香炉头图。"
+        ],
+        [
+          "现在",
+          "版式与原型一致，文字未加额外演示小字。"
+        ],
+        [
+          "差别",
+          "实际运行状态栏与胶囊存在。"
+        ],
+        [
+          "修改后效果",
+          "知识页视觉与原型对齐。"
+        ]
+      ],
+      "modules": [
+        "花枝头图",
+        "知识标题",
+        "五音正文",
+        "返回首页"
+      ],
+      "actual": {
+        "path": "assets/actual/knowledge.webp",
+        "original": "cap-knowledge.png",
+        "width": 348,
+        "height": 752,
+        "bytes": 18232,
+        "sha256": "641ba2689c63913cf5b8b6978313537fd31bde36e2d7a99325a02f2394654922",
+        "sourceSha256": "297486a5da1c85b955723168d5abf45ef39ba5c6d4038157b675311e07131190",
+        "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
+      },
+      "prototype": {
+        "path": "assets/prototype/knowledge.webp",
+        "original": "zhixin-ref-knowledge.png",
+        "width": 889,
+        "height": 1770,
+        "bytes": 80302,
+        "sha256": "14792719cb9c61eb42e0e60eb304d4f28c7098cebd3ccef3f12061826804a543",
+        "sourceSha256": "d5db760919d71d440fb5b892c064b225abab0206790b318d9b8515bf15fecfe5",
+        "note": "OpenPencil 导出画框参考 PNG（889×1770）转 WebP"
+      }
+    }
+  ],
+  "video": {
+    "path": "assets/video/comparison-static.mp4",
+    "poster": "assets/video/comparison-poster.jpg",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "durationSec": 20.9,
+    "bytes": 663556,
+    "sha256": "38dfd3652717f68570b2a54911f337c612c16ec441ab864a35b37cf3dca0cb98",
+    "videoCodec": "h264",
+    "audioStreams": 0,
+    "posterBytes": 133558,
+    "posterSha256": "03bdb648e70e6e6b688bf5fb0515c5b9bc63cb97d8e39c545dbc61f24179745d",
+    "nature": "5 组修复后模拟器真实截图 + 原型参考的静态帧合成速览，非交互录屏、无音轨"
+  },
+  "coverage": {
+    "routes": [
+      "/pages/about/about",
+      "/pages/devices/devices",
+      "/pages/emotion/emotion",
+      "/pages/explore/explore",
+      "/pages/favorites/favorites",
+      "/pages/home/home",
+      "/pages/knowledge/knowledge",
+      "/pages/listening/listening",
+      "/pages/meditation/meditation",
+      "/pages/natural-sounds/natural-sounds",
+      "/pages/nature/nature",
+      "/pages/plan/plan",
+      "/pages/profile/profile",
+      "/pages/records/records",
+      "/pages/review/review",
+      "/pages/search/search",
+      "/pages/soundbowl/soundbowl",
+      "/pages/survey/survey"
+    ],
+    "groups": [
+      "入口与导航",
+      "发现与内容",
+      "复测与档案",
+      "我的与关于",
+      "聆听播放",
+      "设备与方案",
+      "问卷与方案"
+    ]
+  }
+}

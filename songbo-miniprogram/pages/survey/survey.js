@@ -29,6 +29,7 @@ Page({
     durationOptions: [],
     selectedDurationId: '10',
     durationSummary: '',
+    halted: false,
     customOptions: survey.customOptions(),
     sheetMinutes: 5,
     showCustom: false,
@@ -145,6 +146,7 @@ Page({
       chrome: this.chromeFor(draft, kind),
       durationOptions: survey.durationOptionsFor(draft.selectedDurationId),
       selectedDurationId: draft.selectedDurationId,
+      halted: survey.isSafetyStopped(draft),
       isCustomSelected: survey.isCustomDurationId(draft.selectedDurationId),
       durationSummary: survey.durationSummary(draft.selectedDurationId, draft.customMinutes),
       customOptions: survey.customOptions(),
@@ -184,6 +186,18 @@ Page({
     const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
     if (!question || !survey.isValidAnswer(question, id)) return;
 
+    // Q7 最强烈的拒绝/不适信号必须立即停止本次匹配，不得自动播放或生成方案。
+    if (question.id === 'Q7' && id === 'unwell') {
+      this.cancelAdvance();
+      if (this.preview) this.preview.pause();
+      const stopped = survey.clone(this._draft);
+      stopped.answers.Q7 = 'unwell';
+      stopped.status = 'in_progress';
+      stopped.safetyStopped = true;
+      this.render(stopped);
+      return;
+    }
+
     const wasAdvancing = this._pendingTimer !== null && this._pendingTimer !== undefined;
     const hadAnswer = Object.prototype.hasOwnProperty.call(this._draft.answers, question.id);
     this.cancelAdvance();
@@ -213,6 +227,14 @@ Page({
     this.cancelAdvance();
     if (this.preview) this.preview.pause();
     this.goToStep(1);
+  },
+
+  retrySafety() {
+    const draft = survey.clone(this._draft);
+    delete draft.answers.Q7;
+    draft.safetyStopped = false;
+    draft.step = 6;
+    this.render(draft);
   },
 
   goToStep(step) {

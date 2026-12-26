@@ -30,6 +30,10 @@
   </view>
 
   <view class="archive-panel">
+    <view wx:if="{{archiveError}}" class="archive-error" aria-role="alert">
+      <text>{{archiveError}}</text>
+      <text class="archive-error__retry" bindtap="retryArchive">重新读取</text>
+    </view>
     <view class="archive-record-head" wx:if="{{archive.primary.simulated}}" bindtap="openPlan">
       <view class="archive-record-title">{{archive.primary.title}}</view>
       <view class="archive-sim-badge"><text class="archive-badge-dot">◎</text><text>{{copy.demoBadge}}</text></view>

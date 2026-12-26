@@ -27,4 +27,4 @@
 .search-empty-icon { font-family: "Noto Sans Symbols", sans-serif; font-size: 68rpx; color: #B49B7D; transform: rotate(-15deg); line-height: 1; }
 .search-empty-text { margin-top: 18rpx; font-size: 24rpx; line-height: 1.75; color: #7A6958; }
 .search-empty-action { margin-top: 22rpx; height: 66rpx; border-radius: 999rpx; display: flex; align-items: center; justify-content: center; background: #E9DDC8; color: #2D4A3D; font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 25rpx; }
-.search-demo-note { display: none; }
+.search-demo-note { display: block; }

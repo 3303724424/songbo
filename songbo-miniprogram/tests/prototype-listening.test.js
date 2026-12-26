@@ -113,8 +113,16 @@ assert.equal(finishedCycle.phaseId, 'closing');
 assert.equal(finishedCycle.running, false, 'cyclePhase 不可复活完成态');
 const completeSummary = listening.buildEndSummary(state);
 assert.equal(completeSummary.finished, true);
-assert.equal(completeSummary.completion, 100);
+assert.equal(completeSummary.completion, 1, '完成度按实际累计秒数计算，不能仅凭 finished 写死 100');
 assert.equal(completeSummary.durationMinutes, 10);
+// 按真实阶段时长逐段走完（不跳段）才得到 100%。
+let fullRun = listening.initialState({ connected: true, guideId: 'off', volume: 60 });
+fullRun = listening.advance(fullRun, 180);
+fullRun = listening.advance(fullRun, 600);
+fullRun = listening.advance(fullRun, 300);
+assert.equal(fullRun.finished, true);
+assert.equal(fullRun.totalElapsed, 1080);
+assert.equal(listening.buildEndSummary(fullRun).completion, 100, '完整听完三阶段才是 100%');
 
 // 无设备：跳过基线，阶段为 1/2；无 bpm 单位与伪造 BPM。
 let offline = listening.initialState({ connected: false, guideId: 'morning' });
@@ -170,8 +178,16 @@ assert.equal(offlineCustom.plannedTotalSeconds, 20 * 60);
 assert.equal(listening.deriveView(offlineCustom).remainingText, '剩余  15:00');
 const lunch = listening.initialState({ connected: true, bathMinutes: 22, durationMinutes: 40, durationId: '40', isLunch: true });
 assert.equal(lunch.phaseDurations.bath, 22 * 60);
-assert.equal(lunch.plannedTotalSeconds, 40 * 60);
+assert.equal(lunch.plannedTotalSeconds, 30 * 60, '午休播放器只计可听三阶段 3+22+5=30 分钟');
 assert.equal(lunch.isLunch, true);
+const lunchOffline = listening.initialState({ connected: false, bathMinutes: 22, durationMinutes: 40, durationId: '40', isLunch: true });
+assert.equal(lunchOffline.plannedTotalSeconds, 27 * 60, '无设备跳过基线，只计 22+5=27 分钟');
+let lunchRun = listening.advance(lunch, 180);
+lunchRun = listening.advance(lunchRun, 22 * 60);
+lunchRun = listening.advance(lunchRun, 300);
+assert.equal(lunchRun.finished, true);
+assert.equal(lunchRun.totalElapsed, 1800);
+assert.equal(listening.buildEndSummary(lunchRun).completion, 100, '午休三阶段完整听完应为 100%');
 
 // ── 页面运行时：弹层、音频、持久化与异常 ─────────────────────────
 function makeRuntime(app, options) {
@@ -186,7 +202,7 @@ function makeRuntime(app, options) {
   let audioCreateCount = 0;
   const audio = {
     src: '', loop: false, volume: 0.6,
-    onEnded() {}, onError(fn) { this._onError = fn; },
+    onEnded(fn) { this._onEnded = fn; }, onError(fn) { this._onError = fn; },
     play() { calls.push(`audio.play:${this.src}`); }, pause() { calls.push('audio.pause'); },
     stop() { calls.push('audio.stop'); }, seek(v) { calls.push(`audio.seek:${v}`); },
     destroy() { calls.push('audio.destroy'); }
@@ -325,8 +341,9 @@ const CONNECTED_PLAN = { guideId: 'moon', bathMinutes: 10, nominalBaselineMinute
   assert.equal(rt.page.data.view.guideId, 'fire');
   assert.equal(rt.page.data.view.guideLabel, '炉火暖居');
   assert.equal(rt.audio.src, '/assets/audio/guide-fire.mp3');
-  assert.equal(rt.liveTimeouts().length, 1);
-  rt.liveTimeouts()[0].fn();
+  assert.equal(rt.liveTimeouts().length, 0, '真实 onEnded 可用时不再用固定 8 秒计时器');
+  assert.equal(typeof rt.audio._onEnded, 'function');
+  rt.audio._onEnded();
   assert.equal(rt.page.data.view.guideVisible, false);
   assert.equal(rt.audio.src, '/assets/audio/bowl-gong.mp3', '开场结束自动续播纯颂钵');
 
@@ -378,9 +395,35 @@ const CONNECTED_PLAN = { guideId: 'moon', bathMinutes: 10, nominalBaselineMinute
   rt.page.onUnload();
 }
 
+// 方案页选中的开场引导：连接手环时基线保持安静，进入五音声浴自动播引导，onEnded 后切回颂钵。
+{
+  const app = { globalData: { devices: { connected: true, simulated: true, synced: true }, plan: { ...CONNECTED_PLAN, guideId: 'fire' }, session: {} } };
+  const rt = makeRuntime(app, { storage: {} });
+  rt.page.onLoad();
+  assert.equal(rt.page._state.guideQueued, true);
+  assert.equal(rt.page.data.view.guideVisible, false, '基线阶段不显示也不播放开场引导');
+  assert.equal(rt.audio.src, '/assets/audio/bowl-gong.mp3');
+  assert.equal(rt.calls.some(x => x.startsWith('audio.play')), false);
+  rt.page._state = { ...rt.page._state, elapsed: 179, signalReady: true, totalElapsed: 179 };
+  rt.page.renderView();
+  rt.tick();
+  assert.equal(rt.page.data.view.phaseId, 'bath');
+  assert.equal(rt.page.data.view.guideVisible, true);
+  assert.equal(rt.page.data.view.guideId, 'fire');
+  assert.equal(rt.audio.src, '/assets/audio/guide-fire.mp3');
+  assert.equal(rt.audio.loop, false, '引导只播一遍');
+  assert.equal(rt.page._playing, true);
+  assert.equal(rt.liveTimeouts().length, 0, '有 onEnded 时不使用固定时长定时器');
+  rt.audio._onEnded();
+  assert.equal(rt.page.data.view.guideVisible, false);
+  assert.equal(rt.audio.src, '/assets/audio/bowl-gong.mp3');
+  assert.equal(rt.audio.loop, true, '回切颂钵后循环播放');
+  rt.page.onUnload();
+}
+
 // 无设备播放：bpm 单位隐藏、1/2 阶段、实际播音、离线 summary。
 {
-  const app = { globalData: { devices: { connected: false, simulated: false, synced: false, skipped: true }, plan: { ...CONNECTED_PLAN, durationId: 'custom-15', durationMinutes: 15, bathMinutes: 15 }, session: {} } };
+  const app = { globalData: { devices: { connected: false, simulated: false, synced: false, skipped: true }, plan: { ...CONNECTED_PLAN, guideId: 'off', durationId: 'custom-15', durationMinutes: 15, bathMinutes: 15 }, session: {} } };
   const rt = makeRuntime(app, { storage: {} });
   rt.page.onLoad();
   assert.equal(rt.page.data.view.heartRight, '未连接手环');
@@ -460,9 +503,10 @@ for (const rel of ['../pages/listening/listening.js', '../utils/prototype-listen
   }
 }
 const wxml = fs.readFileSync(path.join(__dirname, '../pages/listening/listening.wxml'), 'utf8');
-for (const token of ['view.phaseText', 'view.bpmText', 'view.heartRight', 'bindtap="togglePlay"', 'bindtap="cycleStage"', 'bindtap="openEndConfirm"', 'bindtap="toggleVolume"', 'bindtap="cancelEnd"', 'bindtap="confirmEnd"', 'view.confirmLine1', 'activeSheet', 'sheetOptions', 'completeSheet', 'player-guide-body', 'view.showBpmUnit', 'retryAudio']) {
+for (const token of ['view.phaseText', 'view.bpmText', 'view.heartRight', 'bindtap="togglePlay"', 'bindtap="openEndConfirm"', 'bindtap="toggleVolume"', 'bindtap="cancelEnd"', 'bindtap="confirmEnd"', 'view.confirmLine1', 'activeSheet', 'sheetOptions', 'completeSheet', 'player-guide-body', 'view.showBpmUnit', 'retryAudio']) {
   assert.ok(wxml.includes(token), `播放器模板应包含：${token}`);
 }
+assert.ok(!wxml.includes('bindtap="cycleStage"'), '普通用户不得通过点击进度时间无提示跳过阶段');
 const appJson = JSON.parse(fs.readFileSync(path.join(__dirname, '../app.json'), 'utf8'));
 assert.ok(appJson.pages.includes('pages/listening/listening'));
 assert.ok(!appJson.pages.includes('pages/player/player'), '旧播放器移出原型路由');

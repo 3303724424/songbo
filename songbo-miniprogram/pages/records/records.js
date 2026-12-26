@@ -9,7 +9,8 @@ Page({
     replayCursor: 0,
     replayLeft: 4,
     replayCompleted: false,
-    heartLabel: ''
+    heartLabel: '',
+    archiveError: ''
   },
 
   onLoad() {
@@ -33,11 +34,18 @@ Page({
   },
 
   refreshArchive() {
-    const archive = recordsUtil.buildArchive(recordsUtil.readSavedReviews());
+    const read = recordsUtil.readSavedReviewsSafe();
+    const archive = recordsUtil.buildArchive(read.ok ? read.records : []);
+    this.setData({ archiveError: read.ok ? '' : '本机记录读取失败，请点“重新读取”再试。' });
     this._archive = archive;
     this._activeRecordId = archive.primary ? archive.primary.id : '';
     this.stopReplay({ silent: true });
     this.applyArchiveView();
+  },
+
+  retryArchive() {
+    this.refreshArchive();
+    if (!this.data.archiveError) wx.showToast({ title: '已重新读取本机记录', icon: 'none' });
   },
 
   applyArchiveView() {
@@ -65,8 +73,11 @@ Page({
   selectPrevious() {
     if (!this._archive || !this._archive.records || this._archive.records.length < 2) return;
     const index = this._archive.records.findIndex(item => item.id === this._activeRecordId);
-    const next = this._archive.records[(index + 1 + this._archive.records.length) % this._archive.records.length];
-    if (!next) return;
+    const next = this._archive.records[index + 1];
+    if (!next) {
+      wx.showToast({ title: '已经是最早一条记录', icon: 'none' });
+      return;
+    }
     if (this.data.replaying) this.stopReplay();
     this._activeRecordId = next.id;
     this.applyArchiveView();

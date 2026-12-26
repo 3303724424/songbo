@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钵语知心 · 原型 1:1 复刻对照 · 2026-12-26</title>
+<style>
+:root{--forest:#123b31;--deep:#0b2a23;--cream:#f5ebdc;--paper:#fffaf1;--gold:#e9c793;--brown:#9b5b33;--ink:#243a30;--muted:#6c7668}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#2d6654 0,transparent 60%),linear-gradient(145deg,#0a2b23,#154638);color:#fff4df;padding:54px 5vw 44px}
+.hero .eyebrow{font:600 12px/1.4 Georgia,serif;letter-spacing:3px;color:#d9c39c;margin:0 0 16px} .hero h1{font:400 clamp(30px,4.4vw,56px)/1.16 "Noto Serif SC","Songti SC",serif;letter-spacing:2px;margin:0} .hero h1 span{color:var(--gold)}
+.lede{max-width:980px;margin:18px 0 0;color:#e6eadc;font-size:16px} .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px} .meta span{border:1px solid rgba(255,236,198,.25);background:rgba(255,255,255,.06);padding:7px 13px;border-radius:99px;font-size:12px;color:#f2e4ca}
+.wrap{max-width:1380px;margin:0 auto;padding:30px 24px 70px}
+.video-panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:24px;background:var(--paper);border:1px solid rgba(158,123,86,.2);border-radius:26px;padding:22px;box-shadow:0 20px 50px rgba(36,64,48,.08);margin-bottom:30px}
+.video-panel video{width:100%;display:block;border-radius:16px;background:#0a261f;aspect-ratio:16/9} .video-panel h2{font:400 27px/1.3 "Noto Serif SC","Songti SC",serif;margin:0 0 8px} .video-panel p{margin:0 0 10px;font-size:13px;color:#56655b} .tag{display:inline-block;padding:4px 10px;border-radius:99px;background:#e7edda;color:#2f5b44;font-size:12px;margin:0 6px 8px 0}
+.stage-note{background:#f7ecd9;border-left:4px solid var(--brown);padding:12px 15px;border-radius:0 12px 12px 0;font-size:13px;color:#6c452c;margin-top:14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 20px;position:sticky;top:0;z-index:5;background:rgba(245,235,220,.94);padding:12px 0;backdrop-filter:blur(8px)}
+.filter{border:1px solid rgba(29,70,55,.2);background:var(--paper);color:#263d32;border-radius:99px;padding:8px 16px;font:inherit;font-size:13px;cursor:pointer} .filter small{margin-left:6px;opacity:.65} .filter.active{background:var(--forest);color:#fff3dc;border-color:var(--forest)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px} .case{background:var(--paper);border:1px solid rgba(158,123,86,.2);border-radius:24px;padding:22px;box-shadow:0 14px 36px rgba(36,64,48,.06);scroll-margin-top:80px} .case.wide{grid-column:1/-1} .case.hidden{display:none}
+.case header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start} .case header div{display:flex;align-items:center;gap:9px;flex-wrap:wrap} .num{font:700 12px Georgia,serif;color:var(--brown);letter-spacing:1px} .case h3{margin:0;font:400 22px/1.35 "Noto Serif SC","Songti SC",serif} .case code{font:11px Consolas,monospace;background:#f1e7d5;color:#74593e;padding:3px 7px;border-radius:6px}
+.status{flex:none;background:#e3eddc;color:#25573b;border-radius:99px;padding:4px 10px;font-size:11px;white-space:nowrap} .summary{font-size:13.5px;color:#4e5f54;margin:12px 0 16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} figure{margin:0} .zoom{display:block;width:100%;border:0;background:#123b31;border-radius:18px;padding:10px;cursor:zoom-in;color:#f4e4c9;font:inherit} .zoom img{display:block;width:100%;height:auto;border-radius:12px} .zoom span{display:block;padding:7px 3px 2px;font-size:11px;letter-spacing:.3px;color:#d9d0b9}
+.mods{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px} .mods em{font-style:normal;background:#f2e9d8;color:#6a5d4b;border-radius:99px;padding:3px 9px;font-size:11px}
+.diffs{list-style:none;margin:0;padding:0;display:grid;gap:7px} .diffs li{display:grid;grid-template-columns:54px 1fr;gap:10px;font-size:13px;background:#faf4e9;border-radius:12px;padding:9px 12px} .diffs b{color:var(--brown);font-weight:600} .diffs span{color:#43564b}
+.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0} .note{background:rgba(255,250,241,.72);border:1px dashed rgba(155,91,51,.32);border-radius:18px;padding:16px 18px} .note b{display:block;font:400 18px "Noto Serif SC","Songti SC",serif;margin-bottom:4px} .note p{margin:0;font-size:12.5px;color:#5f6e62}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0} .links a{color:#275443;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(39,84,67,.3)}
+footer{margin-top:40px;font-size:12px;color:#728074;text-align:center} .lightbox{position:fixed;inset:0;z-index:50;background:rgba(4,20,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px} .lightbox.open{display:flex} .lightbox img{max-width:min(92vw,600px);max-height:80vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)} .lightbox .lb-bar{display:flex;gap:12px;align-items:center;color:#f2e5cc;margin-top:16px} .lightbox button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:8px 16px;cursor:pointer}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.video-panel{grid-template-columns:1fr}.note-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{padding:18px 12px 50px}.case{padding:16px;border-radius:18px}.pair{gap:10px}.case h3{font-size:19px}.zoom{padding:6px;border-radius:14px}.zoom span{font-size:10px}.diffs li{grid-template-columns:46px 1fr;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="hero-inner"><p class="eyebrow">SONGBO · PROTOTYPE × MINI PROGRAM · FIDELITY REVIEW</p>
+<h1>原型 1:1 复刻对照<br><span>钵语知心 · 五音交互版</span></h1>
+<p class="lede">以 OpenPencil 当前打开的「钵语知心 · 五音交互版」（页面 26:322）为唯一视觉基准：左原型、右微信开发者工具真实渲染。覆盖全部 18 条生效路由、32 组状态。本轮清理了页面内的“本地演示”等额外小字，恢复原型文案与底栏选中态，并把借鉴组件库后的原生动效用于抽屉、按压、音柱、回放点、呼吸光与音频加载。</p>
+<div class="meta"><span>代码：纯前端开发阶段 · 未对接后端及相关接口</span><span>截图：2026-12-26T13:01:23+08:00 · 微信开发者工具 iPhone 12/13 Pro</span><span>32 组 · 18/18 路由</span><span>点击任意图片放大，←/→ 切换，Esc 关闭</span></div></div></header>
+<main class="wrap">
+<section class="video-panel"><div><video id="cmpVideo" controls muted playsinline preload="metadata" poster="assets/video/comparison-poster.jpg"><source src="assets/video/comparison-static.mp4" type="video/mp4"></video></div>
+<div><h2>原型 × 实际：本轮修正短片</h2><p>由本轮模拟器真实页面截图 + OpenPencil 原型画面编排的对照速览，展示首屏、问卷、方案、聆听与底栏等关键状态。</p><span class="tag">静态帧合成</span><span class="tag">非交互录屏</span><span class="tag">无音轨</span><div class="stage-note"><b>数据仅用于演示，未进行真实后端联调。</b> 页面内的宫音匹配、13 次/126 分钟、手环电量/心率、收藏与统计均来自原型样稿或本机模拟状态；真实点击录屏与配音展示片另见项目展示视频。</div></div></section>
+<div class="bar" role="tablist"><button class="filter active" data-filter="全部">全部<small>32</small></button><button class="filter" data-filter="入口与导航">入口与导航<small>2</small></button><button class="filter" data-filter="问卷与方案">问卷与方案<small>6</small></button><button class="filter" data-filter="设备与方案">设备与方案<small>2</small></button><button class="filter" data-filter="聆听播放">聆听播放<small>5</small></button><button class="filter" data-filter="复测与档案">复测与档案<small>4</small></button><button class="filter" data-filter="发现与内容">发现与内容<small>8</small></button><button class="filter" data-filter="我的与关于">我的与关于<small>5</small></button></div>
+<div class="grid" id="grid"><article class="case" data-group="入口与导航" data-id="home">
+  <header><div><span class="num">01</span><h3>首页 · 首屏</h3><code>/pages/home/home</code></div><span class="status">已对齐 · 首屏</span></header>
+  <p class="summary">左侧是 OpenPencil 画框 26:323，右侧是刷新后的小程序模拟器。森林铜钵主视觉、知心字标、三张快捷入口、三枚分类圆图、五音定制卡、今日推荐和五座底栏都在同一顺序和相对位置。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/home.webp" alt="首页 · 首屏 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/home.webp" alt="首页 · 首屏 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>森林铜钵主视觉</em><em>知心/YOU 字标</em><em>三项快捷入口</em><em>分类入口</em><em>五音定制卡</em><em>今日推荐</em><em>底栏五入口</em></div>
+  <ol class="diffs"><li><b>原型</b><span>AI 智能匹配你的专属颂钵，约 40 秒完成；当前选中项用实心图标。</span></li><li><b>现在</b><span>已恢复这句原型原文；首页选中态改为实心屋形图标，中心自然为浅杏圆底 + 铜棕实心叶。</span></li><li><b>差别</b><span>状态栏时间、电量、微信胶囊由真实运行环境绘制；整机像素比例与原型画布不同。</span></li><li><b>修改后效果</b><span>首屏信息层级、卡片文案、底栏选中态与原型一致，页面不再附加演示小字。</span></li></ol>
+</article><article class="case" data-group="入口与导航" data-id="home-scroll">
+  <header><div><span class="num">02</span><h3>首页 · 下滑后</h3><code>/pages/home/home</code></div><span class="status">已对齐 · 完整内容</span></header>
+  <p class="summary">下滑后依次是五音小知识、此刻想要、五音定制、推荐和底栏。上一轮加在“此刻想要”下的灰色说明条已删除，内容顺序恢复为原型布局。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/home-scroll.webp" alt="首页 · 下滑后 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/home-scroll.webp" alt="首页 · 下滑后 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>五音小知识</em><em>此刻想要</em><em>五音定制卡</em><em>今日推荐</em><em>中心自然按钮</em></div>
+  <ol class="diffs"><li><b>原型</b><span>从首页下滑可看到知识卡与“此刻想要 · 从五志场景开始匹配”。</span></li><li><b>现在</b><span>相同入口全部保留，说明条已删除；底栏中心与选中态保持同一基线。</span></li><li><b>差别</b><span>实际设备一屏较短，需要滚动才能看到完整内容；原型是一张长画布。</span></li><li><b>修改后效果</b><span>滚动内容与原型对应，页面没有“本地演示”等额外小字。</span></li></ol>
+</article><article class="case" data-group="问卷与方案" data-id="survey-q1">
+  <header><div><span class="num">03</span><h3>问卷 · Q1 体验方向</h3><code>/pages/survey/survey</code></div><span class="status">已对齐 · 含预选态</span></header>
+  <p class="summary">四张方向卡片的图标、标题与欢迎卡位置对齐原型。实际交互中，从首页快捷入口进入会预选对应方向，仍可改选；未选时按钮回到“返回首页”。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/survey-q1.webp" alt="问卷 · Q1 体验方向 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/survey-q1.webp" alt="问卷 · Q1 体验方向 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>问卷页头</em><em>进度指示</em><em>四方向选项</em><em>欢迎卡</em><em>底部操作</em></div>
+  <ol class="diffs"><li><b>原型</b><span>四个方向卡片 + 欢迎语，静态画框未区分未选/已选/带入。</span></li><li><b>现在</b><span>未选与已选态清晰，选择后 180ms 自动进入下一题；预选可直接修改。</span></li><li><b>差别</b><span>额外提供运行态选中反馈和微信胶囊。</span></li><li><b>修改后效果</b><span>视觉与原型同构，操作有明确反馈且不会卡住。</span></li></ol>
+</article><article class="case" data-group="问卷与方案" data-id="survey-q7-safety">
+  <header><div><span class="num">04</span><h3>问卷 · Q7 明显不适时先停下</h3><code>/pages/survey/survey</code></div><span class="status">原型一致 + 安全守护</span></header>
+  <p class="summary">Q7 未触发时与原型一致展示三档选项；右侧是真实点选“明显不适，不想继续”后的运行态：立即停住，不试听、不进 Q8、不生成方案、不保存体验，提供休息/就医提示与返回首页、重新选择。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/survey-q7-safety.webp" alt="问卷 · Q7 明显不适时先停下 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/survey-q7-safety.webp" alt="问卷 · Q7 明显不适时先停下 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>Q7 不适筛查</em><em>安全停止卡</em><em>休息/就医提示</em><em>返回首页/重新选择</em></div>
+  <ol class="diffs"><li><b>原型</b><span>三档不适选项作为普通问答显示，没有定义明显不适后的拦截画面。</span></li><li><b>现在</b><span>第三项触发安全停止卡；其他两项按原流程记录，重新选择可清除本条。</span></li><li><b>差别</b><span>右侧安全卡是原型之外的保护性交互，不是静态原型已有画面。</span></li><li><b>修改后效果</b><span>强烈不适信号不会被系统忽略或继续用于生成方案。</span></li></ol>
+</article><article class="case" data-group="问卷与方案" data-id="survey-q8">
+  <header><div><span class="num">05</span><h3>问卷 · Q8 听感偏好</h3><code>/pages/survey/survey</code></div><span class="status">已对齐 · 可试听</span></header>
+  <p class="summary">三档听感、右侧试听胶囊、标题与底部“返回上一题”的位置与原型一致。试听使用本曲对应短音频，结束后自动停止。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/survey-q8.webp" alt="问卷 · Q8 听感偏好 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/survey-q8.webp" alt="问卷 · Q8 听感偏好 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>Q8 标题</em><em>三档听感</em><em>逐项试听</em><em>返回上一题</em></div>
+  <ol class="diffs"><li><b>原型</b><span>低沉浑厚 / 温润柔和 / 清亮通透三行，各带试听按钮。</span></li><li><b>现在</b><span>三行布局保留；试听可真实播放，播放中显示动态音柱，再点暂停。</span></li><li><b>差别</b><span>静态原型不发声；占位音频长度短于正式音源，但交互路径已实现。</span></li><li><b>修改后效果</b><span>用户可听到差异再选择，页面无额外演示说明条。</span></li></ol>
+</article><article class="case" data-group="问卷与方案" data-id="duration">
+  <header><div><span class="num">06</span><h3>问卷 · 选择时长</h3><code>/pages/survey/survey</code></div><span class="status">已对齐 · 弹层可用</span></header>
+  <p class="summary">五档时长、午休说明、自定义入口和确认按钮回到原型排版。默认提示恢复“上次选择 · 10 分钟快速放松”，自定义入口显示原型“1–60 分钟 ›”；点开弹层提供 5/15/30/45 四个常用档，不需要键盘。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/duration.webp" alt="问卷 · 选择时长 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/duration.webp" alt="问卷 · 选择时长 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>五档时长</em><em>午休推荐与说明</em><em>自定义入口</em><em>上次选择摘要</em><em>确认时长</em></div>
+  <ol class="diffs"><li><b>原型</b><span>3 / 10 / 20 / 60 / 午休 40 分钟，选午休后置顶并显示全程拆分说明。</span></li><li><b>现在</b><span>顺序、选中态与说明均保留；自定义弹层有上滑与按压反馈。</span></li><li><b>差别</b><span>入口文字为原型原稿，实际快捷档为四个常用分钟数。</span></li><li><b>修改后效果</b><span>与原型一致，选择后带入方案与本地计时口径。</span></li></ol>
+</article><article class="case" data-group="问卷与方案" data-id="complete">
+  <header><div><span class="num">07</span><h3>问卷 · 完成页</h3><code>/pages/survey/survey</code></div><span class="status">已对齐 · 文案恢复</span></header>
+  <p class="summary">完成页恢复原型标题“你的五音方案已生成”、右上“8 / 8”、卡片“宫音《归心》”与反馈“你偏爱温润、安稳的听感，适合从宫音开始。”。截图来自真实点击 8 题后的当前运行态。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/complete.webp" alt="问卷 · 完成页 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/complete.webp" alt="问卷 · 完成页 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>完成页头</em><em>8/8 进度</em><em>宫音归心卡</em><em>匹配反馈</em><em>查看方案</em><em>继续设置设备</em></div>
+  <ol class="diffs"><li><b>原型</b><span>8/8 完成、宫音归心卡片、温润听感反馈、查看方案/继续设置设备。</span></li><li><b>现在</b><span>版式与全部文案恢复原型；宫音卡片与两个操作按钮位置一致。</span></li><li><b>差别</b><span>这是纯前端阶段的固定样稿展示，结果和反馈不随答卷计算；说明只放在文档与展示片叠加层。</span></li><li><b>修改后效果</b><span>完成页视觉与原型一致，页面内没有额外小字说明。</span></li></ol>
+</article><article class="case" data-group="问卷与方案" data-id="plan">
+  <header><div><span class="num">08</span><h3>五音方案</h3><code>/pages/plan/plan</code></div><span class="status">已对齐 · 引导生效</span></header>
+  <p class="summary">方案头图、宫音《归心》标题、三项时长胶囊、四张开场引导、理由与设备说明对齐原型。理由恢复“你想放松下来，也偏爱温润的声音，为你匹配了宫音。”；所选引导在进入声浴时自动播放，播完真实切回颂钵循环。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/plan.webp" alt="五音方案 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/plan.webp" alt="五音方案 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>方案头图</em><em>宫音《归心》</em><em>三项时长</em><em>四项开场引导</em><em>理由与设备说明</em><em>主按钮</em></div>
+  <ol class="diffs"><li><b>原型</b><span>宫音归心 + 三段时长 + 四个引导选项 + 理由/设备说明 + 继续设置设备。</span></li><li><b>现在</b><span>文案逐字恢复；选中的引导有深绿勾选态，点击可切换。</span></li><li><b>差别</b><span>辅助说明按所选时长动态计算；固定样稿不代表真实推荐算法。</span></li><li><b>修改后效果</b><span>方案页与原型一致，后续聆听会兑现所选引导。</span></li></ol>
+</article><article class="case" data-group="设备与方案" data-id="devices-idle">
+  <header><div><span class="num">09</span><h3>设备与数据 · 未连接</h3><code>/pages/devices/devices</code></div><span class="status">已对齐 · 本地状态机</span></header>
+  <p class="summary">未连接设备页的标题、说明、数据用途卡、同意勾选与两个底部操作与原型一致。连接入口会打开带滑入动效的底部抽屉选择模拟手环。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/devices-idle.webp" alt="设备与数据 · 未连接 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/devices-idle.webp" alt="设备与数据 · 未连接 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>设备页头</em><em>未连接卡片</em><em>隐私说明</em><em>同意勾选</em><em>同步/暂不连接</em></div>
+  <ol class="diffs"><li><b>原型</b><span>连接智能手环；未连接状态；隐私说明与同意框。</span></li><li><b>现在</b><span>布局与文案对齐；勾选同意后“同步手环，开始采集基线”变为可用态。</span></li><li><b>差别</b><span>当前为纯前端阶段，连接/电量/同步仅为本地状态机演示。</span></li><li><b>修改后效果</b><span>原型布局与操作反馈可用，无额外演示小字。</span></li></ol>
+</article><article class="case" data-group="设备与方案" data-id="devices-connected">
+  <header><div><span class="num">10</span><h3>设备与数据 · 已连接并同意</h3><code>/pages/devices/devices</code></div><span class="status">已对齐 · 模拟连接</span></header>
+  <p class="summary">通过真实点击连接模拟手环并勾选同意后的界面：原型中的“模拟手环 · 01”“电量 86% · 下次自动连接”“已连接”“切换连接方式”均按原位置呈现。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/devices-connected.webp" alt="设备与数据 · 已连接并同意 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/devices-connected.webp" alt="设备与数据 · 已连接并同意 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>模拟手环 01</em><em>电量 86%</em><em>已连接徽章</em><em>切换连接方式</em><em>同步/暂不连接</em></div>
+  <ol class="diffs"><li><b>原型</b><span>模拟手环 01、电量 86%、已连接徽章与数据用途说明。</span></li><li><b>现在</b><span>真实点击后进入该状态，文字与版式对齐；页面底部不再追加说明条。</span></li><li><b>差别</b><span>连接、电量与后续基线为演示数据，未访问真实蓝牙或健康接口。</span></li><li><b>修改后效果</b><span>连接前后状态清晰，与原型两张设备画框逐一对应。</span></li></ol>
+</article><article class="case" data-group="聆听播放" data-id="listening-baseline">
+  <header><div><span class="num">11</span><h3>聆听 · 静息基线等待</h3><code>/pages/listening/listening</code></div><span class="status">已对齐 · 真实计时</span></header>
+  <p class="summary">聆听页在基线阶段显示静候提示、圆环进度与安静状态。全屏深绿 + 暖金铜钵水纹背景、心率卡、进度、三枚控制键和两枚操作按钮按原型摆放。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/listening-baseline.webp" alt="聆听 · 静息基线等待 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/listening-baseline.webp" alt="聆听 · 静息基线等待 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>状态栏</em><em>铜钵水纹头图</em><em>阶段标题</em><em>心率卡</em><em>进度</em><em>播放控制</em><em>结束体验/音量</em></div>
+  <ol class="diffs"><li><b>原型</b><span>静息基线提示、0:00 进度、未开始的心率读数位。</span></li><li><b>现在</b><span>基线阶段静音等待，进度与状态实时派生；连接模拟手环时基线计时 3 分钟。</span></li><li><b>差别</b><span>真实时间/设备状态与固定画框数值变化属运行态，不是版式差异。</span></li><li><b>修改后效果</b><span>基线阶段与原型对齐，状态文案随计时推进。</span></li></ol>
+</article><article class="case" data-group="聆听播放" data-id="listening-bath">
+  <header><div><span class="num">12</span><h3>聆听 · 五音声浴</h3><code>/pages/listening/listening</code></div><span class="status">已对齐 · 动态光效</span></header>
+  <p class="summary">声浴阶段显示五音声浴、宫音《归心》信息行、外放胶囊、模拟心率与剩余时长；控制键与主按钮配色对齐原型。运行时叠加很轻的暖金呼吸光与按钮按压回弹，不影响读数与点击。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/listening-bath.webp" alt="聆听 · 五音声浴 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/listening-bath.webp" alt="聆听 · 五音声浴 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>声浴标题</em><em>曲目/音名/自然声</em><em>外放胶囊</em><em>模拟心率卡</em><em>阶段进度</em><em>播放控制</em><em>底部按钮</em></div>
+  <ol class="diffs"><li><b>原型</b><span>五音声浴、2/3 阶段进度、暂停态主按钮、结束体验与音量。</span></li><li><b>现在</b><span>版式与色彩对齐；暂停/继续、阶段切换与音频同步工作，播放时有克制的呼吸光。</span></li><li><b>差别</b><span>心率/状态为标注的模拟数值；呼吸光为借鉴组件库后的动态增强，静态截图不一定明显。</span></li><li><b>修改后效果</b><span>主要画面与原型一致，同时更有呼吸感与可操作性。</span></li></ol>
+</article><article class="case" data-group="聆听播放" data-id="listening-guide">
+  <header><div><span class="num">13</span><h3>聆听 · 开场引导字幕</h3><code>/pages/listening/listening</code></div><span class="status">已对齐 · 自动衔接</span></header>
+  <p class="summary">进入声浴后，方案中选择的开场引导自动出现：半透明磨砂字幕卡位于铜钵上方，文案与原型“引导字幕”一致，播放结束真实回调后自动切回纯颂钵伴奏并继续计时。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/listening-guide.webp" alt="聆听 · 开场引导字幕 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/listening-guide.webp" alt="聆听 · 开场引导字幕 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>磨砂引导字幕卡</em><em>三阶段进度</em><em>播放控制</em><em>水纹背景</em></div>
+  <ol class="diffs"><li><b>原型</b><span>铜钵水纹上加一张磨砂字幕卡，显示引导语。</span></li><li><b>现在</b><span>字幕卡按相同位置/层级显示；色沉湖引导音播完自动切回 bowl-gong 循环。</span></li><li><b>差别</b><span>静态原型不演示音频结束；实际引导音为短占位素材。</span></li><li><b>修改后效果</b><span>“选择引导→声浴自动播放→播完切回”整条交互可体验。</span></li></ol>
+</article><article class="case" data-group="聆听播放" data-id="listening-volume">
+  <header><div><span class="num">14</span><h3>聆听 · 音量抽屉</h3><code>/pages/listening/listening</code></div><span class="status">已对齐 · 草稿确认</span></header>
+  <p class="summary">底部音量抽屉按原型显示标题、英文小标、四档选项、说明和完成按钮。遮罩淡入、面板 300ms 上滑回弹；点击选项只改草稿，点“完成”才写状态与 audio.volume。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/listening-volume.webp" alt="聆听 · 音量抽屉 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/listening-volume.webp" alt="聆听 · 音量抽屉 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>遮罩</em><em>音量标题/英文标</em><em>四档选项</em><em>说明</em><em>完成按钮</em></div>
+  <ol class="diffs"><li><b>原型</b><span>音量抽屉列出四档音量与说明，底部深绿完成按钮。</span></li><li><b>现在</b><span>结构与颜色对齐；选轻柔 30% 时草稿高亮，原音量仍保持到点击完成。</span></li><li><b>差别</b><span>原型是静态面板；实际抽屉可打开、选择、完成并真实改音量。</span></li><li><b>修改后效果</b><span>抽屉层级清楚、动效顺滑，草稿与生效值不会混淆。</span></li></ol>
+</article><article class="case" data-group="聆听播放" data-id="listening-offline">
+  <header><div><span class="num">15</span><h3>聆听 · 未连接手环</h3><code>/pages/listening/listening</code></div><span class="status">已对齐 · 免设备模式</span></header>
+  <p class="summary">未连接手环时跳过基线，直接从声浴开始并显示“未连接手环 · 外放”等对应状态。版式与原型离线画框一致，底部不再出现演示说明条。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/listening-offline.webp" alt="聆听 · 未连接手环 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/listening-offline.webp" alt="聆听 · 未连接手环 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>离线状态行</em><em>无心率读数卡</em><em>阶段进度</em><em>播放控制</em></div>
+  <ol class="diffs"><li><b>原型</b><span>离线无心率读数，声浴从 1/2 开始，剩余时长按离线口径。</span></li><li><b>现在</b><span>跳过基线、直接计时声浴；音频与暂停/继续正常。</span></li><li><b>差别</b><span>未连接不读取真实体征；离线数据为本地状态。</span></li><li><b>修改后效果</b><span>连接与离线两条路径都有与原型对应的完整界面。</span></li></ol>
+</article><article class="case" data-group="复测与档案" data-id="review-connected">
+  <header><div><span class="num">16</span><h3>体验复测 · 连接模拟手环后</h3><code>/pages/review/review</code></div><span class="status">已对齐 · 真实进入</span></header>
+  <p class="summary">提前结束体验后进入复测页，截图来自真实流程。标题、模拟心率估计徽章、紧张程度 5→2、基线/结束时间、三项感受与底部主按钮均恢复原型文案与布局。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/review-connected.webp" alt="体验复测 · 连接模拟手环后 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/review-connected.webp" alt="体验复测 · 连接模拟手环后 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>复测页头</em><em>宫音《归心》</em><em>紧张 5→2</em><em>模拟心率徽章</em><em>感受选项</em><em>保存按钮</em></div>
+  <ol class="diffs"><li><b>原型</b><span>复测报告样稿：宫音归心、紧张 5→2、模拟心率估计提示、反馈选项。</span></li><li><b>现在</b><span>画面结构对齐；完成度按实际聆听秒数计算（本图 23%），保存前需勾选。</span></li><li><b>差别</b><span>完成度随真实计时变化；数值与曲线为固定原型样稿，未接入真实体征或后端。</span></li><li><b>修改后效果</b><span>复测页与原型一致，并能承接真实流程结果与保存动作。</span></li></ol>
+</article><article class="case" data-group="复测与档案" data-id="review-offline">
+  <header><div><span class="num">17</span><h3>体验复测 · 未连接并选不适反馈</h3><code>/pages/review/review</code></div><span class="status">原型一致 + 安全反馈</span></header>
+  <p class="summary">未连接时显示“未接入体征数据”，仍可记录感受。选中“感到不适 / 想避开”后额外显示休息/就医提醒；这是功能性的安全反馈，不是演示声明。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/review-offline.webp" alt="体验复测 · 未连接并选不适反馈 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/review-offline.webp" alt="体验复测 · 未连接并选不适反馈 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>离线未接入提示</em><em>三项感受</em><em>不适照护建议卡</em><em>保存按钮</em></div>
+  <ol class="diffs"><li><b>原型</b><span>离线复测提示与感受选项，不包含后续提醒。</span></li><li><b>现在</b><span>离线布局对齐；选择不适时才展开照护建议，改选其他感受自动收起。</span></li><li><b>差别</b><span>提醒卡是新增安全反馈，仅在触发时出现。</span></li><li><b>修改后效果</b><span>不适反馈得到及时、克制的回应，同时不遮挡主要操作。</span></li></ol>
+</article><article class="case" data-group="复测与档案" data-id="records">
+  <header><div><span class="num">18</span><h3>五音档案 · 本机新增记录</h3><code>/pages/records/records</code></div><span class="status">已对齐 · 回放动效</span></header>
+  <p class="summary">档案页恢复原型结构：五志分布、四列统计、当前记录、模拟数据徽章、紧张变化、体验心率曲线与回放按钮。额外“含演示基线”徽章已删除；回放时状态点克制脉冲 3 次即停。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/records.webp" alt="五音档案 · 本机新增记录 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/records.webp" alt="五音档案 · 本机新增记录 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>五志分布</em><em>四列统计</em><em>当前记录卡</em><em>模拟数据徽章</em><em>紧张变化</em><em>心率曲线/回放</em></div>
+  <ol class="diffs"><li><b>原型</b><span>13 次 / 3 次 / 126 分钟 / 宫音，宫音归心记录与心率曲线。</span></li><li><b>现在</b><span>默认基线与原型一致；保存本机新记录后累计为 14 次 / 4 次 / 130 分钟。</span></li><li><b>差别</b><span>本机新增会累计到基线；模拟数据徽章保留，页面不追加小字说明。</span></li><li><b>修改后效果</b><span>与原型对齐且能回放曲线、查看多条记录。</span></li></ol>
+</article><article class="case" data-group="复测与档案" data-id="records-footer">
+  <header><div><span class="num">19</span><h3>五音档案 · 底部说明与切换记录</h3><code>/pages/records/records</code></div><span class="status">已对齐 · 文案恢复</span></header>
+  <p class="summary">下滑到档案底部：来源行恢复原型“手环采集 · 15:14–15:32”，页脚恢复“登录后可跨设备同步，本机记录仅保存在当前设备。”；记录切换按钮恢复“上一条”。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/records-footer.webp" alt="五音档案 · 底部说明与切换记录 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/records-footer.webp" alt="五音档案 · 底部说明与切换记录 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>心率来源</em><em>更多记录</em><em>上一条</em><em>原型页脚同步说明</em></div>
+  <ol class="diffs"><li><b>原型</b><span>底部显示来源、更多记录入口、上一条与同步说明。</span></li><li><b>现在</b><span>文案逐字恢复；点“上一条”向更早记录移动，到最早一条停住并提示，不再循环。</span></li><li><b>差别</b><span>页脚是原型原稿；当前纯前端阶段不提供真实账号、云同步或跨设备能力。</span></li><li><b>修改后效果</b><span>档案底部与原型一致，页面内无新增说明条。</span></li></ol>
+</article><article class="case" data-group="发现与内容" data-id="explore">
+  <header><div><span class="num">20</span><h3>探索 · 按场景听</h3><code>/pages/explore/explore</code></div><span class="status">已对齐 · 试听音柱</span></header>
+  <p class="summary">探索页的深绿头图、按场景听标题、五个筛选胶囊与曲目列表与原型一致。上一轮的灰色说明条已删除，列表下方留白恢复；选中探索时底栏图标为高亮实心态，试听中封面出现三柱动态均衡器。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/explore.webp" alt="探索 · 按场景听 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/explore.webp" alt="探索 · 按场景听 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>头图/标题</em><em>筛选胶囊</em><em>三首曲目卡</em><em>试听按钮</em><em>底栏探索选中态</em></div>
+  <ol class="diffs"><li><b>原型</b><span>按场景听、全部/放松/入睡/专注/冥想筛选、三首曲目卡片。</span></li><li><b>现在</b><span>结构与文案一致；筛选可用、整行或封面都可试听/暂停。</span></li><li><b>差别</b><span>试听使用各曲短占位音频；播放中均衡器为动态增强。</span></li><li><b>修改后效果</b><span>页面干净贴近原型，并有清晰的播放反馈。</span></li></ol>
+</article><article class="case" data-group="发现与内容" data-id="nature">
+  <header><div><span class="num">21</span><h3>自然 · 听见林间</h3><code>/pages/nature/nature</code></div><span class="status">已对齐 · 中心选中</span></header>
+  <p class="summary">自然页对应原型画框 26:500：听见林间标题、自然之声三卡、与颂钵一起听区域、底栏中心高亮自然。说明条删除，中心叶为铜棕实心、浅杏圆底。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/nature.webp" alt="自然 · 听见林间 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/nature.webp" alt="自然 · 听见林间 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>林间头图</em><em>自然之声列表</em><em>颂钵一起听</em><em>底栏中心选中态</em></div>
+  <ol class="diffs"><li><b>原型</b><span>林间溪流 / 风过树梢 / 细雨落花与颂钵试听入口。</span></li><li><b>现在</b><span>版式、留白和底栏高亮一致；试听/暂停可操作，播放中音柱错峰律动。</span></li><li><b>差别</b><span>真实系统状态栏与胶囊存在；内容数据为演示样稿。</span></li><li><b>修改后效果</b><span>中心选中态与原型一致，自然页完整干净。</span></li></ol>
+</article><article class="case" data-group="发现与内容" data-id="favorites">
+  <header><div><span class="num">22</span><h3>收藏 · 喜欢的声音</h3><code>/pages/favorites/favorites</code></div><span class="status">已对齐 · 本地收藏</span></header>
+  <p class="summary">收藏页的喜欢的声音头图、我的收藏列表、移出收藏按钮与底栏高亮对齐原型。移除一项收藏只保存在本机，且不会打断正在试听的另一首。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/favorites.webp" alt="收藏 · 喜欢的声音 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/favorites.webp" alt="收藏 · 喜欢的声音 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>收藏头图</em><em>我的收藏标题</em><em>三条收藏卡</em><em>移出按钮</em><em>底栏选中</em></div>
+  <ol class="diffs"><li><b>原型</b><span>喜欢的声音 + 我的收藏，三条默认收藏曲目。</span></li><li><b>现在</b><span>三条默认收藏与原型一致；移除后本机持久化，可重新收藏恢复。</span></li><li><b>差别</b><span>页面无说明条；收藏数据来自本地存储而非账号云端。</span></li><li><b>修改后效果</b><span>视觉贴近原型，收藏反馈即时且不会误停试听。</span></li></ol>
+</article><article class="case" data-group="发现与内容" data-id="soundbowl">
+  <header><div><span class="num">23</span><h3>五音颂钵 · 详情</h3><code>/pages/soundbowl/soundbowl</code></div><span class="status">已对齐 · 收藏回显</span></header>
+  <p class="summary">五音颂钵头图、宫音《归心》信息、试听按钮、两首推荐、底部五音定制入口与原型一致。覆盖在头图的收藏心按真实状态回显：默认宫音为奶油实心心形、圆形深底，取消/恢复即时更新。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/soundbowl.webp" alt="五音颂钵 · 详情 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/soundbowl.webp" alt="五音颂钵 · 详情 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>颂钵头图</em><em>宫音归心信息</em><em>试听按钮</em><em>收藏心</em><em>推荐列表</em><em>五音定制入口</em></div>
+  <ol class="diffs"><li><b>原型</b><span>宫音归心详情头图、播放/试听胶囊、两首曲目列表、收藏心。</span></li><li><b>现在</b><span>布局与文案对齐；列表两首歌分别播放各自音频；收藏心状态正确回显。</span></li><li><b>差别</b><span>试听音频为短占位；详情页各曲可独立切换。</span></li><li><b>修改后效果</b><span>视觉与交互均完整，不再出现空心/错音源问题。</span></li></ol>
+</article><article class="case" data-group="发现与内容" data-id="natural-sounds">
+  <header><div><span class="num">24</span><h3>自然之声 · 详情</h3><code>/pages/natural-sounds/natural-sounds</code></div><span class="status">已对齐 · 文案与动效</span></header>
+  <p class="summary">自然之声详情页对应原型 26:504：清晨林间头图、角音《林间轻响》信息、试听按钮、两首自然颂钵推荐和底部五音定制入口。说明条删除，卡片试听反馈改为动态三柱音柱。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/natural-sounds.webp" alt="自然之声 · 详情 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/natural-sounds.webp" alt="自然之声 · 详情 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>自然头图</em><em>角音曲目</em><em>试听/收藏</em><em>推荐列表</em><em>五音定制入口</em></div>
+  <ol class="diffs"><li><b>原型</b><span>自然之声头图、角音曲目与两首推荐、试听胶囊和收藏心。</span></li><li><b>现在</b><span>布局与文案对齐；头图/列表可试听，收藏状态按本地回显。</span></li><li><b>差别</b><span>默认未收藏故为空心；音频短占位；环境光影由动态音柱增强。</span></li><li><b>修改后效果</b><span>与原型对应且试听反馈清楚。</span></li></ol>
+</article><article class="case" data-group="发现与内容" data-id="meditation">
+  <header><div><span class="num">25</span><h3>引导冥想 · 详情</h3><code>/pages/meditation/meditation</code></div><span class="status">已对齐 · 文案与动效</span></header>
+  <p class="summary">引导冥想详情页对应原型 26:505：冥想头图、羽音《一盏安静》信息、试听按钮、两首推荐与五音定制入口。说明条删除，布局与配色保持原型。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/meditation.webp" alt="引导冥想 · 详情 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/meditation.webp" alt="引导冥想 · 详情 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>冥想头图</em><em>羽音一盏安静</em><em>试听/收藏</em><em>推荐列表</em><em>五音定制入口</em></div>
+  <ol class="diffs"><li><b>原型</b><span>引导冥想头图、羽音一盏安静、两首推荐、试听与收藏。</span></li><li><b>现在</b><span>文字/间距对齐；默认为本地已收藏的实心心形，可切换。</span></li><li><b>差别</b><span>音频为短占位；列表播放各曲使用对应音源。</span></li><li><b>修改后效果</b><span>与原型一致，试听与收藏反馈正确。</span></li></ol>
+</article><article class="case" data-group="发现与内容" data-id="search">
+  <header><div><span class="num">26</span><h3>搜索 · 无输入默认态</h3><code>/pages/search/search</code></div><span class="status">已对齐 · 推荐口令恢复</span></header>
+  <p class="summary">搜索页头图、声音库标题、搜索框、四个场景胶囊、结果列表与原型一致。无输入时的标题恢复原型“最近聆听 / RECENTLY PLAYED”；输入关键词或点场景后切换为搜索结果。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/search.webp" alt="搜索 · 无输入默认态 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/search.webp" alt="搜索 · 无输入默认态 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>搜索头图</em><em>搜索框</em><em>场景胶囊</em><em>最近聆听标题</em><em>结果卡片</em></div>
+  <ol class="diffs"><li><b>原型</b><span>声音库、搜索框、按场景查找四个胶囊、最近聆听两条。</span></li><li><b>现在</b><span>恢复原型标题与列表布局；无本机记录时展示默认样稿，有试听后替换为实际最近。</span></li><li><b>差别</b><span>“最近聆听”标题按原型保留；默认两条来自示例回退而非真实历史。</span></li><li><b>修改后效果</b><span>静态画面贴合原型，搜索/筛选/试听均可运行。</span></li></ol>
+</article><article class="case" data-group="发现与内容" data-id="search-with-history">
+  <header><div><span class="num">27</span><h3>搜索 · 有本机试听记录</h3><code>/pages/search/search</code></div><span class="status">原型一致 · 运行态</span></header>
+  <p class="summary">首页真实试听过《归心》后再次进入搜索：原型的版式不变，列表首项仍为宫音《归心》，其余位置按实际试听记录/回退结果更新；无输入仍显示“最近聆听”。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/search-with-history.webp" alt="搜索 · 有本机试听记录 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/search-with-history.webp" alt="搜索 · 有本机试听记录 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>最近聆听标题</em><em>筛选/清除</em><em>试听高亮</em><em>动态结果</em></div>
+  <ol class="diffs"><li><b>原型</b><span>最近聆听两条：宫音《归心》与徵音《晨间清音》。</span></li><li><b>现在</b><span>首项同样为宫音《归心》，另外显示回退示例；筛掉当前试听曲时自动停音、清除高亮。</span></li><li><b>差别</b><span>列表内容会随本机试听变化，属于真实运行态。</span></li><li><b>修改后效果</b><span>静态结构与原型保持一致，搜索动态行为正确。</span></li></ol>
+</article><article class="case" data-group="我的与关于" data-id="emotion">
+  <header><div><span class="num">28</span><h3>此刻想要 · 五志场景</h3><code>/pages/emotion/emotion</code></div><span class="status">已对齐 · 预选带入</span></header>
+  <p class="summary">五志场景页对应原型 26:467：林间头图、怒/喜/思/悲/恐五条场景与开始匹配按钮。已删除页面底部演示说明条；选择后带入 Q1 预选方向，仍可修改。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/emotion.webp" alt="此刻想要 · 五志场景 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/emotion.webp" alt="此刻想要 · 五志场景 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>情绪头图</em><em>五志选项</em><em>开始匹配</em><em>返回按钮</em></div>
+  <ol class="diffs"><li><b>原型</b><span>五志场景各一行，选中高亮，开始匹配。</span></li><li><b>现在</b><span>与原型相同的五项与按钮；预选逻辑本地完成，不声称医疗诊断。</span></li><li><b>差别</b><span>运行态增加选中反馈和带入问卷的预选。</span></li><li><b>修改后效果</b><span>页面与原型一致，流程能继续到问卷。</span></li></ol>
+</article><article class="case" data-group="我的与关于" data-id="profile">
+  <header><div><span class="num">29</span><h3>我的 · 我的聆听</h3><code>/pages/profile/profile</code></div><span class="status">已对齐 · 本地统计</span></header>
+  <p class="summary">我的页头图、钵语知心标题、我的聆听四列统计、四个功能入口与底栏一致。展示数字为原型基线 + 本机新增，页面不再加演示小字。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/profile.webp" alt="我的 · 我的聆听 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/profile.webp" alt="我的 · 我的聆听 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>我的头图</em><em>钵语知心标题</em><em>四列统计</em><em>四个功能入口</em><em>底栏我的选中态</em></div>
+  <ol class="diffs"><li><b>原型</b><span>13 次 / 3 段 / 10 分钟等统计与档案/收藏/设备/关于四入口。</span></li><li><b>现在</b><span>版式与入口对齐；首次为本机原型基线，保存新体验后累计更新。</span></li><li><b>差别</b><span>统计来自本地存储的演示基线+新增，不代表真实账号云端数据。</span></li><li><b>修改后效果</b><span>「我的」首屏与原型一致，入口可正常跳转。</span></li></ol>
+</article><article class="case" data-group="我的与关于" data-id="profile-footer">
+  <header><div><span class="num">30</span><h3>我的 · 底部</h3><code>/pages/profile/profile</code></div><span class="status">已对齐 · 清理小字</span></header>
+  <p class="summary">下滑到底部后不再出现“本地演示：13 次、126 分钟…”的灰色说明条，收尾干净；底栏我的选中态为实心人形。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/profile-footer.webp" alt="我的 · 底部 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/profile-footer.webp" alt="我的 · 底部 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>功能入口底部</em><em>底栏我的选中态</em><em>留白</em></div>
+  <ol class="diffs"><li><b>原型</b><span>长画布底部为功能入口与底栏，无额外说明。</span></li><li><b>现在</b><span>说明条删除，底部恢复原型内容与留白。</span></li><li><b>差别</b><span>实际一屏较短，滚动到底部才看到全部入口。</span></li><li><b>修改后效果</b><span>无多余小字，底栏我的选中态清晰。</span></li></ol>
+</article><article class="case" data-group="我的与关于" data-id="about">
+  <header><div><span class="num">31</span><h3>关于钵语知心</h3><code>/pages/about/about</code></div><span class="status">已对齐 · 内容页</span></header>
+  <p class="summary">关于页沿用原型花枝香炉头图、知心字标、标题与正文排版；无演示说明小字，仅保留页面原有内容与返回首页操作。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/about.webp" alt="关于钵语知心 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/about.webp" alt="关于钵语知心 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>花枝头图</em><em>标题/正文</em><em>返回首页</em></div>
+  <ol class="diffs"><li><b>原型</b><span>花枝与香头图、关于钵语知心标题、正文与返回首页。</span></li><li><b>现在</b><span>版式与文字层级与原型一致，页面可滚动。</span></li><li><b>差别</b><span>真实状态栏与微信胶囊由运行环境决定。</span></li><li><b>修改后效果</b><span>内容页视觉与原型对齐。</span></li></ol>
+</article><article class="case" data-group="我的与关于" data-id="knowledge">
+  <header><div><span class="num">32</span><h3>五音小知识</h3><code>/pages/knowledge/knowledge</code></div><span class="status">已对齐 · 内容页</span></header>
+  <p class="summary">五音小知识页沿用原型花枝香炉头图、知心字标与知识正文排版；无演示说明小字，返回首页可用。</p>
+  <div class="pair">
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/knowledge.webp" alt="五音小知识 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/knowledge.webp" alt="五音小知识 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+  </div>
+  <div class="mods"><em>花枝头图</em><em>知识标题</em><em>五音正文</em><em>返回首页</em></div>
+  <ol class="diffs"><li><b>原型</b><span>五音小知识标题、五音对应内容、花枝香炉头图。</span></li><li><b>现在</b><span>版式与原型一致，文字未加额外演示小字。</span></li><li><b>差别</b><span>实际运行状态栏与胶囊存在。</span></li><li><b>修改后效果</b><span>知识页视觉与原型对齐。</span></li></ol>
+</article></div>
+<section class="note-grid"><div class="note"><b>怎么理解这几组对照</b><p>每组先说原型，再说当前实际画面，接着指出差异，最后说明改了以后用户看到什么。图片不裁切、不修图、不替换字体。</p></div><div class="note"><b>哪些差异不是缺陷</b><p>模拟器真实状态栏/微信胶囊与原型固定 9:41 不同；348×752 与 889×1770 的整机比例不同，因此不做整图像素误差宣称。</p></div><div class="note"><b>纯前端阶段说明</b><p>当前仓库是纯前端开发阶段源码，不连接后端或真实设备接口。页面按原型复刻，不再展示“本地演示”等小字；演示数据声明由文档、Git 提交说明和展示视频负责。</p></div></section>
+<div class="links"><a href="manifest.json">manifest.json（32 组尺寸/SHA-256）</a><a href="说明.md">说明.md（来源、口径、复现）</a><a href="../../../02_文档中心/05_项目报告/前端1比1复刻与产品展示视频报告-20261226.md">完整复核与视频报告</a></div>
+<footer>钵语知心 · 纯前端开发阶段 · 原型来自 OpenPencil 文档 tab-6479ad-2 页面 26:322 · 本页离线可用，无外部字体/CDN/接口请求</footer>
+</main>
+<div class="lightbox" id="lightbox"><img id="lbImg" alt=""><div class="lb-bar"><button id="lbPrev">← 上一张</button><strong id="lbCap"></strong><button id="lbNext">下一张 →</button><button id="lbClose">关闭 Esc</button></div></div>
+<script>
+const items = Array.from(document.querySelectorAll('.case')); let visible=items.slice(); let current=null;
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===btn));
+ const f=btn.dataset.filter; items.forEach(c=>{const show=f==='全部'||c.dataset.group===f;c.classList.toggle('hidden',!show);}); visible=items.filter(c=>!c.classList.contains('hidden'));
+}));
+function updateWide(){ items.forEach(c=>c.classList.toggle('wide',window.innerWidth>=1100 && c.dataset.id==='records-footer')); } updateWide(); window.addEventListener('resize',updateWide);
+const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+function show(card,side){ current={card,side}; const img=card.querySelector(side==='prototype'?'.pair figure:first-child img':'.pair figure:last-child img'); lbImg.src=img.src; lbImg.alt=img.alt; lbCap.textContent=card.querySelector('h3').textContent+' · '+(side==='prototype'?'原型参考':'小程序实际'); lb.classList.add('open'); }
+function step(delta){ if(!current) return; const idx=visible.indexOf(current.card); if(idx<0) return; const next=visible[(idx+delta+visible.length)%visible.length]; show(next,current.side); }
+document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>show(b.closest('.case'),b.dataset.side)));
+document.getElementById('lbClose').onclick=()=>lb.classList.remove('open'); document.getElementById('lbPrev').onclick=()=>step(-1); document.getElementById('lbNext').onclick=()=>step(1);
+lb.addEventListener('click',e=>{ if(e.target===lb) lb.classList.remove('open'); });
+document.addEventListener('keydown',e=>{ if(!lb.classList.contains('open')) return; if(e.key==='Escape') lb.classList.remove('open'); if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1); });
+const v=document.getElementById('cmpVideo'); v.addEventListener('error',()=>{ console.warn('comparison video unavailable'); },true);
+</script></body></html>

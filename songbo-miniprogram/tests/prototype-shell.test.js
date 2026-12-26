@@ -83,7 +83,7 @@ assert.equal(store.favoriteCount(), 3);
 assert.equal(store.favoriteItems().length, 3);
 delete global.wx;
 
-// 5. 原型主文字与试听边界。
+// 5. 原型主文字：与 OpenPencil「钵语知心 · 五音交互版」逐字对齐。
 const homeWxml = read('pages/home/home.wxml');
 for (const text of ['让声音回归自然', 'LET SOUND RETURN TO NATURE', '五音定制', 'AI 智能匹配你的专属颂钵，约 40 秒完成。', '今日五音推荐', '此刻想要', '从五志场景开始匹配']) {
   assert.ok(homeWxml.includes(text), `首页应包含原型文字：${text}`);
@@ -99,6 +99,34 @@ for (const text of ['喜欢的声音', '我的收藏', '把想再次听见的声
 const profileWxml = read('pages/profile/profile.wxml');
 for (const text of ['钵语知心', '我的聆听', 'wx:for="{{stats}}"', 'wx:for="{{entries}}"']) assert.ok(profileWxml.includes(text));
 assert.deepEqual(data.profileEntries.map(item => item.title), ['你的五音档案', '我的收藏', '设备与数据', '关于钵语知心']);
+
+// 5b. 2026-12-26 复刻指令：页面内不出现“本地演示”等原型之外的说明小字；纯前端阶段说明只进入 Git/文档/展示片标注。
+const activePages = appConfig.pages.map(rel => `${rel}.wxml`);
+for (const rel of activePages) {
+  const text = read(rel);
+  for (const banned of ['本地演示', 'proto-demo-note', 'copy.demoNote', 'review-demo-note', 'survey-complete-demo', 'archive-demo-badge']) {
+    assert.ok(!text.includes(banned), `${rel} 不应再出现原型外的演示小字：${banned}`);
+  }
+}
+assert.ok(!/\.proto-demo-note\s*\{/.test(read('styles/prototype.wxss')), '共享样式不再提供常驻演示说明条');
+assert.equal(data.featured.title, '宫音《归心》');
+// 底部导航 1:1：每一页有选中态实心图标，中心自然保持铜棕实心叶 + 浅杏圆底。
+const tabJs = read('custom-tab-bar/index.js');
+for (const icon of ['nav-home-active.svg', 'nav-explore-active.svg', 'nav-favorites-active.svg', 'nav-profile-active.svg']) {
+  assert.ok(tabJs.includes(icon), `tabBar 应包含选中态图标 ${icon}`);
+  assert.ok(exists(`assets/prototype/icons/${icon}`), `选中态图标应存在 ${icon}`);
+}
+assert.ok(read('custom-tab-bar/index.wxml').includes('selected === index && item.iconActive ? item.iconActive : item.icon'));
+assert.ok(read('custom-tab-bar/index.wxss').includes('background: #F2D9AE'));
+// 动效借鉴（原生 WXSS 重写，不引入外部运行时）：按压回弹、抽屉、均衡器、脉冲、呼吸光、加载。
+const protoCss = read('styles/prototype.wxss');
+for (const token of ['cubic-bezier(.34, 1.56, .64, 1)', 'protoEqBounce', 'protoSpin', 'prefers-reduced-motion']) {
+  assert.ok(protoCss.includes(token), `共享动效应包含 ${token}`);
+}
+assert.ok(read('pages/listening/listening.wxss').includes('playerBreathe'));
+assert.ok(read('pages/listening/listening.wxml').includes('player-breath'));
+assert.ok(read('pages/listening/listening.js').includes('audio.onPlay'));
+assert.ok(read('pages/records/records.wxss').includes('archivePulse 1.15s ease-out 3 both'));
 
 // 6. 新页面与试听边界：无后端请求、无旧 api 依赖、无硬件调用。
 const changedJs = [

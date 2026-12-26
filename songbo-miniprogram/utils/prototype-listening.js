@@ -124,6 +124,10 @@ function initialState(options) {
     bath: plan.bathMinutes * 60,
     closing: plan.closingMinutes * 60
   };
+  const queuedGuide = Boolean(source.guideQueued);
+  const order = phaseOrder(isConnected);
+  const timedSeconds = order.reduce((sum, id) => sum + phaseDurations[id], 0);
+  const guideAtStart = !isConnected && queuedGuide;
   return {
     connected: isConnected,
     phaseId,
@@ -134,7 +138,8 @@ function initialState(options) {
     finished: false,
     signalReady: false,
     guideId: source.guideId || 'morning',
-    guideVisible: Boolean(source.guideVisible),
+    guideVisible: Boolean(source.guideVisible) || guideAtStart,
+    guideQueued: queuedGuide && !guideAtStart,
     volume: typeof source.volume === 'number' ? Math.max(0, Math.min(100, source.volume)) : 60,
     soundId: source.soundId || 'bowl',
     phaseDurations,
@@ -146,7 +151,8 @@ function initialState(options) {
     durationId: plan.durationId,
     totalMinutesConnected: plan.totalMinutesConnected,
     totalMinutesOffline: plan.totalMinutesOffline,
-    plannedTotalSeconds: plan.totalMinutes * 60
+    // 完成度只按当前播放器真正会计时的阶段计算；午休的建档/复测 10 分钟不冒充已计时。
+    plannedTotalSeconds: timedSeconds
   };
 }
 
@@ -300,6 +306,8 @@ function advance(state, deltaSeconds) {
       };
     }
     const following = nextPhaseId(state);
+    const shouldStartGuide = following === 'bath' && Boolean(state.guideQueued)
+      && ['morning', 'moon', 'fire'].includes(state.guideId);
     return {
       ...state,
       phaseId: following,
@@ -309,7 +317,8 @@ function advance(state, deltaSeconds) {
       signalReady: following === 'bath' ? true : Boolean(state.signalReady),
       running: true,
       finished: false,
-      guideVisible: false
+      guideVisible: shouldStartGuide,
+      guideQueued: shouldStartGuide ? false : Boolean(state.guideQueued)
     };
   }
   return {
@@ -336,7 +345,8 @@ function cyclePhase(state) {
     running: true,
     finished: false,
     signalReady: following === 'bath' ? true : (following === 'baseline' ? false : Boolean(state.signalReady)),
-    guideVisible: false
+    guideVisible: false,
+    guideQueued: false
   };
 }
 
@@ -362,9 +372,8 @@ function buildEndSummary(state) {
     if (!totalElapsed) totalElapsed = Math.max(0, Number(safeState.elapsed) || 0);
   }
   const plannedTotalSeconds = Math.max(1, Number(safeState.plannedTotalSeconds) || 900);
-  const completion = safeState.finished
-    ? 100
-    : Math.max(0, Math.min(100, Math.round(totalElapsed / plannedTotalSeconds * 100)));
+  // 不再仅凭 finished 写死 100：跳过阶段或提前结束时只能按实际已计时长计。
+  const completion = Math.max(0, Math.min(100, Math.round(totalElapsed / plannedTotalSeconds * 100)));
   const elapsedByPhase = Object.assign({ baseline: 0, bath: 0, closing: 0 }, safeState.elapsedByPhase || {});
   return {
     demo: true,

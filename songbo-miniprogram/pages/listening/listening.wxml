@@ -1,6 +1,7 @@
 <view class="player-page" style="{{fitStyle}}">
   <image class="player-bg" src="/assets/prototype/original/hero-water.jpg" mode="aspectFill" />
   <view class="player-bg-shade"></view>
+  <view wx:if="{{view.running && !showEndConfirm}}" class="player-breath"></view>
 
   <view class="proto-topbar player-topbar" style="padding-top: {{statusBarHeight}}px;">
     <view class="proto-round-btn player-back" bindtap="goBack" hover-class="player-pressed" aria-role="button" aria-label="返回">
@@ -23,13 +24,13 @@
   <view class="player-hero-copy">
     <view class="player-phase-title">{{view.title}}</view>
     <view class="player-track-line">{{view.trackLine}}</view>
-    <view class="player-output-pill" bindtap="showOutputHint" hover-class="player-pressed">
+    <view class="player-output-pill" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="选择音量">
       <image class="player-output-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
       <text>{{view.output}}</text>
     </view>
   </view>
 
-  <view wx:if="{{view.guideVisible}}" class="player-guide-card" aria-role="text">
+  <view wx:if="{{view.guideVisible}}" class="player-guide-card" bindtap="toggleGuide" hover-class="player-pressed" aria-role="button" aria-label="调整开场引导">
     <view class="player-guide-body">{{view.guideText}}</view>
   </view>
 
@@ -53,7 +54,7 @@
       <view class="progress-fill" style="width: {{view.progress}}%;"></view>
       <view class="progress-knob" style="left: {{view.progress}}%;"></view>
     </view>
-    <view class="progress-meta" bindtap="cycleStage" hover-class="player-pressed" aria-role="button" aria-label="切换阶段">
+    <view class="progress-meta">
       <text class="time-text">{{view.elapsedText}}</text>
       <text class="player-phase-label">{{view.phaseText}}</text>
       <text class="time-text">{{view.remainingText}}</text>
@@ -61,21 +62,22 @@
   </view>
 
   <view class="player-controls">
-    <view class="ctrl-small" bindtap="toggleGuide" hover-class="player-pressed" aria-role="button" aria-label="开场引导">
+    <view id="player-guide-btn" class="ctrl-small" bindtap="toggleGuide" hover-class="player-pressed" aria-role="button" aria-label="开场引导">
       <text class="ctrl-half">◐</text>
     </view>
-    <view class="ctrl-main" bindtap="togglePlay" hover-class="player-main-pressed" aria-role="button" aria-label="{{view.running ? '暂停' : '继续播放'}}">
-      <view wx:if="{{view.running}}" class="pause-bars"><text></text><text></text></view>
+    <view id="player-play-btn" class="ctrl-main" bindtap="togglePlay" hover-class="player-main-pressed" aria-role="button" aria-label="{{view.running ? '暂停' : '继续播放'}}">
+      <view wx:if="{{audioLoading}}" class="u-spinner"></view>
+      <view wx:elif="{{view.running}}" class="pause-bars"><text></text><text></text></view>
       <view wx:else class="play-triangle"></view>
     </view>
-    <view class="ctrl-small" bindtap="switchSound" hover-class="player-pressed" aria-role="button" aria-label="切换声音">
+    <view id="player-sound-btn" class="ctrl-small" bindtap="switchSound" hover-class="player-pressed" aria-role="button" aria-label="切换声音">
       <text class="ctrl-note">♪</text>
     </view>
   </view>
 
   <view class="player-actions">
-    <view class="player-end-btn" bindtap="openEndConfirm" hover-class="player-pressed" aria-role="button" aria-label="结束体验">{{view.endLabel}}</view>
-    <view class="player-volume-btn {{activeSheet === 'volume' ? 'is-open' : ''}}" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="音量">
+    <view id="player-end-btn" class="player-end-btn" bindtap="openEndConfirm" hover-class="player-pressed" aria-role="button" aria-label="结束体验">{{view.endLabel}}</view>
+    <view id="player-volume-btn" class="player-volume-btn {{activeSheet === 'volume' ? 'is-open' : ''}}" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="音量">
       <image class="player-volume-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
       <text>{{view.volumeLabel}}</text>
     </view>
@@ -92,6 +94,7 @@
         <view
           wx:for="{{sheetOptions}}"
           wx:key="id"
+          id="sheet-option-{{item.id}}"
           class="player-sheet-option {{item.selected ? 'is-selected' : ''}}"
           data-id="{{item.id}}"
           bindtap="selectSheetOption"

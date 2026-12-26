@@ -14,7 +14,7 @@
 .home-greeting-dot { margin: 0 6rpx; color: #E4BD7C; }
 .home-search-btn { width: 84rpx; height: 78rpx; flex: none; display: flex; align-items: center; justify-content: center; }
 .home-search-img { width: 82rpx; height: 76rpx; }
-.proto-btn-hover { opacity: .72; }
+.proto-btn-hover { opacity: .86; transform: scale(.94); }
 .home-hero-copy { position: absolute; z-index: 2; left: 0; top: 0; width: 750rpx; height: 0; }
 .home-title-art { position: absolute; left: 29rpx; top: 186rpx; width: 257rpx; height: 152rpx; }
 .home-title-en { position: absolute; left: 30rpx; top: 346rpx; width: 262rpx; height: 64rpx; }

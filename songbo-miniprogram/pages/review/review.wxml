@@ -67,12 +67,14 @@
       <view
         wx:for="{{feedbackOptions}}"
         wx:key="*this"
+        id="review-feedback-{{index}}"
         class="review-feedback {{feedback === item ? 'is-selected' : ''}}"
         data-value="{{item}}"
         bindtap="selectFeedback"
         hover-class="review-pressed"
       >{{item}}</view>
     </view>
+    <view wx:if="{{feedbackAdvice}}" class="review-advice" aria-role="alert">{{feedbackAdvice}}</view>
 
     <view class="review-consent" bindtap="toggleConsent" hover-class="review-pressed">
       <view class="review-consent-box {{checked ? 'is-checked' : ''}}"><text wx:if="{{checked}}">✓</text></view>

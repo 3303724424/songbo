@@ -18,7 +18,7 @@ page { background: #F3E7D7; }
 .disc-play-triangle { width: 0; height: 0; border-top: 9rpx solid transparent; border-bottom: 9rpx solid transparent; border-left: 15rpx solid #F9E7C4; }
 .disc-mini-pause { display: flex; gap: 5rpx; }
 .disc-mini-pause text { display: block; width: 5rpx; height: 19rpx; border-radius: 2rpx; background: #F9E7C4; }
-.disc-heart { width: 80rpx; height: 80rpx; display: flex; align-items: center; justify-content: center; color: #FFF3DF; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 48rpx; line-height: 1; text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, .22); }
+.disc-heart { width: 80rpx; height: 80rpx; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #FFF3DF; background: rgba(22, 51, 38, .34); border: 1rpx solid rgba(246, 233, 204, .32); font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 48rpx; line-height: 1; text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, .22); }
 .disc-heart.is-on { color: #E5A66B; }
 .disc-pressed { opacity: .82; }
 .disc-panel { position: relative; z-index: 3; margin-top: -40rpx; min-height: 730rpx; padding: 42rpx 38rpx calc(40rpx + env(safe-area-inset-bottom)); border-radius: 36rpx 36rpx 0 0; background: linear-gradient(155deg, #F3E7D6 0%, #F6EBDF 54%, #F1E5D6 100%); box-shadow: 0 -12rpx 32rpx rgba(10, 35, 24, .12); }
@@ -39,4 +39,4 @@ page { background: #F3E7D7; }
 .disc-cta-icon { display: flex; align-items: center; gap: 4rpx; margin-right: 16rpx; height: 30rpx; }
 .disc-cta-icon text { display: block; width: 4rpx; border-radius: 2rpx; background: #F1DDBB; }
 .disc-cta-icon .c1 { height: 9rpx; } .disc-cta-icon .c2 { height: 17rpx; } .disc-cta-icon .c3 { height: 28rpx; } .disc-cta-icon .c4 { height: 16rpx; } .disc-cta-icon .c5 { height: 10rpx; }
-.disc-demo-note { display: none; }
+.disc-demo-note { display: block; }

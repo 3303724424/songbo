@@ -104,7 +104,7 @@ assert.match(logic.buildPlanNote(lunchPlan), /午休小憩全程 40 分钟/);
   assert.equal(device.data.syncReady, false);
   assert.equal(device.data.copy.idleHeading, '连接智能手环');
   device.syncBaseline();
-  assert.equal(calls.pop()[1].title, '请先连接模拟手环（本地演示）');
+  assert.equal(calls.pop()[1].title, '请先连接模拟手环');
 
   device.openSheet();
   assert.equal(device.data.showSheet, true);
@@ -119,7 +119,7 @@ assert.match(logic.buildPlanNote(lunchPlan), /午休小憩全程 40 分钟/);
   assert.equal(app.globalData.devices.simulated, true);
   assert.equal(app.globalData.devices.heartRate, false);
   assert.equal(app.globalData.devices.synced, false);
-  assert.equal(calls.pop()[1].title, '已选择模拟手环（本地演示）');
+  assert.equal(calls.pop()[1].title, '已选择模拟手环');
 
   device.syncBaseline();
   assert.equal(calls.pop()[1].title, '请先勾选同意数据用途说明');
@@ -134,16 +134,16 @@ assert.match(logic.buildPlanNote(lunchPlan), /午休小憩全程 40 分钟/);
   assert.equal(app.globalData.devices.simulated, true);
   const syncToast = calls.shift();
   const syncNav = calls.shift();
-  assert.match(syncToast[1].title, /不采集真实数据/);
+  assert.match(syncToast[1].title, /开始采集基线/);
   assert.equal(syncNav[0], 'navigateTo');
   assert.equal(syncNav[1].url, '/pages/listening/listening');
 
   device.connectOther();
-  assert.equal(calls.pop()[1].title, '本地演示仅提供模拟手环');
+  assert.equal(calls.pop()[1].title, '当前提供模拟手环');
   device.openSheet();
   device.connectBand();
   assert.equal(device.data.consent, false, '重新选择设备不应沿用旧同意');
-  assert.equal(calls.pop()[1].title, '已选择模拟手环（本地演示）');
+  assert.equal(calls.pop()[1].title, '已选择模拟手环');
   app.globalData.devices = { connected: true, simulated: true, consent: true, synced: true };
   device.onShow();
   assert.equal(device.data.connected, true);

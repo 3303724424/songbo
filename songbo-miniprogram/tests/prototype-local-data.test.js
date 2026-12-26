@@ -199,11 +199,7 @@ for (const rel of [
 
   const soundbowl = makePage(discovery.createDetailPageDefinition('soundbowl', app));
   soundbowl.onLoad();
-  assert.equal(soundbowl.data.hearted, false, '详情页首屏按原稿显示空心');
-  soundbowl.toggleFavorite();
-  assert.equal(soundbowl.data.hearted, true);
-  assert.equal(store.isFavorite('guixin'), true);
-  assert.equal(wx.toasts[wx.toasts.length - 1].title, '已收藏');
+  assert.equal(soundbowl.data.hearted, true, '默认已收藏的宫音进入详情页应回显实心');
   soundbowl.toggleFavorite();
   assert.equal(soundbowl.data.hearted, false);
   assert.equal(store.isFavorite('guixin'), false);
@@ -292,8 +288,14 @@ for (const rel of [
   assert.deepEqual(Array.from(favorites.data.favorites.map(x => x.id)), ['guixin', 'morning', 'quiet-lamp']);
   favorites.toggleTrack({ currentTarget: { dataset: { id: 'morning' } } });
   assert.equal(store.readRecentIds()[0], 'morning');
+  const pausesBeforeOtherRemoval = wx.calls.filter(x => x === 'pause').length;
+  favorites.removeFavorite({ currentTarget: { dataset: { id: 'quiet-lamp' } } });
+  assert.deepEqual(Array.from(favorites.data.favorites.map(x => x.id)), ['guixin', 'morning']);
+  assert.equal(favorites.data.activeTrackId, 'morning', '移除其他收藏不应打断正在播放的曲目');
+  assert.equal(wx.calls.filter(x => x === 'pause').length, pausesBeforeOtherRemoval);
   favorites.removeFavorite({ currentTarget: { dataset: { id: 'morning' } } });
-  assert.deepEqual(Array.from(favorites.data.favorites.map(x => x.id)), ['guixin', 'quiet-lamp']);
+  assert.deepEqual(Array.from(favorites.data.favorites.map(x => x.id)), ['guixin']);
+  assert.equal(favorites.data.activeTrackId, '', '移除正在试听的曲目才停止播放');
   assert.equal(store.isFavorite('morning'), false);
   assert.equal(wx.toasts[wx.toasts.length - 1].title, '已取消收藏');
   favorites.onHide();

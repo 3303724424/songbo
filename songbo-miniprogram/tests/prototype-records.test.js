@@ -146,6 +146,12 @@ assert.equal(offlineRecord.note, '未接入体征数据');
   assert.equal(page.data.feedback, '');
   page.selectFeedback({ currentTarget: { dataset: { value: '更放松一些' } } });
   assert.equal(page.data.feedback, '更放松一些');
+  assert.equal(page.data.feedbackAdvice, '');
+  page.selectFeedback({ currentTarget: { dataset: { value: '感到不适 / 想避开' } } });
+  assert.match(page.data.feedbackAdvice, /停止聆听/);
+  assert.match(page.data.feedbackAdvice, /专业医疗帮助/);
+  page.selectFeedback({ currentTarget: { dataset: { value: '更放松一些' } } });
+  assert.equal(page.data.feedbackAdvice, '', '改为其他感受后收起不适提示');
   page.selectFeedback({ currentTarget: { dataset: { value: '不存在的选项' } } });
   assert.equal(page.data.feedback, '更放松一些');
   page.toggleConsent();
@@ -231,6 +237,8 @@ assert.equal(offlineRecord.note, '未接入体征数据');
   assert.equal(page.data.archive.records.length, 2);
   assert.equal(page.data.archive.primary.simulated, true);
   assert.equal(page.data.heartLabel, '手环采集   ·   15:14–15:32');
+  assert.equal(page.data.copy.footer, '登录后可跨设备同步，本机记录仅保存在当前设备。');
+  assert.equal(page.data.copy.baselineBadge, undefined, '页面不再叠加原型之外的“含演示基线”小字');
   assert.equal(page.data.replaying, false);
 
   page.toggleReplay();
@@ -273,6 +281,12 @@ assert.equal(offlineRecord.note, '未接入体征数据');
   page.selectPrevious();
   assert.notEqual(page.data.archive.primary.id, currentId, '上一条应切换到下一条记录');
   assert.equal(page.data.archive.moreRecords.some(item => item.id === currentId), true);
+  page.selectPrevious();
+  const oldestId = page.data.archive.primary.id;
+  assert.notEqual(oldestId, currentId, '连续查看“上一条”应走到更早一条');
+  page.selectPrevious();
+  assert.equal(page.data.archive.primary.id, oldestId, '已是最早一条时不再循环回最新记录');
+  assert.equal(env.toasts[env.toasts.length - 1].title, '已经是最早一条记录');
   page.selectRecord({ currentTarget: { dataset: { id: currentId } } });
   assert.equal(page.data.archive.primary.id, currentId);
   page.openPlan();
@@ -290,6 +304,24 @@ assert.equal(offlineRecord.note, '未接入体征数据');
   page.toggleReplay();
   assert.equal(page.data.replaying, false);
   assert.equal(env.toasts[env.toasts.length - 1].title, '本次未接入体征数据');
+}
+
+// 读取本机档案失败：不得静默伪装成正常档案，应给出错误提示并可重试恢复。
+{
+  const env = installStorage();
+  const originalGet = env.runtime.wx.getStorageSync;
+  env.runtime.wx.getStorageSync = key => {
+    if (key === util.REVIEWS_KEY) throw new Error('INJECTED_READ_FAIL');
+    return originalGet(key);
+  };
+  const page = env.load('records/records.js');
+  page.onLoad();
+  assert.match(page.data.archiveError, /读取失败/);
+  assert.equal(page.data.copy.footer, '登录后可跨设备同步，本机记录仅保存在当前设备。');
+  env.runtime.wx.getStorageSync = originalGet;
+  page.retryArchive();
+  assert.equal(page.data.archiveError, '');
+  assert.equal(page.data.archive.stats[0].value, '13 次');
 }
 
 // 边界：两页与工具不依赖旧后端/Canvas/账号上传；样式与模板关键结构存在。

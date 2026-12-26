@@ -47,6 +47,7 @@
       <view
         wx:for="{{guides}}"
         wx:key="id"
+        id="plan-guide-{{item.id}}"
         class="plan-guide {{item.selected ? 'is-selected' : ''}}"
         data-id="{{item.id}}"
         bindtap="selectGuide"

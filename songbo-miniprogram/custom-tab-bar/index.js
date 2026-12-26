@@ -1,9 +1,9 @@
 const TAB_LIST = [
-  { text: '首页', pagePath: '/pages/home/home', icon: '/assets/prototype/icons/nav-home.svg' },
-  { text: '探索', pagePath: '/pages/explore/explore', icon: '/assets/prototype/icons/nav-explore.svg' },
+  { text: '首页', pagePath: '/pages/home/home', icon: '/assets/prototype/icons/nav-home.svg', iconActive: '/assets/prototype/icons/nav-home-active.svg' },
+  { text: '探索', pagePath: '/pages/explore/explore', icon: '/assets/prototype/icons/nav-explore.svg', iconActive: '/assets/prototype/icons/nav-explore-active.svg' },
   { text: '自然', pagePath: '/pages/nature/nature', icon: '/assets/prototype/icons/nav-nature.svg', center: true },
-  { text: '收藏', pagePath: '/pages/favorites/favorites', icon: '/assets/prototype/icons/nav-favorites.svg' },
-  { text: '我的', pagePath: '/pages/profile/profile', icon: '/assets/prototype/icons/nav-profile.svg' }
+  { text: '收藏', pagePath: '/pages/favorites/favorites', icon: '/assets/prototype/icons/nav-favorites.svg', iconActive: '/assets/prototype/icons/nav-favorites-active.svg' },
+  { text: '我的', pagePath: '/pages/profile/profile', icon: '/assets/prototype/icons/nav-profile.svg', iconActive: '/assets/prototype/icons/nav-profile-active.svg' }
 ];
 
 Component({
