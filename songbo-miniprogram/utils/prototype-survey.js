@@ -99,10 +99,11 @@ const COPY = {
 // code 沿用旧问卷字母字典的“形状”：Q2–Q6 为 A–E；Q1 四个方向中与旧目标语义
 // 相同的使用 A/B/C/F，避免把旧的放松/专注/助眠目标写错。编码是否成为正式契约待产品确认。
 const DIRECTIONS = [
-  { id: 'relax', code: 'A', label: '放松减压', icon: 'survey-relax', iconActive: 'survey-relax-active', goal: '放松安定' },
-  { id: 'sleep', code: 'F', label: '舒缓助眠', icon: 'survey-sleep', iconActive: 'survey-sleep-active', goal: '准备入睡' },
-  { id: 'focus', code: 'C', label: '恢复专注', icon: 'survey-focus', iconActive: 'survey-focus-active', goal: '恢复专注' },
-  { id: 'meditate', code: 'B', label: '静心冥想', icon: 'survey-meditate', iconActive: 'survey-meditate-active', goal: '冥想' }
+  // 图标由 OpenPencil 原稿 27:424/428/432/436 矢量直接导出；选中态沿用原稿描边 #efdabf。
+  { id: 'relax', code: 'A', label: '放松减压', icon: 'survey-direction-relax', iconActive: 'survey-direction-relax-active', goal: '放松安定' },
+  { id: 'sleep', code: 'F', label: '舒缓助眠', icon: 'survey-direction-sleep', iconActive: 'survey-direction-sleep-active', goal: '准备入睡' },
+  { id: 'focus', code: 'C', label: '恢复专注', icon: 'survey-direction-focus', iconActive: 'survey-direction-focus-active', goal: '恢复专注' },
+  { id: 'meditate', code: 'B', label: '静心冥想', icon: 'survey-direction-meditate', iconActive: 'survey-direction-meditate-active', goal: '冥想' }
 ];
 
 // 五志场景到 Q1 方向的本地预选映射（仅用于带入问卷，不声称是正式五音算法）。

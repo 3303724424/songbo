@@ -52,7 +52,7 @@
           <view class="proto-track-stats">{{item.stats}}</view>
         </view>
         <view class="heart-button" data-id="{{item.id}}" catchtap="removeFavorite" hover-class="heart-hover">
-          <text>♥</text>
+          <image class="heart-icon" src="/assets/prototype/original/heart-filled-brown.png" mode="aspectFit" aria-label="取消收藏" />
         </view>
       </view>
     </view>

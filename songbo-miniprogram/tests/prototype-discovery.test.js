@@ -105,7 +105,7 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
   assert.equal(page.data.tracks.length, 2);
   assert.equal(page.data.tracks[0].contentId, 'morning');
   assert.equal(page.data.heroPlaying, false);
-  assert.equal(page.data.hearted, true, '已在本机收藏的宫音再次进入详情应回显实心');
+  assert.equal(page.data.hearted, false, '详情页爱心默认按原型为空心，不因收藏页样稿列表而预选');
   page.toggleHero();
   assert.equal(page.data.heroPlaying, true);
   assert.equal(wx.calls.includes('play'), true);
@@ -121,6 +121,9 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
   assert.equal(page.data.tracks[0].playing, false);
   assert.equal(page.data.tracks[1].playing, true);
   assert.equal(wx.audio.src, '/assets/audio/bowl-shang.mp3', '列表第二首应播放商音槽位');
+  page.toggleFavorite();
+  assert.equal(page.data.hearted, true);
+  assert.equal(wx.toasts[wx.toasts.length - 1].title, '已收藏');
   page.toggleFavorite();
   assert.equal(page.data.hearted, false);
   assert.equal(wx.toasts[wx.toasts.length - 1].title, '已取消收藏');

@@ -34,7 +34,7 @@
           aria-role="button"
           aria-label="{{item.label}}"
         >
-          <image class="survey-direction__icon" src="/assets/prototype/icons/{{selectedId===item.id?item.iconActive:item.icon}}.svg" mode="aspectFit" />
+          <image class="survey-direction__icon" src="/assets/prototype/original/{{selectedId===item.id?item.iconActive:item.icon}}.png" mode="aspectFit" />
           <text class="survey-direction__label">{{item.label}}</text>
         </view>
       </view>

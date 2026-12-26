@@ -5,6 +5,7 @@
 const catalog = require('./prototype-catalog');
 
 const FAVORITES_KEY = 'songbo_prototype_favorites_v1';
+const DETAIL_HEARTS_KEY = 'songbo_prototype_detail_hearts_v1';
 const SURVEY_DRAFT_KEY = 'songbo_prototype_survey_v1';
 const RECENT_KEY = 'songbo_prototype_recent_v1';
 const RECENT_LIMIT = 6;
@@ -90,11 +91,45 @@ function removeFavorite(id) {
   if (!canonical) return favoriteItems();
   const ids = readFavorites().filter(item => item !== canonical);
   writeFavorites(ids);
+  clearDetailHeart(canonical);
   return favoriteItems();
 }
 
 function resetFavorites() {
+  writeStorage(DETAIL_HEARTS_KEY, []);
   return writeFavorites(catalog.DEFAULT_FAVORITE_IDS).map(id => catalog.favoriteProjection(id)).filter(Boolean);
+}
+
+// 详情页爱心默认按 OpenPencil 29/30/31 号画框显示为空心；只有用户在本机点过收藏才实心。
+// 收藏页仍保留原型的三条样稿列表；点详情爱心会把宫音加入/移出该本机列表，状态彼此同步。
+function readDetailHearts() {
+  const stored = readStorage(DETAIL_HEARTS_KEY);
+  return Array.isArray(stored) ? normalizeIds(stored) : [];
+}
+function isDetailHearted(id) {
+  const canonical = catalog.normalizeTrackId(id);
+  return Boolean(canonical) && readDetailHearts().indexOf(canonical) >= 0;
+}
+function clearDetailHeart(id) {
+  const canonical = catalog.normalizeTrackId(id);
+  if (!canonical) return;
+  const ids = readDetailHearts();
+  if (ids.indexOf(canonical) >= 0) writeStorage(DETAIL_HEARTS_KEY, ids.filter(item => item !== canonical));
+}
+function toggleDetailFavorite(id) {
+  const canonical = catalog.normalizeTrackId(id);
+  if (!canonical) return false;
+  const next = !isDetailHearted(canonical);
+  const liked = readDetailHearts();
+  const favorites = readFavorites();
+  if (next) {
+    writeStorage(DETAIL_HEARTS_KEY, [canonical].concat(liked.filter(item => item !== canonical)));
+    if (favorites.indexOf(canonical) < 0) writeFavorites([canonical].concat(favorites));
+  } else {
+    writeStorage(DETAIL_HEARTS_KEY, liked.filter(item => item !== canonical));
+    writeFavorites(favorites.filter(item => item !== canonical));
+  }
+  return next;
 }
 
 // 最近聆听只记录本地试听过的统一曲目 id，新的在前并限制为 6 条。
@@ -147,6 +182,8 @@ module.exports = {
   toggleFavorite,
   removeFavorite,
   resetFavorites,
+  isDetailHearted,
+  toggleDetailFavorite,
   readRecentIds,
   recordRecent,
   clearRecent,

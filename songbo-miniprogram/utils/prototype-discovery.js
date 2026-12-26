@@ -153,11 +153,12 @@ const EMOTIONS = [
 const DEFAULT_EMOTION = 'worry';
 
 const FIVE_TONES = [
-  { id: 'gong', left: '宫   土 · 脾 · 思', right: '归心' },
-  { id: 'shang', left: '商   金 · 肺 · 悲', right: '专注回声' },
-  { id: 'jue', left: '角   木 · 肝 · 怒', right: '林间轻响' },
-  { id: 'zhi', left: '徵   火 · 心 · 喜', right: '晨间清音' },
-  { id: 'yu', left: '羽   水 · 肾 · 恐', right: '月色微光' }
+  // 四空格分隔与 OpenPencil 27:2849 等原稿逐字一致。
+  { id: 'gong', left: '宫    土 · 脾 · 思', right: '归心' },
+  { id: 'shang', left: '商    金 · 肺 · 悲', right: '专注回声' },
+  { id: 'jue', left: '角    木 · 肝 · 怒', right: '林间轻响' },
+  { id: 'zhi', left: '徵    火 · 心 · 喜', right: '晨间清音' },
+  { id: 'yu', left: '羽    水 · 肾 · 恐', right: '月色微光' }
 ];
 const INFO_DISCLAIMER = '五音对应关系源自传统文化。体验内容与模拟手环数据仅用于演示，不用于医疗诊断。';
 const INFO_BUTTON = '返回首页';
@@ -237,7 +238,7 @@ function createDetailPageDefinition(key, app) {
   const initial = collectionViewModel(key);
   const heroTrackId = initial ? initial.heroTrackId : '';
   function favoriteState() {
-    return heroTrackId ? store.isFavorite(heroTrackId) : false;
+    return heroTrackId ? store.isDetailHearted(heroTrackId) : false;
   }
   return {
     data: {
@@ -286,13 +287,7 @@ function createDetailPageDefinition(key, app) {
     },
     toggleFavorite() {
       if (!heroTrackId) return;
-      const current = favoriteState();
-      const next = !current;
-      if (next) {
-        store.toggleFavorite(heroTrackId);
-      } else {
-        store.removeFavorite(heroTrackId);
-      }
+      store.toggleDetailFavorite(heroTrackId);
       this._hearted = favoriteState();
       this.setData({ hearted: this._hearted });
       wx.showToast({ title: this._hearted ? '已收藏' : '已取消收藏', icon: 'none' });

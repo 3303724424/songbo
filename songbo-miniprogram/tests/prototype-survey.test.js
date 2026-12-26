@@ -43,15 +43,13 @@ assert.equal(survey.QUESTIONS[5].statement, '享受独处和留余地，习惯�
 
 for (const asset of [
   '/assets/prototype/survey-hero.jpg', '/assets/prototype/survey-welcome-leaf.png',
-  '/assets/prototype/audio-quiet.jpg', '/assets/prototype/icons/survey-relax.svg',
-  '/assets/prototype/icons/survey-sleep.svg', '/assets/prototype/icons/survey-focus.svg',
-  '/assets/prototype/icons/survey-meditate.svg'
+  '/assets/prototype/audio-quiet.jpg'
 ]) {
   assert.ok(fs.existsSync(path.join(root, asset.slice(1))), `missing survey asset ${asset}`);
 }
 for (const direction of survey.DIRECTIONS) {
   for (const icon of [direction.icon, direction.iconActive]) {
-    assert.ok(fs.existsSync(path.join(root, `assets/prototype/icons/${icon}.svg`)), `missing icon ${icon}`);
+    assert.ok(fs.existsSync(path.join(root, `assets/prototype/original/${icon}.png`)), `missing OpenPencil direction icon ${icon}`);
   }
 }
 

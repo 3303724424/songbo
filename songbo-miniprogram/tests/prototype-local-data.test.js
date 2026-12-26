@@ -199,7 +199,11 @@ for (const rel of [
 
   const soundbowl = makePage(discovery.createDetailPageDefinition('soundbowl', app));
   soundbowl.onLoad();
-  assert.equal(soundbowl.data.hearted, true, '默认已收藏的宫音进入详情页应回显实心');
+  assert.equal(soundbowl.data.hearted, false, '宫音详情爱心默认按 OpenPencil 29 为空心');
+  soundbowl.toggleFavorite();
+  assert.equal(soundbowl.data.hearted, true);
+  assert.equal(store.isFavorite('guixin'), true);
+  assert.match(wx.toasts[wx.toasts.length - 1].title, /已收藏/);
   soundbowl.toggleFavorite();
   assert.equal(soundbowl.data.hearted, false);
   assert.equal(store.isFavorite('guixin'), false);

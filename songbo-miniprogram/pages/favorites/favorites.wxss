@@ -13,7 +13,9 @@
 .favorites-panel .proto-panel-title-row { margin-bottom: 42rpx; }
 .favorite-track { margin-bottom: 18rpx; }
 .favorite-cover { width: 192rpx; height: 155rpx; margin-right: 19rpx; }
-.heart-button { flex: none; width: 48rpx; height: 48rpx; margin-left: 6rpx; display: flex; align-items: center; justify-content: center; color: #9A4A23; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 36rpx; line-height: 1; }
+.heart-button { flex: none; width: 68rpx; height: 68rpx; margin-left: 2rpx; display: flex; align-items: center; justify-content: center; }
+/* OpenPencil 27:1624 图形 / heart2：原稿矢量描边+填充 #995526，显示 39rpx 保持原稿比例与醒目度。 */
+.heart-icon { display: block; width: 39rpx; height: 39rpx; }
 .heart-hover { opacity: .62; }
 .empty-favorites { padding: 100rpx 36rpx 80rpx; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .empty-mark { width: 120rpx; height: 120rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 58rpx; color: #B1774F; background: #EFE1CD; }
