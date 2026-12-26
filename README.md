@@ -30,7 +30,7 @@
 
 4. 在微信开发者工具中导入 `D:\git\songbo\songbo-miniprogram`，点击“编译”。
 
-详见 [Windows 运行指南](项目运行指南-Windows.md) 和 [后端说明](backend_heart/backend/README.md)。
+详见 [Windows 运行指南](项目运行指南-Windows.md)、[当前项目文件与数据清单](02_文档中心/当前项目文件与数据清单.md) 和 [后端说明](backend_heart/backend/README.md)。
 
 ## 整理说明
 
