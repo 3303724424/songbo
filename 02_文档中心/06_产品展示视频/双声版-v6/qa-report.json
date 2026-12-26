@@ -1,0 +1,288 @@
+{
+  "male": {
+    "file": "钵语知心-产品展示片-男声版-tide-v6-1080p.mp4",
+    "bytes": 21461030,
+    "sha256": "e0e5faab5341cb7b7208cfadf9c68201f98a0361d9526fd3bdddfa0bfb330a13",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "nb_read_frames": "3160"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "nb_read_frames": "4938"
+        }
+      ],
+      "format": {
+        "duration": "105.333333",
+        "size": "21461030",
+        "bit_rate": "1629951"
+      }
+    },
+    "videoStreamHash": "0,v,SHA256=7e1833c9c8b1d9e4d595fd4dad7e2c4c9880e1310e1cfea735ef0570879d3c3d",
+    "audioStreamHash": "0,a,SHA256=e80cab396553c37743650d5d3b86e469d8a3c0561b4d70a24ca5d38a9c06d369",
+    "volume": {
+      "meanDb": -24.5,
+      "maxDb": -4.7
+    },
+    "endingRms": [
+      {
+        "from": 103.5,
+        "to": 103.7,
+        "rmsDbfs": -36.6,
+        "peak": 1436
+      },
+      {
+        "from": 104.0,
+        "to": 104.2,
+        "rmsDbfs": -30.1,
+        "peak": 2487
+      },
+      {
+        "from": 104.4,
+        "to": 104.6,
+        "rmsDbfs": -33.9,
+        "peak": 1717
+      },
+      {
+        "from": 104.7,
+        "to": 104.9,
+        "rmsDbfs": -35.8,
+        "peak": 1452
+      },
+      {
+        "from": 104.9,
+        "to": 105.1,
+        "rmsDbfs": -36.8,
+        "peak": 1197
+      },
+      {
+        "from": 105.0,
+        "to": 105.2,
+        "rmsDbfs": -38.2,
+        "peak": 1169
+      },
+      {
+        "from": 105.1,
+        "to": 105.3,
+        "rmsDbfs": -42.6,
+        "peak": 937
+      },
+      {
+        "from": 105.2,
+        "to": 105.4,
+        "rmsDbfs": -51.9,
+        "peak": 351
+      }
+    ],
+    "gapMusicProbe": [
+      {
+        "from": 7.25,
+        "to": 7.45,
+        "rmsDbfs": -34.7,
+        "peak": 2069
+      },
+      {
+        "from": 15.65,
+        "to": 15.85,
+        "rmsDbfs": -36.3,
+        "peak": 1586
+      },
+      {
+        "from": 23.35,
+        "to": 23.55,
+        "rmsDbfs": -33.3,
+        "peak": 2491
+      },
+      {
+        "from": 33.68,
+        "to": 33.88,
+        "rmsDbfs": -33.8,
+        "peak": 2732
+      }
+    ],
+    "speechMusicMixProbe": [
+      {
+        "from": 2.0,
+        "to": 2.2,
+        "rmsDbfs": -34.9,
+        "peak": 1816
+      },
+      {
+        "from": 4.0,
+        "to": 4.2,
+        "rmsDbfs": -24.4,
+        "peak": 5608
+      },
+      {
+        "from": 10.5,
+        "to": 10.7,
+        "rmsDbfs": -20.6,
+        "peak": 15738
+      },
+      {
+        "from": 40.0,
+        "to": 40.2,
+        "rmsDbfs": -21.7,
+        "peak": 8234
+      }
+    ]
+  },
+  "female": {
+    "file": "钵语知心-产品展示片-女声版-stella-v6-1080p.mp4",
+    "bytes": 21455772,
+    "sha256": "39774918153b4aee9f8d180b57eb8c278c4606c205b751d1fa3a62c2ae7a4e82",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "nb_read_frames": "3160"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "nb_read_frames": "4938"
+        }
+      ],
+      "format": {
+        "duration": "105.333333",
+        "size": "21455772",
+        "bit_rate": "1629552"
+      }
+    },
+    "videoStreamHash": "0,v,SHA256=7e1833c9c8b1d9e4d595fd4dad7e2c4c9880e1310e1cfea735ef0570879d3c3d",
+    "audioStreamHash": "0,a,SHA256=f375449375f51bc80d4318ba670854e0372d90de132551dc6cfdde6eedc82ce9",
+    "volume": {
+      "meanDb": -24.1,
+      "maxDb": -4.2
+    },
+    "endingRms": [
+      {
+        "from": 103.5,
+        "to": 103.7,
+        "rmsDbfs": -36.6,
+        "peak": 1425
+      },
+      {
+        "from": 104.0,
+        "to": 104.2,
+        "rmsDbfs": -30.2,
+        "peak": 2490
+      },
+      {
+        "from": 104.4,
+        "to": 104.6,
+        "rmsDbfs": -33.9,
+        "peak": 1717
+      },
+      {
+        "from": 104.7,
+        "to": 104.9,
+        "rmsDbfs": -35.8,
+        "peak": 1452
+      },
+      {
+        "from": 104.9,
+        "to": 105.1,
+        "rmsDbfs": -36.8,
+        "peak": 1197
+      },
+      {
+        "from": 105.0,
+        "to": 105.2,
+        "rmsDbfs": -38.2,
+        "peak": 1169
+      },
+      {
+        "from": 105.1,
+        "to": 105.3,
+        "rmsDbfs": -42.6,
+        "peak": 935
+      },
+      {
+        "from": 105.2,
+        "to": 105.4,
+        "rmsDbfs": -51.9,
+        "peak": 351
+      }
+    ],
+    "gapMusicProbe": [
+      {
+        "from": 7.25,
+        "to": 7.45,
+        "rmsDbfs": -34.8,
+        "peak": 2068
+      },
+      {
+        "from": 15.65,
+        "to": 15.85,
+        "rmsDbfs": -36.3,
+        "peak": 1584
+      },
+      {
+        "from": 23.35,
+        "to": 23.55,
+        "rmsDbfs": -26.6,
+        "peak": 5058
+      },
+      {
+        "from": 33.68,
+        "to": 33.88,
+        "rmsDbfs": -33.8,
+        "peak": 2719
+      }
+    ],
+    "speechMusicMixProbe": [
+      {
+        "from": 2.0,
+        "to": 2.2,
+        "rmsDbfs": -35.0,
+        "peak": 1813
+      },
+      {
+        "from": 4.0,
+        "to": 4.2,
+        "rmsDbfs": -24.2,
+        "peak": 6429
+      },
+      {
+        "from": 10.5,
+        "to": 10.7,
+        "rmsDbfs": -20.5,
+        "peak": 8674
+      },
+      {
+        "from": 40.0,
+        "to": 40.2,
+        "rmsDbfs": -28.2,
+        "peak": 4001
+      }
+    ]
+  }
+}

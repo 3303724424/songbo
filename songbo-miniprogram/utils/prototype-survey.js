@@ -371,6 +371,21 @@ function toLegacyState(draft, completion) {
   };
 }
 
+// 问卷是绝对值排版，不能只按 750rpx 宽度缩放：以实际「可用高度 / 原型面板基准高度」计算纵向舒展系数。
+// 以 390×844 的常见高屏为例，面板约 1170rpx 高于 1040rpx 基准，纵向间距与完成页字号分别舒展 12.5% / 6.25%。
+// 矮屏保持基准不小于 1，由页面最小高度与滚动兜底；上限 1.18 防止折叠屏/超长屏把内容拉散。
+function viewportFit(info) {
+  const width = info && Number(info.windowWidth);
+  const height = info && Number(info.windowHeight);
+  if (!width || !height || width <= 0 || height <= 0) return { fitScale: 1, typeScale: 1, panelRpx: 1040, viewportRpx: 1493 };
+  const viewportRpx = (height * 750) / width;
+  const panelRpx = Math.max(1040, viewportRpx - 453);
+  const raw = Math.max(1, Math.min(1.18, panelRpx / 1040));
+  const fitScale = Math.round(raw * 1000) / 1000;
+  const typeScale = Math.round((1 + (fitScale - 1) * 0.5) * 10000) / 10000;
+  return { fitScale, typeScale, panelRpx: Math.round(panelRpx * 100) / 100, viewportRpx: Math.round(viewportRpx * 100) / 100 };
+}
+
 module.exports = {
   VERSION,
   TOTAL_QUESTIONS,
@@ -406,5 +421,6 @@ module.exports = {
   selectedMinutes,
   customOptions,
   buildCompletion,
-  toLegacyState
+  toLegacyState,
+  viewportFit
 };

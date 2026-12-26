@@ -1,0 +1,197 @@
+{
+  "at": "2026-12-26T15:46:10.474Z",
+  "provider": "deepseek-tts",
+  "api": "https://api.deepseek.com/v1/tools/tts",
+  "sampleRate": 24000,
+  "voices": {
+    "male": {
+      "voiceId": "tide",
+      "totalChars": 426,
+      "totalAudioSec": 91
+    },
+    "female": {
+      "voiceId": "stella",
+      "totalChars": 426,
+      "totalAudioSec": 91.2
+    }
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "chars": 34,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 334080,
+        "durationSec": 6.96,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 341760,
+        "durationSec": 7.12,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S02",
+      "chars": 43,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 322560,
+        "durationSec": 6.72,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 328320,
+        "durationSec": 6.84,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S03",
+      "chars": 37,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 362880,
+        "durationSec": 7.56,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 374400,
+        "durationSec": 7.8,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S04",
+      "chars": 36,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 389760,
+        "durationSec": 8.12,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 374400,
+        "durationSec": 7.8,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S05",
+      "chars": 36,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 428160,
+        "durationSec": 8.92,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 395520,
+        "durationSec": 8.24,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S06",
+      "chars": 33,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 382080,
+        "durationSec": 7.96,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 357120,
+        "durationSec": 7.44,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S07",
+      "chars": 41,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 447360,
+        "durationSec": 9.32,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 432000,
+        "durationSec": 9,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S08",
+      "chars": 43,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 447360,
+        "durationSec": 9.32,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 441600,
+        "durationSec": 9.2,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S09",
+      "chars": 39,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 405120,
+        "durationSec": 8.44,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 407040,
+        "durationSec": 8.48,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S10",
+      "chars": 36,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 341760,
+        "durationSec": 7.12,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 382080,
+        "durationSec": 7.96,
+        "contentEncoding": null
+      }
+    },
+    {
+      "id": "S11",
+      "chars": 48,
+      "male": {
+        "voiceId": "tide",
+        "bytes": 506880,
+        "durationSec": 10.56,
+        "contentEncoding": null
+      },
+      "female": {
+        "voiceId": "stella",
+        "bytes": 543360,
+        "durationSec": 11.32,
+        "contentEncoding": null
+      }
+    }
+  ],
+  "durationDeltaFemaleMinusMaleSec": 0.2
+}

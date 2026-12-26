@@ -28,8 +28,8 @@ footer{margin-top:40px;font-size:12px;color:#728074;text-align:center} .lightbox
 </style></head><body>
 <header class="hero"><div class="hero-inner"><p class="eyebrow">SONGBO · PROTOTYPE × MINI PROGRAM · FIDELITY REVIEW</p>
 <h1>原型 1:1 复刻对照<br><span>钵语知心 · 五音交互版</span></h1>
-<p class="lede">以 OpenPencil 当前打开的「钵语知心 · 五音交互版」（页面 26:322）为唯一视觉基准：左原型、右微信开发者工具真实渲染。覆盖全部 18 条生效路由、32 组状态。本轮按新批注重校：Q1 四方向图标改用原稿矢量导出的水波/月牙/同心圆/莲花 PNG；收藏页实心爱心与详情收藏心改用原稿矢量 PNG，详情默认恢复空心且尺寸正确；自然之声/五音颂钵/引导冥想共享面板舒展到高屏底部；我的与五音小知识重排字号、行距和留白，文字更醒目清晰。前轮完成的原稿底栏、磨砂素材、Q7 原型选项等全部保留。</p>
-<div class="meta"><span>代码：纯前端开发阶段 · 未对接后端及相关接口</span><span>截图：2026-12-26T23:02:44+08:00 · 微信开发者工具 iPhone 12/13 Pro</span><span>32 组 · 18/18 路由</span><span>点击任意图片放大，←/→ 切换，Esc 关闭</span></div></div></header>
+<p class="lede">以 OpenPencil 当前打开的「钵语知心 · 五音交互版」（页面 26:322）为唯一视觉基准：左原型、右微信开发者工具真实渲染。覆盖全部 18 条生效路由、32 组状态。<b>v6 更新</b>：问卷完成页改为由 <code>wx.getWindowInfo()</code> 的实际可用宽高驱动纵向舒展与渐进字号（390×844 实测 fitScale=1.125 / typeScale=1.0625），不再用固定 rpx 把内容缩在上方；同时复核 32 张截图，详情类沿用流式面板、个人/知识页沿用高屏重排，卡面宽高比保持、留白随视口变化。v5 的原稿矢量方向图标、收藏/详情爱心尺寸与默认空心、高屏字号和原稿底栏/磨砂/Q7 修正全部保留。</p>
+<div class="meta"><span>代码：纯前端开发阶段 · 未对接后端及相关接口</span><span>截图：2026-12-26T23:54:13+08:00 · 微信开发者工具 iPhone 12/13 Pro</span><span>32 组 · 18/18 路由</span><span>点击任意图片放大，←/→ 切换，Esc 关闭</span></div></div></header>
 <main class="wrap">
 <section class="video-panel"><div><video id="cmpVideo" controls muted playsinline preload="metadata" poster="assets/video/comparison-poster.jpg"><source src="assets/video/comparison-static.mp4" type="video/mp4"></video></div>
 <div><h2>原型 × 实际：本轮修正短片</h2><p>由本轮模拟器真实页面截图 + OpenPencil 原型画面编排的对照速览，展示首屏、问卷、方案、聆听与底栏等关键状态。</p><span class="tag">静态帧合成</span><span class="tag">非交互录屏</span><span class="tag">无音轨</span><div class="stage-note"><b>数据仅用于演示，未进行真实后端联调。</b> 页面内的宫音匹配、13 次/126 分钟、手环电量/心率、收藏与统计均来自原型样稿或本机模拟状态；真实点击录屏与配音展示片另见项目展示视频。</div></div></section>
@@ -89,14 +89,14 @@ footer{margin-top:40px;font-size:12px;color:#728074;text-align:center} .lightbox
   <div class="mods"><em>五档时长</em><em>午休推荐与说明</em><em>自定义入口</em><em>上次选择摘要</em><em>确认时长</em></div>
   <ol class="diffs"><li><b>原型</b><span>3 / 10 / 20 / 60 / 午休 40 分钟，选午休后置顶并显示全程拆分说明。</span></li><li><b>现在</b><span>顺序、选中态与说明均保留；自定义弹层有上滑与按压反馈。</span></li><li><b>差别</b><span>入口文字为原型原稿，实际快捷档为四个常用分钟数。</span></li><li><b>修改后效果</b><span>与原型一致，选择后带入方案与本地计时口径。</span></li></ol>
 </article><article class="case" data-group="问卷与方案" data-id="complete">
-  <header><div><span class="num">07</span><h3>问卷 · 完成页</h3><code>/pages/survey/survey</code></div><span class="status">已对齐 · 文案恢复</span></header>
-  <p class="summary">完成页恢复原型标题“你的五音方案已生成”、右上“8 / 8”、卡片“宫音《归心》”与反馈“你偏爱温润、安稳的听感，适合从宫音开始。”。截图来自真实点击 8 题后的当前运行态。</p>
+  <header><div><span class="num">07</span><h3>问卷 · 完成页</h3><code>/pages/survey/survey</code></div><span class="status">已对齐 · 高屏动态等比例</span></header>
+  <p class="summary">完成页恢复原型全部文案，并新增视口宽高驱动的纵向舒展：由 wx.getWindowInfo 计算可用面板高度，390×844 实测 fitScale=1.125、typeScale=1.0625，卡片、反馈、分隔、设备说明与两枚按钮按比例自适应下移和放大，末按钮稳稳落在底部安全区上方。</p>
   <div class="pair">
     <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/complete.webp" alt="问卷 · 完成页 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
     <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/complete.webp" alt="问卷 · 完成页 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
   </div>
   <div class="mods"><em>完成页头</em><em>8/8 进度</em><em>宫音归心卡</em><em>匹配反馈</em><em>查看方案</em><em>继续设置设备</em></div>
-  <ol class="diffs"><li><b>原型</b><span>8/8 完成、宫音归心卡片、温润听感反馈、查看方案/继续设置设备。</span></li><li><b>现在</b><span>版式与全部文案恢复原型；宫音卡片与两个操作按钮位置一致。</span></li><li><b>差别</b><span>这是纯前端阶段的固定样稿展示，结果和反馈不随答卷计算；说明只放在文档与展示片叠加层。</span></li><li><b>修改后效果</b><span>完成页视觉与原型一致，页面内没有额外小字说明。</span></li></ol>
+  <ol class="diffs"><li><b>原型</b><span>8/8 完成、宫音归心卡片、温润听感反馈、查看方案/继续设置设备。</span></li><li><b>现在</b><span>纵向节奏随屏幕高度动态变化（fitScale∈[1,1.18]），字号温和跟进；不再固定rpx导致高屏内容缩在上半屏，也不粗暴拉伸每一步。</span></li><li><b>差别</b><span>这是纯前端阶段的固定样稿展示，结果和反馈不随答卷计算；说明只放在文档与展示片叠加层。</span></li><li><b>修改后效果</b><span>完成页各层级像原稿一样舒展、饱满，同时适配不同宽高；后续截图/展示片均采用此版真实运行态。</span></li></ol>
 </article><article class="case" data-group="问卷与方案" data-id="plan">
   <header><div><span class="num">08</span><h3>五音方案</h3><code>/pages/plan/plan</code></div><span class="status">已对齐 · 引导生效</span></header>
   <p class="summary">方案头图、宫音《归心》标题、三项时长胶囊、四张开场引导、理由与设备说明对齐原型。理由恢复“你想放松下来，也偏爱温润的声音，为你匹配了宫音。”；所选引导在进入声浴时自动播放，播完真实切回颂钵循环。</p>

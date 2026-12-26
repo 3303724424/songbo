@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-12-25T08:12:52Z",
-  "updated_at": "2026-12-26T15:04:43Z",
+  "updated_at": "2026-12-26T15:55:09Z",
   "files": {
     "Agent.md": {
       "role": "index",
@@ -11,9 +11,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "53392f37d9bbc062ef25b8878b279e629478b31c489c33428b38a01362e7f6e2",
-      "size": 65383,
-      "normalized_sha256": "53392f37d9bbc062ef25b8878b279e629478b31c489c33428b38a01362e7f6e2"
+      "sha256": "cfcc0b7369ba85b60494b7be6e05a3938d70256bd66b99692d3871c6d33358fe",
+      "size": 65224,
+      "normalized_sha256": "cfcc0b7369ba85b60494b7be6e05a3938d70256bd66b99692d3871c6d33358fe"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -605,9 +605,9 @@
     },
     "songbo-miniprogram/pages/survey/survey.js": {
       "role": "index",
-      "sha256": "6fd1d1be02baeba81e1343c2300c801323923582494fa03fe89c36edf6de4eaf",
-      "size": 11892,
-      "normalized_sha256": "6fd1d1be02baeba81e1343c2300c801323923582494fa03fe89c36edf6de4eaf"
+      "sha256": "0058ece2db537daa672b22a0106c8ade3b49d71d27f8d871077c8b3a023b9349",
+      "size": 12299,
+      "normalized_sha256": "0058ece2db537daa672b22a0106c8ade3b49d71d27f8d871077c8b3a023b9349"
     },
     "songbo-miniprogram/pages/survey/survey.json": {
       "role": "index",
@@ -617,15 +617,15 @@
     },
     "songbo-miniprogram/pages/survey/survey.wxml": {
       "role": "index",
-      "sha256": "e7ca797871aea41a121aedadc816b6582afb41dd4cf82df4d9b1cc387ef1d3aa",
-      "size": 11998,
-      "normalized_sha256": "e7ca797871aea41a121aedadc816b6582afb41dd4cf82df4d9b1cc387ef1d3aa"
+      "sha256": "85466354e0dc08547306f7b5daa911026345a692f21e88749c61429c9afa957a",
+      "size": 12059,
+      "normalized_sha256": "85466354e0dc08547306f7b5daa911026345a692f21e88749c61429c9afa957a"
     },
     "songbo-miniprogram/pages/survey/survey.wxss": {
       "role": "index",
-      "sha256": "9efa59dac31d6329a8a1109c2641a111da34cff00608f72191fe7d68a8d5223d",
-      "size": 15422,
-      "normalized_sha256": "9efa59dac31d6329a8a1109c2641a111da34cff00608f72191fe7d68a8d5223d"
+      "sha256": "e55421d8f088a6ef8993c60a0a6a4d5dbac97af3affa65ced5e44ac27ba43e66",
+      "size": 16217,
+      "normalized_sha256": "e55421d8f088a6ef8993c60a0a6a4d5dbac97af3affa65ced5e44ac27ba43e66"
     },
     "songbo-miniprogram/project.config.json": {
       "role": "index",
@@ -725,9 +725,9 @@
     },
     "songbo-miniprogram/tests/prototype-survey.test.js": {
       "role": "index",
-      "sha256": "cda808c40cb17870d6b530b0240f989a1a8534939e32b22d0a470aa7d8f516ac",
-      "size": 26656,
-      "normalized_sha256": "cda808c40cb17870d6b530b0240f989a1a8534939e32b22d0a470aa7d8f516ac"
+      "sha256": "8a6d6fdb1d947bbb1f5328ead831decffdd5143fc51541b8567d9d6b326bcb01",
+      "size": 27404,
+      "normalized_sha256": "8a6d6fdb1d947bbb1f5328ead831decffdd5143fc51541b8567d9d6b326bcb01"
     },
     "songbo-miniprogram/utils/api.js": {
       "role": "index",
@@ -827,9 +827,9 @@
     },
     "songbo-miniprogram/utils/prototype-survey.js": {
       "role": "index",
-      "sha256": "57829b7041156da038dcf04a3ae3ed87b3527929c97f8e8bb05fc6497523edf0",
-      "size": 15749,
-      "normalized_sha256": "57829b7041156da038dcf04a3ae3ed87b3527929c97f8e8bb05fc6497523edf0"
+      "sha256": "a54b8c3e29e889adae722f846bad6fe827f953ee311d22fc0400020284f6ea8a",
+      "size": 16858,
+      "normalized_sha256": "a54b8c3e29e889adae722f846bad6fe827f953ee311d22fc0400020284f6ea8a"
     },
     "songbo-miniprogram/utils/records-store.js": {
       "role": "index",

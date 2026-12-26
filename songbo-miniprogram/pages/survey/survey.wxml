@@ -1,4 +1,4 @@
-<view class="zx-screen survey-screen">
+<view class="zx-screen survey-screen" style="--fit-scale:{{fitScale}};--type-scale:{{typeScale}};">
   <image class="survey-hero" src="/assets/prototype/survey-hero.jpg" mode="scaleToFill" />
 
   <!-- 共享的顶部信息层：文案全部来自 utils/prototype-survey.js。 -->

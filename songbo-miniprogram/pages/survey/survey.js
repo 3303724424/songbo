@@ -15,6 +15,15 @@ function consumeEntryPreset() {
   return preset;
 }
 
+function readViewportFit() {
+  try {
+    const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : (typeof wx.getSystemInfoSync === 'function' ? wx.getSystemInfoSync() : null);
+    return survey.viewportFit(info);
+  } catch (error) {
+    return { fitScale: 1, typeScale: 1, panelRpx: 1040, viewportRpx: 1493 };
+  }
+}
+
 Page({
   data: {
     copy: COPY,
@@ -33,10 +42,13 @@ Page({
     sheetMinutes: 5,
     showCustom: false,
     completed: null,
-    playingId: ''
+    playingId: '',
+    fitScale: 1,
+    typeScale: 1
   },
 
   onLoad(options) {
+    this.setData(readViewportFit());
     this.preview = previewFactory.createPreview(this, { maxPlayMs: 4000 });
     this._pendingTimer = null;
     this._resumeAdvance = null;
