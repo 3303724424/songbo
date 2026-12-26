@@ -1,0 +1,163 @@
+{
+  "measuredAt": "2026-12-27T00:24:56+08:00",
+  "versions": {
+    "male": {
+      "file": "钵语知心-产品展示片-男声版-tide-v7-1080p.mp4",
+      "bytes": 52219563,
+      "sha256": "16a3e151cb4ce20afdb8db217ecae0d1cc8deda6418887c006a6d893ae81f292",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "30/1",
+            "nb_read_frames": "3160"
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "nb_read_frames": "4938"
+          }
+        ],
+        "format": {
+          "duration": "105.333333",
+          "size": "52219563",
+          "bit_rate": "3966042"
+        }
+      },
+      "volume": {
+        "meanDb": -24.5,
+        "maxDb": -4.7
+      },
+      "videoStreamHash": "0,v,SHA256=26c6cf084e1d2f35a3fae81d0440d4cb018a40f796f579cd98893c7068d8f107",
+      "audioStreamHash": "0,a,SHA256=e80cab396553c37743650d5d3b86e469d8a3c0561b4d70a24ca5d38a9c06d369",
+      "v6AudioStreamHash": "0,a,SHA256=e80cab396553c37743650d5d3b86e469d8a3c0561b4d70a24ca5d38a9c06d369",
+      "audioBitExactToV6": true,
+      "v6Volume": {
+        "meanDb": -24.5,
+        "maxDb": -4.7
+      }
+    },
+    "female": {
+      "file": "钵语知心-产品展示片-女声版-stella-v7-1080p.mp4",
+      "bytes": 52214305,
+      "sha256": "8bd82bb6616e1500a16ca3e4d39244a61ac2843337773ae55f31ddeb3bac51a7",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "30/1",
+            "nb_read_frames": "3160"
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "nb_read_frames": "4938"
+          }
+        ],
+        "format": {
+          "duration": "105.333333",
+          "size": "52214305",
+          "bit_rate": "3965643"
+        }
+      },
+      "volume": {
+        "meanDb": -24.1,
+        "maxDb": -4.2
+      },
+      "videoStreamHash": "0,v,SHA256=26c6cf084e1d2f35a3fae81d0440d4cb018a40f796f579cd98893c7068d8f107",
+      "audioStreamHash": "0,a,SHA256=f375449375f51bc80d4318ba670854e0372d90de132551dc6cfdde6eedc82ce9",
+      "v6AudioStreamHash": "0,a,SHA256=f375449375f51bc80d4318ba670854e0372d90de132551dc6cfdde6eedc82ce9",
+      "audioBitExactToV6": true,
+      "v6Volume": {
+        "meanDb": -24.1,
+        "maxDb": -4.2
+      }
+    }
+  },
+  "sameVideoStreamBothVoices": true,
+  "cameraSmoothness": {
+    "method": "FFmpeg decode v6/v7 masters → grayscale960×540 → consecutive-frame mean absolute pixel delta in S03 camera move (17.2s +1.2s). Stick-slip appears as alternating near-zero frames and multi-pixel jumps; abruptStepPairs counts adjacent delta ratios outside [0.22,4.5].",
+    "v6_zoompan": {
+      "frames": 36,
+      "meanAbsFrameDelta": 1.1831,
+      "std": 1.776,
+      "cv": 1.501,
+      "min": 0.0141,
+      "max": 6.1849,
+      "abruptStepPairs": 21,
+      "pairsChecked": 34,
+      "first18": [
+        0.0384,
+        1.6122,
+        0.1147,
+        6.1849,
+        0.0946,
+        2.3138,
+        1.5726,
+        0.069,
+        0.0263,
+        0.0403,
+        0.0908,
+        1.5755,
+        0.0508,
+        0.0733,
+        2.2992,
+        1.624,
+        6.1006,
+        0.0141
+      ]
+    },
+    "v7_subpixel": {
+      "frames": 36,
+      "meanAbsFrameDelta": 0.2987,
+      "std": 0.0408,
+      "cv": 0.137,
+      "min": 0.2278,
+      "max": 0.3648,
+      "abruptStepPairs": 0,
+      "pairsChecked": 34,
+      "first18": [
+        0.2278,
+        0.2344,
+        0.2373,
+        0.2569,
+        0.2454,
+        0.2615,
+        0.2436,
+        0.2696,
+        0.2577,
+        0.2527,
+        0.27,
+        0.2711,
+        0.2759,
+        0.2693,
+        0.2848,
+        0.2936,
+        0.2914,
+        0.306
+      ]
+    }
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "version": "v7-smooth-code-rendered",
+  "title": "钵语知心 · 五音交互版｜产品展示 v7",
+  "disclaimer": "数据仅用于演示，未进行真实后端联调。",
+  "stage": "纯前端开发阶段 · 未接入真实设备 / 云端 / 接口",
+  "strategy": "code-rendered subpixel camera + cross-dissolve finishing + unchanged approved audio",
+  "voices": {
+    "male": {
+      "id": "tide",
+      "label": "男声",
+      "displayName": "tide"
+    },
+    "female": {
+      "id": "stella",
+      "label": "女声",
+      "displayName": "stella"
+    }
+  },
+  "tempoBpm": 90,
+  "beatSec": 0.6666666666666666,
+  "narrationLeadSec": 0.18,
+  "narrationTailSec": 0.36,
+  "finalLeadSec": 0.24,
+  "finalTailSec": 1.15,
+  "endPolicy": "无回声/无混响/无延迟抽头。末字自然读完，人声原样结束；原创配乐在终止和弦后约0.45秒平滑归零，总混音只做120ms收尾防爆音。",
+  "scenes": [
+    {
+      "id": "S01",
+      "kind": "title",
+      "theme": "dawn",
+      "hold": 0.2,
+      "act": "序 · 调低世界",
+      "kicker": "SONGBO · A MOMENT FOR YOURSELF",
+      "title": "把世界，调低一点。",
+      "subtitle": "钵语知心 · 五音交互版",
+      "lead": "用五音和一次深呼吸，把注意力轻轻带回自己。",
+      "bullets": [
+        "纯前端阶段产品演示",
+        "原稿级界面还原 × 真实模拟器画面",
+        "演示数据全程标注"
+      ],
+      "narration": "把世界调低一点音量。钵语知心，用五音和一次深呼吸，把注意力带回自己。"
+    },
+    {
+      "id": "S02",
+      "kind": "compare",
+      "theme": "craft",
+      "hold": 0.22,
+      "act": "源 · 尊重原稿",
+      "kicker": "01 / CRAFTED FROM THE ORIGINAL",
+      "title": "从原稿出发，\n让细节发光。",
+      "lead": "不是复制一张图，而是让每个细节有依据。",
+      "bullets": [
+        "单机身动态显影：原型原稿 → 小程序真实渲染",
+        "原稿矢量图标、爱心状态与签名磨砂材质",
+        "高屏按比例舒展，兼顾比例与呼吸"
+      ],
+      "prototypeAsset": "favorites",
+      "actualAsset": "favorites",
+      "narration": "从 OpenPencil 原稿出发，每枚线性图标、每处留白都有依据，再随屏幕比例舒展。"
+    },
+    {
+      "id": "S03",
+      "kind": "gallery",
+      "theme": "jade",
+      "hold": 0.18,
+      "act": "启 · 此刻想要",
+      "kicker": "02 / ENTRY · QUESTIONNAIRE",
+      "title": "把此刻，\n放在手边。",
+      "lead": "从首页进入问卷，方向先被听见。",
+      "bullets": [
+        "三枚快捷入口，接住放松、专注与安睡",
+        "四枚原稿线形图标，选中泛起暖金",
+        "磨砂卡与底栏叶标保持同一套材质语言"
+      ],
+      "stills": [
+        {
+          "asset": "home",
+          "label": "首页 · 磨砂入口"
+        },
+        {
+          "asset": "survey-q1-active",
+          "label": "Q1 · 方向选中态"
+        }
+      ],
+      "narration": "选一个此刻想要的方向。四枚原稿图标会在选中时亮起暖金，并把意图带入第一题。"
+    },
+    {
+      "id": "S04",
+      "kind": "gallery",
+      "theme": "jade",
+      "hold": 0.18,
+      "act": "听 · 让耳朵选择",
+      "kicker": "03 / LISTEN · LET YOUR EARS CHOOSE",
+      "title": "答案，\n先让耳朵听。",
+      "lead": "八道轻量小题，从感受走向偏好。",
+      "bullets": [
+        "低沉 / 温润 / 清亮，三种听感逐项试听",
+        "轻量音柱即时回应播放状态",
+        "选定听感与时长，再进入专属方案"
+      ],
+      "stills": [
+        {
+          "asset": "survey-q8",
+          "label": "Q8 · 听感试听"
+        },
+        {
+          "asset": "duration",
+          "label": "时长 · 声浴节奏"
+        }
+      ],
+      "narration": "八道小题，不给标准答案。低沉、温润、清亮，逐一试听，再选一段刚好的时长。"
+    },
+    {
+      "id": "S05",
+      "kind": "spotlight",
+      "theme": "ember",
+      "hold": 0.34,
+      "act": "定 · 刚好的方案",
+      "kicker": "04 / YOUR MATCH · A QUIET PLAN",
+      "title": "你的方案，\n刚刚好。",
+      "lead": "完成页 · 动态舒展后的真实渲染",
+      "bullets": [
+        "纵向间距随屏幕高度延展，比例不松散",
+        "宫音《归心》与 8 / 8 完成度一眼可见",
+        "查看方案 / 继续设备，两个下一步稳稳落位"
+      ],
+      "asset": "complete",
+      "label": "完成页 · 真实界面",
+      "narration": "方案已生成：宫音归心，静息、声浴、收尾，节奏清楚；引导与背景声都能自选。"
+    },
+    {
+      "id": "S06",
+      "kind": "live",
+      "theme": "moss",
+      "hold": 0.0,
+      "act": "定 · 三段节奏",
+      "kicker": "05 / PLAN · THREE MOVEMENTS",
+      "title": "先安顿，\n再进入声音。",
+      "lead": "静息基线 → 五音声浴 → 静默收尾",
+      "bullets": [
+        "宫音《归心》方案样稿，开场引导可自选",
+        "不连接手环也能聆听，方案不按答卷实时计算",
+        "所有方案与节律为演示样稿"
+      ],
+      "narration": "静息、声浴、收尾，加上可自选的开场引导；不连接手环，也能安静聆听。",
+      "clip": {
+        "start": 49.2,
+        "end": 56.2
+      }
+    },
+    {
+      "id": "S07",
+      "kind": "live",
+      "theme": "moss",
+      "hold": 0.0,
+      "act": "轻 · 连接有边界",
+      "kicker": "06 / DEVICE · CONSENT FIRST",
+      "title": "连接，从清楚的授权开始。",
+      "lead": "模拟手环：先同意，再同步",
+      "bullets": [
+        "未授权不采集；不连接也能继续聆听",
+        "电量、心率与手环均为前端演示数据",
+        "不访问真实蓝牙、健康或账号接口"
+      ],
+      "narration": "不连接也能聆听；连接，从清楚的授权开始。模拟手环与体征仅用于演示，不读取真实数据。",
+      "clip": {
+        "start": 58.0,
+        "end": 70.6
+      }
+    },
+    {
+      "id": "S08",
+      "kind": "live",
+      "theme": "aurora",
+      "hold": 0.55,
+      "act": "静 · 让声音接住此刻",
+      "kicker": "07 / IMMERSION · SOFT GLASS",
+      "title": "让铜钵的暖光，\n接住此刻。",
+      "lead": "全场焦点：半透明磨砂心率卡",
+      "bullets": [
+        "暖金钵光透过橄榄绿磨砂，只留下柔和读数",
+        "开场引导播完，自动切回纯净钵音",
+        "进度按真实秒数推进，不制造急促反馈"
+      ],
+      "narration": "铜钵暖光上，半透明磨砂心率卡安静浮现。引导读完，纯净钵音接着陪你，进度按真实秒数前进。",
+      "clip": {
+        "start": 79.2,
+        "end": 92.2
+      }
+    },
+    {
+      "id": "S09",
+      "kind": "live",
+      "theme": "aurora",
+      "hold": 0.0,
+      "act": "柔 · 反馈有分寸",
+      "kicker": "08 / MOTION · QUIET RESPONSE",
+      "title": "每一种回应，\n都恰到好处。",
+      "lead": "音量抽屉：预览、确认、回弹",
+      "bullets": [
+        "面板轻弹与遮罩淡入，节奏轻而不抢戏",
+        "先预览再确认，点完成后才应用音量",
+        "按压回弹与呼吸光只服务状态反馈"
+      ],
+      "narration": "好的动效只在该出现时出现：遮罩淡入，面板轻弹，音量先预览、再确认，克制而清楚。",
+      "clip": {
+        "start": 133.0,
+        "end": 144.2
+      }
+    },
+    {
+      "id": "S10",
+      "kind": "gallery",
+      "theme": "sand",
+      "hold": 0.16,
+      "act": "归 · 留住变化",
+      "kicker": "09 / REFLECT · LOCAL ARCHIVE",
+      "title": "把变化，\n安静地留下。",
+      "lead": "体验复测 → 五音档案",
+      "bullets": [
+        "复测记录完成度、主观感受与原型样稿曲线",
+        "档案累积体验、收藏、最近方案，可回放心率",
+        "只存本机：不登录、不上传、不跨设备同步"
+      ],
+      "stills": [
+        {
+          "asset": "review-connected",
+          "label": "复测 · 当下感受"
+        },
+        {
+          "asset": "records",
+          "label": "档案 · 本机记录"
+        }
+      ],
+      "narration": "体验结束，复测与本机档案留下细微变化。不登录、不上传、不同步，只属于你。"
+    },
+    {
+      "id": "S11",
+      "kind": "outro",
+      "theme": "dawn",
+      "hold": 0.78,
+      "act": "尾 · 把安静带回日常",
+      "kicker": "SONGBO · STAY WITH YOURSELF",
+      "title": "把安静，\n带回日常。",
+      "lead": "此刻，就是重新开始的好时机。",
+      "bullets": [
+        "本地问卷 · 固定方案样稿 · 模拟设备 · 聆听状态 · 本机档案",
+        "占位音频、固定样稿与模拟体征仅用于演示，不代表正式算法、疗效或医疗结论",
+        "纯前端开发阶段源码：尚未对接后端及相关接口"
+      ],
+      "narration": "钵语知心，把安静带回日常。纯前端阶段产品演示，所有数据仅用于演示，未进行真实后端联调。谢谢聆听。"
+    }
+  ]
+}
