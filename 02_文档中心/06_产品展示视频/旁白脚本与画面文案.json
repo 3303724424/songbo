@@ -2,8 +2,10 @@
   "title": "钵语知心 · 五音交互版｜纯前端阶段产品展示",
   "disclaimer": "数据仅用于演示，未进行真实后端联调。",
   "stage": "纯前端开发阶段 · 未接入真实设备 / 云端 / 接口",
-  "voice": "Microsoft Huihui Desktop",
-  "rate": 1,
+  "voice": "DeepSeek 云端语音合成 · deepseek-tts · voice_id=tide（语音朗读插件同源 provider）",
+  "voiceId": "tide",
+  "voiceProvider": "deepseek-tts",
+  "rate": null,
   "scenes": [
     {
       "id": "S01", "kind": "title", "kicker": "SONGBO · PRODUCT SHOWCASE 2026", "title": "钵语知心", "subtitle": "五音交互版 · 产品展示",

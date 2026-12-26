@@ -5,15 +5,15 @@
   },
   "why": [
     "真实模拟器录屏、同状态原型图和32组实际截图可用",
-    "需要原型/实际分屏、章节字幕、旁白同步与原子可控导出",
+    "需要原型/实际分屏、章节字幕、云端旁白同步与原子可控导出",
     "无需复杂代码动效，Remotion未确认模板与许可，AutoCut门禁不满足"
   ],
   "briefVersion": 1,
   "assumptions": [
     "16:9 1920x1080 30fps",
-    "中文旁白 Huihui Desktop Rate1",
+    "中文旁白使用语音朗读插件同源 DeepSeek 云端 TTS，voice_id=tide",
     "严格演示数据与未接后端声明"
   ],
-  "subtype": "FFMPEG-FINISH + designed chapter cards + real simulator recording + Windows TTS",
+  "subtype": "FFMPEG-FINISH + designed chapter cards + real simulator recording + DeepSeek cloud TTS (read-aloud provider)",
   "chosen": "S2"
 }
