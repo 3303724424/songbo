@@ -1,1 +1,6 @@
-{"navigationBarTitleText":"钵语知心"}
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "钵语知心",
+  "backgroundColor": "#F7F0E4",
+  "backgroundTextStyle": "light"
+}

@@ -1,0 +1,12 @@
+<view class="splash-page">
+  <view class="ambient-ring ring-one"></view>
+  <view class="ambient-ring ring-two"></view>
+  <view class="logo-stage">
+    <image class="splash-logo" src="/assets/boyu-logo.svg" mode="aspectFit" />
+    <view class="logo-glow"></view>
+  </view>
+  <view class="brand-copy">
+    <view class="brand-name">钵语知心</view>
+    <view class="brand-subtitle">颂钵与自然声陪伴</view>
+  </view>
+</view>

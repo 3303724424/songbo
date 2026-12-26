@@ -1,0 +1,26 @@
+@import "../../styles/prototype.wxss";
+
+.favorites-page { background: #F3E7D7; padding-bottom: 178rpx; }
+.favorites-hero { height: 496rpx; min-height: 0; padding: 0; background: #1E3A2D; }
+.favorites-bg { height: 493rpx; }
+.favorites-shade { height: 493rpx; background: linear-gradient(90deg, rgba(8, 32, 23, .42) 0%, rgba(11, 43, 30, .12) 58%, rgba(14, 47, 33, .06) 100%), linear-gradient(180deg, rgba(7, 28, 20, .26) 0%, rgba(10, 37, 26, .04) 50%, rgba(12, 40, 28, .2) 100%); }
+.back-glyph { margin-top: -5rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 54rpx; font-weight: 400; line-height: 1; color: #FFF4DD; }
+.favorites-copy { padding: 44rpx 42rpx 0; }
+.favorites-copy .proto-hero-title { font-size: 42rpx; }
+.favorites-copy .proto-kicker { margin-bottom: 20rpx; }
+.favorites-copy .proto-hero-desc { font-size: 23rpx; line-height: 1.6; }
+.favorites-panel { margin-top: -45rpx; padding: 50rpx 38rpx calc(42rpx + env(safe-area-inset-bottom)); min-height: 1080rpx; }
+.favorites-panel .proto-panel-title-row { margin-bottom: 42rpx; }
+.favorite-track { margin-bottom: 18rpx; }
+.favorite-cover { width: 192rpx; height: 155rpx; margin-right: 19rpx; }
+.heart-button { flex: none; width: 68rpx; height: 68rpx; margin-left: 2rpx; display: flex; align-items: center; justify-content: center; }
+/* OpenPencil 27:1624 图形 / heart2：原稿矢量描边+填充 #995526，显示 39rpx 保持原稿比例与醒目度。 */
+.heart-icon { display: block; width: 39rpx; height: 39rpx; }
+.heart-hover { opacity: .62; }
+.empty-favorites { padding: 100rpx 36rpx 80rpx; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.empty-mark { width: 120rpx; height: 120rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 58rpx; color: #B1774F; background: #EFE1CD; }
+.empty-title { margin-top: 26rpx; font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 34rpx; color: #29443A; }
+.empty-desc { margin-top: 14rpx; font-size: 24rpx; line-height: 1.7; color: #927C67; }
+.empty-action { margin-top: 34rpx; padding: 18rpx 52rpx; border-radius: 999rpx; background: #263A23; color: #FFF4DD; font-size: 26rpx; letter-spacing: 2rpx; }
+.track-hover { opacity: .88; }
+.proto-btn-hover { opacity: .72; }

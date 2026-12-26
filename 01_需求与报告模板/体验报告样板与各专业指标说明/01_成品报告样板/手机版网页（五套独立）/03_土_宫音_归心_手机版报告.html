@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五音颂钵手机版报告 · 宫音 · 归心</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #FAF8F5;
+      --card: #FFFFFF;
+      --foreground: #1F2937;
+      --muted-foreground: #6B7280;
+      --border: #E8E2D8;
+      --secondary: #F3EFE9;
+      --secondary-foreground: #374151;
+      --primary: #2A9D8F;
+      --primary-foreground: #FFFFFF;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .report-shell {
+      max-width: 472px;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      transition: all 0.22s ease;
+    }
+    .bar-fill {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.07); opacity: 0.9; }
+    }
+    .bowl-ring {
+      transform-origin: center;
+      animation: pulseRing 4.2s ease-in-out infinite;
+    }
+    .bowl-ring-delay {
+      transform-origin: center;
+      animation: pulseRing 4.2s ease-in-out 1.4s infinite;
+    }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBounce 1.35s ease-in-out infinite;
+    }
+    .eq-bar.paused {
+      animation-play-state: paused;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    .float-slow {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Top Template Switcher -->
+  <div class="sticky top-0 z-20 bg-[var(--background)] border-b border-[var(--border)] px-3 py-2.5">
+    <div class="max-w-2xl mx-auto flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="topDot" class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white shrink-0" style="background:#2A9D8F">音</span>
+          <span class="text-xs font-medium text-[var(--foreground)] truncate">五音颂钵体验报告 · 彩色矢量图文模板</span>
+        </div>
+        <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] whitespace-nowrap">五色主题可切换</span>
+      </div>
+      <div id="personaTabs" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Report Canvas -->
+  <main class="px-3 py-5">
+    <div class="report-shell space-y-4">
+
+      <!-- ========================================================= -->
+      <!-- 板块一：今日身心签（彩色东方禅意首屏）                       -->
+      <!-- ========================================================= -->
+      <section id="heroCard" class="rounded-2xl border p-5 shadow-sm relative overflow-hidden">
+        <!-- Date & SixQi/Time colorful pills -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-4">
+          <span id="reportDate" class="text-[var(--muted-foreground)]">2026年12月17日 · 22:15</span>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full font-medium" style="background:rgba(76,139,245,0.14);color:#4C8BF5;">终之气 · 太阳寒水</span>
+            <span class="px-2 py-0.5 rounded-full font-medium" style="background:rgba(139,108,232,0.14);color:#8B6CE8;">夜间藏精</span>
+          </div>
+        </div>
+
+        <!-- Hero Content + Colorful Singing Bowl SVG -->
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-2 flex-1 min-w-0">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold" id="sceneBadgeWrap">
+              <span id="sceneDot" class="w-2 h-2 rounded-full inline-block"></span>
+              <span id="sceneBadge">本次目标：释放紧绷，让情绪松下来</span>
+            </div>
+            <h1 id="heroTitle" class="text-xl font-bold leading-snug text-[var(--foreground)]">
+              肩头的风吹散了，今晚好好歇一歇
+            </h1>
+            <p id="heroSubtitle" class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+              你刚才完成了 40 分钟五音颂钵声浴，身体从“拉满的弓”慢慢回到了舒展平稳的节律。
+            </p>
+          </div>
+
+          <!-- Richly Colored Singing Bowl Vector Illustration -->
+          <div class="shrink-0 flex flex-col items-center gap-1.5">
+            <svg id="heroBowlSvg" width="92" height="92" viewBox="0 0 96 96" fill="none" aria-label="彩色颂钵声波矢量插画"></svg>
+            <span id="toneStamp" class="text-xs font-bold px-2.5 py-0.5 rounded-full tracking-wider">角音 · 舒展</span>
+          </div>
+        </div>
+
+        <!-- Bottom Score Strip (Prominent Overall Score) -->
+        <div class="mt-4 pt-4 border-t border-[var(--border)] flex items-end justify-between gap-3">
+          <div>
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">本次身心舒缓总分</div>
+            <div class="flex items-baseline gap-1.5 mt-1">
+              <span id="relaxScore" class="text-5xl font-black leading-none tracking-tight tabular-nums">8.6</span>
+              <span class="text-base font-semibold text-[var(--muted-foreground)]">/ 10 分</span>
+            </div>
+            <div class="mt-1.5">
+              <span id="relaxDelta" class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full">较体验前 +4.4</span>
+            </div>
+          </div>
+          <div class="text-right pb-0.5">
+            <div class="text-xs text-[var(--muted-foreground)]">体验后状态</div>
+            <div id="finalStateLabel" class="text-sm font-bold text-[var(--foreground)] mt-1">深度放松 · 呼吸绵长</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 板块二：听见身体的变化（4 张彩色矢量配图卡 + 彩色放松曲线）   -->
+      <!-- ========================================================= -->
+      <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full" style="background:linear-gradient(180deg,#E76F51,#F4A261)"></span>
+            <div>
+              <div class="text-xs font-semibold" style="color:#E76F51">01 · 身体变化一览</div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">这 40 分钟，身体悄悄松了下来</h2>
+            </div>
+          </div>
+          <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:rgba(42,157,143,0.14);color:#2A9D8F">前后实测</span>
+        </div>
+
+        <!-- 4 Colorful Vector-Illustrated Metric Cards -->
+        <div id="metricsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Colorful 40-min Relaxation Curve -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-[var(--foreground)] flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <path d="M2 14 C5 14, 6 6, 10 9 C13 11, 15 4, 18 5" stroke="#2A9D8F" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="15" cy="6" r="2.2" fill="#F4A261"/>
+              </svg>
+              声浴放松轨迹（40分钟）
+            </span>
+            <span id="peakMomentText" class="font-semibold" style="color:#2A9D8F">第 22 分钟进入深度安宁</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="curveSvg" viewBox="0 0 380 132" class="w-full h-auto block" role="img" aria-label="40分钟声浴放松轨迹图"></svg>
+          </div>
+          <p id="curveCaption" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 板块三：顺时五行画像（五色雷达图 + 节气时辰 + 选音理由）      -->
+      <!-- ========================================================= -->
+      <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full" style="background:linear-gradient(180deg,#2A9D8F,#4C8BF5)"></span>
+            <div>
+              <div class="text-xs font-semibold" style="color:#2A9D8F">02 · 顺时五行画像</div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">此刻哪一股“气”最需要被安抚？</h2>
+            </div>
+          </div>
+          <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:rgba(139,108,232,0.14);color:#8B6CE8">五行雷达</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-full sm:w-56 shrink-0 flex justify-center">
+            <svg id="radarSvg" viewBox="0 0 248 232" class="w-60 h-auto block" role="img" aria-label="五色五行气机雷达图"></svg>
+          </div>
+          <div class="flex-1 w-full space-y-2">
+            <div class="rounded-xl border p-2.5" style="background:rgba(231,111,81,0.08);border-color:rgba(231,111,81,0.28)">
+              <div class="text-xs text-[var(--muted-foreground)]">此刻主导倾向</div>
+              <div id="dominantText" class="text-sm font-bold text-[var(--foreground)] mt-0.5"></div>
+            </div>
+            <div class="rounded-xl border p-2.5" style="background:rgba(244,162,97,0.09);border-color:rgba(244,162,97,0.32)">
+              <div class="text-xs text-[var(--muted-foreground)]">能量虚实比喻</div>
+              <div id="energyText" class="text-sm font-semibold text-[var(--foreground)] mt-0.5"></div>
+            </div>
+            <div class="rounded-xl border p-2.5" style="background:rgba(76,139,245,0.08);border-color:rgba(76,139,245,0.28)">
+              <div class="text-xs text-[var(--muted-foreground)]">顺时节气加权</div>
+              <div id="weightText" class="text-xs text-[var(--foreground)] mt-0.5 leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plain-Language TCM Explanation Box -->
+        <div id="whyBox" class="rounded-xl border p-3.5 space-y-1.5">
+          <div class="text-xs font-bold flex items-center gap-1.5" id="whyTitleWrap">
+            <span>✦</span>
+            <span id="whyTitle"></span>
+          </div>
+          <p id="whyBody" class="text-xs leading-relaxed text-[var(--foreground)] opacity-90"></p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 板块四：为你定制的这一曲（专属声浴处方卡）                    -->
+      <!-- ========================================================= -->
+      <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full" style="background:linear-gradient(180deg,#D9922B,#E76F51)"></span>
+            <div>
+              <div class="text-xs font-semibold" style="color:#D9922B">03 · 专属五音处方</div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">今晚陪伴你的声音</h2>
+            </div>
+          </div>
+          <span id="audioFileBadge" class="text-xs font-mono text-[var(--muted-foreground)]">02_jue.mp3</span>
+        </div>
+
+        <!-- Colorful Audio Card -->
+        <div id="audioCard" class="rounded-xl border p-3.5 flex items-center gap-3.5">
+          <button id="playToggleBtn" type="button" class="w-11 h-11 rounded-full text-white flex items-center justify-center shrink-0 cursor-pointer hover:opacity-90 transition shadow-sm" aria-label="试听示意">
+            <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-center gap-2">
+              <span id="trackTitle" class="text-sm font-bold text-[var(--foreground)] truncate"></span>
+              <span id="timbreBadge" class="text-xs px-2 py-0.5 rounded-full font-medium shrink-0"></span>
+            </div>
+            <p id="trackDesc" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+          </div>
+          <!-- Colorful Soundwave Bars -->
+          <div id="eqGroup" class="flex items-end gap-1 h-7 shrink-0" aria-hidden="true">
+            <span class="eq-bar paused w-1 h-3 rounded-full" style="background:#2A9D8F;animation-delay:0s"></span>
+            <span class="eq-bar paused w-1 h-6 rounded-full" style="background:#4C8BF5;animation-delay:0.2s"></span>
+            <span class="eq-bar paused w-1 h-4 rounded-full" style="background:#8B6CE8;animation-delay:0.4s"></span>
+            <span class="eq-bar paused w-1 h-7 rounded-full" style="background:#E76F51;animation-delay:0.15s"></span>
+            <span class="eq-bar paused w-1 h-3.5 rounded-full" style="background:#D9922B;animation-delay:0.35s"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 px-1.5">
+            <div class="text-xs text-[var(--muted-foreground)]">对应五音</div>
+            <div id="metaTone" class="text-xs font-bold mt-0.5"></div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 px-1.5">
+            <div class="text-xs text-[var(--muted-foreground)]">调和方向</div>
+            <div id="metaRule" class="text-xs font-bold text-[var(--foreground)] mt-0.5"></div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 px-1.5">
+            <div class="text-xs text-[var(--muted-foreground)]">建议复听</div>
+            <div id="metaFreq" class="text-xs font-bold text-[var(--foreground)] mt-0.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 板块五：带回日常的微养生建议（配彩色矢量小插画）               -->
+      <!-- ========================================================= -->
+      <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full" style="background:linear-gradient(180deg,#8B6CE8,#E76F51)"></span>
+          <div>
+            <div class="text-xs font-semibold" style="color:#8B6CE8">04 · 带回日常的温柔养护</div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">把这份松弛，延续到明天</h2>
+          </div>
+        </div>
+
+        <div id="tipsList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 板块六：致今晚的你（彩色日签 + 情绪收尾 + 免责声明）          -->
+      <!-- ========================================================= -->
+      <section id="closingCard" class="rounded-2xl border p-5 text-center space-y-3.5 relative overflow-hidden">
+        <!-- Decorative Lotus & Star SVG -->
+        <div class="flex justify-center">
+          <svg width="46" height="32" viewBox="0 0 56 36" fill="none" aria-hidden="true">
+            <path d="M28 6 C24 14, 24 22, 28 28 C32 22, 32 14, 28 6 Z" fill="#E76F51" fill-opacity="0.85"/>
+            <path d="M28 28 C20 25, 14 18, 13 11 C20 13, 25 19, 28 28 Z" fill="#F4A261" fill-opacity="0.8"/>
+            <path d="M28 28 C36 25, 42 18, 43 11 C36 13, 31 19, 28 28 Z" fill="#F4A261" fill-opacity="0.8"/>
+            <path d="M28 28 C16 29, 7 25, 4 19 C13 19, 21 22, 28 28 Z" fill="#2A9D8F" fill-opacity="0.65"/>
+            <path d="M28 28 C40 29, 49 25, 52 19 C43 19, 35 22, 28 28 Z" fill="#2A9D8F" fill-opacity="0.65"/>
+          </svg>
+        </div>
+
+        <div class="inline-flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span class="w-5 h-px bg-[var(--border)]"></span>
+          <span>致今晚的你 · 身心日签</span>
+          <span class="w-5 h-px bg-[var(--border)]"></span>
+        </div>
+
+        <blockquote id="closingQuote" class="text-sm font-medium leading-7 text-[var(--foreground)] px-1"></blockquote>
+
+        <div class="text-xs text-[var(--muted-foreground)]">
+          已为你累计守护 <span id="guardCount" class="font-bold">第 7 次</span> 静心时光
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button id="saveBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl text-white text-xs font-semibold cursor-pointer hover:opacity-90 transition shadow-sm">
+            保存今日日签长图
+          </button>
+          <button id="nextBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold cursor-pointer hover:bg-[var(--secondary)] transition">
+            预约下次声浴
+          </button>
+        </div>
+        <div id="actionToast" class="text-xs font-medium min-h-[16px]"></div>
+      </section>
+
+      <!-- Compliant Footer Disclaimer -->
+      <footer class="text-center px-3 pb-4 space-y-1">
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          理论参考《黄帝内经·素问·阴阳应象大论》五音与顺时养生框架。
+        </p>
+        <p class="text-xs text-[var(--muted-foreground)] opacity-80">
+          本报告仅供五音选曲与身心放松体验参考，不作任何医疗诊断或治疗宣称。
+        </p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // Custom Colorful Vector SVG Illustrations for each Metric & Wellness Tip
+    // =========================================================================
+    const METRIC_SVGS = {
+      heart: `
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-label="心跳平缓矢量图">
+          <defs>
+            <linearGradient id="gHeartBg" x1="0" y1="0" x2="48" y2="48">
+              <stop offset="0%" stop-color="#FF7E6B" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#E76F51" stop-opacity="0.06"/>
+            </linearGradient>
+            <linearGradient id="gHeart" x1="10" y1="10" x2="38" y2="38">
+              <stop offset="0%" stop-color="#FF7B7B"/>
+              <stop offset="100%" stop-color="#E04F5F"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#gHeartBg)"/>
+          <path d="M24 36.5 C24 36.5 11 28.5 11 19.5 C11 15.2 14.3 12 18.2 12 C20.7 12 22.8 13.3 24 15.2 C25.2 13.3 27.3 12 29.8 12 C33.7 12 37 15.2 37 19.5 C37 28.5 24 36.5 24 36.5 Z" fill="url(#gHeart)" fill-opacity="0.9"/>
+          <!-- Calming heartbeat wave across heart -->
+          <path d="M9 24 H16 L19 19 L22.5 28 L25.5 22 L28.5 24 H39" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `,
+      breath: `
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-label="呼吸深缓矢量图">
+          <defs>
+            <linearGradient id="gBreathBg" x1="0" y1="0" x2="48" y2="48">
+              <stop offset="0%" stop-color="#2EC4B6" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#2A9D8F" stop-opacity="0.06"/>
+            </linearGradient>
+            <linearGradient id="gLeaf" x1="8" y1="12" x2="40" y2="36">
+              <stop offset="0%" stop-color="#2EC4B6"/>
+              <stop offset="100%" stop-color="#1D8A7E"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#gBreathBg)"/>
+          <!-- Soft wind & breath spirals -->
+          <path d="M10 19 H27 C30.5 19 32.5 16.5 32.5 14 C32.5 11.8 30.8 10 28.5 10 C26.6 10 25.2 11.2 25 12.8" stroke="url(#gLeaf)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M9 25 H34 C37 25 39 27.2 39 29.8 C39 32.2 37 34 34.6 34 C32.6 34 31.2 32.8 31 31.2" stroke="#38B2AC" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M12 31 H23 C25.2 31 26.8 32.5 26.8 34.5 C26.8 36.2 25.5 37.5 23.8 37.5" stroke="#64DFDF" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="15" cy="14" r="2.2" fill="#2EC4B6" fill-opacity="0.65"/>
+        </svg>
+      `,
+      stillness: (pct) => {
+        // High stillness -> serene blue; Low stillness -> warm red
+        const t = Math.max(0, Math.min(1, (pct - 40) / 55)); // 40%->0 (red), 95%->1 (blue)
+        const r = Math.round(224 + (37 - 224) * t);
+        const g = Math.round(79 + (99 - 79) * t);
+        const b = Math.round(95 + (235 - 95) * t);
+        const cMain = `rgb(${r},${g},${b})`;
+        const cLight = `rgba(${r},${g},${b},0.22)`;
+        const cSoft = `rgba(${r},${g},${b},0.07)`;
+        const uid = `st_${pct}`;
+        return `
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-label="身体静卧安稳矢量图">
+          <defs>
+            <linearGradient id="${uid}Bg" x1="0" y1="0" x2="48" y2="48">
+              <stop offset="0%" stop-color="${cLight}"/>
+              <stop offset="100%" stop-color="${cSoft}"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#${uid}Bg)"/>
+          <path d="M33 10.5 C30 11.5 29 15 31.2 17.5 C33.2 19.8 36.5 19.3 38 17.3 C35.5 18 33.2 16.4 33 13.8 C32.8 12.4 33.1 11.3 33 10.5 Z" fill="${cMain}" fill-opacity="0.85"/>
+          <circle cx="15" cy="14" r="1.8" fill="${cMain}" fill-opacity="0.65"/>
+          <circle cx="15.5" cy="24.5" r="3.4" fill="${cMain}"/>
+          <path d="M20 27 C23.5 25.2 28.5 25.2 35.5 26.8 C36.8 27.1 37.5 28.2 37.2 29.4 C36.9 30.4 35.8 31 34.6 31 H19.5 C18.2 31 17.5 28.2 20 27 Z" fill="${cMain}" fill-opacity="0.9"/>
+          <path d="M10 34.5 Q24 37.5 38 34.5" stroke="${cMain}" stroke-opacity="0.6" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        `;
+      },
+      mood: `
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-label="主观松弛莲花矢量图">
+          <defs>
+            <linearGradient id="gMoodBg" x1="0" y1="0" x2="48" y2="48">
+              <stop offset="0%" stop-color="#9B7EDE" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#6C63FF" stop-opacity="0.06"/>
+            </linearGradient>
+            <linearGradient id="gLotus" x1="12" y1="12" x2="36" y2="36">
+              <stop offset="0%" stop-color="#A78BFA"/>
+              <stop offset="100%" stop-color="#7C5CE6"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#gMoodBg)"/>
+          <!-- Blooming Lotus -->
+          <path d="M24 11 C20.5 17 20.5 24 24 30 C27.5 24 27.5 17 24 11 Z" fill="url(#gLotus)"/>
+          <path d="M24 30 C17 27 13 21 13 15 C18.5 17 22 22 24 30 Z" fill="#B794F4" fill-opacity="0.88"/>
+          <path d="M24 30 C31 27 35 21 35 15 C29.5 17 26 22 24 30 Z" fill="#B794F4" fill-opacity="0.88"/>
+          <path d="M24 30 C15 32 9 29 8 24 C14.5 24 20 26.5 24 30 Z" fill="#63B3ED" fill-opacity="0.7"/>
+          <path d="M24 30 C33 32 39 29 40 24 C33.5 24 28 26.5 24 30 Z" fill="#63B3ED" fill-opacity="0.7"/>
+          <path d="M16 35 Q24 38 32 35" stroke="#8B6CE8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `
+    };
+
+    const TIP_SVGS = {
+      tea: `
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="rgba(42,157,143,0.14)"/>
+          <path d="M10 16 H23 V22 C23 25.3 20.3 28 16.5 28 C12.7 28 10 25.3 10 22 V16 Z" fill="#2A9D8F"/>
+          <path d="M23 18 H25.2 C26.8 18 28 19.2 28 20.8 C28 22.3 26.8 23.5 25.2 23.5 H23" stroke="#2A9D8F" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 13 C14 11 15.5 10.5 15.5 8.5 M19 13 C19 11 20.5 10.5 20.5 8.5" stroke="#F4A261" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      `,
+      stretch: `
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="rgba(231,111,81,0.14)"/>
+          <circle cx="18" cy="11.5" r="3" fill="#E76F51"/>
+          <path d="M10 17.5 Q18 14 26 17.5" stroke="#E76F51" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M18 16 V24 M14 27 L18 23.5 L22 27" stroke="#F4A261" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `,
+      moon: `
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="rgba(139,108,232,0.14)"/>
+          <path d="M21 9.5 C15.8 10.2 12 14.5 12.5 19.8 C13 24.8 17.5 28 22.8 27 C24.6 26.6 26.2 25.6 27.2 24.3 C22.8 24.8 19 21.8 18.6 17.5 C18.3 14.3 19.3 11.4 21 9.5 Z" fill="#8B6CE8"/>
+          <circle cx="25" cy="13" r="1.6" fill="#F4A261"/>
+          <circle cx="28" cy="17.5" r="1.1" fill="#4C8BF5"/>
+        </svg>
+      `
+    };
+
+    function buildHeroBowlSVG(c1, c2, glyph) {
+      return `
+        <defs>
+          <linearGradient id="gBowlMetal" x1="20" y1="42" x2="76" y2="72">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+          <radialGradient id="gAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="${c1}" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="${c2}" stop-opacity="0.02"/>
+          </radialGradient>
+        </defs>
+        <circle cx="48" cy="48" r="44" fill="url(#gAura)"/>
+        <circle cx="48" cy="48" r="41" stroke="${c1}" stroke-opacity="0.30" stroke-width="1.2" stroke-dasharray="3 3" class="bowl-ring"/>
+        <circle cx="48" cy="48" r="32" stroke="${c2}" stroke-opacity="0.42" stroke-width="1.4" class="bowl-ring-delay"/>
+        <!-- Singing Bowl Body -->
+        <g class="float-slow">
+          <path d="M25 48 C25 63 34.5 70 48 70 C61.5 70 71 63 71 48 Z" fill="url(#gBowlMetal)"/>
+          <ellipse cx="48" cy="48" rx="23" ry="5" fill="#FFF8EC" stroke="${c1}" stroke-width="1.6"/>
+          <!-- Golden shine -->
+          <path d="M32 56 Q37 63 45 64" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+          <!-- Mallet -->
+          <line x1="57" y1="32" x2="75" y2="20" stroke="#9C6644" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="56" cy="33" r="3.6" fill="#F4A261"/>
+          <text x="48" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">${glyph}</text>
+        </g>
+      `;
+    }
+
+    const PERSONAS = [
+      {
+        id: 'wood',
+        tabLabel: '木·角《舒展》',
+        theme: { main: '#2A9D8F', accent: '#52B788', soft: 'rgba(42,157,143,0.12)', border: 'rgba(42,157,143,0.32)' },
+        glyph: '角',
+        stamp: '角音 · 舒展',
+        scene: '释放紧绷，让情绪松下来',
+        heroTitle: '肩头的风吹散了，今晚好好歇一歇',
+        heroSubtitle: '你刚才完成了 40 分钟五音颂钵声浴，身体从“拉满的弓”慢慢回到了舒展平稳的节律。',
+        relaxScore: '8.6',
+        relaxDelta: '较体验前 +4.4',
+        finalState: '深度放松 · 呼吸绵长',
+        peakMoment: '第 22 分钟进入深度安宁',
+        curveCaption: '声浴开始约 10 分钟后，心跳与呼吸逐步同频放慢；静默整合阶段保持在最安稳的舒展区间。',
+        curvePoints: [26, 34, 58, 76, 86, 84],
+        metrics: [
+          { kind: 'heart',     color: '#E04F5F', bg: 'rgba(224,79,95,0.08)',  bd: 'rgba(224,79,95,0.24)',  label: '心跳与 HRV 变稳了', before: '78', after: '66', unit: '次/分', delta: 'HRV 32→48ms', note: '心率降12次 · 放松度↑', pct: 84 },
+          { kind: 'breath',    color: '#2A9D8F', bg: 'rgba(42,157,143,0.08)', bd: 'rgba(42,157,143,0.24)', label: '呼吸变深缓了',   before: '16', after: '11', unit: '次/分', delta: '更绵长了',   note: '憋闷与叹气感减轻', pct: 88 },
+          { kind: 'stillness', color: '#D97724', bg: 'rgba(217,119,36,0.08)', bd: 'rgba(217,119,36,0.24)', label: '身体安稳静卧度', before: '紧绷', after: '92%', unit: '',     delta: '翻身减 62%', note: '肩颈自然下沉舒展', pct: 92 },
+          { kind: 'mood',      color: '#7C5CE6', bg: 'rgba(124,92,230,0.08)', bd: 'rgba(124,92,230,0.24)', label: '主观松弛自评',   before: '4.2', after: '8.6', unit: '分',  delta: '+4.4 分',    note: '烦躁感明显退潮', pct: 86 }
+        ],
+        scores: { wood: 4.8, fire: 3.1, earth: 2.6, metal: 2.2, water: 3.1 },
+        afterScores: { wood: 2.7, fire: 2.4, earth: 2.4, metal: 2.3, water: 2.6 },
+        dominantText: '木气偏旺（肝）· 易烦躁紧绷',
+        energyText: '像拉满的弓（偏实 · 宜疏导）',
+        weightText: '当前处于终之气（太阳寒水 +0.8）与夜间藏精（+0.3），系统已自动融入顺时权重。',
+        whyTitle: '为什么今晚为你配了《舒展》？',
+        whyBody: '近一周你容易着急、常不自觉叹气或肩颈发紧，就像心里憋着一股散不出去的劲。角音属木，曲风清朗舒展，像一阵穿过竹林的微风，顺着你的呼吸把卡住的情绪慢慢理顺、散开。',
+        trackTitle: '《舒展》· 角音主曲',
+        audioFile: '02_jue.mp3',
+        timbre: '清脆绵长泛音',
+        trackDesc: '尼泊尔手工颂钵实录 · 舒解胸胁憋闷与肩颈紧绷',
+        metaTone: '角音 · 属木',
+        metaRule: '偏实疏导',
+        metaFreq: '下班后 / 睡前',
+        tips: [
+          { kind: 'tea',     title: '今晚一小口 · 温热陈皮玫瑰茶', body: '睡前两小时喝半杯温润花果茶，代替冰饮与浓茶，帮肝气再顺一顺。' },
+          { kind: 'stretch', title: '睡前两分钟 · 慢吐气松肩法',   body: '吸气 4 秒、轻轻呼气 6 秒，呼气时刻意让双肩往下沉，做 5 轮即可。' },
+          { kind: 'moon',    title: '顺时小提醒 · 23 点前关掉亮屏', body: '子时前入睡最养肝血，今晚别再复盘白天的小事，明天交给明天。' }
+        ],
+        quote: '“不必把每一根弦都绷得那么紧。允许自己慢半拍，也是一种很了不起的自律。今晚，安心把自己交给夜色吧。”'
+      },
+      {
+        id: 'fire',
+        tabLabel: '火·徵《和光》',
+        theme: { main: '#E76F51', accent: '#F4A261', soft: 'rgba(231,111,81,0.12)', border: 'rgba(231,111,81,0.32)' },
+        glyph: '徵',
+        stamp: '徵音 · 和光',
+        scene: '停止胡思乱想，快速入睡',
+        heroTitle: '翻涌的思绪落定，心灯柔和下来了',
+        heroSubtitle: '刚才的声浴把过快运转的大脑带回平静节律，让亢奋与多梦的躁意慢慢退场。',
+        relaxScore: '8.4',
+        relaxDelta: '较体验前 +4.1',
+        finalState: '心神安宁 · 渐入睡意',
+        peakMoment: '第 25 分钟进入平稳静息',
+        curveCaption: '前 12 分钟思绪仍有小幅波动，进入中段低频共振后心率显著回落，睡意自然浮现。',
+        curvePoints: [22, 30, 52, 74, 84, 85],
+        metrics: [
+          { kind: 'heart',     color: '#E04F5F', bg: 'rgba(224,79,95,0.08)',  bd: 'rgba(224,79,95,0.24)',  label: '心跳与 HRV 变稳了', before: '82', after: '68', unit: '次/分', delta: 'HRV 28→44ms', note: '心率降14次 · 放松度↑', pct: 86 },
+          { kind: 'breath',    color: '#2A9D8F', bg: 'rgba(42,157,143,0.08)', bd: 'rgba(42,157,143,0.24)', label: '呼吸匀下来了',   before: '17', after: '12', unit: '次/分', delta: '节律更稳',   note: '胸口不再发紧', pct: 82 },
+          { kind: 'stillness', color: '#D97724', bg: 'rgba(217,119,36,0.08)', bd: 'rgba(217,119,36,0.24)', label: '身体安稳静卧度', before: '躁动', after: '91%', unit: '',     delta: '静卧 28 分', note: '脑中“弹幕”停了', pct: 91 },
+          { kind: 'mood',      color: '#7C5CE6', bg: 'rgba(124,92,230,0.08)', bd: 'rgba(124,92,230,0.24)', label: '主观安宁自评',   before: '4.3', after: '8.4', unit: '分',  delta: '+4.1 分',    note: '准备安心入眠', pct: 84 }
+        ],
+        scores: { wood: 2.8, fire: 4.9, earth: 3.0, metal: 2.1, water: 3.3 },
+        afterScores: { wood: 2.5, fire: 2.8, earth: 2.6, metal: 2.2, water: 2.8 },
+        dominantText: '火气偏亢（心）· 思绪停不下',
+        energyText: '像拉满的弓（偏实 · 水火既济）',
+        weightText: '当前为终之气（太阳寒水 +0.8）与夜间藏精（+0.3），正宜借冬夜藏水之势润泽心火。',
+        whyTitle: '为什么今晚用《和光》与低频相伴？',
+        whyBody: '近期你大脑像一直开着很多窗口，坐不住、夜里容易多梦。我们用温润的徵音《和光》承接你的节奏，并在后段融入沉静低频（水克火之法），帮心神从“过热运转”温和降速。',
+        trackTitle: '《和光》· 徵音主曲',
+        audioFile: '05_zhi.mp3',
+        timbre: '低沉浑厚共振',
+        trackDesc: '尼泊尔手工颂钵实录 · 安抚亢奋思绪与夜间多梦',
+        metaTone: '徵音 · 属火',
+        metaRule: '润心降噪',
+        metaFreq: '睡前 30 分钟',
+        tips: [
+          { kind: 'tea',     title: '今晚一小口 · 莲子百合温水', body: '睡前浅饮两口温水，少吃辛辣宵夜，不给心火添柴。' },
+          { kind: 'stretch', title: '睡前两分钟 · 放空纸笔仪式', body: '把脑海里明天要办的事写下 3 个关键词就合上本子，告诉大脑“已存好”。' },
+          { kind: 'moon',    title: '顺时小提醒 · 调暗卧室主灯', body: '换一盏暖黄小夜灯，给身体一个明确的“夜幕已至”信号。' }
+        ],
+        quote: '“世界很吵，但此刻的房间只属于你。不用在今晚想通所有答案，睡一个好觉，醒来时风会温柔很多。”'
+      },
+      {
+        id: 'earth',
+        tabLabel: '土·宫《归心》',
+        theme: { main: '#D9922B', accent: '#E9B949', soft: 'rgba(217,146,43,0.13)', border: 'rgba(217,146,43,0.34)' },
+        glyph: '宫',
+        stamp: '宫音 · 归心',
+        scene: '静下来理清思绪，进入专注状态',
+        heroTitle: '散落的念头收回来了，心里踏实许多',
+        heroSubtitle: '厚重温润的宫音像大地的托举，帮你把反复琢磨与纠结的消耗感轻轻放下。',
+        relaxScore: '8.5',
+        relaxDelta: '较体验前 +3.9',
+        finalState: '清明笃定 · 思虑归位',
+        peakMoment: '第 19 分钟思绪明显收敛',
+        curveCaption: '声音中段呈现出极佳的平稳度，头脑发沉感减轻，身心回到温和清醒的居中状态。',
+        curvePoints: [30, 44, 66, 80, 85, 85],
+        metrics: [
+          { kind: 'heart',     color: '#E04F5F', bg: 'rgba(224,79,95,0.08)',  bd: 'rgba(224,79,95,0.24)',  label: '心跳与 HRV 变稳了', before: '76', after: '67', unit: '次/分', delta: 'HRV 35→49ms', note: '心率降9次 · 放松度↑', pct: 82 },
+          { kind: 'breath',    color: '#2A9D8F', bg: 'rgba(42,157,143,0.08)', bd: 'rgba(42,157,143,0.24)', label: '呼吸更饱满了',   before: '15', after: '11', unit: '次/分', delta: '加深 26%',   note: '头脑发沉感消散', pct: 85 },
+          { kind: 'stillness', color: '#D97724', bg: 'rgba(217,119,36,0.08)', bd: 'rgba(217,119,36,0.24)', label: '身体安稳静卧度', before: '走神', after: '89%', unit: '',     delta: '安定归位',   note: '不再反复打转', pct: 89 },
+          { kind: 'mood',      color: '#7C5CE6', bg: 'rgba(124,92,230,0.08)', bd: 'rgba(124,92,230,0.24)', label: '主观清明自评',   before: '4.6', after: '8.5', unit: '分',  delta: '+3.9 分',    note: '心里有底不纠结', pct: 85 }
+        ],
+        scores: { wood: 2.4, fire: 2.7, earth: 4.7, metal: 2.5, water: 3.1 },
+        afterScores: { wood: 2.4, fire: 2.5, earth: 2.8, metal: 2.5, water: 2.7 },
+        dominantText: '土气偏滞（脾）· 易思虑纠结',
+        energyText: '整体平稳（平和 · 本音养护）',
+        weightText: '结合终之气（+0.8）与当前时段（+0.3）综合测算，脾土思虑维度最为突出。',
+        whyTitle: '为什么今晚为你配了《归心》？',
+        whyBody: '反复琢磨同一件事时，能量全耗在脑海里，身体反而发沉易困。宫音如大地般宽厚沉稳，能把飘散的念头轻轻“接住”，帮你从内耗里抽身，找回踏实感。',
+        trackTitle: '《归心》· 宫音主曲',
+        audioFile: '01_gong.mp3',
+        timbre: '颂钵 + 自然白噪音',
+        trackDesc: '尼泊尔手工颂钵实录 · 止息思虑内耗、重拾笃定',
+        metaTone: '宫音 · 属土',
+        metaRule: '本音养护',
+        metaFreq: '午后 / 晚间',
+        tips: [
+          { kind: 'tea',     title: '饮食一小口 · 温热小米山药粥', body: '思虑多最耗脾气，晚餐七分饱、少生冷，让脾胃轻装上阵。' },
+          { kind: 'stretch', title: '日常两分钟 · 饭后慢走十来步', body: '轻轻散步感受脚底踩地的踏实感，最能化开纠结内耗。' },
+          { kind: 'moon',    title: '顺时小提醒 · 一次只做一件事', body: '把待办缩减到最重要的 1 件事，完成它就已经很棒了。' }
+        ],
+        quote: '“想不明白的事，就先放一放吧。脚踏实地地呼吸、吃饭、睡觉，很多困住你的结，会在安稳里自己松开。”'
+      },
+      {
+        id: 'metal',
+        tabLabel: '金·商《澄怀》',
+        theme: { main: '#4C8BF5', accent: '#63B3ED', soft: 'rgba(76,139,245,0.12)', border: 'rgba(76,139,245,0.32)' },
+        glyph: '商',
+        stamp: '商音 · 澄怀',
+        scene: '缓解低落，给自己温和的陪伴',
+        heroTitle: '胸口那点闷闷的云雾，慢慢透亮了',
+        heroSubtitle: '清透干净的商音像秋日晴空，不催促你“快点开心”，只是安静陪你把委屈呼出去。',
+        relaxScore: '8.7',
+        relaxDelta: '较体验前 +4.5',
+        finalState: '胸怀澄明 · 呼吸敞开',
+        peakMoment: '第 20 分钟呼吸深度明显提升',
+        curveCaption: '中段高音泛音引导下，浅短的呼吸逐渐变长、胸口松快，低落情绪被温柔承托。',
+        curvePoints: [24, 38, 62, 79, 87, 86],
+        metrics: [
+          { kind: 'heart',     color: '#E04F5F', bg: 'rgba(224,79,95,0.08)',  bd: 'rgba(224,79,95,0.24)',  label: '心跳与 HRV 变稳了', before: '75', after: '65', unit: '次/分', delta: 'HRV 34→50ms', note: '心率降10次 · 放松度↑', pct: 84 },
+          { kind: 'breath',    color: '#2A9D8F', bg: 'rgba(42,157,143,0.08)', bd: 'rgba(42,157,143,0.24)', label: '呼吸变深长了',   before: '17', after: '11', unit: '次/分', delta: '打开胸廓',   note: '不再浅短发闷', pct: 90 },
+          { kind: 'stillness', color: '#D97724', bg: 'rgba(217,119,36,0.08)', bd: 'rgba(217,119,36,0.24)', label: '身体安稳静卧度', before: '蜷缩', after: '90%', unit: '',     delta: '姿态舒展',   note: '胸怀慢慢敞开了', pct: 90 },
+          { kind: 'mood',      color: '#7C5CE6', bg: 'rgba(124,92,230,0.08)', bd: 'rgba(124,92,230,0.24)', label: '主观安适自评',   before: '4.2', after: '8.7', unit: '分',  delta: '+4.5 分',    note: '感觉被好好接住', pct: 87 }
+        ],
+        scores: { wood: 2.3, fire: 2.0, earth: 2.8, metal: 4.8, water: 3.2 },
+        afterScores: { wood: 2.3, fire: 2.2, earth: 2.6, metal: 2.7, water: 2.7 },
+        dominantText: '金气偏郁（肺）· 易伤感气短',
+        energyText: '像没电的电池（偏虚 · 土生金）',
+        weightText: '冬夜寒水当令（+0.8），低落时更需温和托举，避免过度清冷消耗精力。',
+        whyTitle: '为什么今晚为你配了《澄怀》？',
+        whyBody: '觉得难过、提不起劲时，呼吸往往不自觉变浅，胸口像压了一块棉絮。商音清透而不刺耳，搭配温润低频托底（土生金之意），陪你把胸口的闷气一口一口舒畅地呼出去。',
+        trackTitle: '《澄怀》· 商音主曲',
+        audioFile: '04_shang.mp3',
+        timbre: '清脆空灵泛音',
+        trackDesc: '尼泊尔手工颂钵实录 · 舒展浅短呼吸、抚平低落情绪',
+        metaTone: '商音 · 属金',
+        metaRule: '温润补托',
+        metaFreq: '傍晚 / 独处时',
+        tips: [
+          { kind: 'tea',     title: '今晚一小口 · 温热雪梨银耳羹', body: '白色入肺，一口温润微甜的汤水，既润喉也能带来实实在在的慰藉。' },
+          { kind: 'stretch', title: '睡前两分钟 · 扩胸轻拍锁骨下', body: '双手轻轻交替拍打锁骨下方 30 秒，配合深吸气，胸口会立刻透亮很多。' },
+          { kind: 'moon',    title: '顺时小提醒 · 明天晒 10 分钟太阳', body: '上午的阳光是最免费的“情绪充电器”，记得让后背晒一晒暖意。' }
+        ],
+        quote: '“偶尔低落不是脆弱，只是心提醒你该被抱一抱了。允许眼泪和叹气路过，清风吹完，明天依然会有光。”'
+      },
+      {
+        id: 'water',
+        tabLabel: '水·羽《静夜》',
+        theme: { main: '#7C5CE6', accent: '#4C8BF5', soft: 'rgba(124,92,230,0.12)', border: 'rgba(124,92,230,0.32)' },
+        glyph: '羽',
+        stamp: '羽音 · 静夜',
+        scene: '缓解疲惫感，给自己充会儿电',
+        heroTitle: '电量悄悄回升了，今晚可以安心沉睡',
+        heroSubtitle: '深沉绵长的羽音像冬夜里一床暖被，轻轻托住被掏空的精力，让你找回踏实的安全感。',
+        relaxScore: '8.9',
+        relaxDelta: '较体验前 +4.8',
+        finalState: '深层蓄能 · 安稳踏实',
+        peakMoment: '第 18 分钟进入深层静息蓄能',
+        curveCaption: '低频共振与冬夜藏精时段高度契合，后半程持续处于深层修复曲线，紧绷警惕感彻底消退。',
+        curvePoints: [20, 38, 68, 84, 90, 89],
+        metrics: [
+          { kind: 'heart',     color: '#E04F5F', bg: 'rgba(224,79,95,0.08)',  bd: 'rgba(224,79,95,0.24)',  label: '心跳与 HRV 变稳了', before: '79', after: '64', unit: '次/分', delta: 'HRV 30→51ms', note: '心率降15次 · 放松度↑', pct: 90 },
+          { kind: 'breath',    color: '#2A9D8F', bg: 'rgba(42,157,143,0.08)', bd: 'rgba(42,157,143,0.24)', label: '呼吸深沉平稳',   before: '16', after: '10', unit: '次/分', delta: '深缓蓄能',   note: '进入睡前修复态', pct: 92 },
+          { kind: 'stillness', color: '#D97724', bg: 'rgba(217,119,36,0.08)', bd: 'rgba(217,119,36,0.24)', label: '身体安稳静卧度', before: '易惊', after: '94%', unit: '',     delta: '极度安稳',   note: '像被稳稳托住', pct: 94 },
+          { kind: 'mood',      color: '#7C5CE6', bg: 'rgba(124,92,230,0.08)', bd: 'rgba(124,92,230,0.24)', label: '主观充能自评',   before: '4.1', after: '8.9', unit: '分',  delta: '+4.8 分',    note: '踏实感与电量回升', pct: 89 }
+        ],
+        scores: { wood: 2.2, fire: 2.4, earth: 2.6, metal: 2.8, water: 5.1 },
+        afterScores: { wood: 2.3, fire: 2.4, earth: 2.5, metal: 2.6, water: 2.9 },
+        dominantText: '水气偏耗（肾）· 易疲惫不安',
+        energyText: '像没电的电池（偏虚 · 宜温润托举）',
+        weightText: '正值终之气（太阳寒水 +0.8）与夜间藏精（+0.3），正是养肾蓄能的黄金窗口。',
+        whyTitle: '为什么今晚为你配了《静夜》？',
+        whyBody: '长期连轴转会让人像快没电的电池，明明很累却睡得浅、容易惊醒。羽音对应肾水与冬夜藏精，低沉浑厚的钵声如深海般安静包裹，帮你把透支的精力一点点收拢回来。',
+        trackTitle: '《静夜》· 羽音主曲',
+        audioFile: '03_yu.mp3',
+        timbre: '低沉浑厚共振',
+        trackDesc: '尼泊尔手工颂钵实录 · 安抚不安惊悸、深层夜间蓄能',
+        metaTone: '羽音 · 属水',
+        metaRule: '藏精托举',
+        metaFreq: '21:00 后睡前',
+        tips: [
+          { kind: 'tea',     title: '日常一小口 · 温热黑芝麻核桃糊', body: '黑色入肾，冬夜或早餐来一小碗温热谷物，温和帮身体把电慢慢充回来。' },
+          { kind: 'stretch', title: '睡前十分钟 · 40℃ 温水泡脚',     body: '温水漫过脚踝至微微暖，不用出大汗，脚心暖了，睡眠自然会变深。' },
+          { kind: 'moon',    title: '顺时小提醒 · 护好腰腹与后颈',     body: '终之气寒水当令，夜间注意保暖，少熬夜就是最高级的补益。' }
+        ],
+        quote: '“你已经很努力撑了很久，现在不需要再硬扛了。把防备放下来，今晚什么都不用管，安心充电就好。”'
+      }
+    ];
+
+    let isPlaying = false;
+
+    function buildCurveSVG(points, cMain, cAccent) {
+      const stages = ['进场', '基线', '初松', '深浸', '静默', '收束'];
+      const xs = [26, 90, 156, 224, 292, 354];
+      const mapY = (v) => 106 - (v / 100) * 82;
+      const coords = points.map((v, i) => [xs[i], mapY(v)]);
+
+      let lineD = `M ${coords[0][0]} ${coords[0][1]}`;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const [x0, y0] = coords[i];
+        const [x1, y1] = coords[i + 1];
+        const cx = (x0 + x1) / 2;
+        lineD += ` C ${cx} ${y0}, ${cx} ${y1}, ${x1} ${y1}`;
+      }
+      const areaD = `${lineD} L ${coords[coords.length - 1][0]} 106 L ${coords[0][0]} 106 Z`;
+
+      const gridLines = [26, 52, 79, 106].map(
+        (y) => `<line x1="18" y1="${y}" x2="364" y2="${y}" stroke="var(--border)" stroke-width="0.8" stroke-dasharray="3 3" />`
+      ).join('');
+
+      const dotsAndLabels = coords.map(([x, y], i) => {
+        const isPeak = i === 4;
+        return `
+          ${isPeak ? `<circle cx="${x}" cy="${y}" r="9" fill="${cMain}" fill-opacity="0.18"/>` : ''}
+          <circle cx="${x}" cy="${y}" r="${isPeak ? 4.8 : 3.5}" fill="${isPeak ? cMain : 'var(--card)'}" stroke="${isPeak ? cMain : cAccent}" stroke-width="2.2" />
+          <text x="${x}" y="124" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">${stages[i]}</text>
+        `;
+      }).join('');
+
+      return `
+        <defs>
+          <linearGradient id="curveStrokeGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#F4A261" />
+            <stop offset="50%" stop-color="${cMain}" />
+            <stop offset="100%" stop-color="${cAccent}" />
+          </linearGradient>
+          <linearGradient id="curveAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${cMain}" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="${cAccent}" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        <text x="16" y="21" font-size="11" fill="var(--muted-foreground)">深度松弛</text>
+        <path d="${areaD}" fill="url(#curveAreaGrad)" />
+        <path d="${lineD}" fill="none" stroke="url(#curveStrokeGrad)" stroke-width="3" stroke-linecap="round" />
+        ${dotsAndLabels}
+      `;
+    }
+
+    function buildRadarSVG(beforeScores, afterScores) {
+      const cx = 124, cy = 114, maxR = 72, maxVal = 6.1;
+      const axes = [
+        { key: 'wood',  label: '木 · 舒展', color: '#2A9D8F', angle: -90 },
+        { key: 'fire',  label: '火 · 和光', color: '#E76F51', angle: -18 },
+        { key: 'earth', label: '土 · 归心', color: '#D9922B', angle: 54 },
+        { key: 'metal', label: '金 · 澄怀', color: '#4C8BF5', angle: 126 },
+        { key: 'water', label: '水 · 静夜', color: '#7C5CE6', angle: 198 }
+      ];
+
+      const pt = (val, deg) => {
+        const rad = (deg * Math.PI) / 180;
+        const r = (Math.min(val, maxVal) / maxVal) * maxR;
+        return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+      };
+
+      const rings = [0.33, 0.66, 1].map((f) => {
+        const pts = axes.map((a) => pt(maxVal * f, a.angle).map((n) => n.toFixed(1)).join(',')).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1" />`;
+      }).join('');
+
+      const spokes = axes.map((a) => {
+        const [x, y] = pt(maxVal, a.angle);
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${a.color}" stroke-opacity="0.32" stroke-width="1" />`;
+      }).join('');
+
+      const beforePoly = axes.map((a) => pt(beforeScores[a.key], a.angle).map((n) => n.toFixed(1)).join(',')).join(' ');
+      const afterPoly = axes.map((a) => pt(afterScores[a.key], a.angle).map((n) => n.toFixed(1)).join(',')).join(' ');
+
+      const labels = axes.map((a) => {
+        const rad = (a.angle * Math.PI) / 180;
+        const lx = cx + (maxR + 26) * Math.cos(rad);
+        const ly = cy + (maxR + 21) * Math.sin(rad) + 4;
+        return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${a.color}">${a.label}</text>`;
+      }).join('');
+
+      const dots = axes.map((a) => {
+        const [x, y] = pt(beforeScores[a.key], a.angle);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${a.color}" stroke="var(--card)" stroke-width="1.5" />`;
+      }).join('');
+
+      return `
+        ${rings}
+        ${spokes}
+        <polygon points="${beforePoly}" fill="#E76F51" fill-opacity="0.18" stroke="#E76F51" stroke-width="2" />
+        <polygon points="${afterPoly}" fill="#2A9D8F" fill-opacity="0.22" stroke="#2A9D8F" stroke-width="1.8" stroke-dasharray="4 3" />
+        ${dots}
+        ${labels}
+        <g transform="translate(34, 218)">
+          <rect x="0" y="-8" width="12" height="5" rx="2.5" fill="#E76F51" />
+          <text x="16" y="-2" font-size="11" fill="var(--muted-foreground)">体验前倾向</text>
+          <rect x="96" y="-8" width="12" height="5" rx="2.5" fill="#2A9D8F" />
+          <text x="112" y="-2" font-size="11" fill="var(--muted-foreground)">体验后趋稳</text>
+        </g>
+      `;
+    }
+
+    function renderPersona(id) {
+      const p = PERSONAS.find((item) => item.id === id) || PERSONAS[0];
+      const { main, accent, soft, border } = p.theme;
+
+      // Top indicator & tabs
+      document.getElementById('topDot').style.background = `linear-gradient(135deg, ${main}, ${accent})`;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.dataset.id === id;
+        const tp = PERSONAS.find((x) => x.id === btn.dataset.id).theme;
+        btn.style.background = active ? `linear-gradient(135deg, ${tp.main}, ${tp.accent})` : 'var(--card)';
+        btn.style.color = active ? '#FFFFFF' : 'var(--foreground)';
+        btn.style.borderColor = active ? tp.main : 'var(--border)';
+      });
+
+      // Hero card theming
+      const heroCard = document.getElementById('heroCard');
+      heroCard.style.background = `radial-gradient(circle at 86% 14%, ${soft} 0%, transparent 56%), radial-gradient(circle at 12% 90%, rgba(244,162,97,0.12) 0%, transparent 50%), var(--card)`;
+      heroCard.style.borderColor = border;
+
+      document.getElementById('sceneDot').style.background = main;
+      document.getElementById('sceneBadgeWrap').style.color = main;
+      document.getElementById('sceneBadge').textContent = `本次目标：${p.scene}`;
+      document.getElementById('heroTitle').textContent = p.heroTitle;
+      document.getElementById('heroSubtitle').textContent = p.heroSubtitle;
+      document.getElementById('heroBowlSvg').innerHTML = buildHeroBowlSVG(main, accent, p.glyph);
+
+      const stamp = document.getElementById('toneStamp');
+      stamp.textContent = p.stamp;
+      stamp.style.background = soft;
+      stamp.style.color = main;
+      stamp.style.border = `1px solid ${border}`;
+
+      document.getElementById('relaxScore').textContent = p.relaxScore;
+      document.getElementById('relaxScore').style.color = main;
+      const deltaEl = document.getElementById('relaxDelta');
+      deltaEl.textContent = p.relaxDelta;
+      deltaEl.style.background = soft;
+      deltaEl.style.color = main;
+      document.getElementById('finalStateLabel').textContent = p.finalState;
+
+      // Helper: map stillness % to red (low) -> blue (high)
+      function getStillnessStyle(pct) {
+        const t = Math.max(0, Math.min(1, (pct - 40) / 55));
+        const r = Math.round(224 + (37 - 224) * t);
+        const g = Math.round(79 + (99 - 79) * t);
+        const b = Math.round(95 + (235 - 95) * t);
+        return {
+          color: `rgb(${r},${g},${b})`,
+          bg: `rgba(${r},${g},${b},0.08)`,
+          bd: `rgba(${r},${g},${b},0.26)`
+        };
+      }
+
+      // 4 Colorful Vector-Illustrated Metric Cards
+      document.getElementById('metricsGrid').innerHTML = p.metrics.map((m) => {
+        const isStill = m.kind === 'stillness';
+        const st = isStill ? getStillnessStyle(m.pct) : { color: m.color, bg: m.bg, bd: m.bd };
+        const svgHtml = isStill ? METRIC_SVGS.stillness(m.pct) : METRIC_SVGS[m.kind];
+        const barHtml = isStill
+          ? `<div class="relative w-full h-2 rounded-full overflow-hidden" style="background:linear-gradient(90deg,#E04F5F 0%,#F4A261 45%,#3B82F6 100%)">
+               <div class="absolute top-0 bottom-0 right-0 bg-[var(--card)] opacity-60" style="width:${100 - m.pct}%"></div>
+             </div>
+             <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] opacity-85">
+               <span style="color:#E04F5F">低·偏红</span>
+               <span style="color:#2563EB">高·偏蓝</span>
+             </div>`
+          : `<div class="w-full h-1.5 rounded-full overflow-hidden" style="background:rgba(128,128,128,0.16)">
+               <div class="bar-fill h-full rounded-full" style="width:${m.pct}%;background:${st.color}"></div>
+             </div>`;
+        return `
+        <div class="rounded-xl border p-3 space-y-2.5" style="background:${st.bg};border-color:${st.bd}">
+          <div class="flex items-start gap-2.5">
+            <div class="shrink-0">${svgHtml}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-semibold text-[var(--foreground)] truncate">${m.label}</span>
+              </div>
+              <div class="flex items-baseline gap-1 mt-1 flex-wrap">
+                <span class="text-xs line-through text-[var(--muted-foreground)] opacity-80">${m.before}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">→</span>
+                <span class="text-lg font-extrabold tabular-nums" style="color:${st.color}">${m.after}</span>
+                ${m.unit ? `<span class="text-xs text-[var(--muted-foreground)]">${m.unit}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            ${barHtml}
+            <div class="flex items-center justify-between gap-1 text-xs">
+              <span class="text-[var(--muted-foreground)] truncate">${m.note}</span>
+              <span class="font-semibold shrink-0" style="color:${st.color}">${m.delta}</span>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      // Curve
+      document.getElementById('peakMomentText').textContent = p.peakMoment;
+      document.getElementById('peakMomentText').style.color = main;
+      document.getElementById('curveCaption').textContent = p.curveCaption;
+      document.getElementById('curveSvg').innerHTML = buildCurveSVG(p.curvePoints, main, accent);
+
+      // Radar & TCM
+      document.getElementById('radarSvg').innerHTML = buildRadarSVG(p.scores, p.afterScores);
+      document.getElementById('dominantText').textContent = p.dominantText;
+      document.getElementById('energyText').textContent = p.energyText;
+      document.getElementById('weightText').textContent = p.weightText;
+
+      const whyBox = document.getElementById('whyBox');
+      whyBox.style.background = soft;
+      whyBox.style.borderColor = border;
+      document.getElementById('whyTitleWrap').style.color = main;
+      document.getElementById('whyTitle').textContent = p.whyTitle;
+      document.getElementById('whyBody').textContent = p.whyBody;
+
+      // Audio Prescription Card
+      const audioCard = document.getElementById('audioCard');
+      audioCard.style.background = soft;
+      audioCard.style.borderColor = border;
+      document.getElementById('playToggleBtn').style.background = `linear-gradient(135deg, ${main}, ${accent})`;
+      document.getElementById('audioFileBadge').textContent = p.audioFile;
+      document.getElementById('trackTitle').textContent = p.trackTitle;
+      const tb = document.getElementById('timbreBadge');
+      tb.textContent = p.timbre;
+      tb.style.background = 'var(--card)';
+      tb.style.color = main;
+      tb.style.border = `1px solid ${border}`;
+      document.getElementById('trackDesc').textContent = p.trackDesc;
+      document.getElementById('metaTone').textContent = p.metaTone;
+      document.getElementById('metaTone').style.color = main;
+      document.getElementById('metaRule').textContent = p.metaRule;
+      document.getElementById('metaFreq').textContent = p.metaFreq;
+
+      // Wellness Tips with Custom Colored SVGs
+      document.getElementById('tipsList').innerHTML = p.tips.map((t) => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex items-start gap-3">
+          <div class="shrink-0">${TIP_SVGS[t.kind]}</div>
+          <div class="space-y-0.5 min-w-0">
+            <div class="text-xs font-bold text-[var(--foreground)]">${t.title}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${t.body}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Closing Quote Card
+      const closingCard = document.getElementById('closingCard');
+      closingCard.style.background = `radial-gradient(circle at 50% 0%, ${soft} 0%, transparent 65%), var(--card)`;
+      closingCard.style.borderColor = border;
+      document.getElementById('closingQuote').textContent = p.quote;
+      document.getElementById('guardCount').style.color = main;
+      document.getElementById('saveBtn').style.background = `linear-gradient(135deg, ${main}, ${accent})`;
+      document.getElementById('actionToast').style.color = main;
+      document.getElementById('actionToast').textContent = '';
+    }
+
+    // Build top tabs
+    const tabsEl = document.getElementById('personaTabs');
+    tabsEl.innerHTML = PERSONAS.map((p) => `
+      <button type="button" data-id="${p.id}" class="tab-btn text-xs font-medium px-2.5 py-1 rounded-full border cursor-pointer">
+        ${p.tabLabel}
+      </button>
+    `).join('');
+    tabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (btn) renderPersona(btn.dataset.id);
+    });
+
+    // Play animation toggle
+    document.getElementById('playToggleBtn').addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      document.getElementById('playIcon').innerHTML = isPlaying
+        ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+      document.querySelectorAll('.eq-bar').forEach((b) => b.classList.toggle('paused', !isPlaying));
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      document.getElementById('actionToast').textContent = '✓ 已生成彩色日签长图预览（接入 App 后可直接保存至相册或分享微信）';
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      document.getElementById('actionToast').textContent = '✓ 已为您记下偏好，下次静心将沿用您的五行档案与声学偏好';
+    });
+
+    renderPersona('earth');
+  </script>
+</body>
+</html>

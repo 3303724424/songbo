@@ -1,0 +1,23 @@
+{
+  "style": "rub",
+  "beat_range": "0.5-4Hz",
+  "rank": 1,
+  "seed": 1407,
+  "prompt": "A rubbed Tibetan singing bowl with a slow amplitude-modulation beat of 0.5 to 4 beats per second (Hz), soft leather mallet, meditative rubbing.",
+  "metrics": {
+    "beat_peak_hz": 0.9500000000000001,
+    "beat_ratio": 0.9540386631124246,
+    "beat_depth": 3.4439886136353373,
+    "exact_in_range": true,
+    "tol_in_range": true,
+    "rms_dbfs": -16.983479292914993,
+    "peak": 0.890999972820282,
+    "flatness": 0.12587546434616778,
+    "score": 3.4702540012415612
+  },
+  "lora": "E:\\songbo\\按拍频训练\\songbo_output_strong\\epoch=2-step=1000.ckpt",
+  "lora_strength": 1.0,
+  "steps": 24,
+  "cfg_scale": 2.5,
+  "duration": 20.0
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>颂钵情绪安抚系统 - 路线图与实施方案评审</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .header h1 {
+            margin: 0 0 15px 0;
+            font-size: 2.2rem;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge.radar {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        /* 核心结论 */
+        .conclusion-banner {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .conclusion-banner h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--success);
+        }
+
+        /* 卡片网格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .card li {
+            margin-bottom: 10px;
+        }
+
+        .card li strong {
+            color: var(--text-main);
+        }
+
+        .icon-success { color: var(--success); font-size: 1.4rem;}
+        .icon-warning { color: var(--warning); font-size: 1.4rem;}
+        .icon-danger { color: var(--danger); font-size: 1.4rem;}
+
+        /* 流程图 */
+        .flowchart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .flow-step {
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .flow-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .flow-arrow {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            margin: 0 10px;
+        }
+
+        /* 团队分工 */
+        .team-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .team-table th, .team-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .team-table th {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .team-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* MVP Demo 步骤 */
+        .demo-timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 20px;
+        }
+
+        .demo-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--primary);
+        }
+
+        .demo-step {
+            position: relative;
+            margin-bottom: 20px;
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .demo-step::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 15px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            border: 3px solid var(--bg-color);
+        }
+
+        .highlight { color: var(--primary); font-weight: bold;}
+        .text-warning { color: var(--warning); }
+        .text-danger { color: var(--danger); }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 头部 -->
+    <div class="header">
+        <h1>颂钵情绪安抚系统 - 路线图评估与落地建议</h1>
+        <div class="badges">
+            <span class="badge">团队人数：9人</span>
+            <span class="badge radar">现有硬件：1个毫米波雷达</span>
+            <span class="badge">首选策略：软件仿真 / 数字孪生</span>
+        </div>
+    </div>
+
+    <!-- 核心结论 -->
+    <div class="conclusion-banner">
+        <div style="font-size: 2rem;">💡</div>
+        <div>
+            <h2>路线图（实施方案.md）整体评价：完全合适，非常克制且专业！</h2>
+            <p style="margin: 5px 0 0 0; color: var(--text-muted);">项目规避了“医疗诊断”和“伪科学频率”的巨坑。但基于目前资源，需要在硬件路径上做“软件替代”微调。</p>
+        </div>
+    </div>
+
+    <!-- 优势与微调 -->
+    <div class="grid">
+        <div class="card">
+            <h3><span class="icon-success">✔</span> 值得肯定的亮点</h3>
+            <ul>
+                <li><strong>合规底线稳：</strong>明确不是医疗设备，只做“状态趋势”和“放松辅助”。</li>
+                <li><strong>闭环清晰：</strong>采集 → 状态估计 → 干预决策 → 反馈 → 复测。</li>
+                <li><strong>克制聚焦：</strong>首版拒绝脑电、机械磨钵，降低复杂度。</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3><span class="icon-warning">⚠</span> 需要微调的“坑”</h3>
+            <ul>
+                <li><strong>硬件配置冲突：</strong>方案推荐了心率带，但团队只有雷达。<br><span class="text-warning">➔ 对策：用雷达数据 + 软件模拟生成假心率/HRV。</span></li>
+                <li><strong>避免陷入“频率玄学”：</strong>调研数据多基于统计，不能直接说“听40Hz治焦虑”。<br><span class="text-warning">➔ 对策：按“生理趋势（如HRV下降）”去匹配“声景风格（如舒缓/安定）”。</span></li>
+                <li><strong>实体颂钵成本高：</strong>不要碰机械敲击。<br><span class="text-warning">➔ 对策：用数字音频引擎（高保真音源）模拟。</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 系统闭环图 -->
+    <h2 style="margin-top: 40px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">🔄 核心业务闭环（数字孪生版）</h2>
+    <div class="flowchart">
+        <div class="flow-step">
+            <div class="flow-icon">📡</div>
+            <div>毫米波雷达<br><span style="font-size: 0.8rem; color: var(--text-muted);">(真实采集/模拟数据)</span></div>
+        </div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step">
+            <div class="flow-icon">🧠</div>
+            <div>状态判定引擎<br><span style="font-size: 0.8rem; color: var(--text-muted);">(分析HRV/呼吸)</span></div>
+        </div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step">
+            <div class="flow-icon">💻</div>
+            <div>决策与交互<br><span style="font-size: 0.8rem; color: var(--text-muted);">(询问是否播放)</span></div>
+        </div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step">
+            <div class="flow-icon">🎵</div>
+            <div>数字音频反馈<br><span style="font-size: 0.8rem; color: var(--text-muted);">(DAC+音箱/耳机)</span></div>
+        </div>
+    </div>
+
+    <!-- 团队分工建议 -->
+    <h2 style="margin-top: 40px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">👥 9人团队分工破局方案</h2>
+    <table class="team-table">
+        <thead>
+            <tr>
+                <th>分组模块</th>
+                <th>人数</th>
+                <th>核心任务</th>
+                <th>负责技术点</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>硬件与数据采集组</strong></td>
+                <td>2人</td>
+                <td>搞定唯一的毫米波雷达，写数据解析代码。</td>
+                <td>TI/云帆瑞达雷达SDK、串口通信、心跳呼吸解算。</td>
+            </tr>
+            <tr>
+                <td><strong>算法与后台组</strong></td>
+                <td>3人</td>
+                <td>写“生理数据模拟器”，开发状态判定算法。</td>
+                <td>开源数据集(WESAD)、RMSSD(HRV)算法、状态机逻辑。</td>
+            </tr>
+            <tr>
+                <td><strong>前端/交互UI组</strong></td>
+                <td>2人</td>
+                <td>做控制大屏、平板交互、自评问卷界面。</td>
+                <td>Web前端/Unity、数据可视化、用户授权弹窗。</td>
+            </tr>
+            <tr>
+                <td><strong>产品与音效组</strong></td>
+                <td>2人</td>
+                <td>整理声音档案（声景库），把控合规与测试。</td>
+                <td>声景参数设计、隐私协议、内部体验跑测。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- MVP 演示路线 -->
+    <h2 style="margin-top: 40px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">🚀 负责人最关心的：第一版Demo怎么演示？</h2>
+    <div class="demo-timeline">
+        <div class="demo-step">
+            <h4 style="margin: 0 0 5px 0; color: var(--primary);">Step 1: 准备环境</h4>
+            <p style="margin: 0; color: var(--text-muted);">电脑接上那个唯一的毫米波雷达，外接一个普通的USB DAC和音箱/耳机。屏幕展示系统UI。</p>
+        </div>
+        <div class="demo-step">
+            <h4 style="margin: 0 0 5px 0; color: var(--primary);">Step 2: 触发与判定</h4>
+            <p style="margin: 0; color: var(--text-muted);">体验者坐在雷达前，呼吸偏快（或后台代码注入模拟的高压数据）。UI界面上出现波形，系统提示：<span class="highlight">“检测到紧张趋势，是否播放3分钟颂钵声景？”</span></p>
+        </div>
+        <div class="demo-step">
+            <h4 style="margin: 0 0 5px 0; color: var(--primary);">Step 3: 干预反馈</h4>
+            <p style="margin: 0; color: var(--text-muted);">点击确认，系统通过音频接口播放一段高质量的数字颂钵音频（带淡入淡出），UI界面进入倒计时。</p>
+        </div>
+        <div class="demo-step">
+            <h4 style="margin: 0 0 5px 0; color: var(--primary);">Step 4: 效果复测</h4>
+            <p style="margin: 0; color: var(--text-muted);">3分钟后，UI展示干预前后的生理指标对比图（<span class="highlight">用模拟数据补全心率下降、HRV升高的趋势</span>），并弹出极简自评问卷。</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

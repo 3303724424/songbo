@@ -1,0 +1,34 @@
+<view class="page profile-page">
+  <view class="profile-nav"><view>我的</view><view class="profile-device">{{deviceSummary}}</view></view>
+  <view class="identity-row" bindtap="identityTap">
+    <view class="identity-avatar {{loggedIn?'active':''}}">{{loggedIn ? '钵' : '○'}}</view>
+    <view class="identity-copy"><view>{{loggedIn ? userName : '开启本机体验档案'}}</view><text>{{loggedIn ? '记录保存在当前设备' : '保存体验记录与偏好，无需云端同步'}}</text></view>
+    <view class="identity-next">›</view>
+  </view>
+
+  <view class="archive-banner" bindtap="archiveTap"><view class="archive-gem">✦</view><view><view>{{loggedIn ? '你的安心档案已开启' : '给每次体验留一个安静角落'}}</view><text>{{loggedIn ? '查看你的体验记录与感受变化' : '体验结束后，由你决定是否保存'}}</text></view><view class="archive-action">{{loggedIn ? '查看档案' : '开启档案'}}</view></view>
+
+  <view class="section-head"><view>我的体验</view><text bindtap="goRecords">查看全部 ›</text></view>
+  <view class="experience-grid"><view wx:for="{{experienceItems}}" wx:key="label" class="experience-item" bindtap="goRecords"><view class="experience-icon">{{item.icon}}</view><view>{{item.value}}</view><text>{{item.label}}</text></view></view>
+  <view class="line"></view>
+
+  <view class="section-head services-head"><view>常用服务</view></view>
+  <view class="service-grid"><view wx:for="{{services}}" wx:key="key" class="service-item" data-key="{{item.key}}" bindtap="handleService"><view class="service-icon">{{item.icon}}</view><text>{{item.label}}</text></view></view>
+  <view class="account-row" wx:if="{{loggedIn}}" bindtap="logout"><text>退出本机档案</text><text>›</text></view>
+
+  <view wx:if="{{showLogin}}" class="mask login-mask" catchtap="closeLogin">
+    <view class="login-sheet" catchtap="noop">
+      <view class="login-top"><view class="login-logo">钵</view><view><view class="login-title">开启本机体验档案</view><view class="login-subtitle">钵语知心</view></view><view class="close-login" bindtap="closeLogin">×</view></view>
+      <view class="login-line"></view>
+      <view class="login-copy">保存你的体验记录与偏好</view>
+      <view class="login-copy-subtitle">数据仅保存在当前设备，不会上传云端。</view>
+      <view class="permission-row"><view class="permission-icon">◉</view><view><view>微信昵称与头像（可选）</view><text>仅用于展示个人资料；拒绝授权也可使用本机档案</text></view></view>
+      <view class="privacy-note">体验结束后，你可以自主选择是否保存自评记录。原始传感器数据不会保存。</view>
+      <view class="login-actions"><button class="cancel-login" bindtap="closeLogin">取消</button><button class="allow-login" bindtap="allowLogin">开启档案</button></view>
+    </view>
+  </view>
+
+  <view wx:if="{{showInfo}}" class="mask info-mask" catchtap="closeInfo">
+    <view class="info-sheet" catchtap="noop"><view class="info-head"><view>{{infoTitle}}</view><view bindtap="closeInfo">×</view></view><view class="info-content">{{infoContent}}</view><button class="info-confirm" bindtap="closeInfo">知道了</button></view>
+  </view>
+</view>

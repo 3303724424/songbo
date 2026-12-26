@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/home/home",
+    "pages/experience/experience",
+    "pages/records/records",
+    "pages/profile/profile",
+    "pages/survey/survey",
+    "pages/preferences/preferences",
+    "pages/devices/devices",
+    "pages/plan/plan",
+    "pages/player/player",
+    "pages/article/article",
+    "pages/review/review"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F7F6EF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "定制体验",
+    "backgroundColor": "#F7F6EF",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#71809A",
+    "selectedColor": "#2864C7",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {"pagePath":"pages/home/home","text":"首页"},
+      {"pagePath":"pages/experience/experience","text":"体验"},
+      {"pagePath":"pages/records/records","text":"记录"},
+      {"pagePath":"pages/profile/profile","text":"我的"}
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

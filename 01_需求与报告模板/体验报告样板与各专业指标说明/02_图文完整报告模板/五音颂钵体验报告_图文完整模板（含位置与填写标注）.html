@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>五音颂钵体验报告 · 图文完整模板（含位置与填写标注）</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #ECE8E1;
+      color: #1F2937;
+      line-height: 1.4;
+    }
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background: #FAF8F4;
+      padding: 9mm 10.5mm 8mm 10.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    @media screen {
+      .a4-page { margin: 14px auto; box-shadow: 0 12px 36px rgba(0,0,0,0.14); }
+    }
+    .zone-box {
+      position: relative;
+      border: 1.3px dashed #2A9D8F;
+      border-radius: 11px;
+      background: #FFFFFF;
+      padding: 9px 11px 8px 11px;
+    }
+    .zone-tag {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: #1E7D71;
+      padding: 1.5px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.3px;
+      margin-bottom: 5px;
+    }
+    .slot {
+      background: #F4F7F6;
+      border: 1px dashed #94A3B8;
+      border-radius: 7px;
+      padding: 5px 7px;
+      font-size: 9px;
+      color: #334155;
+    }
+    .slot-var {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #0F766E;
+    }
+    .slot-desc {
+      font-size: 8.5px;
+      color: #64748B;
+      margin-top: 1.5px;
+      line-height: 1.35;
+    }
+    .row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 148px 1fr 112px;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .metrics-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+    .m-slot {
+      border-radius: 9px;
+      border: 1px dashed;
+      padding: 6px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .m-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .curve-grid {
+      display: grid;
+      grid-template-columns: 1fr 196px;
+      gap: 9px;
+      align-items: center;
+      background: #FAF8F4;
+      border: 1px dashed #CBD5E1;
+      border-radius: 9px;
+      padding: 6px 9px;
+    }
+    .tcm-grid {
+      display: grid;
+      grid-template-columns: 204px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .tcm-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 9px;
+    }
+    .tip-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #FAF8F4;
+      border: 1px dashed #CBD5E1;
+      border-radius: 8px;
+      padding: 5px 7px;
+    }
+    .still-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #E04F5F 0%, #F4A261 48%, #2563EB 100%);
+    }
+    .footer-slot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5px;
+      color: #475569;
+      border-top: 1px solid #CBD5E1;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="a4-page">
+
+    <!-- ==================== 区0：体检报告式页眉 ==================== -->
+    <section class="zone-box" style="padding:7px 11px;">
+      <div class="row-head">
+        <div>
+          <span class="zone-tag">区0 · 报告页眉（固定顶部）</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:26px;height:26px;border-radius:7px;background:#2A9D8F;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;">音</div>
+            <div>
+              <div style="font-size:13.5px;font-weight:800;color:#16302B;">五音颂钵 · 身心放松体验评估报告（图文标准模板）</div>
+              <div style="font-size:8.5px;color:#64748B;">左上：系统标识 + 主副标题（手机版精简为日期+顺时标签）</div>
+            </div>
+          </div>
+        </div>
+        <div class="slot" style="display:grid;grid-template-columns:repeat(2,auto);gap:2px 12px;white-space:nowrap;">
+          <div><span class="slot-var">体验人：{{userName}}</span></div>
+          <div><span class="slot-var">日期：{{sessionDateTime}}</span></div>
+          <div><span class="slot-var">时长：{{durationMin}}分钟</span></div>
+          <div><span class="slot-var">编号：{{reportId}}</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 区1：首屏总分 + 情绪主旨 + 颂钵主图 ==================== -->
+    <section class="zone-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <span class="zone-tag" style="margin-bottom:0;">区1 · 今日身心签（首屏总分与情绪定调｜按五音切换主题色）</span>
+        <span style="font-size:8.5px;color:#64748B;">色系：木#2A9D8F / 火#E76F51 / 土#D9922B / 金#4C8BF5 / 水#7C5CE6</span>
+      </div>
+      <div class="hero-grid">
+        <!-- 左：大字号总分 -->
+        <div class="slot" style="display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:8.5px;color:#64748B;font-weight:700;">【位置1A：综合总分】</div>
+          <div style="display:flex;align-items:baseline;gap:3px;margin:4px 0;white-space:nowrap;">
+            <span style="font-size:19px;font-weight:900;line-height:1;color:#2A9D8F;">{{score}}</span>
+            <span style="font-size:10.5px;font-weight:700;color:#64748B;">/ 10分</span>
+          </div>
+          <div class="slot-var">{{scoreDelta}}（较体验前）</div>
+          <div class="slot-desc">字号 40pt 加粗，首屏最醒目</div>
+        </div>
+        <!-- 中：顺时标签 + 情绪标题 -->
+        <div class="slot" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <span style="font-size:8px;padding:1.5px 6px;border-radius:99px;background:rgba(42,157,143,0.14);color:#0F766E;font-weight:700;">目标：{{q1_scene}}</span>
+            <span style="font-size:8px;padding:1.5px 6px;border-radius:99px;background:rgba(76,139,245,0.14);color:#2563EB;font-weight:700;">六气：{{sixQiName}}</span>
+            <span style="font-size:8px;padding:1.5px 6px;border-radius:99px;background:rgba(124,92,230,0.14);color:#7C5CE6;font-weight:700;">时段：{{timeSlotName}}</span>
+          </div>
+          <div style="margin-top:4px;">
+            <div class="slot-var">【位置1B：情绪主标题】{{heroTitle}}（12–18字温润共情句）</div>
+            <div class="slot-desc">【位置1C：总结摘要】{{heroSummary}}（说明体验时长、能量状态转变与体验后核心状态标签 {{finalState}}，不写治疗词）</div>
+          </div>
+        </div>
+        <!-- 右：颂钵矢量图 + 五音印章 -->
+        <div class="slot" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+          <svg width="56" height="56" viewBox="0 0 96 96" fill="none">
+            <circle cx="48" cy="48" r="40" stroke="#2A9D8F" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M25 48 C25 63 34.5 70 48 70 C61.5 70 71 63 71 48 Z" fill="#2A9D8F"/>
+            <ellipse cx="48" cy="48" rx="23" ry="5" fill="#FFF8EC" stroke="#2A9D8F" stroke-width="1.6"/>
+            <text x="48" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">音</text>
+          </svg>
+          <div class="slot-var">{{toneStamp}}</div>
+          <div class="slot-desc">【位置1D】主题色颂钵图</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 区2 & 区3：身体变化四卡 + 40分钟过程曲线 ==================== -->
+    <section class="zone-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <span class="zone-tag" style="margin-bottom:0;">区2 · 身体变化实测一览（四项彩色矢量对比卡｜体验前 → 体验后）</span>
+        <span style="font-size:8.5px;color:#64748B;">采集来源：智能手表监测 + 体验前后主观自评</span>
+      </div>
+
+      <div class="metrics-4">
+        <!-- 卡1：心率与HRV -->
+        <div class="m-slot" style="background:rgba(224,79,95,0.06);border-color:#E04F5F;">
+          <div class="m-top">
+            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" style="flex-shrink:0"><rect width="48" height="48" rx="12" fill="rgba(224,79,95,0.16)"/><path d="M24 36 C24 36 12 28.5 12 20 C12 15.8 15 13 18.5 13 C21 13 23 14.3 24 16 C25 14.3 27 13 29.5 13 C33 13 36 15.8 36 20 C36 28.5 24 36 24 36 Z" fill="#E04F5F"/><path d="M10 24 H17 L19.5 19.5 L22.5 28 L25.5 22 L28 24 H38" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <div>
+              <div style="font-size:9px;font-weight:800;color:#E04F5F;">【2A】心跳与HRV</div>
+              <div class="slot-var">{{hrBefore}}→{{hrAfter}}次/分</div>
+            </div>
+          </div>
+          <div class="slot-desc">副指标：RMSSD {{rmssdDelta}}（后台存RR/SDNN，前端译为“心神变稳”）</div>
+        </div>
+
+        <!-- 卡2：呼吸节律 -->
+        <div class="m-slot" style="background:rgba(42,157,143,0.06);border-color:#2A9D8F;">
+          <div class="m-top">
+            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" style="flex-shrink:0"><rect width="48" height="48" rx="12" fill="rgba(42,157,143,0.16)"/><path d="M10 19 H27 C30 19 32 16.5 32 14 C32 12 30.5 10.5 28.5 10.5" stroke="#1D8A7E" stroke-width="2.8" stroke-linecap="round"/><path d="M9 26 H34 C37 26 38.5 28 38.5 30.2 C38.5 32.5 36.8 34 34.5 34" stroke="#2A9D8F" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <div>
+              <div style="font-size:9px;font-weight:800;color:#2A9D8F;">【2B】呼吸节律</div>
+              <div class="slot-var">{{brBefore}}→{{brAfter}}次/分</div>
+            </div>
+          </div>
+          <div class="slot-desc">填入前后呼吸率与深缓评语（来源：智能手表监测）</div>
+        </div>
+
+        <!-- 卡3：身体安稳静卧度 -->
+        <div class="m-slot" style="background:rgba(37,99,235,0.06);border-color:#2563EB;">
+          <div class="m-top">
+            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" style="flex-shrink:0"><rect width="48" height="48" rx="12" fill="rgba(37,99,235,0.16)"/><circle cx="16" cy="24" r="3.5" fill="#2563EB"/><path d="M20 27 C24 25 29 25 36 27 C37 27.5 37.5 29 36.5 30.5 H20 Z" fill="#3B82F6"/><path d="M10 34.5 Q24 37.5 38 34.5" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <div>
+              <div style="font-size:9px;font-weight:800;color:#2563EB;">【2C】安稳静卧度</div>
+              <div class="slot-var">{{stillBefore}}→{{stillPct}}%</div>
+            </div>
+          </div>
+          <div class="still-bar"></div>
+          <div class="slot-desc">动态色阶：40%偏红→95%偏蓝，图标/底色联动变色</div>
+        </div>
+
+        <!-- 卡4：情绪与主观松弛 -->
+        <div class="m-slot" style="background:rgba(124,92,230,0.06);border-color:#7C5CE6;">
+          <div class="m-top">
+            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" style="flex-shrink:0"><rect width="48" height="48" rx="12" fill="rgba(124,92,230,0.16)"/><path d="M24 12 C20.5 18 20.5 24 24 30 C27.5 24 27.5 18 24 12 Z" fill="#7C5CE6"/><path d="M24 30 C17 27 13 21 13 16 C18.5 18 22 22 24 30 Z" fill="#A78BFA"/><path d="M24 30 C31 27 35 21 35 16 C29.5 18 26 22 24 30 Z" fill="#A78BFA"/></svg>
+            <div>
+              <div style="font-size:9px;font-weight:800;color:#7C5CE6;">【2D】主观松弛自评</div>
+              <div class="slot-var">{{moodBefore}}→{{moodAfter}}分</div>
+            </div>
+          </div>
+          <div class="slot-desc">填入紧张/疲惫/安宁量表前后自评差值（1–10分制）</div>
+        </div>
+      </div>
+
+      <!-- 区3：40分钟放松曲线 -->
+      <div class="curve-grid">
+        <svg viewBox="0 0 420 82" width="100%" height="72" fill="none">
+          <line x1="16" y1="14" x2="404" y2="14" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+          <line x1="16" y1="38" x2="404" y2="38" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+          <line x1="16" y1="62" x2="404" y2="62" stroke="#CBD5E1"/>
+          <path d="M 28 52 C 66 52, 66 44, 102 44 C 138 44, 138 30, 176 30 C 214 30, 214 20, 252 20 C 290 20, 290 15, 326 15 C 362 15, 362 17, 396 17" stroke="#2A9D8F" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <circle cx="28" cy="52" r="3.2" fill="#F4A261"/><circle cx="102" cy="44" r="3.2" fill="#E9A84C"/><circle cx="176" cy="30" r="3.2" fill="#2A9D8F"/><circle cx="252" cy="20" r="3.2" fill="#2A9D8F"/><circle cx="326" cy="15" r="5" fill="#2A9D8F"/><circle cx="396" cy="17" r="3.2" fill="#2563EB"/>
+          <text x="28" y="76" text-anchor="middle" font-size="9" fill="#64748B">进场(0-5m)</text>
+          <text x="102" y="76" text-anchor="middle" font-size="9" fill="#64748B">基线(5-10m)</text>
+          <text x="176" y="76" text-anchor="middle" font-size="9" fill="#64748B">初松(10-20m)</text>
+          <text x="252" y="76" text-anchor="middle" font-size="9" fill="#64748B">深浸(20-30m)</text>
+          <text x="326" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#1E7D71">静默(30-35m)</text>
+          <text x="396" y="76" text-anchor="middle" font-size="9" fill="#64748B">收束(35-40m)</text>
+        </svg>
+        <div>
+          <span class="zone-tag" style="background:#334155;">区3 · 40分钟过程放松曲线</span>
+          <div class="slot-var">数据：{{curvePoints[6]}} / 峰值：{{peakMin}}</div>
+          <div class="slot-desc">按6个课程时段聚合心率+HRV+体动绘制平滑曲线，右侧填1–2句过程解读 {{curveCaption}}。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 区4：顺时五行气机雷达图与选音解读 ==================== -->
+    <section class="zone-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <span class="zone-tag" style="margin-bottom:0;">区4 · 顺时五行气机画像与选音解读（对接 app.md 计分引擎）</span>
+        <span style="font-size:8.5px;color:#64748B;">公式：Score(E) = BaseScore(1~5) + 六气(+0.8) + 时段(+0.3)</span>
+      </div>
+      <div class="tcm-grid">
+        <!-- 左：五色雷达图占位 -->
+        <div class="slot" style="text-align:center;padding:5px;">
+          <svg viewBox="0 0 220 176" width="186" height="148" fill="none">
+            <polygon points="110,28 164,67 143,131 77,131 56,67" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+            <polygon points="110,55 137,75 127,107 93,107 83,75" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+            <polygon points="110,36 146,72 130,114 92,110 74,74" fill="#E76F51" fill-opacity="0.16" stroke="#E76F51" stroke-width="1.8"/>
+            <polygon points="110,58 134,76 125,105 95,105 86,76" fill="#2A9D8F" fill-opacity="0.2" stroke="#2A9D8F" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="110" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2A9D8F">木·舒展 {{scores.wood}}</text>
+            <text x="188" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#E76F51">火·和光</text>
+            <text x="155" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="#D9922B">土·归心</text>
+            <text x="65" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="#4C8BF5">金·澄怀</text>
+            <text x="32" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#7C5CE6">水·静夜</text>
+            <text x="110" y="168" text-anchor="middle" font-size="8.5" fill="#64748B">红实线=体验前倾向 ｜ 绿虚线=体验后趋稳</text>
+          </svg>
+        </div>
+        <!-- 右：3胶囊 + 选音原理解读 -->
+        <div>
+          <div class="tcm-3">
+            <div class="slot"><div class="slot-var">【4A 主导倾向】</div><div class="slot-desc">{{dominantElement}}（最高分五行+脏腑）</div></div>
+            <div class="slot"><div class="slot-var">【4B 虚实比喻】</div><div class="slot-desc">{{q7_energy}}（拉满的弓/没电电池/平和）</div></div>
+            <div class="slot"><div class="slot-var">【4C 顺时加权】</div><div class="slot-desc">{{sixQiElement}}(+0.8) + {{timeElement}}(+0.3)</div></div>
+          </div>
+          <div class="slot" style="background:rgba(42,157,143,0.07);border-color:#2A9D8F;">
+            <div class="slot-var">【4D 选音原理解读框】为什么今晚为你定制了《{{trackName}}》？</div>
+            <div class="slot-desc">填入约 70–90 字大白话解读：结合用户近一周典型自述（Q2–Q6最高维度）+ 虚实状态（Q7），解释 PRO_MODE 虚则补其母 / 实则疏导平抑逻辑，避免晦涩医理与疾病诊断词。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 区5 & 区6 并排：专属五音处方 + 日常微养护 ==================== -->
+    <div class="two-col">
+      <section class="zone-box">
+        <span class="zone-tag">区5 · 专属五音处方卡</span>
+        <div class="slot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;background:rgba(42,157,143,0.07);">
+          <div>
+            <div class="slot-var">【5A】《{{trackName}}》· {{primaryTone}}</div>
+            <div class="slot-desc">文件：{{audioFile}}（01_gong～05_zhi）｜听感：{{q8_timbre}}</div>
+          </div>
+          <span style="font-size:8.5px;color:#0F766E;font-weight:700;white-space:nowrap;">[五彩声波图]</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:6px;">
+          <div class="slot" style="text-align:center;"><div class="slot-var">对应五音</div><div class="slot-desc">{{toneElement}}</div></div>
+          <div class="slot" style="text-align:center;"><div class="slot-var">调和方向</div><div class="slot-desc">{{routingRule}}</div></div>
+          <div class="slot" style="text-align:center;"><div class="slot-var">建议复听</div><div class="slot-desc">{{bestTime}}</div></div>
+        </div>
+        <div class="slot"><div class="slot-var">【5B 居家复听指引】</div><div class="slot-desc">{{homeGuide}}（1–2句说明时长与下次切换条件）</div></div>
+      </section>
+
+      <section class="zone-box">
+        <span class="zone-tag">区6 · 带回日常的温柔养护（固定 3 条微习惯）</span>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div class="tip-row">
+            <span style="width:22px;height:22px;border-radius:6px;background:rgba(42,157,143,0.16);color:#1E7D71;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">茶</span>
+            <div><div class="slot-var">【6A 饮食一小口】{{tip1_title}}</div><div class="slot-desc">{{tip1_body}}（顺应主导五行的温润茶饮/食养，≤30字）</div></div>
+          </div>
+          <div class="tip-row">
+            <span style="width:22px;height:22px;border-radius:6px;background:rgba(231,111,81,0.16);color:#C85538;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">动</span>
+            <div><div class="slot-var">【6B 睡前两分钟】{{tip2_title}}</div><div class="slot-desc">{{tip2_body}}（零门槛松肩/泡脚/呼吸小动作，≤30字）</div></div>
+          </div>
+          <div class="tip-row">
+            <span style="width:22px;height:22px;border-radius:6px;background:rgba(124,92,230,0.16);color:#6D4AD8;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">时</span>
+            <div><div class="slot-var">【6C 顺时小提醒】{{tip3_title}}</div><div class="slot-desc">{{tip3_body}}（结合当令六气与起居作息提醒，≤30字）</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 区7：身心日签与合规页脚 ==================== -->
+    <section class="zone-box" style="padding:7px 11px;">
+      <div class="row-head" style="margin-bottom:5px;">
+        <div style="flex:1;min-width:0;">
+          <span class="zone-tag">区7 · 致今晚的你（情绪日签与合规声明）</span>
+          <div class="slot"><span class="slot-var">【7A 暖心日签语录】</span>{{closingQuote}}（25–45字情绪价值金句，左配彩色莲花矢量图；手机版下方附“保存日签长图 / 预约下次声浴”双按钮）</div>
+        </div>
+        <div class="slot" style="text-align:center;white-space:nowrap;flex-shrink:0;">
+          <div class="slot-var">【7B 累计守护】</div>
+          <div style="font-size:11px;font-weight:800;color:#2A9D8F;">第 {{sessionCount}} 次</div>
+        </div>
+      </div>
+      <div class="footer-slot">
+        <span><strong>【固定合规页脚·不可删改】</strong>理论参考：《黄帝内经·素问·阴阳应象大论》五音与顺时养生框架</span>
+        <span>免责声明：本报告仅供五音选曲与身心放松体验参考，不作任何医疗诊断或治疗宣称</span>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

@@ -1,44 +1,368 @@
 const app = getApp();
+const previewFactory = require('../../utils/prototype-preview');
+const store = require('../../utils/prototype-store');
+const survey = require('../../utils/prototype-survey');
+const devicePlan = require('../../utils/prototype-device-plan');
+const persistence = require('../../utils/prototype-persistence');
+
+const { COPY, QUESTIONS, TOTAL_QUESTIONS } = survey;
+
+function consumeEntryPreset() {
+  const globalData = app && app.globalData;
+  if (!globalData || !globalData.surveyPreset) return '';
+  const preset = globalData.surveyPreset;
+  delete globalData.surveyPreset;
+  return preset;
+}
+
+function readViewportFit() {
+  try {
+    const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : (typeof wx.getSystemInfoSync === 'function' ? wx.getSystemInfoSync() : null);
+    return survey.viewportFit(info);
+  } catch (error) {
+    return { fitScale: 1, typeScale: 1, panelRpx: 1040, viewportRpx: 1493 };
+  }
+}
 
 Page({
   data: {
-    goals: ['放松安定', '准备入睡', '恢复专注', '冥想'],
-    durations: ['3 分钟', '10 分钟', '20 分钟'],
-    sounds: ['轻柔、留白多', '节奏更清晰', '极低音量'],
-    events: ['压力事务', '睡前思绪', '身体疲惫', '没有明确原因'],
-    discomforts: ['没有', '有一点不适', '明显不适，不想继续'],
-    goal: '放松安定', duration: '10 分钟', sound: '轻柔、留白多',
-    event: '没有补充', discomfort: '没有', isReturning: false,
-    showAdjust: true, showDetails: false, showDurationPicker: false,
-    customMinutes: 15, isCustomDuration: false, showNotice: true
+    copy: COPY,
+    step: 0,
+    kind: 'direction',
+    question: QUESTIONS[0],
+    selectedId: '',
+    counter: 'Q1 / 8',
+    progress: [],
+    showProgress: true,
+    chrome: {},
+    durationOptions: [],
+    selectedDurationId: '10',
+    durationSummary: '',
+    customOptions: survey.customOptions(),
+    sheetMinutes: 5,
+    showCustom: false,
+    completed: null,
+    playingId: '',
+    fitScale: 1,
+    typeScale: 1
   },
-  onShow() { wx.hideTabBar(); },
-  onLoad() {
-    const used = wx.getStorageSync('songbo_has_used');
-    const p = app.globalData.preferences || {};
-    const duration = p.duration || '10 分钟';
-    const matched = /^(\d+) 分钟$/.exec(duration);
-    this.setData({ isReturning: !!used, showAdjust: !used, goal: p.goal === '尽快安静下来' ? '放松安定' : (p.goal || '放松安定'), duration, sound: p.sound || '轻柔、留白多', customMinutes: matched ? Number(matched[1]) : 15, isCustomDuration: !this.data.durations.includes(duration), showNotice: true });
+
+  onLoad(options) {
+    this.setData(readViewportFit());
+    this.preview = previewFactory.createPreview(this, { maxPlayMs: 4000 });
+    this._pendingTimer = null;
+    this._resumeAdvance = null;
+    this._draft = null;
+
+    const explicit = options && options.preset ? options.preset : '';
+    const rawPreset = explicit || consumeEntryPreset();
+    const directionId = survey.directionForPreset(rawPreset);
+    const emotionId = survey.emotionIdForPreset(rawPreset);
+    let draft = null;
+    if (!directionId && !emotionId && !explicit) draft = survey.restoreDraft(store.surveyDraft());
+    if (!draft) draft = survey.createDraft({ directionId, emotionId });
+    this.render(draft, { showCustom: false });
   },
-  startSurvey() { this.setData({ showNotice: false }); },
-  selectGoal(e) { this.setData({ goal: e.currentTarget.dataset.value }); },
-  selectDuration(e) { this.setData({ duration: e.currentTarget.dataset.value, isCustomDuration: false }); },
-  openDurationPicker() { this.setData({ showDurationPicker: true }); },
-  closeDurationPicker() { this.setData({ showDurationPicker: false }); },
-  stopTap() {},
-  customMinuteChange(e) { this.setData({ customMinutes: Number(e.detail.value) }); },
-  chooseQuickMinute(e) { this.setData({ customMinutes: Number(e.currentTarget.dataset.value) }); },
-  confirmCustomDuration() { this.setData({ duration: `${this.data.customMinutes} 分钟`, isCustomDuration: true, showDurationPicker: false }); },
-  selectSound(e) { this.setData({ sound: e.currentTarget.dataset.value }); },
-  selectEvent(e) { this.setData({ event: e.currentTarget.dataset.value }); },
-  selectDiscomfort(e) { this.setData({ discomfort: e.currentTarget.dataset.value }); },
-  toggleAdjust() { this.setData({ showAdjust: true }); },
-  toggleDetails() { this.setData({ showDetails: !this.data.showDetails }); },
-  next() {
-    app.globalData.survey = { event: this.data.event, discomfort: this.data.discomfort };
-    app.globalData.preferences = { goal: this.data.goal, duration: this.data.duration, sound: this.data.sound };
-    app.globalData.session.beforeLevel = null;
-    app.globalData.session.mode = this.data.discomfort === '明显不适，不想继续' ? 'alternative' : 'bowl';
+
+  onHide() {
+    // 页面隐藏时撤销计时器；若隐藏前正在等“选中态→下一题”的短停留，回来时续上，
+    // 避免来电或切后台让 Q2–Q8 停在有选中项却没有“下一题”按钮的状态。
+    if (this._pendingTimer !== null && this._pendingTimer !== undefined) {
+      this._resumeAdvance = this.data.step + 1;
+    }
+    this.cancelAdvance();
+    if (this.preview) this.preview.pause();
+  },
+
+  onShow() {
+    if (this._resumeAdvance !== null && this._resumeAdvance !== undefined && this._draft) {
+      const nextStep = this._resumeAdvance;
+      this._resumeAdvance = null;
+      this.scheduleAdvance(nextStep);
+    }
+  },
+
+  onUnload() {
+    this._resumeAdvance = null;
+    this.cancelAdvance();
+    if (this.preview) this.preview.destroy();
+  },
+
+  chromeFor(draft, kind) {
+    if (kind === 'direction') {
+      let lead = draft.entryPreset ? COPY.hero.direction.presetLead : COPY.hero.direction.lead;
+      const emotion = survey.EMOTION_PRESETS[draft.emotionId];
+      if (draft.entryPreset && emotion) {
+        const direction = survey.DIRECTION_BY_ID[draft.answers.Q1] || survey.DIRECTIONS[0];
+        lead = `已带入「${emotion.tag}」的感受，已预选「${direction.label}」，可修改后继续。`;
+      }
+      return {
+        title: COPY.header.survey,
+        kicker: COPY.hero.kicker,
+        heading: COPY.hero.direction.heading,
+        lead
+      };
+    }
+    if (kind === 'scale' || kind === 'discomfort') {
+      return {
+        title: COPY.header.survey,
+        kicker: COPY.hero.kicker,
+        heading: COPY.hero.feeling.heading,
+        lead: COPY.hero.feeling.lead
+      };
+    }
+    if (kind === 'sound') {
+      return {
+        title: COPY.header.survey,
+        kicker: COPY.hero.kicker,
+        heading: COPY.hero.sound.heading,
+        lead: COPY.hero.sound.lead
+      };
+    }
+    if (kind === 'duration') {
+      return {
+        title: COPY.header.duration,
+        kicker: COPY.hero.duration.kicker,
+        heading: COPY.hero.duration.heading,
+        lead: COPY.hero.duration.lead
+      };
+    }
+    return {
+      title: COPY.header.complete,
+      kicker: COPY.hero.complete.kicker,
+      heading: COPY.hero.complete.heading,
+      lead: COPY.hero.complete.lead
+    };
+  },
+
+  viewModel(draft) {
+    const step = draft.step;
+    const question = survey.questionAt(step);
+    const kind = question ? question.kind : step === 8 ? 'duration' : 'complete';
+    const showProgress = step < TOTAL_QUESTIONS || step === 9;
+    const activeCount = step === 9 ? TOTAL_QUESTIONS : Math.min(step + 1, TOTAL_QUESTIONS);
+    const progress = [];
+    for (let index = 0; index < TOTAL_QUESTIONS; index += 1) {
+      progress.push({ index, active: index < activeCount });
+    }
+    const model = {
+      copy: COPY,
+      step,
+      kind,
+      question,
+      // OpenPencil 26:474 的 Q7 默认高亮首项“没有”；这里只预选展示，用户仍可改选并保存真实选择。
+      selectedId: question ? draft.answers[question.id] || (question.id === 'Q7' ? 'none' : '') : '',
+      counter: question ? `${question.id} / ${TOTAL_QUESTIONS}` : '',
+      progress,
+      showProgress,
+      chrome: this.chromeFor(draft, kind),
+      durationOptions: survey.durationOptionsFor(draft.selectedDurationId),
+      selectedDurationId: draft.selectedDurationId,
+      isCustomSelected: survey.isCustomDurationId(draft.selectedDurationId),
+      durationSummary: survey.durationSummary(draft.selectedDurationId, draft.customMinutes),
+      customOptions: survey.customOptions(),
+      sheetMinutes: survey.sheetInitialMinutes(draft),
+      completed: step === 9 ? survey.buildCompletion(draft) : null
+    };
+    return model;
+  },
+
+  render(draft, extra) {
+    this._draft = survey.clone(draft);
+    const next = Object.assign(this.viewModel(draft), extra || {});
+    this.setData(next);
+    store.saveSurveyDraft(this._draft);
+    return next;
+  },
+
+  cancelAdvance() {
+    if (this._pendingTimer !== null && this._pendingTimer !== undefined) clearTimeout(this._pendingTimer);
+    this._pendingTimer = null;
+  },
+
+  scheduleAdvance(nextStep) {
+    this.cancelAdvance();
+    this._pendingTimer = setTimeout(() => {
+      this._pendingTimer = null;
+      if (this.data.step !== nextStep - 1) return;
+      const draft = survey.clone(this._draft);
+      draft.step = nextStep;
+      draft.status = 'in_progress';
+      this.render(draft);
+    }, survey.ADVANCE_DELAY_MS);
+  },
+
+  choose(e) {
+    const question = this.data.question;
+    const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
+    if (!question || !survey.isValidAnswer(question, id)) return;
+
+    const wasAdvancing = this._pendingTimer !== null && this._pendingTimer !== undefined;
+    const hadAnswer = Object.prototype.hasOwnProperty.call(this._draft.answers, question.id);
+    this.cancelAdvance();
+    if (this.preview) this.preview.pause();
+
+    const draft = survey.clone(this._draft);
+    draft.answers[question.id] = id;
+    draft.status = 'in_progress';
+
+    if (question.id === 'Q1') {
+      // 首页带入或返回修改时保留可编辑态，由“下一题”确认；首次手工选择按原型短高亮后自动跳转。
+      const autoAdvance = wasAdvancing || (!draft.entryPreset && !hadAnswer);
+      this.render(draft);
+      if (autoAdvance) this.scheduleAdvance(1);
+      return;
+    }
+
+    this.render(draft);
+    this.scheduleAdvance(this.data.step + 1);
+  },
+
+  nextDirection() {
+    if (!this.data.selectedId) {
+      wx.showToast({ title: COPY.toast.chooseDirection, icon: 'none' });
+      return;
+    }
+    this.cancelAdvance();
+    if (this.preview) this.preview.pause();
+    this.goToStep(1);
+  },
+
+  goToStep(step) {
+    const draft = survey.clone(this._draft);
+    draft.step = step;
+    draft.status = 'in_progress';
+    this.render(draft);
+  },
+
+  goHome() {
+    this.cancelAdvance();
+    if (this.preview) this.preview.pause();
+    const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : [];
+    if (pages.length > 1 && wx.navigateBack) wx.navigateBack({ delta: 1 });
+    else wx.switchTab({ url: '/pages/home/home' });
+  },
+
+  back() {
+    if (this.data.showCustom) {
+      this.closeCustom();
+      return;
+    }
+    this.cancelAdvance();
+    if (this.preview) this.preview.pause();
+    if (this.data.step === 0) {
+      this.goHome();
+      return;
+    }
+    this.goToStep(this.data.step - 1);
+  },
+
+  previewTone(e) {
+    if (this.data.step !== 7) return;
+    const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
+    const question = QUESTIONS[7];
+    if (!survey.isValidAnswer(question, id)) return;
+    this.preview.toggle(`q8-${id}`);
+  },
+
+  selectDuration(e) {
+    if (this.data.step !== 8) return;
+    const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
+    if (!survey.isPresetDuration(id)) return;
+    const draft = survey.clone(this._draft);
+    draft.selectedDurationId = id;
+    draft.status = 'in_progress';
+    this.render(draft);
+  },
+
+  openCustom() {
+    if (this.data.step !== 8) return;
+    this.setData({ showCustom: true, sheetMinutes: survey.sheetInitialMinutes(this._draft) });
+  },
+
+  closeCustom() {
+    this.setData({ showCustom: false });
+  },
+
+  selectSheetPreset(e) {
+    const minutes = Number(e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.minutes : 0);
+    if (!survey.CUSTOM_PRESETS.includes(minutes)) return;
+    this.setData({ sheetMinutes: minutes });
+  },
+
+  confirmCustom() {
+    const minutes = Number(this.data.sheetMinutes);
+    if (!survey.CUSTOM_PRESETS.includes(minutes)) return;
+    const draft = survey.clone(this._draft);
+    draft.selectedDurationId = `custom-${minutes}`;
+    draft.customMinutes = minutes;
+    draft.status = 'in_progress';
+    this.render(draft);
+    this.setData({ showCustom: false });
+  },
+
+  confirmDuration() {
+    if (this.data.step !== 8 || !survey.isComplete(this._draft)) return;
+    this.cancelAdvance();
+    if (this.preview) this.preview.pause();
+    const draft = survey.clone(this._draft);
+    draft.status = 'completed';
+    draft.step = 9;
+    draft.completedAt = Date.now();
+    const completion = survey.buildCompletion(draft);
+    const legacy = survey.toLegacyState(draft, completion);
+    this.applyLegacyState(legacy, draft);
+    this.render(draft, { showCustom: false });
+  },
+
+  applyLegacyState(legacy, draft) {
+    const globalData = app && app.globalData;
+    if (!globalData) return;
+    const prototype = {
+      version: survey.VERSION,
+      status: 'completed',
+      answers: survey.clone(draft.answers),
+      durationId: draft.selectedDurationId,
+      durationMinutes: survey.selectedMinutes(draft),
+      emotionId: draft.emotionId || '',
+      completedAt: draft.completedAt
+    };
+    globalData.survey = Object.assign({}, globalData.survey || {}, legacy.survey, { prototype });
+    globalData.preferences = Object.assign({}, globalData.preferences || {}, legacy.preferences, {
+      prototype,
+      duration: legacy.preferences.duration,
+      durationId: draft.selectedDurationId,
+      durationMinutes: prototype.durationMinutes,
+      emotionId: draft.emotionId || ''
+    });
+    globalData.session = Object.assign({}, globalData.session || {}, legacy.session);
+    if (draft.emotionId) globalData.emotionPreset = draft.emotionId;
+    const existingPlan = globalData.plan || {};
+    const devices = globalData.devices || {};
+    const plan = devicePlan.buildLocalPlanState({
+      guideId: existingPlan.guideId,
+      deviceConnected: Boolean(devices.connected && devices.simulated),
+      durationText: legacy.preferences.duration,
+      durationId: draft.selectedDurationId,
+      emotionId: draft.emotionId || ''
+    });
+    globalData.plan = plan;
+    persistence.savePreferences(globalData.preferences);
+    persistence.savePlan(plan);
+  },
+
+  toggleMatchPreview() {
+    if (this.data.step !== 9) return;
+    this.preview.toggle('match');
+  },
+
+  openPlan() {
+    wx.navigateTo({ url: '/pages/plan/plan' });
+  },
+
+  openDevices() {
     wx.navigateTo({ url: '/pages/devices/devices' });
-  }
+  },
+
+  noop() {}
 });

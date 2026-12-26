@@ -1,0 +1,208 @@
+{
+  "male": {
+    "file": "钵语知心-产品展示片-男声版-tide-1080p.mp4",
+    "bytes": 8676306,
+    "sha256": "04b5e1935cfac369d2b0816082801fddb5854eb96ee65e920d9df7864d5c7983",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "nb_read_frames": "3725"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "nb_read_frames": "5821"
+        }
+      ],
+      "format": {
+        "duration": "124.166667",
+        "size": "8676306",
+        "bit_rate": "559010"
+      }
+    },
+    "videoStreamHash": "0,v,SHA256=66c37e74797853845f630855516ff0320ce2087a27685cea5f2b0759870106f8",
+    "audioStreamHash": "0,a,SHA256=6254059ce4d8ed190f825cb63534b60079673542e16aeeaf231b3cc382d1abaf",
+    "volume": {
+      "meanDb": -24.4,
+      "maxDb": -5.8
+    },
+    "tailRms": [
+      {
+        "from": 120.0,
+        "to": 120.25,
+        "rmsDbfs": -41.5,
+        "peak": 859
+      },
+      {
+        "from": 120.35,
+        "to": 120.6,
+        "rmsDbfs": -43.1,
+        "peak": 691
+      },
+      {
+        "from": 120.7,
+        "to": 120.95,
+        "rmsDbfs": -45.8,
+        "peak": 407
+      },
+      {
+        "from": 121.05,
+        "to": 121.3,
+        "rmsDbfs": -48.1,
+        "peak": 298
+      },
+      {
+        "from": 121.4,
+        "to": 121.65,
+        "rmsDbfs": -50.2,
+        "peak": 245
+      },
+      {
+        "from": 121.75,
+        "to": 122.0,
+        "rmsDbfs": -53.2,
+        "peak": 151
+      },
+      {
+        "from": 122.1,
+        "to": 122.35,
+        "rmsDbfs": -56.0,
+        "peak": 116
+      },
+      {
+        "from": 122.45,
+        "to": 122.7,
+        "rmsDbfs": -59.3,
+        "peak": 86
+      },
+      {
+        "from": 122.8,
+        "to": 123.05,
+        "rmsDbfs": -63.9,
+        "peak": 54
+      },
+      {
+        "from": 123.15,
+        "to": 123.4,
+        "rmsDbfs": -70.6,
+        "peak": 26
+      }
+    ]
+  },
+  "female": {
+    "file": "钵语知心-产品展示片-女声版-stella-1080p.mp4",
+    "bytes": 8677005,
+    "sha256": "0ec44c47b899a20953fdf6390c64f6a0315ff6a6b9c305498ce1eee82ac6a66d",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "nb_read_frames": "3725"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "nb_read_frames": "5821"
+        }
+      ],
+      "format": {
+        "duration": "124.166667",
+        "size": "8677005",
+        "bit_rate": "559055"
+      }
+    },
+    "videoStreamHash": "0,v,SHA256=66c37e74797853845f630855516ff0320ce2087a27685cea5f2b0759870106f8",
+    "audioStreamHash": "0,a,SHA256=df8f169ec69ffbebe7c7613d5d2fa8f95f2666533b674811d58006bc0b9a2e3e",
+    "volume": {
+      "meanDb": -22.9,
+      "maxDb": -5.8
+    },
+    "tailRms": [
+      {
+        "from": 120.0,
+        "to": 120.25,
+        "rmsDbfs": -37.3,
+        "peak": 1922
+      },
+      {
+        "from": 120.35,
+        "to": 120.6,
+        "rmsDbfs": -41.8,
+        "peak": 1028
+      },
+      {
+        "from": 120.7,
+        "to": 120.95,
+        "rmsDbfs": -45.0,
+        "peak": 552
+      },
+      {
+        "from": 121.05,
+        "to": 121.3,
+        "rmsDbfs": -47.9,
+        "peak": 318
+      },
+      {
+        "from": 121.4,
+        "to": 121.65,
+        "rmsDbfs": -50.5,
+        "peak": 227
+      },
+      {
+        "from": 121.75,
+        "to": 122.0,
+        "rmsDbfs": -52.9,
+        "peak": 196
+      },
+      {
+        "from": 122.1,
+        "to": 122.35,
+        "rmsDbfs": -56.0,
+        "peak": 137
+      },
+      {
+        "from": 122.45,
+        "to": 122.7,
+        "rmsDbfs": -59.3,
+        "peak": 85
+      },
+      {
+        "from": 122.8,
+        "to": 123.05,
+        "rmsDbfs": -63.9,
+        "peak": 54
+      },
+      {
+        "from": 123.15,
+        "to": 123.4,
+        "rmsDbfs": -70.6,
+        "peak": 26
+      }
+    ]
+  }
+}

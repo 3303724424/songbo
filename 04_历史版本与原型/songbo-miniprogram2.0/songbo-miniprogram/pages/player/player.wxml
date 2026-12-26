@@ -1,0 +1,21 @@
+<view class="player-page visual-player">
+  <view class="player-content">
+    <view class="player-kicker">{{isAlternative?'自然声呼吸':'声音体验'}}</view>
+    <view class="player-title">{{trackTitle}}</view>
+    <view class="output-pill">{{output==='耳机'?'◖ 耳机':'▣ 外放'}} · {{paused?'已暂停':'正在播放'}}</view>
+
+    <view class="art-scene"><image src="{{cover}}" mode="aspectFill"/><view class="art-shade"></view><view class="art-caption">{{connected?'已连接手环 · 心率仅供参考':'从舒适音量开始，随时可以暂停'}}</view></view>
+
+    <view class="listen-progress"><view class="progress-dot" style="width:{{progress}}%"></view></view>
+    <view class="time-row"><text>{{elapsedText}}</text><text>剩余 {{remaining}}</text></view>
+    <view class="player-controls">
+      <button class="side-control {{output==='耳机'?'active':''}}" data-value="耳机" bindtap="chooseOutput" aria-label="切换为耳机播放">◖</button>
+      <button class="main-control" bindtap="toggle" aria-label="{{paused?'继续播放':'暂停播放'}}">{{paused?'▶':'Ⅱ'}}</button>
+      <button class="side-control {{output==='外放'?'active':''}}" data-value="外放" bindtap="chooseOutput" aria-label="切换为外放播放">▣</button>
+    </view>
+    <view class="player-tip">{{paused?'已暂停，准备好后继续':'聆听时无需刻意集中注意力'}}</view>
+
+    <button class="listen-end" bindtap="finish">结束体验</button>
+    <button class="emergency" bindtap="emergency">立即停止声音</button>
+  </view>
+</view>

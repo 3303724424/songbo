@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="540" viewBox="0 0 640 540">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#aa7226"/><stop offset=".2" stop-color="#f5c65e"/><stop offset=".55" stop-color="#ffe3a0"/><stop offset=".82" stop-color="#d59833"/><stop offset="1" stop-color="#a66a26"/></linearGradient><linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fff3b3"/><stop offset="1" stop-color="#c88d36"/></linearGradient></defs>
+<ellipse cx="306" cy="456" rx="145" ry="16" fill="#ffce63" opacity=".17"/>
+<path d="M177 363 Q182 451 245 461 Q306 475 366 460 Q428 449 434 363 Z" fill="url(#gold)" stroke="#ffe1a1" stroke-width="4"/>
+<ellipse cx="306" cy="362" rx="129" ry="28" fill="#8e601f" stroke="url(#rim)" stroke-width="9"/>
+<ellipse cx="306" cy="362" rx="115" ry="17" fill="#4c3a24" opacity=".45"/>
+<!-- Small lotus emblem -->
+<g fill="none" stroke="#fff0bd" stroke-width="3" opacity=".77"><path d="M306 439 Q281 419 306 399 Q331 419 306 439Z"/><path d="M304 439 Q271 433 268 410 Q294 415 304 439Z"/><path d="M309 439 Q342 433 345 410 Q319 415 309 439Z"/><path d="M264 438 Q288 450 306 438 Q328 450 348 438"/></g>
+</svg>

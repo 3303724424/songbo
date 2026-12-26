@@ -1,0 +1,53 @@
+<view class="page home-page">
+  <view class="home-header">
+    <view class="brand-lockup">
+      <image src="/assets/boyu-logo.svg" mode="aspectFit"/>
+      <view><view class="brand-name">{{greeting}}</view><view class="brand-subtitle">钵语知心 · 给此刻一点安静</view></view>
+    </view>
+    <view class="header-library" bindtap="goLibrary">声音库</view>
+  </view>
+
+  <view class="featured-sound" bindtap="goFeatured">
+    <image src="{{featured.cover}}" mode="aspectFill"/>
+    <view class="feature-shade"></view>
+    <view class="feature-copy">
+      <view class="feature-tag">此刻推荐</view>
+      <view class="feature-title">{{featured.title}}</view>
+      <text>{{featured.duration}} · {{featured.description}}</text>
+    </view>
+    <button class="feature-play" catchtap="togglePreview">{{previewing?'Ⅱ':'▶'}}</button>
+  </view>
+  <view class="preview-hint">{{previewing?'正在试听，点按暂停':'点按播放按钮试听'}}</view>
+
+  <view class="quick-title">此刻想要</view>
+  <view class="need-grid">
+    <view class="need-card calm" data-goal="放松安定" bindtap="goNeed"><view class="need-icon">⌁</view><text>放松</text></view>
+    <view class="need-card sleep" data-goal="准备入睡" bindtap="goNeed"><view class="need-icon">☾</view><text>入睡</text></view>
+    <view class="need-card focus" data-goal="恢复专注" bindtap="goNeed"><view class="need-icon">◌</view><text>专注</text></view>
+  </view>
+
+  <view class="section-head"><view>按场景听</view><text bindtap="goLibrary">全部声音 ›</text></view>
+  <scroll-view class="scene-scroll" scroll-x="true" show-scrollbar="false">
+    <view class="scene-list">
+      <view wx:for="{{scenes}}" wx:key="id" class="scene-card" data-title="{{item.title}}" bindtap="goScene">
+        <image src="{{item.cover}}" mode="aspectFill"/>
+        <view class="scene-copy"><view>{{item.title}}</view><text>{{item.duration}}</text></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="section-head knowledge-head"><view>声音小知识</view><text data-id="sound" bindtap="readArticle">了解更多 ›</text></view>
+  <scroll-view class="knowledge-scroll" scroll-x="true" show-scrollbar="false">
+    <view class="knowledge-list">
+      <view wx:for="{{articles}}" wx:key="id" class="knowledge-mini" bindtap="readArticle" data-id="{{item.id}}">
+        <image src="{{item.cover}}" mode="aspectFill"/>
+        <view class="knowledge-shade"></view>
+        <view class="knowledge-copy"><text>{{item.tag}}</text><view>{{item.title}}</view></view>
+        <view class="knowledge-arrow">›</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <button class="custom-call" bindtap="goSurvey">✦ 定制此刻的体验</button>
+  <view class="home-note">声音体验不替代医疗诊断或心理治疗</view>
+</view>

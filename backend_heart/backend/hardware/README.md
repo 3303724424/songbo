@@ -14,21 +14,21 @@
 首次安装（当前工作环境已安装）：
 
 ```powershell
-cd D:\project\songbo\backend_heart\backend
+cd D:\git\songbo\backend_heart\backend
 .\.venv\Scripts\python.exe -m pip install -r requirements-hardware.txt
 ```
 
 窗口一启动后台。更新代码后需重启旧后台；8005 被占用时先停止原来那个后台进程。
 
 ```powershell
-cd D:\project\songbo\backend_heart\backend
+cd D:\git\songbo\backend_heart\backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8005
 ```
 
 窗口二启动硬件网关，打开电脑蓝牙与设备电源，佩戴传感器：
 
 ```powershell
-cd D:\project\songbo\backend_heart\backend
+cd D:\git\songbo\backend_heart\backend
 .\.venv\Scripts\python.exe hardware\bridge.py --source ble
 ```
 
@@ -46,7 +46,7 @@ cd D:\project\songbo\backend_heart\backend
 
 两种采集方式只运行一种。不要同时启动原材料的 ppg_api、ppg_push 或串口绘图程序占用同一设备。网关断连会重试；后台重启后只发送最新数据，不重放积压包。
 
-微信开发者工具打开原项目 `D:\project\songbo\songbo-miniprogram` 并重新编译。在原有问卷后的连接页，点击“连接手环” → “连接真实手环”。只有后台收到新鲜有效数据才显示成功。没有设备时可以明确选择“使用模拟手环演示”，或不连接手环。
+微信开发者工具打开当前项目 `D:\git\songbo\songbo-miniprogram` 并重新编译。在原有问卷后的连接页，点击“连接手环” → “连接真实手环”。只有后台收到新鲜有效数据才显示成功。没有设备时可以明确选择“使用模拟手环演示”，或不连接手环。
 
 电脑模拟器继续用 `http://127.0.0.1:8005`；手机调试需与电脑同一局域网，把现有 `songbo_api_base_url` 配成电脑局域网地址。`wx.setStorageSync` 在微信开发者工具调试器的 Console 中执行，不能在 PowerShell 中执行。局域网 HTTP 为本地调试方式，微信发布版仍需合规的 HTTPS 服务域名配置。
 
@@ -86,3 +86,4 @@ node ..\..\songbo-miniprogram\tests\player-polling.test.js
 ```
 
 尚未对真实手环、手机蓝牙或实际音频混播做实机验收。需要现场验证佩戴后数据更新、拔下设备后状态变为未连接、180 秒基线以及复测期间音频连续性。
+

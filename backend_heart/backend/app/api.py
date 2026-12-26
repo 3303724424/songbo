@@ -44,6 +44,7 @@ from .emotion import (
 )
 from .manager import SessionManager
 from .five_tone import score as score_five_tone, TONE_NAMES
+from .report_template_pdf import render_report
 from .scenarios import listing
 from .schemas import (
     BaselineSelfReportRequest,
@@ -247,6 +248,15 @@ def create_app(manager: SessionManager | None = None, log_dir: Path | str | None
         chosen = items[0]
         return {'audioId': chosen.id, 'title': chosen.title, 'beatBand': band, 'source': 'questionnaire'}
 
+    @app.get("/api/five-tone/{track_id}/file")
+    def five_tone_audio(track_id: str) -> FileResponse:
+        if track_id not in TONE_NAMES:
+            raise HTTPException(404, "五音曲目不存在")
+        path = Path(__file__).resolve().parent / "data" / "five_tone_audio" / f"{track_id}.mp3"
+        if not path.is_file():
+            raise HTTPException(503, "五音音频尚未安装")
+        return FileResponse(path, media_type="audio/mpeg", filename=path.name)
+
     @app.post("/api/auth/wechat")
     async def wechat_login(req: WechatLoginRequest) -> dict:
         """小程序登录：前端 wx.login 拿 code，后端换取用户标识。
@@ -274,6 +284,15 @@ def create_app(manager: SessionManager | None = None, log_dir: Path | str | None
         if len(json.dumps(record, ensure_ascii=False)) > 2_000_000:
             raise HTTPException(status_code=413, detail="记录过大")
         return records_repository.save(user_id, record)
+
+    @app.post("/api/reports/pdf")
+    def download_experience_report(record: dict) -> Response:
+        if len(json.dumps(record, ensure_ascii=False)) > 2_000_000:
+            raise HTTPException(413, "报告数据过大")
+        if not isinstance(record.get("heartRateTimeline", []), list) or not isinstance(record.get("timeline", []), list):
+            raise HTTPException(422, "报告曲线数据不正确")
+        return Response(render_report(record), media_type="application/pdf",
+            headers={"Content-Disposition": 'attachment; filename="songbo-experience-report.pdf"'})
 
     @app.get("/api/settings")
     def settings() -> dict:

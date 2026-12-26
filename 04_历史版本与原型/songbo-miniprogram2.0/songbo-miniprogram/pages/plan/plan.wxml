@@ -1,0 +1,27 @@
+<view class="page plan-page">
+  <view class="plan-top"><image src="/assets/boyu-logo.svg" mode="aspectFit"/><view>{{isAlternative?'自然声替代方案':'你的声音方案'}}</view></view>
+  <view class="plan-visual">
+    <image src="{{cover}}" mode="aspectFill"/><view class="visual-shade"></view>
+    <view class="ring ring-one"></view><view class="ring ring-two"></view>
+    <view class="plan-copy"><view>{{isAlternative?'自然声呼吸':'静水流深'}}</view><text>{{preferences.duration}} · 为此刻调整</text></view>
+    <view class="visual-wave"><view></view><view></view><view></view><view></view><view></view><view></view><view></view><view></view><view></view></view>
+  </view>
+
+  <view class="plan-summary">
+    <view class="summary-title">本次体验将这样安排</view>
+    <view class="summary-row"><text>体验目标</text><view>{{goalResult}}</view></view>
+    <view class="summary-row"><text>聆听节奏</text><view>{{durationResult}}</view></view>
+    <view class="summary-row"><text>声音强度</text><view>{{soundResult}}</view></view>
+  </view>
+
+  <view wx:if="{{!isAlternative}}" class="output-card">
+    <view>播放方式</view>
+    <view class="output-row"><button class="output {{output==='外放'?'active':''}}" data-value="外放" bindtap="chooseOutput"><text>▣</text>外放</button><button class="output {{output==='耳机'?'active':''}}" data-value="耳机" bindtap="chooseOutput"><text>◖</text>耳机</button></view>
+    <view class="output-note">请从偏低音量开始，并留意自己的感受。</view>
+  </view>
+  <view wx:else class="alternative-note">你已经选择暂时避开颂钵。自然声仍可能让部分人不适，请随时停止。</view>
+
+  <button class="primary plan-start" bindtap="start">{{isAlternative?'开始自然声体验':'开始聆听'}}</button>
+  <button class="plan-back" bindtap="skip">返回修改设置</button>
+  <view class="plan-note">声音体验不替代医疗诊断或心理治疗</view>
+</view>

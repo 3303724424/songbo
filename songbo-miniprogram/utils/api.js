@@ -48,7 +48,8 @@ async function createSession({ durationMinutes, beforeLevel, goal, questionnaire
       scenario: Number(beforeLevel) <= 3 && goal === '准备入睡' ? 'heart_rate_low' : 'heart_rate_high',
       // 初始基线在前端人声引导期间采集，正式播放后每 180 秒后台复测。
       demoMode: false,
-      totalSeconds: Math.max(60, Math.min(3600, Number(durationMinutes || 10) * 60)),
+      // 选择的是正式聆听时长；前 180 秒基线也占用会话时间。
+      totalSeconds: 180 + Math.max(60, Math.min(3600, Number(durationMinutes || 10) * 60)),
       dataMode,
       questionnaire: questionnaire || {},
       backgroundKind: backgroundKind || 'nature',
@@ -76,7 +77,7 @@ module.exports = {
   intervention: (id, data) => request(`/api/sessions/${id}/intervention`, { method: 'POST', data }),
   selfReport: (id, data) => request(`/api/sessions/${id}/self-report`, { method: 'POST', data }),
   closeSession: id => request(`/api/sessions/${id}/close`, { method: 'POST' }),
-  audioUrl: id => `${baseUrl()}/api/audio/${encodeURIComponent(id)}/mobile`,
+  audioUrl: id => /^(01_gong|02_jue|03_yu|04_shang|05_zhi)$/.test(id) ? `${baseUrl()}/api/five-tone/${id}/file` : `${baseUrl()}/api/audio/${encodeURIComponent(id)}/mobile`,
   guideUrl: () => `${baseUrl()}/api/audio/guide`,
   audioCatalog: emotion => request(`/api/audio/catalog?emotion=${encodeURIComponent(emotion)}`),
   companionCatalog: kind => request(`/api/companion/${encodeURIComponent(kind)}`),

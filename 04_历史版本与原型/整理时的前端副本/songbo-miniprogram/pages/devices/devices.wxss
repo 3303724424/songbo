@@ -1,0 +1,1 @@
+.consent-row{display:flex;align-items:center;gap:12rpx;margin-top:18rpx;color:#52627B;font-size:24rpx;line-height:1.45}.consent-box{width:34rpx;height:34rpx;flex:none;box-sizing:border-box;border:2rpx solid #B8C8DD;border-radius:6rpx;background:#fff;text-align:center;line-height:30rpx;color:#fff;font-size:24rpx}.consent-box.checked{background:#2864C7;border-color:#2864C7}

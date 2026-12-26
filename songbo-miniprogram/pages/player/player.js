@@ -310,6 +310,7 @@ Page({
       this.setData({ elapsedText: formatTime(elapsed), remaining: formatTime(remain), progressPercent: Math.min(100, Math.round(elapsed / this.questionnaireDurationSeconds * 100)) });
       if (remain <= 0) {
         this.experienceEnded = true;
+        app.globalData.session.elapsedSeconds = elapsed;
         this.isBowlRunning = false;
         this.stopQuestionnaireTimer();
         if (this.audio) this.audio.stop();
@@ -447,6 +448,7 @@ Page({
       }
       if (state === 'ended') {
         this.experienceEnded = true;
+        app.globalData.session.elapsedSeconds = Math.max(0, Number(status.clock) || 0);
         if (this.audio) this.audio.stop();
         this.stopCalibrationBowl();
         this.stopBackground();
@@ -638,6 +640,9 @@ Page({
     this.audioKind = 'bowl';
     this.currentRecommendation = rec;
     this.currentAudioId = rec.audioId;
+    const history = app.globalData.session.playedAudioHistory || [];
+    history.push({ at: Date.now(), audioId: rec.audioId, title: rec.title || rec.audioTitle || '' });
+    app.globalData.session.playedAudioHistory = history;
     // 音频库含有若干 6–20 秒的短采样。微信在 onEnded 回调里异步下载
     // 并续播下一首并不稳定，容易出现“响几秒就静音”。体验期间循环当前
     // 推荐音频，后端进入复测/结束状态时 refreshStatus 会主动 stop。
@@ -967,12 +972,16 @@ Page({
         this.cancelCrossfade();
         if (this.audio) this.audio.stop();
         this.stopBackground(); this.stopQuestionnaireTimer(); this.stopCalibrationBowl();
+        app.globalData.session.elapsedSeconds = this.dataMode === 'questionnaire'
+          ? Math.floor((this.questionnaireElapsedMs || 0) / 1000)
+          : Math.max(0, Number((app.globalData.session.backendStatus || {}).clock) || 0);
         this.isBowlRunning = false;
         this.stopPolling();
         try {
           const finalStatus = await api.intervention(this.sessionId, { action: 'stop', reason: '用户完成体验' });
           if (finalStatus.tensionTimeline) app.globalData.session.timeline = finalStatus.tensionTimeline;
           if (finalStatus.heartRateTimeline) app.globalData.session.heartRateTimeline = finalStatus.heartRateTimeline;
+          if (finalStatus.clock != null) app.globalData.session.elapsedSeconds = Math.max(0, Number(finalStatus.clock) || 0);
         } catch (error) {
           // 尚未开始播放时后端不接受 stop，直接进入复测页关闭会话。
         }

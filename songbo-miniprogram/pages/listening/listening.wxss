@@ -1,0 +1,151 @@
+@import "../../styles/prototype.wxss";
+
+page { background: #172817; height: 100vh; overflow: hidden; }
+.player-page {
+  position: relative;
+  width: 750rpx;
+  min-height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+  background: #172817;
+  color: #FFF4DE;
+}
+.player-bg { position: absolute; z-index: 0; top: 0; left: 0; width: 750rpx; height: 869rpx; filter: none; }
+/* 原型 26:484 只叠一张原稿摄影图 + 根色 #172817，没有额外深色遮罩；保留节点但不再压暗碗沿与暖金光。 */
+.player-bg-shade { display: none; }
+/* 改编自 AnimationHandbook · Breathing Glow：播放时两层错相的暖金呼吸光，不阻挡任何触控。 */
+.player-breath {
+  position: absolute; z-index: 2; top: 248rpx; left: 70rpx; width: 610rpx; height: 610rpx; border-radius: 50%;
+  pointer-events: none; opacity: .52;
+  background: radial-gradient(circle, rgba(255, 207, 128, .24) 0%, rgba(246, 174, 92, .11) 42%, rgba(246, 174, 92, 0) 70%);
+  animation: playerBreathe 5.8s ease-in-out infinite;
+}
+.player-breath::after {
+  content: ""; position: absolute; left: 90rpx; top: 90rpx; right: 90rpx; bottom: 90rpx; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 170, .16) 0%, rgba(255, 203, 132, 0) 68%);
+  animation: playerBreathe 7.4s ease-in-out -2.4s infinite reverse;
+}
+@keyframes playerBreathe {
+  0%, 100% { transform: scale(.84); opacity: .25; }
+  50% { transform: scale(1.06); opacity: .72; }
+}
+.player-topbar { position: relative; z-index: 4; min-height: 98rpx; }
+.player-back { background: rgba(132,145,116,.141); border-color: rgba(255,249,228,.349); backdrop-filter: blur(9rpx) saturate(1.08); -webkit-backdrop-filter: blur(9rpx) saturate(1.08); }
+.back-glyph { margin-top: -4rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 58rpx; font-weight: 400; line-height: 1; color: #FFF4DD; }
+.player-nav-title { color: #FFF6E5; font-size: 28rpx; letter-spacing: 1rpx; font-weight: 400; }
+.player-audio-error {
+  position: relative; z-index: 9; margin: 12rpx 44rpx 0; padding: 16rpx 24rpx;
+  border-radius: 20rpx; display: flex; align-items: center; justify-content: space-between; gap: 18rpx;
+  background: rgba(115, 48, 30, .9); color: #FFF3DE; font-size: 22rpx;
+}
+.player-audio-retry { flex: none; padding: 6rpx 20rpx; border-radius: 999rpx; background: #FFF1D6; color: #6B2F1D; font-size: 22rpx; }
+.player-hero-copy { position: relative; z-index: 3; margin-top: 30rpx; text-align: center; }
+.player-phase-title {
+  font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif;
+  font-size: 48rpx; font-weight: 400; letter-spacing: 3rpx; line-height: 62rpx;
+  color: #FFF7E8; text-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .28);
+}
+.player-track-line { margin-top: 30rpx; font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 21rpx; letter-spacing: .4rpx; line-height: 28rpx; color: #EADBBF; white-space: nowrap; }
+.player-output-pill {
+  margin: 24rpx auto 0; width: 152rpx; height: 56rpx; border-radius: 999rpx;
+  display: flex; align-items: center; justify-content: center; gap: 10rpx;
+  background: rgba(132,145,116,.141); border: 1rpx solid rgba(255,249,228,.349); backdrop-filter: blur(9rpx); -webkit-backdrop-filter: blur(9rpx); color: #FFF7E6; font-size: 23rpx; letter-spacing: 2rpx;
+}
+.player-output-icon { width: 29rpx; height: 29rpx; }
+.player-pressed { opacity: .86; transform: scale(.95); transition: transform 80ms ease, opacity 80ms ease; }
+.ctrl-main { transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), opacity 180ms ease; }
+.player-main-pressed { transform: scale(.94); opacity: .9; transition-duration: 80ms; transition-timing-function: ease; }
+.player-guide-card {
+  position: absolute; z-index: 8; top: 440rpx; left: 56rpx; width: 638rpx; min-height: 178rpx;
+  padding: 29rpx 78rpx; border-radius: 32rpx; box-sizing: border-box;
+  background: rgba(22, 37, 20, .702); border: 1rpx solid rgba(255, 249, 228, .349);
+  backdrop-filter: blur(9rpx); -webkit-backdrop-filter: blur(9rpx);
+  animation: guideGlideIn .32s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes guideGlideIn { from { opacity: 0; transform: translateY(-16rpx) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.player-guide-body { width: 480rpx; font-size: 24rpx; line-height: 38rpx; color: #FFF7E6; letter-spacing: .2rpx; }
+.heart-card {
+  position: relative; z-index: 3; margin: 300rpx 38rpx 0; padding: 27rpx 36rpx 22rpx; height: 226rpx; box-sizing: border-box;
+  border-radius: 40rpx; border: 1rpx solid rgba(255, 249, 228, .349);
+  /* OpenPencil 27:917：799×268→674×226rpx，圆角47→40rpx；#394325@49% → #88916c@14% 线性渐变 + 背景模糊10。 */
+  background: linear-gradient(104deg, rgba(57, 67, 37, .49) 0%, rgba(136, 145, 108, .141) 100%);
+  backdrop-filter: blur(10rpx) saturate(1.12); -webkit-backdrop-filter: blur(10rpx) saturate(1.12);
+  box-shadow: inset 0 1rpx 0 rgba(255, 249, 228, .12);
+}
+.heart-row { display: flex; align-items: flex-start; justify-content: space-between; }
+.heart-left { display: flex; align-items: center; min-width: 300rpx; height: 96rpx; }
+.heart-icon { width: 72rpx; height: 72rpx; margin-right: 20rpx; opacity: .94; flex: none; }
+.bpm-value { font-family: Arimo, "Noto Sans SC", "Noto Sans Symbols", sans-serif; font-size: 82rpx; line-height: 1; color: #FFF6E5; letter-spacing: -1rpx; }
+.bpm-unit { margin-left: 12rpx; margin-top: 22rpx; font-family: Arimo, "Noto Sans SC", "Noto Sans Symbols", sans-serif; font-size: 22rpx; color: #E8D9BF; }
+.heart-right { padding-top: 8rpx; text-align: right; }
+.heart-right-top { font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 25rpx; font-weight: 400; color: #FFF3DB; line-height: 1.45; }
+.heart-right-sub { margin-top: 6rpx; font-size: 20rpx; color: #E7D6B8; line-height: 1.4; }
+.heart-status { margin-top: 26rpx; text-align: center; font-size: 23rpx; letter-spacing: .4rpx; color: #F5E8CF; line-height: 1.5; }
+.player-progress { position: relative; z-index: 3; margin: 54rpx 48rpx 0; }
+.progress-track { position: relative; height: 5rpx; border-radius: 99rpx; background: rgba(230, 213, 178, .36); }
+.progress-fill { position: absolute; left: 0; top: 0; height: 5rpx; border-radius: 99rpx; background: #F2D9A6; }
+.progress-knob { position: absolute; top: 50%; width: 16rpx; height: 16rpx; margin-left: -8rpx; border-radius: 50%; background: #FBE7C2; transform: translateY(-50%); box-shadow: 0 0 0 3rpx rgba(20, 58, 46, .7); }
+.progress-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 22rpx; color: #F7EAD0; }
+.time-text { min-width: 142rpx; font-family: Arimo, "Noto Sans SC", "Noto Sans Symbols", sans-serif; font-size: 21rpx; letter-spacing: .3rpx; color: #F5E7CA; }
+.time-text:last-child { text-align: right; }
+.player-phase-label { font-size: 21rpx; letter-spacing: .3rpx; color: #F7EAD0; white-space: nowrap; }
+.player-controls { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 118rpx; margin-top: 52rpx; }
+.ctrl-small {
+  width: 92rpx; height: 92rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(132,145,116,.141); border: 1rpx solid rgba(255,249,228,.349); backdrop-filter: blur(9rpx); -webkit-backdrop-filter: blur(9rpx); box-sizing: border-box;
+}
+.ctrl-half { font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 39rpx; line-height: 1; color: #F5E5C5; transform: rotate(-15deg); }
+.ctrl-note { font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 39rpx; line-height: 1; color: #F5E5C5; }
+.ctrl-main { width: 138rpx; height: 138rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #F9E8D1 0%, #EFD2AF 100%); box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, .18); }
+.pause-bars { display: flex; align-items: center; gap: 10rpx; }
+.pause-bars text { display: block; width: 9rpx; height: 39rpx; border-radius: 3rpx; background: #9A5636; }
+.play-triangle { width: 0; height: 0; margin-left: 8rpx; border-top: 21rpx solid transparent; border-bottom: 21rpx solid transparent; border-left: 31rpx solid #9A5636; }
+.player-actions { position: relative; z-index: 3; margin: 50rpx 38rpx 0; }
+.player-end-btn {
+  height: 92rpx; border-radius: 999rpx; display: flex; align-items: center; justify-content: center;
+  background: #F1D6B3; color: #243120; font-family: "Noto Sans SC", "Noto Sans Symbols", sans-serif; font-size: 30rpx; letter-spacing: 2rpx;
+  box-shadow: 0 8rpx 22rpx rgba(5, 20, 15, .14);
+}
+.player-volume-btn {
+  height: 92rpx; margin-top: 18rpx; border-radius: 999rpx; display: flex; align-items: center; justify-content: center; gap: 12rpx;
+  border: 1rpx solid rgba(249, 244, 222, .467); color: #FFF3DF; font-family: "Noto Sans SC", "Noto Sans Symbols", sans-serif; font-size: 30rpx; letter-spacing: 3rpx;
+}
+.player-volume-btn.is-open { background: rgba(132,145,116,.141); }
+.player-volume-icon { width: 36rpx; height: 36rpx; }
+
+/* 三底部抽屉（原型 y=956 / 高 814，设计像素→rpx 0.8436） */
+.player-sheet-mask { position: fixed; z-index: 1200; left: 0; right: 0; top: 0; bottom: 0; background: rgba(8, 22, 16, .58); display: flex; align-items: flex-end; animation: protoMaskIn .26s ease-out both; }
+.player-sheet {
+  width: 100%; min-height: 688rpx; box-sizing: border-box; padding: 60rpx 38rpx calc(48rpx + env(safe-area-inset-bottom));
+  border-radius: 36rpx 36rpx 0 0; background: #F3E7D6; color: #253A23;
+  animation: protoSpringUp .3s cubic-bezier(.22, 1, .36, 1) both;
+}
+.player-sheet-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 70rpx; padding: 0 2rpx; }
+.player-sheet-title { font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 32rpx; font-weight: 400; color: #253A23; line-height: 41rpx; }
+.player-sheet-en { font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 16rpx; letter-spacing: 2rpx; color: #995526; line-height: 24rpx; }
+.player-sheet-options { display: flex; flex-wrap: wrap; gap: 24rpx 18rpx; }
+.player-sheet-option {
+  width: calc((100% - 18rpx) / 2); height: 93rpx; border-radius: 20rpx; display: flex; align-items: center; justify-content: center;
+  background: #FBF4E9; border: 1rpx solid rgba(135, 102, 69, .2); color: #30261E;
+  font-family: "Noto Sans SC", "Noto Sans Symbols", sans-serif; font-size: 25rpx; letter-spacing: 1rpx;
+}
+.player-sheet-option.is-selected { background: #2C4029; border-color: #2C4029; color: #FFF6E7; font-weight: 400; }
+.player-sheet-note { margin-top: 40rpx; padding: 0 2rpx; font-size: 23rpx; line-height: 1.6; color: #756855; }
+.player-sheet-done {
+  margin-top: 56rpx; height: 92rpx; border-radius: 999rpx; display: flex; align-items: center; justify-content: center;
+  background: #2C4029; color: #FFF6E7; font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 30rpx; letter-spacing: 2rpx;
+}
+
+.end-mask { position: fixed; z-index: 1400; left: 0; right: 0; top: 0; bottom: 0; background: rgba(11, 24, 18, .62); display: flex; align-items: center; justify-content: center; animation: protoMaskIn .2s ease-out both; }
+.end-dialog { width: 576rpx; border-radius: 34rpx; overflow: hidden; background: #F4E8D4; color: #2C4136; text-align: center; box-shadow: 0 24rpx 60rpx rgba(0, 0, 0, .32); animation: endDialogIn .26s cubic-bezier(.34, 1.36, .64, 1) both; }
+@keyframes endDialogIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+.end-leaf { display: block; width: 58rpx; height: 58rpx; margin: 36rpx auto 6rpx; transform: rotate(-6deg); }
+.end-title { font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 40rpx; font-weight: 400; letter-spacing: 2rpx; color: #2C4136; }
+.end-message { margin-top: 18rpx; padding: 0 28rpx 36rpx; font-size: 26rpx; line-height: 1.75; color: #6B5B4B; }
+.end-actions { display: flex; align-items: stretch; height: 96rpx; border-top: 1rpx solid rgba(158, 127, 92, .22); }
+.end-action { flex: 1; display: flex; align-items: center; justify-content: center; font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 29rpx; letter-spacing: 1rpx; }
+.end-stay { color: #2D4338; }
+.end-quit { color: #A05931; }
+.end-divider { width: 1rpx; margin: 22rpx 0; background: rgba(158, 127, 92, .25); }
+.end-pressed { opacity: .78; background: rgba(44, 64, 41, .07); transition: background-color 80ms ease, opacity 80ms ease; }

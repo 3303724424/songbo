@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="540" viewBox="0 0 640 540">
+<defs><linearGradient id="sleeve" x2="0" y2="1"><stop stop-color="#fff4d5"/><stop offset="1" stop-color="#dfba80"/></linearGradient></defs>
+<!-- Rotation pivot is positioned at (240,252) in the full canvas -->
+<path d="M242 249 Q214 257 194 304 Q185 325 202 346 L233 344 Q248 312 265 277" fill="url(#sleeve)" stroke="#e3c18b" stroke-width="5"/>
+<path d="M195 326 Q204 333 235 326" fill="none" stroke="#9ebdda" stroke-width="10"/>
+<ellipse cx="215" cy="352" rx="18" ry="22" fill="#f1c8a4" transform="rotate(23 215 352)"/>
+<!-- Mallet, angled down toward the bowl rim -->
+<path d="M216 365 L199 439" stroke="#9f6b38" stroke-width="11" stroke-linecap="round"/>
+<path d="M211 388 L199 439" stroke="#e3b777" stroke-width="4" stroke-linecap="round"/>
+<rect x="180" y="428" width="34" height="47" rx="13" transform="rotate(14 197 452)" fill="#f3dfac" stroke="#e5c78b" stroke-width="4"/>
+</svg>

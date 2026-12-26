@@ -1,1 +1,34 @@
-.tab-shell{background:#fff;border-top:1rpx solid #DCE5F3;padding:16rpx 18rpx calc(16rpx + env(safe-area-inset-bottom));box-shadow:0 -8rpx 26rpx rgba(24,49,91,.08)}.tab-bar{display:flex;gap:12rpx}.tab-button{flex:1;min-height:76rpx;line-height:76rpx;border-radius:18rpx;background:#EFF4FC;color:#36547F;text-align:center;font-size:29rpx;font-weight:700;letter-spacing:1rpx}.tab-button.active{background:#2864C7;color:#fff;box-shadow:0 8rpx 18rpx rgba(40,100,199,.25)}
+.proto-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  width: 750rpx;
+  height: 168rpx;
+  overflow: hidden;
+  /* 下沿延伸色取自原稿底栏底边 (#25311f)，让系统 Home 指示条落在安全区内，不遮挡原稿标签。 */
+  background: #25311f;
+}
+/* 原稿切图 889×171 → 750×144.3rpx；与页面底部安全区重叠由小程序系统指示条覆盖，不再额外抬升整条底栏。 */
+.tabbar-art {
+  position: absolute;
+  left: 0;
+  bottom: 24rpx;
+  width: 750rpx;
+  height: 144rpx;
+  display: block;
+}
+.tab-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  flex: none;
+  transition: opacity 120ms ease;
+}
+.tab-hit-pressed { opacity: .72; }
+.tab-hit:nth-child(2) { left: 0; width: 165rpx; }
+.tab-hit:nth-child(3) { left: 165rpx; width: 160rpx; }
+.tab-hit:nth-child(4) { left: 325rpx; width: 155rpx; }
+.tab-hit:nth-child(5) { left: 480rpx; width: 145rpx; }
+.tab-hit:nth-child(6) { left: 625rpx; width: 125rpx; }

@@ -1,0 +1,28 @@
+<view class="player-page">
+  <view class="top-copy">
+    <text class="eyebrow">正在聆听</text>
+    <text class="track-title">静水流深</text>
+    <text class="tag">◫ 外放</text>
+  </view>
+
+  <view class="art-scene {{isPlaying ? 'playing' : ''}}" aria-label="盘腿坐着的蓝发人物敲击金色颂钵">
+    <image class="art-layer body" src="/assets/body.png" mode="aspectFit" />
+    <image class="art-layer arm" src="/assets/arm.png" mode="aspectFit" />
+    <image class="art-layer bowl" src="/assets/bowl.png" mode="aspectFit" />
+    <view class="wave wave-one"></view>
+    <view class="wave wave-two"></view>
+    <view class="wave wave-three"></view>
+  </view>
+
+  <view class="transport">
+    <slider class="progress" min="0" max="{{duration || 1}}" value="{{currentTime}}" step="1" activeColor="#F1CC79" backgroundColor="#5473AA" block-color="#FFE0A0" block-size="12" bindchange="seekTo" />
+    <view class="times"><text>{{currentLabel}}</text><text>{{durationLabel}}</text></view>
+    <view class="controls">
+      <view class="small-control" bindtap="toggleMute" aria-label="切换静音">{{muted ? '静' : '◖'}}</view>
+      <view class="play-control" bindtap="togglePlay" aria-label="播放或暂停">{{isPlaying ? 'Ⅱ' : '▶'}}</view>
+      <view class="small-control" bindtap="restart" aria-label="重新开始">↺</view>
+    </view>
+    <text class="footnote">低音量　·　可暂停　·　安静体验</text>
+    <text wx:if="{{!audioReady}}" class="hint">请先配置真实颂钵音频路径</text>
+  </view>
+</view>

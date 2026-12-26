@@ -1,0 +1,22 @@
+<view class="page review-page">
+  <view class="eyebrow">体验后自评</view>
+  <view class="title">给此刻一个简短记录</view>
+  <view class="desc">这不是诊断，只用于帮助你理解自己的体验。</view>
+
+  <view class="card rating-card">
+    <view class="card-title">现在的紧绷程度</view>
+    <view class="rating-value">{{afterLevel===null?'—':afterLevel}}<text> / 10</text></view>
+    <slider min="0" max="10" step="1" value="{{afterLevel===null?5:afterLevel}}" activeColor="#2864C7" backgroundColor="#DCE5F3" blockColor="#2864C7" blockSize="22" bindchange="afterChange"/>
+    <view class="rating-labels"><text>完全放松</text><text>非常紧绷</text></view>
+    <view wx:if="{{beforeLevel!==null}}" class="before-note">体验前：{{beforeLevel}} / 10 · {{trackTitle}}</view>
+    <view wx:else class="before-note">本次为快捷体验，没有体验前评分</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">体验后，你感觉如何？</view>
+    <view class="feedback-row"><button wx:for="{{feedbacks}}" wx:key="*this" class="choice {{feedback===item?'active':''}}" data-value="{{item}}" bindtap="selectFeedback">{{item}}</button></view>
+    <view class="save-row" bindtap="toggleSave"><view class="consent-box {{save?'checked':''}}">{{save?'✓':''}}</view><view><view>保存本次体验记录</view><text>仅保存自评分与汇总趋势，不保存原始传感器数据。</text></view></view>
+  </view>
+  <button class="primary" bindtap="done">{{save?'保存并返回':'不保存并返回'}}</button>
+  <view class="review-note">如持续感到不适，请暂停体验并寻求专业支持。</view>
+</view>

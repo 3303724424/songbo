@@ -1,0 +1,23 @@
+{
+  "style": "strike",
+  "beat_range": "4-8Hz",
+  "rank": 1,
+  "seed": 1106,
+  "prompt": "A struck Tibetan singing bowl with a steady amplitude-modulation beat of 4 to 8 beats per second (Hz), soft mallet strike, gentle attack.",
+  "metrics": {
+    "beat_peak_hz": 4.4,
+    "beat_ratio": 0.23603327846153915,
+    "beat_depth": 4.170240604642105,
+    "exact_in_range": true,
+    "tol_in_range": true,
+    "rms_dbfs": -15.131497852710044,
+    "peak": 0.890999972820282,
+    "flatness": 0.10144679272683045,
+    "score": 0.9608994557063625
+  },
+  "lora": "E:\\songbo\\按拍频训练\\songbo_output_strong\\epoch=2-step=1000.ckpt",
+  "lora_strength": 1.0,
+  "steps": 24,
+  "cfg_scale": 2.5,
+  "duration": 20.0
+}

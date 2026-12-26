@@ -1,1 +1,120 @@
-<view class="page home-page"><view class="home-header"><view class="brand-lockup"><image src="/assets/boyu-logo.svg" mode="aspectFit"/><view><view class="brand-name">{{greeting}}</view><view class="brand-subtitle">钵语知心 · 给此刻一点安静</view></view></view><view class="header-library" bindtap="goLibrary">声音库</view></view><view class="featured-sound" bindtap="goFeatured"><image src="{{featured.cover}}" mode="aspectFill"/><view class="feature-shade"></view><view class="feature-copy"><view class="feature-tag">此刻推荐</view><view class="feature-title">{{featured.title}}</view><text>{{featured.duration}} · {{featured.description}}</text></view><button class="feature-play" catchtap="togglePreview">{{previewing?'Ⅱ':'▶'}}</button></view><view class="preview-hint">{{previewing?'正在试听，点按暂停':'点按播放按钮试听'}}</view><view class="quick-title">此刻想要</view><view class="need-grid"><view class="need-card calm" data-goal="放松安定" bindtap="goNeed"><view class="need-icon">⌁</view><text>放松</text></view><view class="need-card sleep" data-goal="准备入睡" bindtap="goNeed"><view class="need-icon">☾</view><text>入睡</text></view><view class="need-card focus" data-goal="恢复专注" bindtap="goNeed"><view class="need-icon">◌</view><text>专注</text></view><view class="need-card meditate" data-goal="冥想" bindtap="goNeed"><view class="need-icon">✧</view><text>冥想</text></view></view><view class="section-head"><view>按场景听</view><text bindtap="goLibrary">全部声音 ›</text></view><scroll-view class="scene-scroll" scroll-x="true" show-scrollbar="false"><view class="scene-list"><view wx:for="{{scenes}}" wx:key="id" class="scene-card" data-title="{{item.title}}" bindtap="goScene"><image src="{{item.cover}}" mode="aspectFill"/><view class="scene-copy"><view>{{item.title}}</view><text>{{item.duration}}</text></view></view></view></scroll-view><view class="section-head knowledge-head"><view>声音小知识</view><text data-id="sound" bindtap="readArticle">了解更多 ›</text></view><scroll-view class="knowledge-scroll" scroll-x="true" show-scrollbar="false"><view class="knowledge-list"><view wx:for="{{articles}}" wx:key="id" class="knowledge-mini" bindtap="readArticle" data-id="{{item.id}}"><image src="{{item.cover}}" mode="aspectFill"/><view class="knowledge-shade"></view><view class="knowledge-copy"><text>{{item.tag}}</text><view>{{item.title}}</view></view><view class="knowledge-arrow">›</view></view></view></scroll-view><button class="custom-call" bindtap="goSurvey">✦ 定制此刻的体验</button><view class="home-note">声音体验不替代医疗诊断或心理治疗</view></view>
+<view class="proto-page home-page">
+  <view class="home-hero">
+    <image class="home-hero-bg" src="/assets/prototype/original/home-forest.jpg" mode="scaleToFill" />
+    <view class="home-hero-shade"></view>
+
+    <view class="proto-topbar home-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <image class="home-logo" src="/assets/prototype/original/home-logo.png" mode="aspectFit" aria-label="知心 ZHIXIN" />
+      <view class="home-greeting">钵语知心 <text class="home-greeting-dot">·</text> {{greeting}}</view>
+      <view class="home-search-btn" bindtap="tapSearch" hover-class="proto-btn-hover" aria-role="button" aria-label="搜索">
+        <image class="home-search-img" src="/assets/prototype/original/home-search.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <!-- 字标、题字与英文均使用原型原稿切图，避免回退字体造成偏差。 -->
+    <view class="home-hero-copy">
+      <image class="home-title-art" src="/assets/prototype/original/home-title-art.png" mode="aspectFit" aria-label="让声音回归自然" />
+      <image class="home-title-en" src="/assets/prototype/original/home-title-en.png" mode="aspectFit" aria-label="LET SOUND RETURN TO NATURE" />
+      <image class="home-subtitle" src="/assets/prototype/original/home-subtitle.png" mode="aspectFit" aria-label="在声音中，遇见更好的自己" />
+      <image class="home-rule" src="/assets/prototype/original/home-rule.png" mode="aspectFit" />
+    </view>
+
+    <view class="quick-row">
+      <view
+        wx:for="{{quickGoals}}"
+        wx:key="key"
+        class="quick-item"
+        data-key="{{item.key}}"
+        data-goal="{{item.goal}}"
+        bindtap="goGoal"
+        hover-class="quick-item-hover"
+        aria-role="button"
+        aria-label="{{item.label}}"
+      >
+        <image class="quick-bg" src="{{item.glass}}" mode="scaleToFill" aria-hidden="true" />
+        <image class="quick-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text class="quick-label">{{item.label}}</text>
+        <text class="quick-en">{{item.en}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="home-panel">
+    <view class="category-row">
+      <view
+        wx:for="{{categories}}"
+        wx:key="key"
+        id="home-category-{{item.key}}"
+        class="category-item"
+        data-key="{{item.key}}"
+        bindtap="goCategory"
+        hover-class="category-hover"
+        aria-role="button"
+        aria-label="{{item.title}}"
+      >
+        <image class="category-cover" src="{{item.cover}}" mode="aspectFit" />
+        <text class="category-title">{{item.title}}</text>
+        <view class="category-en-row">
+          <text class="category-en">{{item.en}}</text>
+          <text class="category-arrow">→</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="home-match" bindtap="goSurvey" hover-class="match-card-hover" aria-role="button" aria-label="五音定制，开始匹配">
+      <image class="home-match-bg" src="/assets/prototype/original/home-match.jpg" mode="scaleToFill" />
+      <view class="match-welcome-tab"><text class="match-welcome">WELCOME</text></view>
+      <text class="match-brand-en">ZHIXIN</text>
+      <view class="match-title"><text class="match-title-a">五音定制</text><text class="match-title-b"> · 开始匹配</text></view>
+      <view class="match-desc">AI 智能匹配你的专属颂钵，约 40 秒完成。</view>
+    </view>
+
+    <view class="home-section-head">
+      <text class="home-section-title">今日五音推荐</text>
+      <text class="home-section-en">TODAY’S RECOMMENDATION</text>
+    </view>
+
+    <view class="home-featured" bindtap="goFeatured" hover-class="track-hover" aria-role="button" aria-label="查看今日推荐：{{featured.title}}">
+      <view class="featured-cover" catchtap="toggleFeatured" aria-role="button" aria-label="试听今日推荐：{{featured.title}}">
+        <image class="featured-cover-img" src="/assets/prototype/original/home-featured.jpg" mode="scaleToFill" />
+        <view class="featured-play">
+          <view wx:if="{{previewing}}" class="pause-bars is-eq"><text></text><text></text><text></text></view>
+          <view wx:else class="play-triangle"></view>
+        </view>
+        <text class="featured-duration">{{featured.duration}}</text>
+      </view>
+      <view class="featured-body">
+        <view class="featured-title-row">
+          <text class="featured-title">{{featured.title}}</text>
+          <text class="featured-tag">· {{featured.tag}}</text>
+        </view>
+        <view class="featured-meta">{{featured.meta}}</view>
+        <view class="featured-desc">{{featured.desc}}</view>
+        <view class="featured-stats">
+          <view class="featured-stat"><text class="stat-icon heart-glyph">♡</text><text>{{featured.plays}}</text></view>
+          <view class="featured-stat"><text class="stat-icon clock-glyph">◇</text><text>{{featured.minutes}}</text></view>
+          <view class="featured-stat"><text class="stat-icon note-glyph">♫</text><text>{{featured.frequency}}</text></view>
+        </view>
+      </view>
+      <view class="featured-more"><text>›</text></view>
+    </view>
+
+    <view class="home-knowledge" bindtap="goKnowledge" hover-class="track-hover" aria-role="button" aria-label="五音小知识">
+      <view class="knowledge-cover">
+        <image class="knowledge-cover-img" src="/assets/prototype/audio-quiet.jpg" mode="aspectFill" />
+        <view class="knowledge-play"><view class="knowledge-play-triangle"></view></view>
+      </view>
+      <view class="knowledge-copy">
+        <view class="knowledge-title">{{homeKnowledge.title}}</view>
+        <view class="knowledge-sub">{{homeKnowledge.subtitle}}</view>
+        <view class="knowledge-en">{{homeKnowledge.en}}</view>
+      </view>
+      <text class="knowledge-arrow">›</text>
+    </view>
+
+    <view class="want-row" bindtap="goEmotion" hover-class="track-hover" aria-role="button" aria-label="此刻想要，从五志场景开始匹配">
+      <text class="want-title">此刻想要</text>
+      <text class="want-link">从五志场景开始匹配  ›</text>
+    </view>
+  </view>
+</view>

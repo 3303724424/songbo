@@ -1,1 +1,6 @@
-{"navigationBarTitleText":"设备与数据"}
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "设备与数据",
+  "backgroundColor": "#F7F0E4",
+  "backgroundTextStyle": "light"
+}

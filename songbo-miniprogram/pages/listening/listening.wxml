@@ -1,0 +1,126 @@
+<view class="player-page" style="{{fitStyle}}">
+  <image class="player-bg" src="/assets/prototype/original/hero-water.jpg" mode="aspectFill" />
+  <view class="player-bg-shade"></view>
+  <view wx:if="{{view.running && !showEndConfirm}}" class="player-breath"></view>
+
+  <view class="proto-topbar player-topbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="proto-round-btn player-back" bindtap="goBack" hover-class="player-pressed" aria-role="button" aria-label="返回">
+      <text class="back-glyph">‹</text>
+    </view>
+    <view class="proto-topbar-center player-nav-title" style="top: {{statusBarHeight}}px;">{{view.headerTitle}}</view>
+    <view class="proto-topbar-right">
+      <view class="proto-brand">
+        <text class="proto-brand-cn">{{view.brand}}</text>
+        <text class="proto-brand-en">{{view.brandEn}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{audioError}}" class="player-audio-error" bindtap="retryAudio" aria-role="button" aria-label="重试音频">
+    <text>{{audioErrorMessage}}</text>
+    <text class="player-audio-retry">重试</text>
+  </view>
+
+  <view class="player-hero-copy">
+    <view class="player-phase-title">{{view.title}}</view>
+    <view class="player-track-line">{{view.trackLine}}</view>
+    <view class="player-output-pill" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="选择音量">
+      <image class="player-output-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
+      <text>{{view.output}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{view.guideVisible}}" class="player-guide-card" bindtap="toggleGuide" hover-class="player-pressed" aria-role="button" aria-label="调整开场引导">
+    <view class="player-guide-body">{{view.guideText}}</view>
+  </view>
+
+  <view class="heart-card">
+    <view class="heart-row">
+      <view class="heart-left">
+        <image class="heart-icon" src="/assets/prototype/icons/heart-line.svg" mode="aspectFit" />
+        <text class="bpm-value">{{view.bpmText}}</text>
+        <text wx:if="{{view.showBpmUnit}}" class="bpm-unit">bpm</text>
+      </view>
+      <view class="heart-right">
+        <view class="heart-right-top">{{view.heartRight}}</view>
+        <view class="heart-right-sub">{{view.heartSub}}</view>
+      </view>
+    </view>
+    <view class="heart-status">{{view.status}}</view>
+  </view>
+
+  <view class="player-progress">
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{view.progress}}%;"></view>
+      <view class="progress-knob" style="left: {{view.progress}}%;"></view>
+    </view>
+    <view class="progress-meta">
+      <text class="time-text">{{view.elapsedText}}</text>
+      <text class="player-phase-label">{{view.phaseText}}</text>
+      <text class="time-text">{{view.remainingText}}</text>
+    </view>
+  </view>
+
+  <view class="player-controls">
+    <view id="player-guide-btn" class="ctrl-small" bindtap="toggleGuide" hover-class="player-pressed" aria-role="button" aria-label="开场引导">
+      <text class="ctrl-half">◐</text>
+    </view>
+    <view id="player-play-btn" class="ctrl-main" bindtap="togglePlay" hover-class="player-main-pressed" aria-role="button" aria-label="{{view.running ? '暂停' : '继续播放'}}">
+      <view wx:if="{{audioLoading}}" class="u-spinner"></view>
+      <view wx:elif="{{view.running}}" class="pause-bars"><text></text><text></text></view>
+      <view wx:else class="play-triangle"></view>
+    </view>
+    <view id="player-sound-btn" class="ctrl-small" bindtap="switchSound" hover-class="player-pressed" aria-role="button" aria-label="切换声音">
+      <text class="ctrl-note">♪</text>
+    </view>
+  </view>
+
+  <view class="player-actions">
+    <view id="player-end-btn" class="player-end-btn" bindtap="openEndConfirm" hover-class="player-pressed" aria-role="button" aria-label="结束体验">{{view.endLabel}}</view>
+    <view id="player-volume-btn" class="player-volume-btn {{activeSheet === 'volume' ? 'is-open' : ''}}" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="音量">
+      <image class="player-volume-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
+      <text>{{view.volumeLabel}}</text>
+    </view>
+  </view>
+
+  <!-- 原型 26:511 / 26:512 / 26:516 共用底部抽屉；选择仅在本层草稿，点“完成”才生效。 -->
+  <view wx:if="{{activeSheet}}" class="player-sheet-mask" bindtap="closeSheet">
+    <view class="player-sheet" catchtap="noop">
+      <view class="player-sheet-head">
+        <text class="player-sheet-title">{{sheetTitle}}</text>
+        <text class="player-sheet-en">{{sheetEn}}</text>
+      </view>
+      <view class="player-sheet-options">
+        <view
+          wx:for="{{sheetOptions}}"
+          wx:key="id"
+          id="sheet-option-{{item.id}}"
+          class="player-sheet-option {{item.selected ? 'is-selected' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="selectSheetOption"
+          hover-class="player-pressed"
+          aria-role="radio"
+          aria-checked="{{item.selected}}"
+        >{{item.label}}</view>
+      </view>
+      <view class="player-sheet-note">{{sheetNote}}</view>
+      <view class="player-sheet-done" bindtap="completeSheet" hover-class="player-pressed" aria-role="button" aria-label="完成">完成</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showEndConfirm}}" class="end-mask" bindtap="cancelEnd">
+    <view class="end-dialog" catchtap="noop" aria-role="dialog" aria-label="结束体验确认">
+      <image class="end-leaf" src="/assets/prototype/icons/leaf-line.svg" mode="aspectFit" />
+      <view class="end-title">{{view.confirmTitle}}</view>
+      <view class="end-message">
+        <view>{{view.confirmLine1}}</view>
+        <view>{{view.confirmLine2}}</view>
+      </view>
+      <view class="end-actions">
+        <view class="end-action end-stay" bindtap="cancelEnd" hover-class="end-pressed">{{view.confirmContinue}}</view>
+        <view class="end-divider"></view>
+        <view class="end-action end-quit" bindtap="confirmEnd" hover-class="end-pressed">{{view.confirmEnd}}</view>
+      </view>
+    </view>
+  </view>
+</view>
