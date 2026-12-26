@@ -105,6 +105,13 @@ assert.equal(completion.meta, '10 分钟   ·   主音 宫   ·   辅音 羽');
 assert.equal(completion.feedback, '你偏爱温润、安稳的听感，适合从宫音开始。');
 assert.equal(survey.buildCompletion(Object.assign({}, sample, { selectedDurationId: '40' })).meta, '40 分钟   ·   主音 宫   ·   辅音 羽');
 assert.equal(survey.buildCompletion(Object.assign({}, sample, { selectedDurationId: 'custom-15', customMinutes: 15 })).minutes, 15);
+// v6 高屏动态等比例：完成页依据可用高度舒展，而非把所有设备固定死在同一组像素。
+const phoneFit = survey.viewportFit({ windowWidth: 390, windowHeight: 844 });
+assert.equal(phoneFit.fitScale, 1.125, '390×844 面板1170rpx相对1040rpx基准应舒展12.5%');
+assert.equal(phoneFit.typeScale, 1.0625, '字号按纵向余量的一半渐进放大，保持主次');
+assert.equal(survey.viewportFit({ windowWidth: 360, windowHeight: 640 }).fitScale, 1, '矮屏保持基准不压缩文字');
+assert.equal(survey.viewportFit(null).fitScale, 1, '无窗口信息时安全回退基准');
+assert.equal(survey.viewportFit({ windowWidth: 400, windowHeight: 1200 }).fitScale, 1.18, '超长屏舒展开销封顶避免松散');
 const legacy = survey.toLegacyState(sample, completion);
 assert.deepEqual(legacy.survey.answers, { Q1: 'A', Q2: 'D', Q3: 'C', Q4: 'D', Q5: 'D', Q6: 'D', Q7: 'A', Q8: 'B' });
 assert.equal(legacy.survey.discomfort, '没有');
