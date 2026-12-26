@@ -1,0 +1,72 @@
+<view class="proto-page explore-page">
+  <view class="proto-hero explore-hero">
+    <image class="proto-hero-bg explore-bg" src="/assets/cover-pine-wind.jpg" mode="aspectFill" />
+    <view class="proto-hero-shade explore-shade"></view>
+
+    <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn" bindtap="goBack" hover-class="proto-btn-hover">
+        <text class="back-glyph">‹</text>
+      </view>
+      <view class="proto-topbar-center" style="top: {{statusBarHeight}}px;">探索</view>
+      <view class="proto-topbar-right">
+        <view class="proto-brand">
+          <text class="proto-brand-cn">知心</text>
+          <text class="proto-brand-en">ZHIXIN</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="proto-hero-copy explore-copy">
+      <view class="proto-kicker">DISCOVER</view>
+      <view class="proto-hero-title">按场景听</view>
+      <view class="proto-hero-rule"></view>
+      <view class="proto-hero-desc">清晨、午后或睡前，选一段适合此刻的五音声浴。</view>
+    </view>
+  </view>
+
+  <view class="proto-panel explore-panel">
+    <view class="proto-panel-title-row">
+      <text class="proto-panel-title">全部声音</text>
+      <text class="proto-panel-en">ALL SOUNDS</text>
+    </view>
+
+    <scroll-view class="filter-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="filter-row">
+        <view
+          wx:for="{{filters}}"
+          wx:key="key"
+          class="filter-chip {{activeFilter === item.key ? 'is-active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectFilter"
+        >{{item.label}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="track-list">
+      <view
+        wx:for="{{tracks}}"
+        wx:key="id"
+        class="proto-track explore-track"
+        data-id="{{item.id}}"
+        bindtap="toggleTrack"
+        hover-class="track-hover"
+      >
+        <view class="proto-cover proto-track-cover">
+          <image src="{{item.cover}}" mode="aspectFill" />
+          <view class="play-badge">
+            <view wx:if="{{activeTrackId === item.id}}" class="pause-bars"><text></text><text></text></view>
+            <view wx:else class="play-triangle"></view>
+          </view>
+        </view>
+        <view class="proto-track-body">
+          <view class="proto-track-title">{{item.title}}</view>
+          <view class="proto-track-meta">{{item.meta}}</view>
+          <view class="proto-track-stats">{{item.stats}}</view>
+        </view>
+        <text class="proto-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="proto-demo-note">三条音轨共用同一段本地短音频试听；音名、时长与人数均为原型演示数据</view>
+  </view>
+</view>

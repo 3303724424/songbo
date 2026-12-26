@@ -1,0 +1,22 @@
+@import "../../styles/prototype.wxss";
+
+.favorites-hero { min-height: 560rpx; padding-bottom: 100rpx; }
+.favorites-bg { height: 100%; }
+.favorites-shade { background: linear-gradient(92deg, rgba(7, 37, 28, .78) 0%, rgba(12, 48, 36, .45) 55%, rgba(21, 58, 44, .24) 100%), linear-gradient(180deg, rgba(7, 28, 21, .3) 0%, rgba(12, 46, 35, .12) 45%, rgba(15, 49, 37, .76) 100%); }
+.back-glyph { margin-top: -4rpx; font-family: Georgia, serif; font-size: 58rpx; font-weight: 300; line-height: 1; color: #FFF4DD; }
+.favorites-copy { padding-top: 22rpx; padding-left: 46rpx; }
+.favorites-copy .proto-hero-title { font-size: 60rpx; }
+.favorites-panel { margin-top: -46rpx; padding-top: 40rpx; min-height: 1040rpx; }
+.favorite-track { padding: 20rpx; margin-bottom: 22rpx; }
+.favorite-cover { width: 202rpx; height: 170rpx; margin-right: 22rpx; }
+.favorite-track .proto-track-title { font-size: 31rpx; }
+.favorite-track .proto-track-stats { letter-spacing: 0; }
+.heart-button { flex: none; width: 64rpx; height: 64rpx; margin-left: 6rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(170, 101, 61, .1); color: #A96138; font-size: 34rpx; }
+.heart-hover { background: rgba(170, 101, 61, .22); }
+.empty-favorites { padding: 120rpx 36rpx 80rpx; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.empty-mark { width: 120rpx; height: 120rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 58rpx; color: #B1774F; background: #EFE1CD; }
+.empty-title { margin-top: 26rpx; font-family: "Songti SC", "STSong", serif; font-size: 34rpx; color: #29443A; }
+.empty-desc { margin-top: 14rpx; font-size: 24rpx; line-height: 1.7; color: #927C67; }
+.empty-action { margin-top: 34rpx; padding: 18rpx 52rpx; border-radius: 999rpx; background: #1D493D; color: #FFF4DD; font-size: 26rpx; letter-spacing: 2rpx; }
+.track-hover { opacity: .88; }
+.proto-btn-hover { opacity: .72; }

@@ -1,0 +1,23 @@
+<view class="info-page">
+  <view class="info-hero">
+    <image class="info-hero-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <view class="info-hero-shade"></view>
+    <view class="proto-topbar info-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn info-back" bindtap="goBack" hover-class="info-pressed"><text class="info-back-glyph">‹</text></view>
+      <view class="proto-topbar-center info-topbar-center" style="top: {{statusBarHeight}}px;">{{view.navTitle}}</view>
+      <view class="proto-topbar-right"><view class="proto-brand"><text class="proto-brand-cn">知心</text><text class="proto-brand-en">ZHIXIN</text></view></view>
+    </view>
+    <view class="info-copy">
+      <view class="info-kicker">{{view.kicker}}</view>
+      <view class="info-heading">{{view.heading}}</view>
+      <view class="info-short-rule"></view>
+      <view class="info-desc">{{view.desc}}</view>
+    </view>
+  </view>
+  <view class="info-panel">
+    <view class="info-panel-head"><text class="info-panel-title">{{view.panelTitle}}</text><text class="info-panel-en">{{view.panelEn}}</text></view>
+    <view wx:for="{{view.tones}}" wx:key="id" class="info-tone-row"><text class="info-tone-left">{{item.left}}</text><text class="info-tone-right">{{item.right}}</text></view>
+    <view class="info-disclaimer">{{view.disclaimer}}</view>
+    <view class="info-button" bindtap="goHome" hover-class="info-pressed">{{view.button}}</view>
+  </view>
+</view>

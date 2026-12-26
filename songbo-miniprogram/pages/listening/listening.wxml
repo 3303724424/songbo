@@ -1,0 +1,100 @@
+<view class="player-page">
+  <image class="player-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+  <view class="player-bg-shade"></view>
+
+  <view class="proto-topbar player-topbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="proto-round-btn player-back" bindtap="goBack" hover-class="player-pressed">
+      <text class="back-glyph">‹</text>
+    </view>
+    <view class="proto-topbar-center player-nav-title" style="top: {{statusBarHeight}}px;">{{view.headerTitle}}</view>
+    <view class="proto-topbar-right">
+      <view class="proto-brand">
+        <text class="proto-brand-cn">{{view.brand}}</text>
+        <text class="proto-brand-en">{{view.brandEn}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="player-hero-copy">
+    <view class="player-phase-title">{{view.title}}</view>
+    <view class="player-track-line">{{view.trackLine}}</view>
+    <view class="player-output-pill" bindtap="showOutputHint" hover-class="player-pressed">
+      <image class="player-output-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
+      <text>{{view.output}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{view.guideVisible}}" class="player-guide-card">
+    <view class="player-guide-head">开场引导 · {{view.guideLabel}}</view>
+    <view class="player-guide-body">{{view.guideText}}</view>
+  </view>
+
+  <view class="heart-card">
+    <view class="heart-row">
+      <view class="heart-left">
+        <image class="heart-icon" src="/assets/prototype/icons/heart-line.svg" mode="aspectFit" />
+        <text class="bpm-value">{{view.bpmText}}</text>
+        <text class="bpm-unit">bpm</text>
+      </view>
+      <view class="heart-right">
+        <view class="heart-right-top">{{view.heartRight}}</view>
+        <view class="heart-right-sub">{{view.heartSub}}</view>
+      </view>
+    </view>
+    <view class="heart-status">{{view.status}}</view>
+  </view>
+
+  <view class="player-progress">
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{view.progress}}%;"></view>
+      <view class="progress-knob" style="left: {{view.progress}}%;"></view>
+    </view>
+    <view class="progress-meta" bindtap="cycleStage" hover-class="player-pressed">
+      <text class="time-text">{{view.elapsedText}}</text>
+      <text class="player-phase-label">{{view.phaseText}}</text>
+      <text class="time-text">{{view.remainingText}}</text>
+    </view>
+  </view>
+
+  <view class="player-controls">
+    <view class="ctrl-small" bindtap="toggleGuide" hover-class="player-pressed" aria-label="开场引导">
+      <text class="ctrl-half">◐</text>
+    </view>
+    <view class="ctrl-main" bindtap="togglePlay" hover-class="player-main-pressed" aria-label="{{view.running ? '暂停' : '继续播放'}}">
+      <view wx:if="{{view.running}}" class="pause-bars"><text></text><text></text></view>
+      <view wx:else class="play-triangle"></view>
+    </view>
+    <view class="ctrl-small" bindtap="switchSound" hover-class="player-pressed" aria-label="切换声音">
+      <text class="ctrl-note">♪</text>
+    </view>
+  </view>
+
+  <view class="player-actions">
+    <view class="player-end-btn" bindtap="openEndConfirm" hover-class="player-pressed">{{view.endLabel}}</view>
+    <view class="player-volume-btn {{showVolume ? 'is-open' : ''}}" bindtap="toggleVolume" hover-class="player-pressed">
+      <image class="player-volume-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
+      <text>{{view.volumeLabel}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showVolume}}" class="player-volume-panel">
+    <view class="volume-panel-head" bindtap="toggleVolume"><text>音量（点此收起）</text><text>{{volume}}%</text></view>
+    <slider class="volume-slider" min="0" max="100" value="{{volume}}" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
+  </view>
+
+  <view wx:if="{{showEndConfirm}}" class="end-mask" bindtap="cancelEnd">
+    <view class="end-dialog" catchtap="noop">
+      <image class="end-leaf" src="/assets/prototype/icons/leaf-line.svg" mode="aspectFit" />
+      <view class="end-title">{{view.confirmTitle}}</view>
+      <view class="end-message">
+        <view>{{view.confirmLine1}}</view>
+        <view>{{view.confirmLine2}}</view>
+      </view>
+      <view class="end-actions">
+        <view class="end-action end-stay" bindtap="cancelEnd" hover-class="end-pressed">{{view.confirmContinue}}</view>
+        <view class="end-divider"></view>
+        <view class="end-action end-quit" bindtap="confirmEnd" hover-class="end-pressed">{{view.confirmEnd}}</view>
+      </view>
+    </view>
+  </view>
+</view>

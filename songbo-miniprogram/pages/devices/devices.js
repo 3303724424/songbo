@@ -1,23 +1,128 @@
-const app=getApp();
-const api=require('../../utils/api');
+const app = getApp();
+const {
+  DEVICE_PAGE_COPY: COPY,
+  createInitialDeviceState,
+  connectDemo,
+  toggleConsent,
+  syncEnabled
+} = require('../../utils/prototype-device-plan');
+
 Page({
-  data:{heartRate:false,consent:false,dataMode:'simulated_device',connecting:false},
-  onShow(){wx.hideTabBar();const d=app.globalData.devices||{};this.setData({heartRate:!!d.heartRate,dataMode:d.dataMode||'simulated_device'});if(d.heartRate&&d.dataMode==='real_device')this.connectReal()},
-  toggleConsent(){this.setData({consent:!this.data.consent})},
-  connect(){if(this.data.connecting)return;wx.showActionSheet({itemList:['连接真实手环','使用模拟手环演示'],success:({tapIndex})=>{if(tapIndex===0)this.connectReal();else {this.setData({heartRate:true,dataMode:'simulated_device'});wx.showToast({title:'已选择模拟手环',icon:'success'})}}})},
-  async connectReal(){
-    if(this.data.connecting)return;
-    this.setData({connecting:true});
-    try{const status=await api.request('/api/devices/ppg');
-      if(!status.connected)throw new Error(status.message);
-      this.setData({heartRate:true,dataMode:'real_device'});
-      app.globalData.devices={heartRate:true,dataMode:'real_device'};
-      if(!status.signalUsable)wx.showModal({title:'手环已连接',content:status.message,showCancel:false});
-      else wx.showToast({title:'真实手环已连接',icon:'success'});
-    }catch(error){this.setData({heartRate:false,dataMode:'real_device'});app.globalData.devices={heartRate:false,dataMode:'real_device'};wx.showModal({title:'手环数据未接入',content:error.message||'请检查硬件连接',showCancel:false})}
-    finally{this.setData({connecting:false})}
+  data: {
+    statusBarHeight: 20,
+    copy: COPY,
+    connected: false,
+    consent: false,
+    showSheet: false,
+    syncReady: false
   },
-  continueExperience(){if(this.data.heartRate&&!this.data.consent){wx.showToast({title:'请先确认数据用途',icon:'none'});return}if(this.data.heartRate){this.next();return}this.manual()},
-  next(){app.globalData.devices={heartRate:true,dataMode:this.data.dataMode};wx.navigateTo({url:'/pages/plan/plan'})},
-  manual(){app.globalData.devices={heartRate:false};wx.navigateTo({url:'/pages/plan/plan'})}
-})
+
+  onLoad() {
+    try {
+      const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
+      if (info && info.statusBarHeight) this.setData({ statusBarHeight: info.statusBarHeight });
+    } catch (error) { /* default height */ }
+    const devices = app.globalData.devices || {};
+    if (devices.simulated && devices.connected) {
+      this.applyState({ connected: true, consent: Boolean(devices.consent), showSheet: false });
+    } else {
+      this.applyState(createInitialDeviceState());
+    }
+  },
+
+  onShow() {
+    const devices = app.globalData.devices || {};
+    if (devices.simulated && devices.connected && this._state) {
+      this.applyState({ ...this._state, connected: true, consent: Boolean(devices.consent) });
+    }
+  },
+
+  applyState(state) {
+    this._state = state;
+    this.setData({
+      connected: Boolean(state.connected),
+      consent: Boolean(state.consent),
+      showSheet: Boolean(state.showSheet),
+      syncReady: syncEnabled(state)
+    });
+  },
+
+  openSheet() {
+    this.applyState({ ...(this._state || createInitialDeviceState()), showSheet: true });
+  },
+
+  closeSheet() {
+    if (!this.data.showSheet) return;
+    this.applyState({ ...(this._state || createInitialDeviceState()), showSheet: false });
+  },
+
+  noop() {},
+
+  connectBand() {
+    const state = connectDemo(this._state || createInitialDeviceState());
+    this.applyState(state);
+    app.globalData.devices = {
+      heartRate: false,
+      connected: true,
+      simulated: true,
+      consent: false,
+      synced: false,
+      battery: 86,
+      dataMode: 'simulated_device'
+    };
+    wx.showToast({ title: '已选择模拟手环（本地演示）', icon: 'none' });
+  },
+
+  connectOther() {
+    wx.showToast({ title: '本地演示仅提供模拟手环', icon: 'none' });
+  },
+
+  toggleConsent() {
+    if (!this.data.connected) {
+      wx.showToast({ title: '请先连接模拟手环（本地演示）', icon: 'none' });
+      return;
+    }
+    const next = toggleConsent(this._state);
+    this.applyState(next);
+    app.globalData.devices = { ...(app.globalData.devices || {}), consent: next.consent };
+  },
+
+  syncBaseline() {
+    if (!this.data.connected) {
+      wx.showToast({ title: '请先连接模拟手环（本地演示）', icon: 'none' });
+      return;
+    }
+    if (!this.data.consent) {
+      wx.showToast({ title: '请先勾选同意数据用途说明', icon: 'none' });
+      return;
+    }
+    app.globalData.devices = {
+      heartRate: false,
+      connected: true,
+      simulated: true,
+      consent: true,
+      synced: true,
+      battery: 86,
+      dataMode: 'simulated_device'
+    };
+    wx.showToast({ title: '已记录本地同步状态（不采集真实数据）', icon: 'none' });
+    wx.navigateTo({ url: '/pages/listening/listening' });
+  },
+
+  skipDevice() {
+    app.globalData.devices = {
+      heartRate: false,
+      connected: false,
+      simulated: false,
+      skipped: true,
+      dataMode: 'local-demo'
+    };
+    wx.showToast({ title: '未连接手环，继续生成本地五音方案', icon: 'none' });
+    wx.redirectTo({ url: '/pages/listening/listening' });
+  },
+
+  goBack() {
+    if (getCurrentPages().length > 1) wx.navigateBack();
+    else wx.switchTab({ url: '/pages/home/home' });
+  }
+});

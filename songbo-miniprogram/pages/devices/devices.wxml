@@ -1,1 +1,80 @@
-<view class="page"><view class="step"><text>步骤 3 / 3</text><text>设备与数据</text></view><view class="progress"><view class="progress-fill done"></view><view class="progress-fill done"></view><view class="progress-fill active"></view></view><view class="title">连接智能手环</view><view class="desc">连接后可在体验中查看心率趋势。</view><view class="card"><view class="device"><view class="device-icon">⌁</view><view class="device-main"><view class="device-name">智能手环</view><view class="device-detail">实时心率趋势（非医疗指标，仅供参考）</view></view><view class="status {{heartRate?'':'muted'}}">{{heartRate?(dataMode==='real_device'?'真实手环':'模拟手环'):'未连接'}}</view></view><button class="secondary" style="width:100%;margin-top:8rpx" bindtap="connect" loading="{{connecting}}" disabled="{{connecting}}">{{connecting?'正在连接':heartRate?'切换连接方式':'⌁ 连接手环'}}</button></view><view class="card" style="background:#EDF4FF"><view class="card-title">数据用途说明</view><view class="card-desc">手环心率数据仅用于生成本次体验的趋势展示，属于非医疗指标，不用于医疗诊断。</view><view class="consent-row" bindtap="toggleConsent"><view class="consent-box {{consent?'checked':''}}">{{consent?'✓':''}}</view><text>我已阅读并同意数据用途说明</text></view></view><button class="primary" bindtap="continueExperience">{{heartRate?(consent?'✦ 使用手环数据，生成体验方案':'请确认数据用途后继续'):'▶ 不连接手环，继续'}}</button><button wx:if="{{heartRate}}" class="secondary" style="width:100%" bindtap="manual">暂不使用手环，继续</button></view>
+<view class="proto-page device-page">
+  <view class="proto-hero device-hero">
+    <image class="proto-hero-bg device-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <view class="proto-hero-shade device-shade"></view>
+
+    <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn" bindtap="goBack" hover-class="proto-btn-hover">
+        <text class="back-glyph">‹</text>
+      </view>
+      <view class="proto-topbar-center" style="top: {{statusBarHeight}}px;">{{copy.title}}</view>
+      <view class="proto-topbar-right">
+        <view class="proto-brand">
+          <text class="proto-brand-cn">{{copy.brand}}</text>
+          <text class="proto-brand-en">{{copy.brandEn}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="proto-hero-copy device-copy">
+      <view class="proto-kicker">{{copy.kicker}}</view>
+      <view class="proto-hero-title device-title">{{connected ? copy.connectedHeading : copy.idleHeading}}</view>
+      <view class="proto-hero-rule"></view>
+      <view class="proto-hero-desc device-lead">{{copy.lead}}</view>
+    </view>
+  </view>
+
+  <view class="proto-panel device-panel">
+    <view class="device-steps">
+      <view class="device-step"></view>
+      <view class="device-step"></view>
+      <view class="device-step is-current"></view>
+    </view>
+
+    <view class="device-card">
+      <view class="device-main">
+        <view class="device-icon-wrap">
+          <image class="device-icon" src="/assets/prototype/icons/watch-line.svg" mode="aspectFit" />
+        </view>
+        <view class="device-info">
+          <view class="device-name">{{connected ? copy.connectedName : copy.idleName}}</view>
+          <view class="device-meta">{{connected ? copy.connectedMeta : copy.idleMeta}}</view>
+        </view>
+        <view class="device-status {{connected ? 'is-on' : ''}}">{{connected ? copy.connectedStatus : copy.idleStatus}}</view>
+      </view>
+      <view class="device-divider"></view>
+      <view class="device-switch" bindtap="openSheet" hover-class="device-pressed">
+        <text>{{connected ? copy.connectedAction : copy.idleAction}}</text>
+        <text class="device-chevron">›</text>
+      </view>
+    </view>
+
+    <view class="privacy-head">
+      <text class="privacy-title">{{copy.privacyTitle}}</text>
+      <text class="privacy-en">{{copy.privacyEn}}</text>
+    </view>
+    <view class="privacy-text">{{copy.privacyText}}</view>
+
+    <view class="consent-row" bindtap="toggleConsent" hover-class="device-pressed">
+      <view class="consent-box {{consent ? 'is-checked' : ''}}"><text wx:if="{{consent}}">✓</text></view>
+      <text class="consent-label">{{copy.consentText}}</text>
+    </view>
+
+    <view class="device-action device-sync {{syncReady ? 'is-ready' : 'is-muted'}}" bindtap="syncBaseline" hover-class="device-pressed">
+      {{copy.syncLabel}}
+    </view>
+    <view class="device-action device-skip" bindtap="skipDevice" hover-class="device-pressed">
+      {{copy.skipLabel}}
+    </view>
+    <view class="proto-demo-note">{{copy.demoNote}}</view>
+  </view>
+
+  <view wx:if="{{showSheet}}" class="device-sheet-mask" bindtap="closeSheet">
+    <view class="device-sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sheet-row sheet-device-row" bindtap="connectBand" hover-class="device-pressed">{{copy.sheetDevice}}</view>
+      <view class="sheet-row" bindtap="connectOther" hover-class="device-pressed">{{copy.sheetOther}}</view>
+      <view class="sheet-row sheet-cancel-row" bindtap="closeSheet" hover-class="device-pressed">{{copy.sheetCancel}}</view>
+    </view>
+  </view>
+</view>

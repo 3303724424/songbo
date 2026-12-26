@@ -1,0 +1,22 @@
+@import "../../styles/discovery.wxss";
+
+.emotion-hero { min-height: 570rpx; padding-bottom: 84rpx; }
+.emotion-hero-bg { height: 584rpx; filter: brightness(.78) saturate(.9) sepia(.1); }
+.emotion-hero .disc-hero-shade { height: 584rpx; }
+.emotion-copy { padding-top: 24rpx; }
+.emotion-heading { margin-top: 10rpx; font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 50rpx; font-weight: 500; letter-spacing: 2rpx; line-height: 1.35; color: #FFF7E7; }
+.emotion-short-rule { width: 56rpx; height: 3rpx; margin-top: 20rpx; background: #EAD9B9; }
+.emotion-desc { margin-top: 22rpx; font-size: 25rpx; color: #F4E7D0; }
+.emotion-panel { margin-top: -44rpx; padding-top: 40rpx; min-height: 1020rpx; }
+.emotion-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2rpx 28rpx; }
+.emotion-panel-title { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 36rpx; font-weight: 500; color: #2E4438; letter-spacing: 1rpx; }
+.emotion-panel-en { font-family: Georgia, serif; font-size: 18rpx; letter-spacing: 2rpx; color: #A56845; }
+.emotion-option { min-height: 86rpx; margin-bottom: 18rpx; padding: 14rpx 26rpx; border-radius: 22rpx; display: flex; align-items: center; justify-content: space-between; gap: 18rpx; background: #F8EEE1; border: 1rpx solid rgba(156, 125, 90, .22); box-sizing: border-box; }
+.emotion-line { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 28rpx; color: #3D493E; letter-spacing: .3rpx; }
+.emotion-tag { flex: none; font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 24rpx; color: #9A603D; letter-spacing: 1rpx; }
+.emotion-option.is-selected { background: #244D3F; border-color: #244D3F; box-shadow: 0 8rpx 18rpx rgba(23, 59, 45, .18); }
+.emotion-option.is-selected .emotion-line { color: #FFF5E1; }
+.emotion-option.is-selected .emotion-tag { color: #E8D3A5; }
+.emotion-note { margin-top: 30rpx; text-align: center; font-size: 23rpx; color: #8E7C69; letter-spacing: .5rpx; }
+.emotion-cta { margin-top: 26rpx; }
+.emotion-cta + .disc-demo-note { margin-top: 18rpx; }

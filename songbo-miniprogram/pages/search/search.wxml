@@ -1,0 +1,60 @@
+<view class="disc-page search-page">
+  <view class="disc-hero search-hero">
+    <image class="disc-hero-bg search-hero-bg" src="/assets/cover-focus-echo.jpg" mode="aspectFill" />
+    <view class="disc-hero-shade"></view>
+    <view class="proto-topbar disc-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn disc-back" bindtap="goBack" hover-class="disc-pressed"><text class="disc-back-glyph">‹</text></view>
+      <view class="proto-topbar-center disc-topbar-center" style="top: {{statusBarHeight}}px;">{{copy.headerTitle}}</view>
+      <view class="proto-topbar-right"><view class="proto-brand"><text class="proto-brand-cn">{{copy.brand}}</text><text class="proto-brand-en">{{copy.brandEn}}</text></view></view>
+    </view>
+    <view class="disc-hero-copy search-copy">
+      <view class="disc-kicker">{{copy.kicker}}</view>
+      <view class="search-heading">{{copy.heading}}</view>
+      <view class="search-short-rule"></view>
+      <view class="search-desc">{{copy.desc}}</view>
+    </view>
+  </view>
+
+  <view class="disc-panel search-panel">
+    <view class="search-box">
+      <image class="search-icon" src="/assets/prototype/icons/search-line.svg" mode="aspectFit" />
+      <input class="search-input" value="{{query}}" placeholder="{{copy.placeholder}}" placeholder-class="search-placeholder" bindinput="onSearchInput" confirm-type="search" />
+      <text wx:if="{{query || activeChip}}" class="search-clear" bindtap="clearSearch">清除</text>
+    </view>
+
+    <view class="search-block-head">
+      <text class="search-block-title">{{copy.browseTitle}}</text>
+      <text class="search-block-en">{{copy.browseEn}}</text>
+    </view>
+    <view class="search-chips">
+      <view wx:for="{{chips}}" wx:key="label" class="search-chip {{item.active ? 'is-active' : ''}}" data-label="{{item.label}}" bindtap="tapChip" hover-class="disc-pressed">{{item.label}}</view>
+    </view>
+    <view class="search-rule"></view>
+
+    <view class="search-block-head search-block-head--list">
+      <text class="search-block-title">{{listTitle}}</text>
+      <text class="search-block-en">{{listEn}}</text>
+    </view>
+    <view wx:if="{{empty}}" class="search-empty">
+      <view class="search-empty-icon">⌕</view>
+      <view class="search-empty-text">{{copy.empty}}</view>
+      <view class="search-empty-action" bindtap="clearSearch">查看最近聆听</view>
+    </view>
+    <view wx:for="{{results}}" wx:key="id" class="disc-track search-result" data-id="{{item.id}}" bindtap="toggleTrack" hover-class="disc-pressed">
+      <view class="disc-thumb">
+        <image class="disc-thumb-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="disc-thumb-play">
+          <view wx:if="{{item.playing}}" class="disc-mini-pause"><text></text><text></text></view>
+          <view wx:else class="disc-play-triangle"></view>
+        </view>
+      </view>
+      <view class="disc-track-info">
+        <view class="disc-track-title">{{item.title}}</view>
+        <view class="disc-track-sub">{{item.subtitle}}</view>
+        <view class="disc-track-stats">{{item.stats}}</view>
+      </view>
+      <text class="disc-arrow">›</text>
+    </view>
+    <view class="disc-demo-note search-demo-note">{{copy.demoNote}}</view>
+  </view>
+</view>

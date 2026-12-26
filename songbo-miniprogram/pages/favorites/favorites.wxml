@@ -1,0 +1,69 @@
+<view class="proto-page favorites-page">
+  <view class="proto-hero favorites-hero">
+    <image class="proto-hero-bg favorites-bg" src="/assets/cover-rain-eaves.jpg" mode="aspectFill" />
+    <view class="proto-hero-shade favorites-shade"></view>
+
+    <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="proto-round-btn" bindtap="goBack" hover-class="proto-btn-hover">
+        <text class="back-glyph">‹</text>
+      </view>
+      <view class="proto-topbar-center" style="top: {{statusBarHeight}}px;">收藏</view>
+      <view class="proto-topbar-right">
+        <view class="proto-brand">
+          <text class="proto-brand-cn">知心</text>
+          <text class="proto-brand-en">ZHIXIN</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="proto-hero-copy favorites-copy">
+      <view class="proto-kicker">FAVOURITES</view>
+      <view class="proto-hero-title">喜欢的声音</view>
+      <view class="proto-hero-rule"></view>
+      <view class="proto-hero-desc">把想再次听见的声音，留在这里。</view>
+    </view>
+  </view>
+
+  <view class="proto-panel favorites-panel">
+    <view class="proto-panel-title-row">
+      <text class="proto-panel-title">我的收藏</text>
+      <text class="proto-panel-en">FAVOURITES</text>
+    </view>
+
+    <view class="favorites-list" wx:if="{{favorites.length}}">
+      <view
+        wx:for="{{favorites}}"
+        wx:key="id"
+        class="proto-track favorite-track"
+        data-id="{{item.id}}"
+        bindtap="toggleTrack"
+        hover-class="track-hover"
+      >
+        <view class="proto-cover proto-track-cover favorite-cover">
+          <image src="{{item.cover}}" mode="aspectFill" />
+          <view class="play-badge">
+            <view wx:if="{{activeTrackId === item.id}}" class="pause-bars"><text></text><text></text></view>
+            <view wx:else class="play-triangle"></view>
+          </view>
+        </view>
+        <view class="proto-track-body">
+          <view class="proto-track-title">{{item.title}}</view>
+          <view class="proto-track-meta">{{item.meta}}</view>
+          <view class="proto-track-stats">{{item.stats}}</view>
+        </view>
+        <view class="heart-button" data-id="{{item.id}}" catchtap="removeFavorite" hover-class="heart-hover">
+          <text>♥</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-favorites">
+      <view class="empty-mark">♡</view>
+      <view class="empty-title">还没有留下喜欢的声音</view>
+      <view class="empty-desc">去探索里听听，把想再次听见的声音留在这里。</view>
+      <view class="empty-action" bindtap="goExplore">去探索</view>
+    </view>
+
+    <view class="proto-demo-note">收藏只保存在本机，不登录、不同步账户；初始三条与统计数字来自原型演示</view>
+  </view>
+</view>
