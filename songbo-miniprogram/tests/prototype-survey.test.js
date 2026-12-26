@@ -33,7 +33,7 @@ assert.equal(survey.COPY.duration.summaryLunch, '本次选择  ·  午休小憩�
 assert.equal(survey.COPY.custom.note, '仅设置声浴时长，静息基线和静默另计。');
 assert.equal(survey.COPY.complete.cardTitle, '宫音《归心》');
 assert.equal(survey.COPY.complete.feedback, '你偏爱温润、安稳的听感，适合从宫音开始。');
-assert.match(survey.COPY.safety.body, /不会进入听感试听、不会生成方案/);
+assert.equal(survey.COPY.safety, undefined, '原型外的安全停止改版文案已移除');
 assert.equal(survey.COPY.complete.deviceNote, '连接手环可查看心率变化，不连接也可以聆听。');
 assert.deepEqual(Array.from(survey.QUESTIONS[1].statement), Array.from('喜欢利落推进、舒展开阔的感觉，久坐后爱伸个大懒腰、吹吹风，有想法就想马上动起来。'));
 assert.equal(survey.QUESTIONS[2].statement, '反应敏锐、热情明亮，容易被新鲜有趣的事点亮；哪怕安静坐着，脑海里也常有跳跃的灵感。');
@@ -100,8 +100,8 @@ const sample = {
 assert.equal(survey.isComplete(sample), true);
 assert.equal(survey.isComplete(Object.assign({}, sample, { answers: { Q1: 'relax' } })), false);
 const unwell = Object.assign({}, sample, { answers: Object.assign({}, sample.answers, { Q7: 'unwell' }) });
-assert.equal(survey.isSafetyStopped(unwell), true);
-assert.equal(survey.isComplete(unwell), false, '选择明显不适后不得视为完成，也不得进入方案');
+assert.equal(survey.isSafetyStopped, undefined, 'Q7 不再拦截为原型外安全停止态');
+assert.equal(survey.isComplete(unwell), true, 'Q7 三档都是合法答案，按原型继续进入 Q8');
 const completion = survey.buildCompletion(sample);
 assert.equal(completion.meta, '10 分钟   ·   主音 宫   ·   辅音 羽');
 assert.equal(completion.feedback, '你偏爱温润、安稳的听感，适合从宫音开始。');
@@ -467,21 +467,17 @@ function fire(ms) {
     assert.equal(page.data.completed.meta, '40 分钟   ·   主音 宫   ·   辅音 羽');
     assert.equal(runtime.app.globalData.preferences.duration, '40 分钟');
 
-    // Q7 选择“明显不适”：立即停在安全提示，不自动进入 Q8、不生成方案；可返回重选。
+    // Q7 与 OpenPencil 26:474 一致：三档普通选项，选中后短高亮并按既有节奏进入 Q8。
     page.goToStep(6);
     page.choose(ev('id', 'unwell'));
     assert.equal(page.data.step, 6);
-    assert.equal(page.data.halted, true);
-    assert.equal(page._draft.safetyStopped, true);
-    assert.equal(survey.isComplete(page._draft), false);
-    assert.equal(liveTimers(180).length, 0, '安全停止不得安排自动前进');
     assert.equal(page.data.kind, 'discomfort');
-    page.retrySafety();
-    assert.equal(page.data.halted, false);
-    assert.equal(page._draft.answers.Q7, undefined);
-    page.choose(ev('id', 'mild'));
+    assert.equal(page.data.selectedId, 'unwell');
+    assert.equal(page._draft.answers.Q7, 'unwell');
+    assert.equal(liveTimers(180).length, 1, '应按原型自动前进到下一题');
     fire(180);
     assert.equal(page.data.step, 7);
+    assert.equal(page.data.kind, 'sound');
     // 兼容字段仍保留完整原文，不作医疗判断。
     const unwellDraft = JSON.parse(JSON.stringify(sample));
     unwellDraft.answers.Q7 = 'unwell';

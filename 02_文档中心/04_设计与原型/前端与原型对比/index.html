@@ -28,30 +28,30 @@ footer{margin-top:40px;font-size:12px;color:#728074;text-align:center} .lightbox
 </style></head><body>
 <header class="hero"><div class="hero-inner"><p class="eyebrow">SONGBO · PROTOTYPE × MINI PROGRAM · FIDELITY REVIEW</p>
 <h1>原型 1:1 复刻对照<br><span>钵语知心 · 五音交互版</span></h1>
-<p class="lede">以 OpenPencil 当前打开的「钵语知心 · 五音交互版」（页面 26:322）为唯一视觉基准：左原型、右微信开发者工具真实渲染。覆盖全部 18 条生效路由、32 组状态。本轮清理了页面内的“本地演示”等额外小字，恢复原型文案与底栏选中态，并把借鉴组件库后的原生动效用于抽屉、按压、音柱、回放点、呼吸光与音频加载。</p>
-<div class="meta"><span>代码：纯前端开发阶段 · 未对接后端及相关接口</span><span>截图：2026-12-26T13:01:23+08:00 · 微信开发者工具 iPhone 12/13 Pro</span><span>32 组 · 18/18 路由</span><span>点击任意图片放大，←/→ 切换，Esc 关闭</span></div></div></header>
+<p class="lede">以 OpenPencil 当前打开的「钵语知心 · 五音交互版」（页面 26:322）为唯一视觉基准：左原型、右微信开发者工具真实渲染。覆盖全部 18 条生效路由、32 组状态。本轮按批注重做视觉：底栏改用原稿切图（墨橄榄底纹、原稿图标与中心叶标）；三张快捷入口使用原稿磨砂底纹；聆听心率卡与返回/收藏/试听控件按原稿透明填充 + 背景模糊呈现；Q7 恢复普通三档选项并默认高亮首项；首页“此刻想要 / 从五志场景开始匹配”恢复同字号墨绿清晰排版。</p>
+<div class="meta"><span>代码：纯前端开发阶段 · 未对接后端及相关接口</span><span>截图：2026-12-26T18:38:17+08:00 · 微信开发者工具 iPhone 12/13 Pro</span><span>32 组 · 18/18 路由</span><span>点击任意图片放大，←/→ 切换，Esc 关闭</span></div></div></header>
 <main class="wrap">
 <section class="video-panel"><div><video id="cmpVideo" controls muted playsinline preload="metadata" poster="assets/video/comparison-poster.jpg"><source src="assets/video/comparison-static.mp4" type="video/mp4"></video></div>
 <div><h2>原型 × 实际：本轮修正短片</h2><p>由本轮模拟器真实页面截图 + OpenPencil 原型画面编排的对照速览，展示首屏、问卷、方案、聆听与底栏等关键状态。</p><span class="tag">静态帧合成</span><span class="tag">非交互录屏</span><span class="tag">无音轨</span><div class="stage-note"><b>数据仅用于演示，未进行真实后端联调。</b> 页面内的宫音匹配、13 次/126 分钟、手环电量/心率、收藏与统计均来自原型样稿或本机模拟状态；真实点击录屏与配音展示片另见项目展示视频。</div></div></section>
 <div class="bar" role="tablist"><button class="filter active" data-filter="全部">全部<small>32</small></button><button class="filter" data-filter="入口与导航">入口与导航<small>2</small></button><button class="filter" data-filter="问卷与方案">问卷与方案<small>6</small></button><button class="filter" data-filter="设备与方案">设备与方案<small>2</small></button><button class="filter" data-filter="聆听播放">聆听播放<small>5</small></button><button class="filter" data-filter="复测与档案">复测与档案<small>4</small></button><button class="filter" data-filter="发现与内容">发现与内容<small>8</small></button><button class="filter" data-filter="我的与关于">我的与关于<small>5</small></button></div>
 <div class="grid" id="grid"><article class="case" data-group="入口与导航" data-id="home">
   <header><div><span class="num">01</span><h3>首页 · 首屏</h3><code>/pages/home/home</code></div><span class="status">已对齐 · 首屏</span></header>
-  <p class="summary">左侧是 OpenPencil 画框 26:323，右侧是刷新后的小程序模拟器。森林铜钵主视觉、知心字标、三张快捷入口、三枚分类圆图、五音定制卡、今日推荐和五座底栏都在同一顺序和相对位置。</p>
+  <p class="summary">左侧是 OpenPencil 画框 26:323，右侧是刷新后的小程序模拟器。三张快捷入口直接使用原稿磨砂底纹；底栏直接复用原稿墨绿橄榄色底纹、图标和中心叶标切图，页面只保留点击热区。</p>
   <div class="pair">
     <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/home.webp" alt="首页 · 首屏 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
     <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/home.webp" alt="首页 · 首屏 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
   </div>
   <div class="mods"><em>森林铜钵主视觉</em><em>知心/YOU 字标</em><em>三项快捷入口</em><em>分类入口</em><em>五音定制卡</em><em>今日推荐</em><em>底栏五入口</em></div>
-  <ol class="diffs"><li><b>原型</b><span>AI 智能匹配你的专属颂钵，约 40 秒完成；当前选中项用实心图标。</span></li><li><b>现在</b><span>已恢复这句原型原文；首页选中态改为实心屋形图标，中心自然为浅杏圆底 + 铜棕实心叶。</span></li><li><b>差别</b><span>状态栏时间、电量、微信胶囊由真实运行环境绘制；整机像素比例与原型画布不同。</span></li><li><b>修改后效果</b><span>首屏信息层级、卡片文案、底栏选中态与原型一致，页面不再附加演示小字。</span></li></ol>
+  <ol class="diffs"><li><b>原型</b><span>快捷入口为透出林景的半透明磨砂玻璃；底栏墨橄榄绿，选中项实心，中心为原稿浅杏圆底 + 铜棕叶。</span></li><li><b>现在</b><span>三张快捷卡采用原稿 27:2914/2919/2924 底纹；五个底栏选中态使用原稿切图，抬到系统 Home 指示条上方并延伸原稿底边色。</span></li><li><b>差别</b><span>状态栏时间、电量、微信胶囊由真实运行环境绘制；整机像素比例与原型画布不同。</span></li><li><b>修改后效果</b><span>磨砂透感、底栏颜色和原稿中心叶标不再依赖近似手绘，首屏视觉与原型一致。</span></li></ol>
 </article><article class="case" data-group="入口与导航" data-id="home-scroll">
   <header><div><span class="num">02</span><h3>首页 · 下滑后</h3><code>/pages/home/home</code></div><span class="status">已对齐 · 完整内容</span></header>
-  <p class="summary">下滑后依次是五音小知识、此刻想要、五音定制、推荐和底栏。上一轮加在“此刻想要”下的灰色说明条已删除，内容顺序恢复为原型布局。</p>
+  <p class="summary">下滑后依次是五音小知识、此刻想要、五音定制、推荐和底栏。快捷卡呈现真实磨砂玻璃；底部“此刻想要 / 从五志场景开始匹配”统一 27rpx 墨绿 Noto Sans、清晰可辨。</p>
   <div class="pair">
     <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/home-scroll.webp" alt="首页 · 下滑后 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
     <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/home-scroll.webp" alt="首页 · 下滑后 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
   </div>
   <div class="mods"><em>五音小知识</em><em>此刻想要</em><em>五音定制卡</em><em>今日推荐</em><em>中心自然按钮</em></div>
-  <ol class="diffs"><li><b>原型</b><span>从首页下滑可看到知识卡与“此刻想要 · 从五志场景开始匹配”。</span></li><li><b>现在</b><span>相同入口全部保留，说明条已删除；底栏中心与选中态保持同一基线。</span></li><li><b>差别</b><span>实际设备一屏较短，需要滚动才能看到完整内容；原型是一张长画布。</span></li><li><b>修改后效果</b><span>滚动内容与原型对应，页面没有“本地演示”等额外小字。</span></li></ol>
+  <ol class="diffs"><li><b>原型</b><span>快捷卡透出森林背景；底部外链与标题同为深墨绿色（27px 原稿字级），位于面板中部偏左。</span></li><li><b>现在</b><span>快捷卡使用原稿磨砂底纹；两段文字统一字号和墨色，外链不再缩成浅棕小字，位置按原稿留白居中偏左。</span></li><li><b>差别</b><span>实际设备一屏较短，需要滚动才能看到完整内容；原型是一张长画布。</span></li><li><b>修改后效果</b><span>滚动内容与原型对应，下半区文字可辨认、层次与原型一致。</span></li></ol>
 </article><article class="case" data-group="问卷与方案" data-id="survey-q1">
   <header><div><span class="num">03</span><h3>问卷 · Q1 体验方向</h3><code>/pages/survey/survey</code></div><span class="status">已对齐 · 含预选态</span></header>
   <p class="summary">四张方向卡片的图标、标题与欢迎卡位置对齐原型。实际交互中，从首页快捷入口进入会预选对应方向，仍可改选；未选时按钮回到“返回首页”。</p>
@@ -62,14 +62,14 @@ footer{margin-top:40px;font-size:12px;color:#728074;text-align:center} .lightbox
   <div class="mods"><em>问卷页头</em><em>进度指示</em><em>四方向选项</em><em>欢迎卡</em><em>底部操作</em></div>
   <ol class="diffs"><li><b>原型</b><span>四个方向卡片 + 欢迎语，静态画框未区分未选/已选/带入。</span></li><li><b>现在</b><span>未选与已选态清晰，选择后 180ms 自动进入下一题；预选可直接修改。</span></li><li><b>差别</b><span>额外提供运行态选中反馈和微信胶囊。</span></li><li><b>修改后效果</b><span>视觉与原型同构，操作有明确反馈且不会卡住。</span></li></ol>
 </article><article class="case" data-group="问卷与方案" data-id="survey-q7-safety">
-  <header><div><span class="num">04</span><h3>问卷 · Q7 明显不适时先停下</h3><code>/pages/survey/survey</code></div><span class="status">原型一致 + 安全守护</span></header>
-  <p class="summary">Q7 未触发时与原型一致展示三档选项；右侧是真实点选“明显不适，不想继续”后的运行态：立即停住，不试听、不进 Q8、不生成方案、不保存体验，提供休息/就医提示与返回首页、重新选择。</p>
+  <header><div><span class="num">04</span><h3>问卷 · Q7 听觉不适筛查</h3><code>/pages/survey/survey</code></div><span class="status">已对齐 · 恢复原型选项</span></header>
+  <p class="summary">按 OpenPencil 画框 26:474 恢复 Q7 原稿布局：7 段橙色进度、标题/提示/计数、默认深绿高亮的首项“没有”、两张未选浅色卡与底部描边“返回上一题”。三档均为普通选项，选中后短高亮并进入 Q8，不再以原型外安全停止卡替代。</p>
   <div class="pair">
-    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/survey-q7-safety.webp" alt="问卷 · Q7 明显不适时先停下 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
-    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/survey-q7-safety.webp" alt="问卷 · Q7 明显不适时先停下 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
+    <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/survey-q7-safety.webp" alt="问卷 · Q7 听觉不适筛查 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
+    <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/survey-q7-safety.webp" alt="问卷 · Q7 听觉不适筛查 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
   </div>
-  <div class="mods"><em>Q7 不适筛查</em><em>安全停止卡</em><em>休息/就医提示</em><em>返回首页/重新选择</em></div>
-  <ol class="diffs"><li><b>原型</b><span>三档不适选项作为普通问答显示，没有定义明显不适后的拦截画面。</span></li><li><b>现在</b><span>第三项触发安全停止卡；其他两项按原流程记录，重新选择可清除本条。</span></li><li><b>差别</b><span>右侧安全卡是原型之外的保护性交互，不是静态原型已有画面。</span></li><li><b>修改后效果</b><span>强烈不适信号不会被系统忽略或继续用于生成方案。</span></li></ol>
+  <div class="mods"><em>7/8 进度</em><em>标题/提示</em><em>三档选项（默认首项）</em><em>返回上一题</em></div>
+  <ol class="diffs"><li><b>原型</b><span>普通三档单选，首项默认选中；没有单独的拦截页或健康建议卡。</span></li><li><b>现在</b><span>默认展示与原型一致；明显不适选项也按原型保存为答案并进入下一题。</span></li><li><b>差别</b><span>仅真实状态栏、胶囊与设备比例不同；交互推进由计时驱动。</span></li><li><b>修改后效果</b><span>问卷视觉、文字层级和选择行为回到原型；纯前端演示数据口径不变。</span></li></ol>
 </article><article class="case" data-group="问卷与方案" data-id="survey-q8">
   <header><div><span class="num">05</span><h3>问卷 · Q8 听感偏好</h3><code>/pages/survey/survey</code></div><span class="status">已对齐 · 可试听</span></header>
   <p class="summary">三档听感、右侧试听胶囊、标题与底部“返回上一题”的位置与原型一致。试听使用本曲对应短音频，结束后自动停止。</p>
@@ -132,7 +132,7 @@ footer{margin-top:40px;font-size:12px;color:#728074;text-align:center} .lightbox
     <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/listening-baseline.webp" alt="聆听 · 静息基线等待 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
   </div>
   <div class="mods"><em>状态栏</em><em>铜钵水纹头图</em><em>阶段标题</em><em>心率卡</em><em>进度</em><em>播放控制</em><em>结束体验/音量</em></div>
-  <ol class="diffs"><li><b>原型</b><span>静息基线提示、0:00 进度、未开始的心率读数位。</span></li><li><b>现在</b><span>基线阶段静音等待，进度与状态实时派生；连接模拟手环时基线计时 3 分钟。</span></li><li><b>差别</b><span>真实时间/设备状态与固定画框数值变化属运行态，不是版式差异。</span></li><li><b>修改后效果</b><span>基线阶段与原型对齐，状态文案随计时推进。</span></li></ol>
+  <ol class="diffs"><li><b>原型</b><span>静息基线提示、0:00 进度、未开始的心率读数位。</span></li><li><b>现在</b><span>基线阶段静音等待，进度与状态实时派生；连接模拟手环时基线计时 3 分钟。</span></li><li><b>差别</b><span>真实时间/设备状态与固定画框数值变化属运行态，不是版式差异。</span></li><li><b>修改后效果</b><span>移除额外深色遮罩并按 27:917 实现透明橄榄绿渐变 + 背景模糊后，心形、BPM 与等待提示位于透出暖金碗景的毛玻璃上，与原型一致；状态文案随计时推进。</span></li></ol>
 </article><article class="case" data-group="聆听播放" data-id="listening-bath">
   <header><div><span class="num">12</span><h3>聆听 · 五音声浴</h3><code>/pages/listening/listening</code></div><span class="status">已对齐 · 动态光效</span></header>
   <p class="summary">声浴阶段显示五音声浴、宫音《归心》信息行、外放胶囊、模拟心率与剩余时长；控制键与主按钮配色对齐原型。运行时叠加很轻的暖金呼吸光与按钮按压回弹，不影响读数与点击。</p>
@@ -180,13 +180,13 @@ footer{margin-top:40px;font-size:12px;color:#728074;text-align:center} .lightbox
   <ol class="diffs"><li><b>原型</b><span>复测报告样稿：宫音归心、紧张 5→2、模拟心率估计提示、反馈选项。</span></li><li><b>现在</b><span>画面结构对齐；完成度按实际聆听秒数计算（本图 23%），保存前需勾选。</span></li><li><b>差别</b><span>完成度随真实计时变化；数值与曲线为固定原型样稿，未接入真实体征或后端。</span></li><li><b>修改后效果</b><span>复测页与原型一致，并能承接真实流程结果与保存动作。</span></li></ol>
 </article><article class="case" data-group="复测与档案" data-id="review-offline">
   <header><div><span class="num">17</span><h3>体验复测 · 未连接并选不适反馈</h3><code>/pages/review/review</code></div><span class="status">原型一致 + 安全反馈</span></header>
-  <p class="summary">未连接时显示“未接入体征数据”，仍可记录感受。选中“感到不适 / 想避开”后额外显示休息/就医提醒；这是功能性的安全反馈，不是演示声明。</p>
+  <p class="summary">未连接时显示“未接入体征数据”，仍可记录三项原型感受选项。按原型移除额外的反馈提示卡：选择“感到不适 / 想避开”只记录该反馈，页面不插入原稿之外的说明块。</p>
   <div class="pair">
     <figure><button class="zoom" data-side="prototype"><img loading="lazy" src="assets/prototype/review-offline.webp" alt="体验复测 · 未连接并选不适反馈 原型"><span>原型 · OpenPencil 889×1770</span></button></figure>
     <figure><button class="zoom" data-side="actual"><img loading="lazy" src="assets/actual/review-offline.webp" alt="体验复测 · 未连接并选不适反馈 小程序实际截图"><span>实际 · 微信模拟器 348×752</span></button></figure>
   </div>
-  <div class="mods"><em>离线未接入提示</em><em>三项感受</em><em>不适照护建议卡</em><em>保存按钮</em></div>
-  <ol class="diffs"><li><b>原型</b><span>离线复测提示与感受选项，不包含后续提醒。</span></li><li><b>现在</b><span>离线布局对齐；选择不适时才展开照护建议，改选其他感受自动收起。</span></li><li><b>差别</b><span>提醒卡是新增安全反馈，仅在触发时出现。</span></li><li><b>修改后效果</b><span>不适反馈得到及时、克制的回应，同时不遮挡主要操作。</span></li></ol>
+  <div class="mods"><em>离线未接入提示</em><em>三项感受</em><em>保存按钮</em></div>
+  <ol class="diffs"><li><b>原型</b><span>离线复测提示、模拟数据徽章、三项感受与保存按钮，无附加建议卡。</span></li><li><b>现在</b><span>离线布局与原型一致；点击任一感受只更新选中态与本地草稿。</span></li><li><b>差别</b><span>完成度与计时随真实流程变化；数值仍为演示样稿。</span></li><li><b>修改后效果</b><span>复测页始终忠实于原型，不遮挡或改变既有保存流程。</span></li></ol>
 </article><article class="case" data-group="复测与档案" data-id="records">
   <header><div><span class="num">18</span><h3>五音档案 · 本机新增记录</h3><code>/pages/records/records</code></div><span class="status">已对齐 · 回放动效</span></header>
   <p class="summary">档案页恢复原型结构：五志分布、四列统计、当前记录、模拟数据徽章、紧张变化、体验心率曲线与回放按钮。额外“含演示基线”徽章已删除；回放时状态点克制脉冲 3 次即停。</p>

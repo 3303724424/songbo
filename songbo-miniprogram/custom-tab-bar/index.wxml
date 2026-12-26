@@ -1,15 +1,15 @@
 <view wx:if="{{!hidden}}" class="proto-tabbar">
+  <image class="tabbar-art" src="{{list[selected].bar}}" mode="scaleToFill" aria-hidden="true" />
   <view
     wx:for="{{list}}"
     wx:key="pagePath"
     id="tab-{{index}}"
-    class="tab-item {{selected === index ? 'is-active' : ''}} {{item.center ? 'is-center' : ''}}"
+    class="tab-hit {{selected === index ? 'is-active' : ''}}"
     data-path="{{item.pagePath}}"
     bindtap="switchTab"
-  >
-    <view class="tab-icon-wrap {{item.center ? 'center-wrap' : ''}}">
-      <image class="tab-icon" src="{{selected === index && item.iconActive ? item.iconActive : item.icon}}" mode="aspectFit" />
-    </view>
-    <text class="tab-label">{{item.text}}</text>
-  </view>
+    hover-class="tab-hit-pressed"
+    aria-role="tab"
+    aria-label="{{item.text}}"
+    aria-selected="{{selected === index}}"
+  ></view>
 </view>

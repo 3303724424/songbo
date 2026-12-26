@@ -1,6 +1,6 @@
 @import "../../styles/prototype.wxss";
 
-.nature-page { background: #F3E7D7; }
+.nature-page { background: #F3E7D7; padding-bottom: 178rpx; }
 .nature-hero { height: 525rpx; min-height: 0; padding: 0; background: #1E3A2D; }
 .nature-bg { height: 525rpx; }
 .nature-shade { height: 525rpx; background: linear-gradient(90deg, rgba(7, 34, 24, .46) 0%, rgba(10, 43, 30, .18) 58%, rgba(12, 47, 33, .08) 100%), linear-gradient(180deg, rgba(7, 28, 20, .26) 0%, rgba(10, 37, 26, .06) 50%, rgba(12, 40, 28, .22) 100%); }

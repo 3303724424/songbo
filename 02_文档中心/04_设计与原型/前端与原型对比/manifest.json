@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:01:23+08:00",
+  "generatedAt": "2026-12-26T18:38:17+08:00",
   "codeStage": "纯前端开发阶段源码（未对接后端及相关接口）；基线 79c0805 + 2026-12-26 1:1 复刻/Git 提交工作树",
   "sourceScreenshotWindow": "2026-12-26 12:50–12:59 (Asia/Shanghai), WeChat DevTools 2.02.2609250 simulator iPhone 12/13 Pro",
   "summary": {
@@ -16,15 +16,15 @@
       "group": "入口与导航",
       "route": "/pages/home/home",
       "status": "已对齐 · 首屏",
-      "summary": "左侧是 OpenPencil 画框 26:323，右侧是刷新后的小程序模拟器。森林铜钵主视觉、知心字标、三张快捷入口、三枚分类圆图、五音定制卡、今日推荐和五座底栏都在同一顺序和相对位置。",
+      "summary": "左侧是 OpenPencil 画框 26:323，右侧是刷新后的小程序模拟器。三张快捷入口直接使用原稿磨砂底纹；底栏直接复用原稿墨绿橄榄色底纹、图标和中心叶标切图，页面只保留点击热区。",
       "diffs": [
         [
           "原型",
-          "AI 智能匹配你的专属颂钵，约 40 秒完成；当前选中项用实心图标。"
+          "快捷入口为透出林景的半透明磨砂玻璃；底栏墨橄榄绿，选中项实心，中心为原稿浅杏圆底 + 铜棕叶。"
         ],
         [
           "现在",
-          "已恢复这句原型原文；首页选中态改为实心屋形图标，中心自然为浅杏圆底 + 铜棕实心叶。"
+          "三张快捷卡采用原稿 27:2914/2919/2924 底纹；五个底栏选中态使用原稿切图，抬到系统 Home 指示条上方并延伸原稿底边色。"
         ],
         [
           "差别",
@@ -32,7 +32,7 @@
         ],
         [
           "修改后效果",
-          "首屏信息层级、卡片文案、底栏选中态与原型一致，页面不再附加演示小字。"
+          "磨砂透感、底栏颜色和原稿中心叶标不再依赖近似手绘，首屏视觉与原型一致。"
         ]
       ],
       "modules": [
@@ -49,9 +49,9 @@
         "original": "cap-home.png",
         "width": 348,
         "height": 752,
-        "bytes": 42376,
-        "sha256": "967e0656b4b83afc392f6f6da688a5631e596a13f6708f5990f70c2abfb2aae3",
-        "sourceSha256": "3f19061c6e37a0480390530c7acb16be03ed4c9e2e5f64cc91e577442fe5b004",
+        "bytes": 43750,
+        "sha256": "6c59a33119c0d90a961d9067569ccf3332dedbbb1e5748069ad2a5951e0b05ed",
+        "sourceSha256": "1acf0277143e33a3b2cda00ae62f937af15fa8db9fa846f032611ad89ee74105",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -72,15 +72,15 @@
       "group": "入口与导航",
       "route": "/pages/home/home",
       "status": "已对齐 · 完整内容",
-      "summary": "下滑后依次是五音小知识、此刻想要、五音定制、推荐和底栏。上一轮加在“此刻想要”下的灰色说明条已删除，内容顺序恢复为原型布局。",
+      "summary": "下滑后依次是五音小知识、此刻想要、五音定制、推荐和底栏。快捷卡呈现真实磨砂玻璃；底部“此刻想要 / 从五志场景开始匹配”统一 27rpx 墨绿 Noto Sans、清晰可辨。",
       "diffs": [
         [
           "原型",
-          "从首页下滑可看到知识卡与“此刻想要 · 从五志场景开始匹配”。"
+          "快捷卡透出森林背景；底部外链与标题同为深墨绿色（27px 原稿字级），位于面板中部偏左。"
         ],
         [
           "现在",
-          "相同入口全部保留，说明条已删除；底栏中心与选中态保持同一基线。"
+          "快捷卡使用原稿磨砂底纹；两段文字统一字号和墨色，外链不再缩成浅棕小字，位置按原稿留白居中偏左。"
         ],
         [
           "差别",
@@ -88,7 +88,7 @@
         ],
         [
           "修改后效果",
-          "滚动内容与原型对应，页面没有“本地演示”等额外小字。"
+          "滚动内容与原型对应，下半区文字可辨认、层次与原型一致。"
         ]
       ],
       "modules": [
@@ -103,9 +103,9 @@
         "original": "cap-home-scroll.png",
         "width": 348,
         "height": 752,
-        "bytes": 33194,
-        "sha256": "d9e96da45c189be357ef1016f3d5d24fc562bf2a4d8565cbe758bf73ead7de3b",
-        "sourceSha256": "2680879557994aa6acc522051ac675550509a96d44d3be9ef280b570a0d8591e",
+        "bytes": 38410,
+        "sha256": "0fc444e9f12bfb26cdc1f946a807a3dacb38ec67f7fa20e735b919311847bde9",
+        "sourceSha256": "56d134bbbd7d9b922e54bcf146723f800291ae1a3bb91041a78c282d4a5d02e4",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -157,9 +157,9 @@
         "original": "cap-survey-q1.png",
         "width": 348,
         "height": 752,
-        "bytes": 21662,
-        "sha256": "c9671dab0c532254872c0642674022ec78c6c1024432b5c4046dd37d5462955e",
-        "sourceSha256": "11066be4314d2469dc2ac81323822263b485eeaaf53891ad1111c01d619b4b02",
+        "bytes": 21630,
+        "sha256": "7c9ec0a02dd6c61669f671a12b998fe3db91a66bc134d47fb87b5d3f98c420dc",
+        "sourceSha256": "e4debecdbbedb2cf2971937bdedcdccfb17362dfe388a0bb894698af08f17caf",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -175,44 +175,44 @@
     },
     {
       "id": "survey-q7-safety",
-      "title": "问卷 · Q7 明显不适时先停下",
-      "short": "Q7 安全停止",
+      "title": "问卷 · Q7 听觉不适筛查",
+      "short": "Q7 不适筛查",
       "group": "问卷与方案",
       "route": "/pages/survey/survey",
-      "status": "原型一致 + 安全守护",
-      "summary": "Q7 未触发时与原型一致展示三档选项；右侧是真实点选“明显不适，不想继续”后的运行态：立即停住，不试听、不进 Q8、不生成方案、不保存体验，提供休息/就医提示与返回首页、重新选择。",
+      "status": "已对齐 · 恢复原型选项",
+      "summary": "按 OpenPencil 画框 26:474 恢复 Q7 原稿布局：7 段橙色进度、标题/提示/计数、默认深绿高亮的首项“没有”、两张未选浅色卡与底部描边“返回上一题”。三档均为普通选项，选中后短高亮并进入 Q8，不再以原型外安全停止卡替代。",
       "diffs": [
         [
           "原型",
-          "三档不适选项作为普通问答显示，没有定义明显不适后的拦截画面。"
+          "普通三档单选，首项默认选中；没有单独的拦截页或健康建议卡。"
         ],
         [
           "现在",
-          "第三项触发安全停止卡；其他两项按原流程记录，重新选择可清除本条。"
+          "默认展示与原型一致；明显不适选项也按原型保存为答案并进入下一题。"
         ],
         [
           "差别",
-          "右侧安全卡是原型之外的保护性交互，不是静态原型已有画面。"
+          "仅真实状态栏、胶囊与设备比例不同；交互推进由计时驱动。"
         ],
         [
           "修改后效果",
-          "强烈不适信号不会被系统忽略或继续用于生成方案。"
+          "问卷视觉、文字层级和选择行为回到原型；纯前端演示数据口径不变。"
         ]
       ],
       "modules": [
-        "Q7 不适筛查",
-        "安全停止卡",
-        "休息/就医提示",
-        "返回首页/重新选择"
+        "7/8 进度",
+        "标题/提示",
+        "三档选项（默认首项）",
+        "返回上一题"
       ],
       "actual": {
         "path": "assets/actual/survey-q7-safety.webp",
         "original": "cap-survey-q7-safety.png",
         "width": 348,
         "height": 752,
-        "bytes": 23134,
-        "sha256": "df5d66c664ac69460cf91fcc93cb6e17459c3c3f76b39254ba3de9d66406ee67",
-        "sourceSha256": "e74a138482f7fac6b5e7990b4c7d676ec38e4e7c41e35961633f5eb49cd7fd91",
+        "bytes": 17916,
+        "sha256": "b3d83fb7ed75c82f3fcf7d0418f16beef0d09ebfd8cb65e87b5a01b2ae99adc4",
+        "sourceSha256": "cc512a7893b68a172eebb610593cceb7f95e009b299dfe5d50aec8045521f77c",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -263,9 +263,9 @@
         "original": "cap-survey-q8.png",
         "width": 348,
         "height": 752,
-        "bytes": 20164,
-        "sha256": "daece051035ecaa510dca5bddd814ba17d17d04047db83a8ae2b6473e020c183",
-        "sourceSha256": "c191389acb7455b2a728cc20a0e395fbab9c4c683a8890131104be636270cf85",
+        "bytes": 19924,
+        "sha256": "ac56474a0c5eaff62e157c2a4dd6ecafb1edac6ff1852e4122fbeb83deaddebe",
+        "sourceSha256": "392611079e4cc12730dce10cc06eb8c8a8494723506ef4887caeb6ec09c5ec7b",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -317,9 +317,9 @@
         "original": "cap-duration.png",
         "width": 348,
         "height": 752,
-        "bytes": 22878,
-        "sha256": "9d464f1ed40103167873a4ca4e8128d3feeda615ca3ece5e80867bf6e630d767",
-        "sourceSha256": "a3fb5854e0e469179c124374129eb9f3f22a0e8b729d11c7c016ae33fa33ded8",
+        "bytes": 22876,
+        "sha256": "85a5cd1051ec9676fe0ba91077ebb493128e538e09527b9ea62a7927ba2cc80d",
+        "sourceSha256": "903168a03a7ee197a1cf134c3179cf9aa9a7801e1dd4474919fb42edd8204d3a",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -372,9 +372,9 @@
         "original": "fidelityflow-04-complete.png",
         "width": 348,
         "height": 752,
-        "bytes": 22278,
-        "sha256": "0d0a1300f9c79fc045e12330ec617a6edab43115db5110e44466a10d8a6c95a4",
-        "sourceSha256": "909e013267d253723bf3c414f6aa2b7885d05a57b2d5d7307b73df5005d94b67",
+        "bytes": 22248,
+        "sha256": "358319e457ae12cd0db344836797ec0d373acc2e86198fe5516d968641999621",
+        "sourceSha256": "a09bf97f9856ba5e44d3f9eea6fcebc61246fb1bd4c3d1e0630c04841e06dc3c",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -427,9 +427,9 @@
         "original": "cap-plan.png",
         "width": 348,
         "height": 752,
-        "bytes": 25444,
-        "sha256": "da8570c766ffb3a4743cf2b96372ce79d2cc62b55d8a4c1de5c06cd27fc299e7",
-        "sourceSha256": "61dc5474eae4d9412157e12dc1c823a71e243d1d29cbdd4ab3e4a3059c699729",
+        "bytes": 23950,
+        "sha256": "c63f1639b0493cf1e03298d2de794ba8623552e006b821a3aa557218ccdf2b67",
+        "sourceSha256": "6fff6eb78c4ccda31117e43b6eccdab784b2c3a14a27ea1f1f1b8dab691cb599",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -481,9 +481,9 @@
         "original": "cap-devices-idle.png",
         "width": 348,
         "height": 752,
-        "bytes": 22926,
-        "sha256": "06554efeccaebd549ad34c767cb68f879d4b3bbd5f953d64c11ef1e39bb3b71b",
-        "sourceSha256": "445db74af35521937da7e57a79da0d121f9097d9b235d9c27bc7a86049995644",
+        "bytes": 21776,
+        "sha256": "b1eb957230dd54f5c05a2636b3998fc3cd11c3a145be844ab9f544cb885dd874",
+        "sourceSha256": "38d3d990a55fcde9076d6fa5d29aa6b4882212daec6283f26be7efd2b1681f1c",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -535,9 +535,9 @@
         "original": "fidelityflow-07-device-connected.png",
         "width": 348,
         "height": 752,
-        "bytes": 24128,
-        "sha256": "a2de7df528507621eb19591796f3dddbb95216cee4617ed62ae749a9e9a6b1f2",
-        "sourceSha256": "b61db6fca75754245dd0df786868271f0d23881d6616d9c8f9789918cb346bd1",
+        "bytes": 23252,
+        "sha256": "d645baf08e0fb2e8a8346680a31541e774ccd41630f9c204696af202d2bc03e6",
+        "sourceSha256": "850aa69e3cfc229dd48686d8f6690dfb2b760dd8cb4bc7fee332f3f60bca3450",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -574,7 +574,7 @@
         ],
         [
           "修改后效果",
-          "基线阶段与原型对齐，状态文案随计时推进。"
+          "移除额外深色遮罩并按 27:917 实现透明橄榄绿渐变 + 背景模糊后，心形、BPM 与等待提示位于透出暖金碗景的毛玻璃上，与原型一致；状态文案随计时推进。"
         ]
       ],
       "modules": [
@@ -591,9 +591,9 @@
         "original": "cap-listening-baseline.png",
         "width": 348,
         "height": 752,
-        "bytes": 22814,
-        "sha256": "70eb23a7c775ff290b4cf7a75c9096099a8b46e5aded999ef554f16f1662ce8f",
-        "sourceSha256": "dc70b84d6a0eba6c0572e52ba54e9ed6ee0c1e34d04b4c02a3b0978f11195cc6",
+        "bytes": 26078,
+        "sha256": "84038b71f3f41182503da95d8c6d9d02555692814d6d736dc912eb1dd6e769e1",
+        "sourceSha256": "df35f2366d4725b8647894833e455728dfc1948d4f27a067c68671caf1edac2f",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -647,9 +647,9 @@
         "original": "cap-listening-bath.png",
         "width": 348,
         "height": 752,
-        "bytes": 23490,
-        "sha256": "71ad8e0af71d66e6419c8d5d27aad621d52dfe3729fa4079ba9120b9dece1923",
-        "sourceSha256": "f78f8ad217040bb7587a2d0df61b67d91ab336e06ddbfb24554f2748436af540",
+        "bytes": 27744,
+        "sha256": "cf25ef74493c0fa467138e48f47fa3991b89b72dd921c2574e5d7e60cbcd61c8",
+        "sourceSha256": "83251289a640d0ad30fbfcf814221abd50a69a0910c229282a5e788e7000bb3d",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -700,9 +700,9 @@
         "original": "cap-listening-guide.png",
         "width": 348,
         "height": 752,
-        "bytes": 24226,
-        "sha256": "6f73501897f9d594e167e1b5150aeebb8ec0b2dcbc15c5f8c147e64f746587a5",
-        "sourceSha256": "3be417dd85afcd6604ba01a905e6ea953a71ce52531746f65078a0a5a39c2c60",
+        "bytes": 27228,
+        "sha256": "2fb220e7ceddd8ab066369f24b80c75e5ded127fefb055cadc28a3b0a73a6d56",
+        "sourceSha256": "bba5344587657118a9565824689b1e2f4478831319572ad77321ca56a8f8acf1",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -754,9 +754,9 @@
         "original": "cap-listening-volume.png",
         "width": 348,
         "height": 752,
-        "bytes": 15326,
-        "sha256": "258185728b39dd5922617e2b11966a77ed895f31e45041afd3e7102c574f7295",
-        "sourceSha256": "41adb9d7e628e5cbffe9661df9e20bd40217b4e907011447fea908a6c0b8b9ce",
+        "bytes": 17114,
+        "sha256": "1a1a32c6ed6bd3dd32e12d5e38be802d640579ffb0151be40fa3b3cfdb5c15fc",
+        "sourceSha256": "4e387f539b3f772edaae7cdb31e4c4bd2d59556ab3a4c4a3f29ab27bf68a939a",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -807,9 +807,9 @@
         "original": "cap-listening-offline.png",
         "width": 348,
         "height": 752,
-        "bytes": 22590,
-        "sha256": "3484694e4d4d115505574082ef1d91b76873cb22d6ce604b38cf02da1ab02f25",
-        "sourceSha256": "cd071694389d2f25818834823522464ba7a4d16e8849bb674357f61485a9563f",
+        "bytes": 26488,
+        "sha256": "f1f229416957af75461738723900aff37cb0dceefb6c5f1933ec275aac13bd91",
+        "sourceSha256": "b130ada8fd5e2aa41103f62445af1a378f722911de95b2a62fba0a1e331eb0b5",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -862,9 +862,9 @@
         "original": "fidelityflow-12-review-connected.png",
         "width": 348,
         "height": 752,
-        "bytes": 21810,
-        "sha256": "3ce72df296f0946445c79b4171d41f426dafb0d75758265ae173743036a82545",
-        "sourceSha256": "005e08a379ff6f58040aa37ae3685e7cc809446f31d10763e2f4542bd425ccd0",
+        "bytes": 21722,
+        "sha256": "ec35480bbcf731551b3830ca4632a2de106ff9659afd3ca45faf179a93960491",
+        "sourceSha256": "c4c77b4646454ca729dd364831331e31951006249e3ba7173da6cdda91ae903c",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -885,29 +885,28 @@
       "group": "复测与档案",
       "route": "/pages/review/review",
       "status": "原型一致 + 安全反馈",
-      "summary": "未连接时显示“未接入体征数据”，仍可记录感受。选中“感到不适 / 想避开”后额外显示休息/就医提醒；这是功能性的安全反馈，不是演示声明。",
+      "summary": "未连接时显示“未接入体征数据”，仍可记录三项原型感受选项。按原型移除额外的反馈提示卡：选择“感到不适 / 想避开”只记录该反馈，页面不插入原稿之外的说明块。",
       "diffs": [
         [
           "原型",
-          "离线复测提示与感受选项，不包含后续提醒。"
+          "离线复测提示、模拟数据徽章、三项感受与保存按钮，无附加建议卡。"
         ],
         [
           "现在",
-          "离线布局对齐；选择不适时才展开照护建议，改选其他感受自动收起。"
+          "离线布局与原型一致；点击任一感受只更新选中态与本地草稿。"
         ],
         [
           "差别",
-          "提醒卡是新增安全反馈，仅在触发时出现。"
+          "完成度与计时随真实流程变化；数值仍为演示样稿。"
         ],
         [
           "修改后效果",
-          "不适反馈得到及时、克制的回应，同时不遮挡主要操作。"
+          "复测页始终忠实于原型，不遮挡或改变既有保存流程。"
         ]
       ],
       "modules": [
         "离线未接入提示",
         "三项感受",
-        "不适照护建议卡",
         "保存按钮"
       ],
       "actual": {
@@ -915,9 +914,9 @@
         "original": "cap-review-offline.png",
         "width": 348,
         "height": 752,
-        "bytes": 26028,
-        "sha256": "832f57754a1dec261888902271750b752cfe7c54bd86824cce97e4ab69fc7b41",
-        "sourceSha256": "e2665b26e836b9c07bde8b42d6deb4b7cf33f9ecf83ecba07c7e704560cbbf9a",
+        "bytes": 21492,
+        "sha256": "7855109ab2f0d0758bd878cc47e996b03de8d508d4b506f0f23518bc7294dfc8",
+        "sourceSha256": "7721de90de848a7c0d5f2b3aa800cbc0f51c61f9ec704efeafe6df98a52c449b",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -970,9 +969,9 @@
         "original": "cap-records.png",
         "width": 348,
         "height": 752,
-        "bytes": 26876,
-        "sha256": "310554e56a1df48a55dbbe0c8f5da5f54b23a3bcdcd63a1f23f4413c35ab3c85",
-        "sourceSha256": "936079f6a0417fe1f48c122159123e0f334d8f9dcc404a99fcda2057e1a4eef6",
+        "bytes": 26780,
+        "sha256": "31ebda13a58478ea0ef4084238f2849a024bcbe540af66431a763b3be6fe1724",
+        "sourceSha256": "82322f175a1aada09a7fd749b1d0c03590b133abe472cd4b74e295a4936e0363",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1023,9 +1022,9 @@
         "original": "cap-records-footer.png",
         "width": 348,
         "height": 752,
-        "bytes": 24884,
-        "sha256": "02e810848d88e983c6af464defb79af73a2b8e6da1a7942e98f15b9e85e969b3",
-        "sourceSha256": "4a9d23c529740cee6853fbd413e5baa1da75c57057391d0492f0a1e301af3ccc",
+        "bytes": 24784,
+        "sha256": "ab9f8c41167438492436468cc313a8fd536aaef4caabb7cc8a79d731c4bafb8d",
+        "sourceSha256": "ed207a22d28510967f49f36ffd098f815e2d7367a1d582681800782d7cbd2f32",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1077,9 +1076,9 @@
         "original": "cap-explore.png",
         "width": 348,
         "height": 752,
-        "bytes": 25860,
-        "sha256": "1c38577129c8736a776ceb3eafcbddf29ac7828b59f8e435ca52fd98d7e72c2c",
-        "sourceSha256": "d28cecd99f8d66e92e62c020ba2e9ecea20233dbbce5ce926201554b273749c8",
+        "bytes": 25358,
+        "sha256": "58e612853d1bd154f808259e5a27335e97da2b543e035e054276e668e3f783a6",
+        "sourceSha256": "9bce672c31763e4f536ecaba9e984892823146799400621873cde0ea2a8b4974",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1130,9 +1129,9 @@
         "original": "cap-nature.png",
         "width": 348,
         "height": 752,
-        "bytes": 28392,
-        "sha256": "918fee7cd302596ae03072658a0ec8eb02ee2313697f44bad32807c76750b64b",
-        "sourceSha256": "15fbdf6f494cb605ef8020a359289df541bd4e52866ab6185a4b362dab28f714",
+        "bytes": 27922,
+        "sha256": "96583d9bf0a573b002a45a82f800ad2c6f4802dfaaa94987997d5dccaf7956a9",
+        "sourceSha256": "f3da1996efc8a1adefd1999153978308343c19492f9e494c458267694ba15e80",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1184,9 +1183,9 @@
         "original": "cap-favorites.png",
         "width": 348,
         "height": 752,
-        "bytes": 24720,
-        "sha256": "82f8da735248dd2d068c1744b5373038396d5bdba7daeb9779fac0df385109c2",
-        "sourceSha256": "8ac00d8704434aff9e01af051c29e8b8c0357e0eb8500e1046e5dce43b08d10f",
+        "bytes": 24142,
+        "sha256": "0c7c3c97bcf188fb8c5594b15bfc226618234308780cc10a1941c89b7563fae5",
+        "sourceSha256": "f7d6c65b2f3c5f6f1f3eb9bd354511741289cd47a9851669a637bccf37fd399d",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1239,9 +1238,9 @@
         "original": "cap-soundbowl.png",
         "width": 348,
         "height": 752,
-        "bytes": 24628,
-        "sha256": "3299090ac80dde6ff2bf23d263627792343069b0b1af48f12b8fac8aa65d7011",
-        "sourceSha256": "87d34b2fda50533df07b7493f7f04b6e1af74b34b852cc3d10c504b1ec32d4ca",
+        "bytes": 24496,
+        "sha256": "92fc7ab6848b84905bb820a9fded72ec2e2cc1f7e3b26c45a9c17aed67c1da74",
+        "sourceSha256": "3a34f2ae7d5b1e336b440617346af30561aadfbd0fff64bd00675df667a858cc",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1293,9 +1292,9 @@
         "original": "cap-natural-sounds.png",
         "width": 348,
         "height": 752,
-        "bytes": 26064,
-        "sha256": "69d80f6b1e0673ac3feab098b6ffb7c784bf1260e3f6d92ed473353f9e2e7752",
-        "sourceSha256": "a62f4a1b891c83251451b608ebe5f4fe7bde4676e96a8fa1b3037fda05db9d63",
+        "bytes": 26326,
+        "sha256": "5d57b886c86deb4ede102fcab3aea4f1245843e0467dc5af834fdcdbb54438e3",
+        "sourceSha256": "087f24c724eb527c770c8bba4f90bd778138eaaa55c174e8c7db3d00c882bbe5",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1347,9 +1346,9 @@
         "original": "cap-meditation.png",
         "width": 348,
         "height": 752,
-        "bytes": 27370,
-        "sha256": "6ae773154480bcfb85d0a53eaf0aaf6f6ce650265f41400307b27586e98f6dbb",
-        "sourceSha256": "0fd73979d2002a1d7310358b92359e80c47b8197eb5144eacf84cdef2596cd03",
+        "bytes": 27066,
+        "sha256": "31a3bdb7406ed20db3f754ef3dda80483e7a2e28eca203b5c5ab52e720fde917",
+        "sourceSha256": "9b28d51ee756953f094c81c33036af2f2f3bda09ff4dd751a169f315340a3d79",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1401,9 +1400,9 @@
         "original": "cap-search.png",
         "width": 348,
         "height": 752,
-        "bytes": 21456,
-        "sha256": "6340994e5aa6e7cf1fd794cc881bc10d3ea5fb8f1feee42cd077ffcaca10cf9d",
-        "sourceSha256": "d2857ee22212276e7415661125b34125067f0454cf0fbe0d567839c62a69b798",
+        "bytes": 21398,
+        "sha256": "3f9735e48cf0b5bf655bb9386848a2872f86eec0dc874dd69bdeb4e0e9f58d28",
+        "sourceSha256": "53b433294a6dfad1d1ffa86c9b3422359ddd3db98b5b9667d92a822b38774e89",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1454,9 +1453,9 @@
         "original": "cap-search-with-history.png",
         "width": 348,
         "height": 752,
-        "bytes": 17706,
-        "sha256": "14afae584dd93ed0896d6977393832d26bbb9c33b0e761e4d491ac32c0e2fe74",
-        "sourceSha256": "08f2bdcfc4c30c1fe5ab62a5341304132632a642a97746000fe7672b95400978",
+        "bytes": 17704,
+        "sha256": "36958e6b565202aafea8f4820b24e421b6e69e829913939bed4c49d64a6fc704",
+        "sourceSha256": "c2d1dab5019a30758a01391333fa2d8be70e083cc80f53aaee88332aa17671c0",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1507,9 +1506,9 @@
         "original": "cap-emotion.png",
         "width": 348,
         "height": 752,
-        "bytes": 23342,
-        "sha256": "8feed8a215351aef728801a016046ecb7af8abc5d90e946382b1cc16e31bf311",
-        "sourceSha256": "5087d9a9bd0bf033206f38626ee92a0b5678713cf023c6bfe1e6062cc7d0c346",
+        "bytes": 23302,
+        "sha256": "4c68f41f9cd959087ed09988ac7ff6a11bc1f287734ff0a42731fc3c71f88382",
+        "sourceSha256": "e8f33810a73172c3ddaccf740fb529ddc4575e83ea76476ed6702055baa370e9",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1561,9 +1560,9 @@
         "original": "cap-profile.png",
         "width": 348,
         "height": 752,
-        "bytes": 18660,
-        "sha256": "b7032c3d20dba7d5fb3dd375631f832e31992c3a564ac2fdc5271bf8e8fd29c7",
-        "sourceSha256": "7de7679985d87929fbb5d397564f8200d48e351bbde530693ba55a71f115fd68",
+        "bytes": 18346,
+        "sha256": "292794986bf5d9a40c4fde721a79494dfbb94508c137e1c245045cf433bf017f",
+        "sourceSha256": "e95e9320f0436a73b741d67f466254c205fd20536e0400158a7270740e7d9735",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1613,9 +1612,9 @@
         "original": "cap-profile-footer.png",
         "width": 348,
         "height": 752,
-        "bytes": 15092,
-        "sha256": "9c61e3dd4883089ed171bd02684f43ce325e803fe08c13d82d0453028335c56d",
-        "sourceSha256": "51e7141adfe4276721a70ef569be30c02566d2b1fca96909e3bd1d8da5e1f1ac",
+        "bytes": 15860,
+        "sha256": "5ede8ca681407312c2643d7d8cd5f42b1c8cbf09b86e99e7ee8f8fe0c364c6ba",
+        "sourceSha256": "1c56fd71f7883fced63ae3cfd177cc9315894b899f54e1743c3d5bbe948134c3",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1665,9 +1664,9 @@
         "original": "cap-about.png",
         "width": 348,
         "height": 752,
-        "bytes": 18756,
-        "sha256": "c347a224368f5d3402b604f5923122f6cd836a20550b90fc3b6d387f2c393541",
-        "sourceSha256": "33a158934187bf43ba5aa2773861fd59532f3115f6b036ca09f625f3c55f045c",
+        "bytes": 18662,
+        "sha256": "0888cc94615d642eedb2dca31bbfc501a93e6dba435642d6381808db6288776a",
+        "sourceSha256": "ced36a93d30647f6ac39412b0f8e8acbb2dcfb7f0a305f56d1a340680b61ba78",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1718,9 +1717,9 @@
         "original": "cap-knowledge.png",
         "width": 348,
         "height": 752,
-        "bytes": 18232,
-        "sha256": "641ba2689c63913cf5b8b6978313537fd31bde36e2d7a99325a02f2394654922",
-        "sourceSha256": "297486a5da1c85b955723168d5abf45ef39ba5c6d4038157b675311e07131190",
+        "bytes": 18050,
+        "sha256": "c2a0f4813912cc38b1f615f47eac85c3716f97266897cb575bcad2b7fe68fb7e",
+        "sourceSha256": "e8a8216a75000b71c8ce3460ab09640ee9527e637247832647eb50744595f097",
         "note": "2026-12-26 复刻修正后微信开发者工具模拟器原图转 WebP；未裁剪、未修图、未替换字体"
       },
       "prototype": {
@@ -1742,12 +1741,12 @@
     "height": 720,
     "fps": 30,
     "durationSec": 20.9,
-    "bytes": 663556,
-    "sha256": "38dfd3652717f68570b2a54911f337c612c16ec441ab864a35b37cf3dca0cb98",
+    "bytes": 686351,
+    "sha256": "c20b478ba198cd15e57b3dc30791fc3b00cb94088da98f28c472d2e301a366e3",
     "videoCodec": "h264",
     "audioStreams": 0,
-    "posterBytes": 133558,
-    "posterSha256": "03bdb648e70e6e6b688bf5fb0515c5b9bc63cb97d8e39c545dbc61f24179745d",
+    "posterBytes": 129403,
+    "posterSha256": "cd835c522ed5283c7f410e6c0733eae80d3bacaaf5aa9d2e49ada335505d6452",
     "nature": "5 组修复后模拟器真实截图 + 原型参考的静态帧合成速览，非交互录屏、无音轨"
   },
   "coverage": {

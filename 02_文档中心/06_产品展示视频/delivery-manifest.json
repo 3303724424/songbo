@@ -1,6 +1,6 @@
 {
   "title": "钵语知心 · 五音交互版｜纯前端阶段产品展示",
-  "generatedAt": "2026-12-26T18:09:00+08:00",
+  "generatedAt": "2026-12-26T18:46:29+08:00",
   "strategy": "S2 FFMPEG-FINISH + designed chapter cards + real simulator recording + DeepSeek cloud TTS (read-aloud provider)",
   "format": {
     "width": 1920,
@@ -58,7 +58,7 @@
       "lead": "同屏看设计稿与微信小程序真实渲染",
       "bullets": [
         "18 条生效路由 · 32 组状态逐项复核",
-        "恢复原型文案、留白与底部导航选中态",
+        "底栏改用原稿切图；快捷卡/心率卡还原半透明磨砂，Q7恢复原型选项",
         "删除页面内多余的“本地演示”小字",
         "借鉴本地组件库：抽屉 / 按压 / 音柱 /\n脉冲 / 呼吸光 / 加载"
       ],
@@ -84,7 +84,7 @@
       "bullets": [
         "首页首屏：字标、森林铜钵、三枚快捷入口与推荐",
         "点击“放松减压”自动带入方向预选",
-        "底栏选中态实心高亮，中心“自然”保持浅杏圆底 + 铜棕叶"
+        "底栏墨橄榄底纹、原稿实心图标与中心叶标直接取自 OpenPencil 切图"
       ],
       "narration": "从首页的快捷目标或五音定制卡进入问卷，方向会自动带入，也可以随时修改。",
       "voice": "DeepSeek 云端语音合成 · deepseek-tts · voice_id=tide（语音朗读插件同源 provider）",
@@ -97,9 +97,9 @@
       "duration": 7.267,
       "frames": 218,
       "clip": {
-        "start": 5.1,
-        "end": 15.1,
-        "speed": 1.376,
+        "start": 2.3,
+        "end": 9.4,
+        "speed": 0.977,
         "source": "simulator-run.mp4"
       }
     },
@@ -126,9 +126,9 @@
       "duration": 12.467,
       "frames": 374,
       "clip": {
-        "start": 21.0,
-        "end": 37.2,
-        "speed": 1.299,
+        "start": 21.3,
+        "end": 38.3,
+        "speed": 1.364,
         "source": "simulator-run.mp4"
       }
     },
@@ -155,9 +155,9 @@
       "duration": 7.967,
       "frames": 239,
       "clip": {
-        "start": 39.3,
-        "end": 50.0,
-        "speed": 1.343,
+        "start": 41.0,
+        "end": 48.9,
+        "speed": 0.992,
         "source": "simulator-run.mp4"
       }
     },
@@ -184,9 +184,9 @@
       "duration": 6.367,
       "frames": 191,
       "clip": {
-        "start": 48.0,
-        "end": 56.05,
-        "speed": 1.264,
+        "start": 48.6,
+        "end": 56.2,
+        "speed": 1.194,
         "source": "simulator-run.mp4"
       }
     },
@@ -213,9 +213,9 @@
       "duration": 9.067,
       "frames": 272,
       "clip": {
-        "start": 56.05,
-        "end": 67.0,
-        "speed": 1.208,
+        "start": 57.4,
+        "end": 71.0,
+        "speed": 1.5,
         "source": "simulator-run.mp4"
       }
     },
@@ -227,7 +227,7 @@
       "title": "声浴开始，开场引导自动响起",
       "lead": "静息基线静音等待 · 声浴带所选引导",
       "bullets": [
-        "模拟心率与基线仅用于界面演示，数值来自原型样稿",
+        "模拟心率与基线仅用于界面演示；心率卡以透明渐变 + 背景模糊透出铜钵暖光",
         "进入声浴自动出现磨砂字幕卡并播放所选引导音",
         "真实 onEnded 后自动切回纯颂钵循环，进度按实际秒数推进"
       ],
@@ -242,9 +242,9 @@
       "duration": 12.433,
       "frames": 373,
       "clip": {
-        "start": 73.4,
-        "end": 92.0,
-        "speed": 1.496,
+        "start": 76.3,
+        "end": 93.0,
+        "speed": 1.343,
         "source": "simulator-run.mp4"
       }
     },
@@ -271,9 +271,9 @@
       "duration": 10.4,
       "frames": 312,
       "clip": {
-        "start": 132.8,
+        "start": 133.0,
         "end": 144.2,
-        "speed": 1.096,
+        "speed": 1.077,
         "source": "simulator-run.mp4"
       }
     },
@@ -300,9 +300,9 @@
       "duration": 11.2,
       "frames": 336,
       "clip": {
-        "start": 154.6,
-        "end": 165.6,
-        "speed": 0.982,
+        "start": 155.8,
+        "end": 166.5,
+        "speed": 0.955,
         "source": "simulator-run.mp4"
       }
     },
@@ -329,9 +329,9 @@
       "duration": 10.767,
       "frames": 323,
       "clip": {
-        "start": 172.4,
-        "end": 184.3,
-        "speed": 1.105,
+        "start": 168.0,
+        "end": 182.5,
+        "speed": 1.347,
         "source": "simulator-run.mp4"
       }
     },

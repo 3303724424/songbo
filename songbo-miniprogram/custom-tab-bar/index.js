@@ -1,9 +1,10 @@
 const TAB_LIST = [
-  { text: '首页', pagePath: '/pages/home/home', icon: '/assets/prototype/icons/nav-home.svg', iconActive: '/assets/prototype/icons/nav-home-active.svg' },
-  { text: '探索', pagePath: '/pages/explore/explore', icon: '/assets/prototype/icons/nav-explore.svg', iconActive: '/assets/prototype/icons/nav-explore-active.svg' },
-  { text: '自然', pagePath: '/pages/nature/nature', icon: '/assets/prototype/icons/nav-nature.svg', center: true },
-  { text: '收藏', pagePath: '/pages/favorites/favorites', icon: '/assets/prototype/icons/nav-favorites.svg', iconActive: '/assets/prototype/icons/nav-favorites-active.svg' },
-  { text: '我的', pagePath: '/pages/profile/profile', icon: '/assets/prototype/icons/nav-profile.svg', iconActive: '/assets/prototype/icons/nav-profile-active.svg' }
+  // 每个 tab 的选中态直接复用 OpenPencil 原稿底部导航切图：墨绿底纹、弧线、原稿图标与文字像素一致。
+  { text: '首页', pagePath: '/pages/home/home', bar: '/assets/prototype/original/tabbar-home.png' },
+  { text: '探索', pagePath: '/pages/explore/explore', bar: '/assets/prototype/original/tabbar-explore.png' },
+  { text: '自然', pagePath: '/pages/nature/nature', bar: '/assets/prototype/original/tabbar-nature.png' },
+  { text: '收藏', pagePath: '/pages/favorites/favorites', bar: '/assets/prototype/original/tabbar-favorites.png' },
+  { text: '我的', pagePath: '/pages/profile/profile', bar: '/assets/prototype/original/tabbar-profile.png' }
 ];
 
 Component({

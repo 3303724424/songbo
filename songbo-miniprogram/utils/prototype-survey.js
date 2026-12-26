@@ -93,13 +93,6 @@ const COPY = {
   // Batch 3 已接入本地原型方案/设备页，仅保留未选择方向时的校验提示。
   toast: {
     chooseDirection: '请先选择一个方向'
-  },
-  safety: {
-    badge: '先停一下',
-    heading: '先不必继续，照顾好自己。',
-    body: '你选择了“明显不适，不想继续”。本次不会进入听感试听、不会生成方案，也不会保存为一次体验。请先停止聆听，到安静通风处休息；如果不适持续、加重或伴有其他身体不适，请及时寻求专业医疗帮助。',
-    retry: '重新选择',
-    home: '返回首页'
   }
 };
 
@@ -237,8 +230,7 @@ function createDraft(options) {
     entryPreset: Boolean(directionId),
     emotionId,
     selectedDurationId: DEFAULT_DURATION,
-    customMinutes: CUSTOM_PRESETS[0],
-    safetyStopped: false
+    customMinutes: CUSTOM_PRESETS[0]
   };
 }
 
@@ -269,13 +261,12 @@ function restoreDraft(input) {
   return {
     version: VERSION,
     status: 'in_progress',
-    step: answers.Q7 === 'unwell' ? Math.min(step, 6) : step,
+    step,
     answers,
     entryPreset: Boolean(input.entryPreset),
     emotionId: EMOTION_PRESETS[input.emotionId] ? input.emotionId : '',
     selectedDurationId,
-    customMinutes: CUSTOM_PRESETS.includes(custom) ? custom : CUSTOM_PRESETS[0],
-    safetyStopped: answers.Q7 === 'unwell'
+    customMinutes: CUSTOM_PRESETS.includes(custom) ? custom : CUSTOM_PRESETS[0]
   };
 }
 
@@ -289,12 +280,7 @@ function isCustomDurationId(id) {
 }
 
 function isComplete(draft) {
-  return Boolean(draft) && !isSafetyStopped(draft)
-    && QUESTIONS.every(question => isValidAnswer(question, draft.answers && draft.answers[question.id]));
-}
-
-function isSafetyStopped(draft) {
-  return Boolean(draft && draft.answers && draft.answers.Q7 === 'unwell');
+  return Boolean(draft) && QUESTIONS.every(question => isValidAnswer(question, draft.answers && draft.answers[question.id]));
 }
 
 function questionAt(step) {
@@ -412,7 +398,6 @@ module.exports = {
   isPresetDuration,
   isCustomDurationId,
   isComplete,
-  isSafetyStopped,
   questionAt,
   durationOptionsFor,
   durationSummary,

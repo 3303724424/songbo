@@ -7,7 +7,7 @@ page { background: #F3E7D7; }
 .info-hero-shade { position: absolute; z-index: 1; top: 0; left: 0; width: 750rpx; height: 493rpx; background: linear-gradient(90deg, rgba(8, 32, 23, .42) 0%, rgba(11, 43, 30, .12) 58%, rgba(14, 47, 33, .06) 100%), linear-gradient(180deg, rgba(7, 28, 20, .26) 0%, rgba(10, 37, 26, .04) 50%, rgba(12, 40, 28, .2) 100%); }
 .info-topbar { position: relative; z-index: 4; color: #FFF4DE; }
 .info-topbar-center { font-size: 31rpx; letter-spacing: 1rpx; color: #FFF5DE; transform: none; }
-.info-back { background: rgba(25, 52, 39, .38); border-color: rgba(246, 233, 204, .3); }
+.info-back { background: rgba(132,145,116,.141); border-color: rgba(255,249,228,.349); backdrop-filter: blur(9rpx) saturate(1.08); -webkit-backdrop-filter: blur(9rpx) saturate(1.08); }
 .info-back-glyph { margin-top: -5rpx; font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 54rpx; font-weight: 400; line-height: 1; color: #FFF4DD; }
 .info-copy { position: relative; z-index: 3; padding: 46rpx 42rpx 0; }
 .info-kicker { font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 21rpx; line-height: 28rpx; letter-spacing: 3rpx; color: #E5D4B1; }

@@ -110,16 +110,41 @@ for (const rel of activePages) {
 }
 assert.ok(!/\.proto-demo-note\s*\{/.test(read('styles/prototype.wxss')), '共享样式不再提供常驻演示说明条');
 assert.equal(data.featured.title, '宫音《归心》');
-// 底部导航 1:1：每一页有选中态实心图标，中心自然保持铜棕实心叶 + 浅杏圆底。
+// 底部导航 1:1：直接使用 OpenPencil 原稿切图（五个选中态），保留墨绿底纹、弧线与原稿中心叶标。
 const tabJs = read('custom-tab-bar/index.js');
-for (const icon of ['nav-home-active.svg', 'nav-explore-active.svg', 'nav-favorites-active.svg', 'nav-profile-active.svg']) {
-  assert.ok(tabJs.includes(icon), `tabBar 应包含选中态图标 ${icon}`);
-  assert.ok(exists(`assets/prototype/icons/${icon}`), `选中态图标应存在 ${icon}`);
+for (const state of ['home', 'explore', 'nature', 'favorites', 'profile']) {
+  assert.ok(tabJs.includes(`tabbar-${state}.png`), `tabBar 应使用原稿 ${state} 选中态切图`);
+  assert.ok(exists(`assets/prototype/original/tabbar-${state}.png`), `原稿底栏切图应存在 tabbar-${state}.png`);
 }
-assert.ok(read('custom-tab-bar/index.wxml').includes('selected === index && item.iconActive ? item.iconActive : item.icon'));
-assert.ok(read('custom-tab-bar/index.wxss').includes('background: #F2D9AE'));
-// 动效借鉴（原生 WXSS 重写，不引入外部运行时）：按压回弹、抽屉、均衡器、脉冲、呼吸光、加载。
+const tabWxml = read('custom-tab-bar/index.wxml');
+const tabCss = read('custom-tab-bar/index.wxss');
+assert.ok(tabWxml.includes('src="{{list[selected].bar}}"'), '底栏按当前选中页切换原稿切图');
+assert.ok(tabWxml.includes('aria-role="tab"') && tabWxml.includes('aria-selected'), '隐藏文字后仍要保留可访问的 tab 语义');
+assert.ok(tabCss.includes('bottom: 24rpx') && tabCss.includes('background: #25311f'), '底栏抬到 Home 指示条上方，并用原稿底边色延伸安全区');
+assert.ok(!tabCss.includes('#123B33') && !tabCss.includes('#F2D9AE'), '不再使用近似青绿底与手绘中心叶');
+// 首页快捷卡直接使用原稿磨砂底纹，三张缺一不可；文字恢复原稿同字号同墨色。
+for (const key of ['relax', 'focus', 'sleep']) {
+  assert.ok(exists(`assets/prototype/original/quick-${key}-glass.png`), `首页磨砂底纹 quick-${key}-glass.png 应存在`);
+}
+assert.ok(read('pages/home/home.wxml').includes('src="{{item.glass}}"'));
+assert.deepEqual(data.quickGoals.map(item => item.glass), ['relax', 'focus', 'sleep'].map(key => `/assets/prototype/original/quick-${key}-glass.png`));
+const homeCss = read('pages/home/home.wxss');
+assert.ok(homeCss.includes('.quick-bg') && homeCss.includes('border-radius: 22rpx') && !homeCss.includes('rgba(20, 50, 38, .58)'));
+assert.ok(homeCss.includes('font: inherit; color: #253A23') && homeCss.includes('margin-left: 150rpx'), '“此刻想要 / 从五志场景开始匹配”应按原型统一字号与墨绿色');
+// 原稿磨砂控件贯穿返回按钮、详情收藏/试听、聆听卡片、档案/复测与信息页。
 const protoCss = read('styles/prototype.wxss');
+assert.ok(protoCss.includes('background: rgba(132,145,116,.141)') && protoCss.includes('backdrop-filter: blur(9rpx)'), '共享磨砂返回按钮应使用原稿填充/描边/模糊');
+const listeningCss = read('pages/listening/listening.wxss');
+assert.ok(listeningCss.includes('rgba(57, 67, 37, .49)') && listeningCss.includes('rgba(136, 145, 108, .141)') && listeningCss.includes('border-radius: 40rpx'), '聆听心率卡应按 27:917 的透明渐变与圆角');
+assert.ok(listeningCss.includes('background: #172817') && listeningCss.includes('.player-bg-shade { display: none; }'), '聆听页不得以额外深色遮罩抹掉原稿摄影暖金光');
+for (const rel of ['pages/records/records.wxss', 'pages/review/review.wxss']) {
+  assert.ok(read(rel).includes('background: rgba(132,145,116,.141)'), `${rel} 返回控件应与共享磨砂一致`);
+}
+assert.ok(read('styles/discovery.wxss').includes('.disc-try') && read('styles/discovery.wxss').includes('rgba(37,53,30,.4)'));
+// Q7 与 26:474 一致：恢复原型普通三档选项，移除原型外安全停止改版卡与复测不适提示卡。
+assert.ok(!read('pages/survey/survey.wxml').includes('survey-safety') && !read('pages/survey/survey.js').includes('halted'));
+assert.ok(!read('pages/review/review.wxml').includes('feedbackAdvice'));
+// 动效借鉴（原生 WXSS 重写，不引入外部运行时）：按压回弹、抽屉、均衡器、脉冲、呼吸光、加载。
 for (const token of ['cubic-bezier(.34, 1.56, .64, 1)', 'protoEqBounce', 'protoSpin', 'prefers-reduced-motion']) {
   assert.ok(protoCss.includes(token), `共享动效应包含 ${token}`);
 }

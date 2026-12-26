@@ -1,6 +1,6 @@
 @import "../../styles/prototype.wxss";
 
-.favorites-page { background: #F3E7D7; }
+.favorites-page { background: #F3E7D7; padding-bottom: 178rpx; }
 .favorites-hero { height: 496rpx; min-height: 0; padding: 0; background: #1E3A2D; }
 .favorites-bg { height: 493rpx; }
 .favorites-shade { height: 493rpx; background: linear-gradient(90deg, rgba(8, 32, 23, .42) 0%, rgba(11, 43, 30, .12) 58%, rgba(14, 47, 33, .06) 100%), linear-gradient(180deg, rgba(7, 28, 20, .26) 0%, rgba(10, 37, 26, .04) 50%, rgba(12, 40, 28, .2) 100%); }

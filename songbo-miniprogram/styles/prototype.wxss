@@ -25,7 +25,9 @@
 .proto-topbar-right { min-width: 76rpx; display: flex; justify-content: flex-end; }
 .proto-round-btn {
   width: 65rpx; height: 65rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  background: rgba(12,45,36,.46); border: 1rpx solid rgba(255,246,226,.25);
+  /* OpenPencil 27:402 等：77×77 原稿磨砂控件 → 65rpx，填充 #849174@14%，描边 #FFF9E4@35%，背景模糊。 */
+  background: rgba(132,145,116,.141); border: 1rpx solid rgba(255,249,228,.349);
+  backdrop-filter: blur(9rpx) saturate(1.08); -webkit-backdrop-filter: blur(9rpx) saturate(1.08);
 }
 .proto-round-btn image { width: 38rpx; height: 38rpx; }
 .proto-hero-copy { position: relative; z-index: 2; padding: 46rpx 42rpx 0; }

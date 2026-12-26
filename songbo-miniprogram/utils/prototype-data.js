@@ -10,9 +10,9 @@ const previewAudio = audioConfig.previewSrc();
 const AUDIO = audioConfig.AUDIO_MANIFEST;
 
 const quickGoals = [
-  { key: 'relax', label: '放松减压', en: 'RELAX', goal: '放松安定', icon: '/assets/prototype/original/quick-play.png' },
-  { key: 'focus', label: '恢复专注', en: 'FOCUS', goal: '恢复专注', icon: '/assets/prototype/original/quick-leaf.png' },
-  { key: 'sleep', label: '舒缓助眠', en: 'SLEEP', goal: '准备入睡', icon: '/assets/prototype/original/quick-lotus.png' }
+  { key: 'relax', label: '放松减压', en: 'RELAX', goal: '放松安定', icon: '/assets/prototype/original/quick-play.png', glass: '/assets/prototype/original/quick-relax-glass.png' },
+  { key: 'focus', label: '恢复专注', en: 'FOCUS', goal: '恢复专注', icon: '/assets/prototype/original/quick-leaf.png', glass: '/assets/prototype/original/quick-focus-glass.png' },
+  { key: 'sleep', label: '舒缓助眠', en: 'SLEEP', goal: '准备入睡', icon: '/assets/prototype/original/quick-lotus.png', glass: '/assets/prototype/original/quick-sleep-glass.png' }
 ];
 
 const categories = [

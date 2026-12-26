@@ -9,7 +9,6 @@ Page({
     connected: true,
     feedbackOptions: records.REVIEW_COPY.feedbackOptions,
     feedback: '',
-    feedbackAdvice: '',
     checked: false,
     primaryLabel: records.REVIEW_COPY.saveOff,
     saved: false,
@@ -41,14 +40,7 @@ Page({
       return;
     }
     const value = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.value : '';
-    if (this.data.feedbackOptions.includes(value)) {
-      this.setData({
-        feedback: value,
-        feedbackAdvice: value.indexOf('不适') >= 0
-          ? '先照顾当下的感受：可以停止聆听，到安静通风处休息；如果不适持续、加重或伴有其他身体不适，请及时寻求专业医疗帮助。是否保存本次记录由你决定。'
-          : ''
-      });
-    }
+    if (this.data.feedbackOptions.includes(value)) this.setData({ feedback: value });
   },
 
   toggleConsent() {

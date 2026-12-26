@@ -1,6 +1,6 @@
 @import "../../styles/prototype.wxss";
 
-.explore-page { background: #F3E7D7; }
+.explore-page { background: #F3E7D7; padding-bottom: 178rpx; }
 .explore-hero { height: 505rpx; min-height: 0; padding: 0; background: #1E3A2D; }
 .explore-bg { height: 505rpx; opacity: 1; }
 .explore-shade { height: 505rpx; background: linear-gradient(180deg, rgba(8, 28, 19, .26) 0%, rgba(10, 35, 24, .1) 48%, rgba(10, 34, 24, .26) 100%); }

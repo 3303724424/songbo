@@ -91,44 +91,31 @@
       >{{copy.actions.previous}}</view>
     </block>
 
-    <!-- Q7 · 不适筛查。选择“明显不适，不想继续”时立即停止本次匹配，不进入 Q8 或方案。 -->
+    <!-- Q7 · 不适筛查；与 OpenPencil 画框 26:474 一致：普通三档选项 + 返回上一题，选择后短高亮进入下一题。 -->
     <block wx:if="{{kind==='discomfort'}}">
-      <block wx:if="{{halted}}">
-        <view class="survey-safety" aria-role="alert">
-          <view class="survey-safety__badge">{{copy.safety.badge}}</view>
-          <view class="survey-safety__title zx-serif">{{copy.safety.heading}}</view>
-          <view class="survey-safety__body">{{copy.safety.body}}</view>
-          <view class="survey-safety__actions">
-            <view class="survey-safety__btn survey-safety__btn--primary" bindtap="backHome" hover-class="survey-action--pressed" aria-role="button">{{copy.safety.home}}</view>
-            <view class="survey-safety__btn survey-safety__btn--ghost" bindtap="retrySafety" hover-class="survey-action--pressed" aria-role="button">{{copy.safety.retry}}</view>
-          </view>
-        </view>
-      </block>
-      <block wx:else>
-        <view class="survey-qtitle zx-serif">{{question.title}}</view>
-        <view class="survey-qcount zx-en">{{counter}}</view>
-        <view class="survey-hint">{{question.hint}}</view>
-        <view class="survey-discomfort">
-          <view
-            wx:for="{{question.options}}"
-            wx:key="id"
-            id="discomfort-{{item.id}}"
-            class="survey-choice survey-choice--discomfort {{selectedId===item.id?'is-selected':''}}"
-            data-id="{{item.id}}"
-            bindtap="choose"
-            hover-class="survey-option--pressed"
-            aria-role="radio"
-            aria-checked="{{selectedId===item.id}}"
-          >{{item.label}}</view>
-        </view>
+      <view class="survey-qtitle zx-serif">{{question.title}}</view>
+      <view class="survey-qcount zx-en">{{counter}}</view>
+      <view class="survey-hint">{{question.hint}}</view>
+      <view class="survey-discomfort">
         <view
-          class="survey-action survey-action--outline survey-action--bottom"
-          bindtap="back"
-          hover-class="survey-action--pressed"
-          aria-role="button"
-          aria-label="{{copy.actions.previous}}"
-        >{{copy.actions.previous}}</view>
-      </block>
+          wx:for="{{question.options}}"
+          wx:key="id"
+          id="discomfort-{{item.id}}"
+          class="survey-choice survey-choice--discomfort {{selectedId===item.id?'is-selected':''}}"
+          data-id="{{item.id}}"
+          bindtap="choose"
+          hover-class="survey-option--pressed"
+          aria-role="radio"
+          aria-checked="{{selectedId===item.id}}"
+        >{{item.label}}</view>
+      </view>
+      <view
+        class="survey-action survey-action--outline survey-action--bottom"
+        bindtap="back"
+        hover-class="survey-action--pressed"
+        aria-role="button"
+        aria-label="{{copy.actions.previous}}"
+      >{{copy.actions.previous}}</view>
     </block>
 
     <!-- Q8 · 听感偏好；试听只是通用本地示例，4 秒后自动停。 -->
