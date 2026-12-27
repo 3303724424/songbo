@@ -115,7 +115,7 @@
       >{{copy.actions.previous}}</view>
     </block>
 
-    <!-- Q8 · 听感偏好；试听只是通用本地示例，4 秒后自动停。 -->
+    <!-- Q8 · 听感偏好。 -->
     <block wx:if="{{kind==='sound'}}">
       <view class="survey-qtitle zx-serif">{{question.title}}</view>
       <view class="survey-qcount zx-en">{{counter}}</view>
@@ -130,21 +130,6 @@
             aria-role="radio"
             aria-checked="{{selectedId===item.id}}"
           >{{item.label}}</view>
-          <view
-            class="survey-sound-preview {{playingId==='q8-'+item.id?'is-playing':''}}"
-            data-id="{{item.id}}"
-            catchtap="previewTone"
-            hover-class="survey-option--pressed"
-            aria-role="button"
-            aria-label="{{copy.a11y.preview}}"
-          >
-            <view wx:if="{{playingId==='q8-'+item.id}}" class="survey-preview-pause">
-              <view class="survey-preview-pause__bar"></view>
-              <view class="survey-preview-pause__bar"></view>
-            </view>
-            <view wx:else class="survey-preview-triangle"></view>
-            <text class="survey-preview-label">{{copy.sounds.preview}}</text>
-          </view>
         </view>
       </view>
       <view
@@ -194,25 +179,12 @@
       >{{copy.duration.confirm}}</view>
     </block>
 
-    <!-- 06 · 本地固定样稿匹配结果。 -->
+    <!-- 06 · 后端根据本次问卷生成的推荐结果。 -->
     <block wx:if="{{kind==='complete'}}">
       <view class="survey-match-title zx-serif">{{completed.title}}</view>
       <view class="survey-match-count zx-en">{{completed.count}}</view>
       <view class="survey-match-card">
         <image class="survey-match-cover" src="/assets/prototype/audio-quiet.png" mode="scaleToFill" />
-        <view
-          class="survey-match-play"
-          catchtap="toggleMatchPreview"
-          hover-class="survey-option--pressed"
-          aria-role="button"
-          aria-label="{{copy.a11y.matchPreview}}"
-        >
-          <view wx:if="{{playingId==='match'}}" class="survey-match-pause">
-            <view class="survey-match-pause__bar"></view>
-            <view class="survey-match-pause__bar"></view>
-          </view>
-          <view wx:else class="survey-match-triangle"></view>
-        </view>
         <view class="survey-match-name zx-serif">{{completed.cardTitle}}</view>
         <view class="survey-match-meta">{{completed.meta}}</view>
         <view class="survey-match-en zx-en">{{completed.cardEn}}</view>

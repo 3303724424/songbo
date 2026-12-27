@@ -2,6 +2,7 @@ const app = getApp();
 const previewFactory = require('../../utils/prototype-preview');
 const store = require('../../utils/prototype-store');
 const survey = require('../../utils/prototype-survey');
+const experienceFlow = require('../../utils/experience-flow');
 
 const { COPY, QUESTIONS, TOTAL_QUESTIONS } = survey;
 
@@ -285,7 +286,7 @@ Page({
     this.setData({ showCustom: false });
   },
 
-  confirmDuration() {
+  async confirmDuration() {
     if (this.data.step !== 8 || !survey.isComplete(this._draft)) return;
     this.cancelAdvance();
     if (this.preview) this.preview.pause();
@@ -296,7 +297,21 @@ Page({
     const completion = survey.buildCompletion(draft);
     const legacy = survey.toLegacyState(draft, completion);
     this.applyLegacyState(legacy, draft);
-    this.render(draft, { showCustom: false });
+    wx.showLoading({ title: '正在生成方案' });
+    try {
+      const plan = await experienceFlow.initialPlan(app);
+      this.render(draft, { showCustom: false, completed: {
+        ...completion,
+        cardTitle: plan.title || plan.trackTitle || '个性化定制颂钵',
+        meta: `${completion.minutes} 分钟 · 根据问卷推荐`,
+        feedback: plan.reason || '已根据本次问卷生成颂钵方案'
+      } });
+    } catch (error) {
+      draft.step = 8;
+      draft.status = 'in_progress';
+      this.render(draft);
+      wx.showModal({ title: '方案生成失败', content: `${error.message}。请确认后端已运行，然后重试。`, showCancel: false });
+    } finally { wx.hideLoading(); }
   },
 
   applyLegacyState(legacy, draft) {

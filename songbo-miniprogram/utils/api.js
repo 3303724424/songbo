@@ -78,7 +78,7 @@ module.exports = {
   selfReport: (id, data) => request(`/api/sessions/${id}/self-report`, { method: 'POST', data }),
   closeSession: id => request(`/api/sessions/${id}/close`, { method: 'POST' }),
   audioUrl: id => /^(01_gong|02_jue|03_yu|04_shang|05_zhi)$/.test(id) ? `${baseUrl()}/api/five-tone/${id}/file` : `${baseUrl()}/api/audio/${encodeURIComponent(id)}/mobile`,
-  guideUrl: () => `${baseUrl()}/api/audio/guide`,
+  guideUrl: guideId => guideId ? `${baseUrl()}/api/audio/guide/${encodeURIComponent(guideId)}` : `${baseUrl()}/api/audio/guide`,
   audioCatalog: emotion => request(`/api/audio/catalog?emotion=${encodeURIComponent(emotion)}`),
   companionCatalog: kind => request(`/api/companion/${encodeURIComponent(kind)}`),
   companionUrl: (kind, index) => `${baseUrl()}/api/companion/${encodeURIComponent(kind)}/${index}/file`

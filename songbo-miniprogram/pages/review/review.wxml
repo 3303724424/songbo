@@ -42,7 +42,7 @@
         <view class="review-tension-badge">{{copy.tensionBadge}}</view>
       </view>
       <view class="review-tension-chart">
-        <image class="review-tension-svg" src="/assets/prototype/review-tension.svg" mode="scaleToFill" />
+        <canvas canvas-id="reviewTrend" id="reviewTrend" class="review-tension-svg"></canvas>
       </view>
       <view class="review-chart-labels">
         <text>{{copy.baselineLabel}}</text>
@@ -78,7 +78,8 @@
       <text class="review-consent-text">{{connected ? copy.consentConnected : copy.consentOffline}}</text>
     </view>
 
-    <view class="review-demo-note">{{copy.demoNote}}</view>
+    <view class="review-demo-note">{{copy.demoNote}} {{saveStatus}}</view>
+    <view class="review-primary review-download" bindtap="downloadReport" hover-class="review-primary-pressed">下载本次体验报告 PDF</view>
     <view class="review-primary" bindtap="pressPrimary" hover-class="review-primary-pressed">{{primaryLabel}}</view>
   </view>
 </view>

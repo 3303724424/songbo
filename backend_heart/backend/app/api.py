@@ -18,6 +18,7 @@ import io
 import wave
 import array
 import sys
+import random
 from collections import Counter
 from pathlib import Path
 
@@ -352,6 +353,21 @@ def create_app(manager: SessionManager | None = None, log_dir: Path | str | None
         if not VOICE_GUIDE_FILE.is_file():
             raise HTTPException(status_code=404, detail="人声引导音频缺失：人声引导.mp3")
         return FileResponse(VOICE_GUIDE_FILE, media_type="audio/mpeg")
+
+    @app.get("/api/audio/guide/{guide_id}", include_in_schema=False)
+    def selected_voice_guide(guide_id: str) -> FileResponse:
+        """播放方案页选中的开场人声引导。"""
+        prefixes = {"morning": "guide_01", "moon": "guide_02", "fire": "guide_03"}
+        if guide_id == "random":
+            guide_id = random.choice(tuple(prefixes))
+        prefix = prefixes.get(guide_id)
+        if prefix is None:
+            raise HTTPException(404, "开场引导不存在")
+        root = Path(__file__).resolve().parent / "data" / "five_tone_audio"
+        matches = sorted(root.glob(prefix + "*.mp3"))
+        if not matches:
+            raise HTTPException(404, "开场引导音频缺失")
+        return FileResponse(matches[0], media_type="audio/mpeg")
 
     @app.get("/api/companion/{kind}")
     def companion_catalog(kind: str) -> dict:

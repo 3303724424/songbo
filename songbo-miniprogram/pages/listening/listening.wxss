@@ -63,3 +63,5 @@ page { background: #143A2E; }
 .end-quit { color: #A05931; }
 .end-divider { width: 1rpx; margin: 22rpx 0; background: rgba(158, 127, 92, .25); }
 .end-pressed { opacity: .7; }
+.heart-card { position: relative; }
+.player-visuals-canvas { width: 100%; height: 90rpx; display: block; }

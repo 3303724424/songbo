@@ -2,95 +2,41 @@
   <view class="archive-hero">
     <image class="archive-hero-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
     <view class="archive-hero-shade"></view>
-
     <view class="proto-topbar archive-topbar" style="padding-top: {{statusBarHeight}}px;">
-      <view class="proto-round-btn archive-back" bindtap="goBack" hover-class="archive-pressed">
-        <text class="back-glyph">‹</text>
-      </view>
-      <view class="proto-topbar-center archive-nav-title" style="top: {{statusBarHeight}}px;">{{copy.headerTitle}}</view>
-      <view class="proto-topbar-right">
-        <view class="proto-brand">
-          <text class="proto-brand-cn">{{copy.brand}}</text>
-          <text class="proto-brand-en">{{copy.brandEn}}</text>
-        </view>
-      </view>
+      <view class="proto-round-btn archive-back" bindtap="goBack"><text class="back-glyph">‹</text></view>
+      <view class="proto-topbar-center archive-nav-title" style="top: {{statusBarHeight}}px;">体验记录</view>
+      <view class="proto-topbar-right"><view class="proto-brand"><text class="proto-brand-cn">知心</text><text class="proto-brand-en">ZHIXIN</text></view></view>
     </view>
-
     <view class="archive-hero-copy">
-      <view class="archive-kicker">{{copy.kicker}}</view>
-      <view class="archive-heading">{{copy.heading}}</view>
-      <view class="archive-distribution">{{archive.distribution}}</view>
+      <view class="archive-kicker">YOUR QUIET MOMENTS</view>
+      <view class="archive-heading">你的五音档案</view>
+      <view class="archive-distribution">每次体验都有独立的记录与报告</view>
       <view class="archive-stats">
-        <view wx:for="{{archive.stats}}" wx:key="id" class="archive-stat">
-          <view class="archive-stat-value">{{item.value}}</view>
-          <view class="archive-stat-label">{{item.label}}</view>
-        </view>
+        <view class="archive-stat"><view class="archive-stat-value">{{count}} 次</view><view class="archive-stat-label">累计体验</view></view>
+        <view class="archive-stat"><view class="archive-stat-value">{{minutes}} 分钟</view><view class="archive-stat-label">累计聆听</view></view>
+        <view class="archive-stat"><view class="archive-stat-value">{{loggedIn ? '已登录' : '本机'}}</view><view class="archive-stat-label">记录保存位置</view></view>
       </view>
     </view>
   </view>
-
   <view class="archive-panel">
-    <view class="archive-record-head" wx:if="{{archive.primary.simulated}}">
-      <view class="archive-record-title">{{archive.primary.title}}</view>
-      <view class="archive-sim-badge"><text class="archive-badge-dot">◎</text><text>{{copy.demoBadge}}</text></view>
+    <view wx:if="{{!records.length}}" class="archive-offline"><view class="archive-offline-title">暂无体验记录</view><view class="archive-offline-body">完成一次体验后，可在这里查看曲线和下载报告。</view></view>
+    <view wx:for="{{records}}" wx:key="id" class="archive-record-card">
+      <view class="archive-record-head"><view class="archive-record-title">{{item.title}}</view><view class="archive-sim-badge">{{item.sourceLabel}}</view></view>
+      <view class="archive-record-date">{{item.dateLabel}} · {{item.minutes}} 分钟</view>
+      <view class="archive-record-meta">{{item.feedback || '已完成体验'}}</view>
+      <view class="archive-rule"></view>
+      <view wx:if="{{item.hasTension}}" class="archive-body">
+        <view class="archive-heart-title">本次紧绷程度变化（0–10）</view>
+        <canvas canvas-id="{{item.tensionCanvasId}}" id="{{item.tensionCanvasId}}" class="archive-data-chart"></canvas>
+        <view class="archive-tension-labels"><text>开始 {{item.tensionBefore}}</text><text>结束 {{item.tensionAfter}}</text></view>
+      </view>
+      <view wx:else class="archive-offline"><view class="archive-offline-body">{{item.sourceLabel === '未使用手环' ? '连接手环后可识别紧绷程度' : '有效数据不足，暂无紧绷程度曲线'}}</view></view>
+      <view wx:if="{{item.hasHeart}}" class="archive-body">
+        <view class="archive-heart-head"><view class="archive-heart-title">体验心率 · bpm</view><view class="archive-replay-btn" data-index="{{item.index}}" bindtap="replayHeart">回放心率</view></view>
+        <canvas canvas-id="{{item.heartCanvasId}}" id="{{item.heartCanvasId}}" class="archive-data-chart"></canvas>
+      </view>
+      <view class="archive-replay-btn" data-id="{{item.id}}" bindtap="downloadReport">下载体验报告 PDF</view>
     </view>
-    <view class="archive-record-head" wx:else>
-      <view class="archive-record-title">{{archive.primary.title}}</view>
-    </view>
-    <view class="archive-record-date">{{archive.primary.dateLabel}}   {{archive.primary.timeRange}}   ·   {{archive.primary.subtitle}}</view>
-    <view class="archive-record-meta">{{archive.primary.meta}}</view>
-    <view class="archive-rule"></view>
-
-    <view wx:if="{{archive.primary.simulated}}" class="archive-body">
-      <view class="archive-tension-chart">
-        <image class="archive-tension-svg" src="/assets/prototype/review-tension.svg" mode="scaleToFill" />
-      </view>
-      <view class="archive-tension-labels">
-        <text>静息基线 {{archive.primary.tensionBefore}}</text>
-        <text>紧张程度（0–10）</text>
-        <text>静默结束 {{archive.primary.tensionAfter}}</text>
-      </view>
-      <view class="archive-drop-note">本次紧张程度下降 {{archive.primary.drop}} 分   ·   本周平均下降 {{archive.primary.weekAvgDrop}} 分</view>
-      <view class="archive-rule archive-rule--heart"></view>
-
-      <view class="archive-heart-head">
-        <view class="archive-heart-title-wrap"><text class="archive-heart-title">{{copy.heartTitle}}</text><text class="archive-heart-unit">{{copy.heartUnit}}</text></view>
-        <view class="archive-replay-btn" bindtap="toggleReplay" hover-class="archive-pressed">{{copy.replayButton}}</view>
-      </view>
-      <view class="archive-heart-source {{replaying ? 'is-replaying' : ''}}">
-        <view wx:if="{{replaying}}" class="archive-live-dot"></view>
-        <text>{{heartLabel}}</text>
-      </view>
-      <view class="archive-heart-chart-wrap">
-        <view class="archive-heart-y">
-          <text>90</text><text>75</text><text>60</text>
-        </view>
-        <view class="archive-heart-chart {{replaying ? 'is-replaying' : ''}}">
-          <image class="archive-heart-svg" src="/assets/prototype/archive-heart.svg" mode="scaleToFill" />
-          <view wx:if="{{replaying}}" class="archive-heart-pulse" style="left: {{10 + replayCursor * 15.8}}%;"></view>
-        </view>
-      </view>
-      <view class="archive-heart-x">
-        <text>15:14</text><text>体验前后心率变化</text><text>15:32</text>
-      </view>
-    </view>
-
-    <view wx:else class="archive-offline">
-      <view class="archive-offline-title">{{copy.offlineTitle}}</view>
-      <view class="archive-offline-body">{{copy.offlineBody}}</view>
-    </view>
-
-    <view class="archive-rule archive-rule--more"></view>
-    <block wx:for="{{archive.records}}" wx:key="id">
-      <view wx:if="{{index > 0}}" class="archive-more-row">
-        <view class="archive-more-main">
-          <view class="archive-more-title">{{item.title}}</view>
-          <view class="archive-more-meta">{{item.dateLabel}}   {{item.timeRange}}   ·   {{item.subtitle}}</view>
-        </view>
-        <text class="archive-more-arrow">›</text>
-      </view>
-    </block>
-
-    <view class="archive-footer">{{copy.footer}}</view>
+    <view class="archive-footer">报告使用本次体验实际保存的数据生成。</view>
   </view>
 </view>

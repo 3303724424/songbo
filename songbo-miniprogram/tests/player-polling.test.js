@@ -8,12 +8,14 @@ function fixture(api, wxOverrides = {}) {
   let definition;
   let scheduled = 0;
   const app = { globalData: { session: {} } };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../pages/player/player.js'), 'utf8'), {
-    getApp: () => app, require: () => api, Page: p => { definition = p; },
+  const module = { exports: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../utils/backend-player-controller.js'), 'utf8'), {
+    getApp: () => app, require: request => request === './api' ? api : class PlayerVisuals {}, module,
     wx: { showToast() {}, ...wxOverrides }, console,
     setTimeout: () => { scheduled++; return scheduled; }, clearTimeout() {},
     setInterval: () => { throw new Error('Overlapping interval polling is forbidden'); }, clearInterval() {}
   });
+  definition = module.exports;
   const page = Object.assign({}, definition, {
     data: Object.assign({}, definition.data), pageActive: true, sessionId: 'test',
     setData(values) { Object.assign(this.data, values); }

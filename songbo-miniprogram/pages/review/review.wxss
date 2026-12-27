@@ -47,3 +47,4 @@ page { background: #F4E9DA; }
 .review-primary { margin-top: 22rpx; height: 96rpx; border-radius: 999rpx; display: flex; align-items: center; justify-content: center; background: #1F493C; color: #FFF5E2; font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 32rpx; letter-spacing: 2rpx; box-shadow: 0 10rpx 24rpx rgba(20, 58, 45, .2); }
 .review-primary-pressed { opacity: .86; transform: scale(.995); }
 .review-pressed { opacity: .8; }
+.review-download { background: transparent; color: #1F493C; border: 2rpx solid #1F493C; box-shadow: none; }

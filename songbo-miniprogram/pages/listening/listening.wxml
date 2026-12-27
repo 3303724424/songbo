@@ -30,6 +30,7 @@
   </view>
 
   <view class="heart-card">
+    <canvas type="2d" id="playerVisuals" class="player-visuals-canvas"></canvas>
     <view class="heart-row">
       <view class="heart-left">
         <image class="heart-icon" src="/assets/prototype/icons/heart-line.svg" mode="aspectFit" />
@@ -49,7 +50,7 @@
       <view class="progress-fill" style="width: {{view.progress}}%;"></view>
       <view class="progress-knob" style="left: {{view.progress}}%;"></view>
     </view>
-    <view class="progress-meta" bindtap="cycleStage" hover-class="player-pressed">
+    <view class="progress-meta">
       <text class="time-text">{{view.elapsedText}}</text>
       <text class="player-phase-label">{{view.phaseText}}</text>
       <text class="time-text">{{view.remainingText}}</text>
@@ -64,7 +65,7 @@
       <view wx:if="{{view.running}}" class="pause-bars"><text></text><text></text></view>
       <view wx:else class="play-triangle"></view>
     </view>
-    <view class="ctrl-small" bindtap="switchSound" hover-class="player-pressed" aria-label="切换声音">
+    <view class="ctrl-small" bindtap="switchSound" hover-class="player-pressed" aria-label="背景声开关">
       <text class="ctrl-note">♪</text>
     </view>
   </view>
@@ -78,8 +79,10 @@
   </view>
 
   <view wx:if="{{showVolume}}" class="player-volume-panel">
-    <view class="volume-panel-head" bindtap="toggleVolume"><text>音量（点此收起）</text><text>{{volume}}%</text></view>
-    <slider class="volume-slider" min="0" max="100" value="{{volume}}" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
+    <view class="volume-panel-head" bindtap="toggleVolume"><text>颂钵音量</text><text>{{bowlVolumePercent}}%</text></view>
+    <slider class="volume-slider" min="0" max="100" value="{{bowlVolumePercent}}" data-kind="bowl" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
+    <view class="volume-panel-head"><text>背景声音量</text><text>{{backgroundVolumePercent}}%</text></view>
+    <slider class="volume-slider" min="0" max="100" value="{{backgroundVolumePercent}}" data-kind="background" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
   </view>
 
   <view wx:if="{{showEndConfirm}}" class="end-mask" bindtap="cancelEnd">

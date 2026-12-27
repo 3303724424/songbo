@@ -30,6 +30,12 @@
       <text class="proto-panel-en">MY JOURNEY</text>
     </view>
 
+    <view class="profile-account-row">
+      <text>{{userName}}</text>
+      <view class="profile-account-button" wx:if="{{!loggedIn}}" bindtap="allowLogin">微信登录并同步记录</view>
+      <view class="profile-account-button" wx:else bindtap="logout">退出登录</view>
+    </view>
+
     <view class="stats-row">
       <block wx:for="{{stats}}" wx:key="label">
         <view wx:if="{{index > 0}}" class="stats-divider"></view>
@@ -57,6 +63,6 @@
       </view>
     </view>
 
-    <view class="proto-demo-note">统计含原型演示基线，本地保存与收藏仅存当前设备；不登录、不接入云端或真实硬件</view>
+    <view class="proto-demo-note">体验记录先保存在本机，登录后可同步到账号。</view>
   </view>
 </view>

@@ -57,6 +57,11 @@
       </view>
     </view>
 
+    <view class="plan-guide-head"><text class="plan-guide-title">选择背景声</text></view>
+    <view class="plan-guide-grid">
+      <view wx:for="{{backgroundOptions}}" wx:key="id" class="plan-guide {{backgroundKind === item.id ? 'is-selected' : ''}}" data-id="{{item.id}}" bindtap="selectBackground"><text>{{item.label}}</text></view>
+    </view>
+
     <view class="plan-reasoning">{{copy.reasoning}}</view>
     <view class="plan-device-note">{{copy.deviceNote}}</view>
 

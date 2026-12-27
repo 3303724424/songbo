@@ -21,3 +21,5 @@
 .entry-arrow { font-family: Georgia, serif; font-size: 42rpx; font-weight: 300; color: #9C8570; }
 .entry-hover { background: rgba(232, 217, 195, .28); }
 .proto-btn-hover { opacity: .72; }
+.profile-account-row { display: flex; align-items: center; justify-content: space-between; margin: 24rpx 0; color: #234a3c; }
+.profile-account-button { border: 1rpx solid #378167; border-radius: 20rpx; padding: 12rpx 20rpx; color: #1b644d; font-weight: 600; }
