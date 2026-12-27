@@ -1,8 +1,10 @@
 const app = getApp();
+const api = require('../../utils/api');
 const previewFactory = require('../../utils/prototype-preview');
 const store = require('../../utils/prototype-store');
 const survey = require('../../utils/prototype-survey');
 const experienceFlow = require('../../utils/experience-flow');
+const persistence = require('../../utils/prototype-persistence');
 
 const { COPY, QUESTIONS, TOTAL_QUESTIONS } = survey;
 
@@ -12,6 +14,15 @@ function consumeEntryPreset() {
   const preset = globalData.surveyPreset;
   delete globalData.surveyPreset;
   return preset;
+}
+
+function readViewportFit() {
+  try {
+    const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : (typeof wx.getSystemInfoSync === 'function' ? wx.getSystemInfoSync() : null);
+    return survey.viewportFit(info);
+  } catch (error) {
+    return { fitScale: 1, typeScale: 1, panelRpx: 1040, viewportRpx: 1493 };
+  }
 }
 
 Page({
@@ -32,10 +43,13 @@ Page({
     sheetMinutes: 5,
     showCustom: false,
     completed: null,
-    playingId: ''
+    playingId: '',
+    fitScale: 1,
+    typeScale: 1
   },
 
   onLoad(options) {
+    this.setData(readViewportFit());
     this.preview = previewFactory.createPreview(this, { maxPlayMs: 4000 });
     this._pendingTimer = null;
     this._resumeAdvance = null;
@@ -44,9 +58,10 @@ Page({
     const explicit = options && options.preset ? options.preset : '';
     const rawPreset = explicit || consumeEntryPreset();
     const directionId = survey.directionForPreset(rawPreset);
+    const emotionId = survey.emotionIdForPreset(rawPreset);
     let draft = null;
-    if (!directionId && !explicit) draft = survey.restoreDraft(store.surveyDraft());
-    if (!draft) draft = survey.createDraft({ directionId });
+    if (!directionId && !emotionId && !explicit) draft = survey.restoreDraft(store.surveyDraft());
+    if (!draft) draft = survey.createDraft({ directionId, emotionId });
     this.render(draft, { showCustom: false });
   },
 
@@ -76,11 +91,17 @@ Page({
 
   chromeFor(draft, kind) {
     if (kind === 'direction') {
+      let lead = draft.entryPreset ? COPY.hero.direction.presetLead : COPY.hero.direction.lead;
+      const emotion = survey.EMOTION_PRESETS[draft.emotionId];
+      if (draft.entryPreset && emotion) {
+        const direction = survey.DIRECTION_BY_ID[draft.answers.Q1] || survey.DIRECTIONS[0];
+        lead = `已带入「${emotion.tag}」的感受，已预选「${direction.label}」，可修改后继续。`;
+      }
       return {
         title: COPY.header.survey,
         kicker: COPY.hero.kicker,
         heading: COPY.hero.direction.heading,
-        lead: draft.entryPreset ? COPY.hero.direction.presetLead : COPY.hero.direction.lead
+        lead
       };
     }
     if (kind === 'scale' || kind === 'discomfort') {
@@ -130,7 +151,8 @@ Page({
       step,
       kind,
       question,
-      selectedId: question ? draft.answers[question.id] || '' : '',
+      // OpenPencil 26:474 的 Q7 默认高亮首项“没有”；这里只预选展示，用户仍可改选并保存真实选择。
+      selectedId: question ? draft.answers[question.id] || (question.id === 'Q7' ? 'none' : '') : '',
       counter: question ? `${question.id} / ${TOTAL_QUESTIONS}` : '',
       progress,
       showProgress,
@@ -222,12 +244,6 @@ Page({
     else wx.switchTab({ url: '/pages/home/home' });
   },
 
-  backHome() {
-    this.cancelAdvance();
-    if (this.preview) this.preview.pause();
-    wx.switchTab({ url: '/pages/home/home' });
-  },
-
   back() {
     if (this.data.showCustom) {
       this.closeCustom();
@@ -247,7 +263,7 @@ Page({
     const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
     const question = QUESTIONS[7];
     if (!survey.isValidAnswer(question, id)) return;
-    this.preview.toggle(`q8-${id}`);
+    this.preview.toggle(`q8-${id}`, id === 'nature' ? { src: '/assets/audio/nature-stream.mp3' } : undefined);
   },
 
   selectDuration(e) {
@@ -287,7 +303,7 @@ Page({
   },
 
   async confirmDuration() {
-    if (this.data.step !== 8 || !survey.isComplete(this._draft)) return;
+    if (this._submitting || this.data.step !== 8 || !survey.isComplete(this._draft)) return;
     this.cancelAdvance();
     if (this.preview) this.preview.pause();
     const draft = survey.clone(this._draft);
@@ -297,7 +313,9 @@ Page({
     const completion = survey.buildCompletion(draft);
     const legacy = survey.toLegacyState(draft, completion);
     this.applyLegacyState(legacy, draft);
-    wx.showLoading({ title: '正在生成方案' });
+    app.globalData.initialRecommendation = null;
+    this._submitting = true;
+    wx.showLoading({ title: '正在生成方案', mask: true });
     try {
       const plan = await experienceFlow.initialPlan(app);
       this.render(draft, { showCustom: false, completed: {
@@ -311,7 +329,7 @@ Page({
       draft.status = 'in_progress';
       this.render(draft);
       wx.showModal({ title: '方案生成失败', content: `${error.message}。请确认后端已运行，然后重试。`, showCancel: false });
-    } finally { wx.hideLoading(); }
+    } finally { this._submitting = false; wx.hideLoading(); }
   },
 
   applyLegacyState(legacy, draft) {
@@ -323,16 +341,33 @@ Page({
       answers: survey.clone(draft.answers),
       durationId: draft.selectedDurationId,
       durationMinutes: survey.selectedMinutes(draft),
+      emotionId: draft.emotionId || '',
       completedAt: draft.completedAt
     };
     globalData.survey = Object.assign({}, globalData.survey || {}, legacy.survey, { prototype });
-    globalData.preferences = Object.assign({}, globalData.preferences || {}, legacy.preferences, { prototype });
+    globalData.preferences = Object.assign({}, globalData.preferences || {}, legacy.preferences, {
+      prototype,
+      duration: legacy.preferences.duration,
+      durationId: draft.selectedDurationId,
+      durationMinutes: prototype.durationMinutes,
+      emotionId: draft.emotionId || ''
+    });
     globalData.session = Object.assign({}, globalData.session || {}, legacy.session);
+    if (draft.emotionId) globalData.emotionPreset = draft.emotionId;
+    const existingPlan = globalData.plan || {};
+    const plan = { ...existingPlan, guideId: existingPlan.guideId || 'morning',
+      durationMinutes: prototype.durationMinutes, durationText: legacy.preferences.duration,
+      durationId: draft.selectedDurationId, emotionId: draft.emotionId || '' };
+    globalData.plan = plan;
+    persistence.savePreferences(globalData.preferences);
+    persistence.savePlan(plan);
   },
 
   toggleMatchPreview() {
     if (this.data.step !== 9) return;
-    this.preview.toggle('match');
+    const plan = app.globalData.initialRecommendation || {};
+    const id = plan.audioId || plan.trackId;
+    if (id) this.preview.toggle('match', { src: api.audioUrl(id) });
   },
 
   openPlan() {

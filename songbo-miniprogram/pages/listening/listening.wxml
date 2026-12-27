@@ -1,9 +1,10 @@
-<view class="player-page">
-  <image class="player-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+<view class="player-page" style="{{fitStyle}}">
+  <image class="player-bg" src="/assets/prototype/original/hero-water.jpg" mode="aspectFill" />
   <view class="player-bg-shade"></view>
+  <view wx:if="{{view.running && !showEndConfirm}}" class="player-breath"></view>
 
   <view class="proto-topbar player-topbar" style="padding-top: {{statusBarHeight}}px;">
-    <view class="proto-round-btn player-back" bindtap="goBack" hover-class="player-pressed">
+    <view class="proto-round-btn player-back" bindtap="goBack" hover-class="player-pressed" aria-role="button" aria-label="返回">
       <text class="back-glyph">‹</text>
     </view>
     <view class="proto-topbar-center player-nav-title" style="top: {{statusBarHeight}}px;">{{view.headerTitle}}</view>
@@ -15,17 +16,21 @@
     </view>
   </view>
 
+  <view wx:if="{{audioErrorMessage}}" class="player-audio-error" bindtap="retryAudio" aria-role="button" aria-label="重试音频">
+    <text>{{audioErrorMessage}}</text>
+    <text class="player-audio-retry">重试</text>
+  </view>
+
   <view class="player-hero-copy">
     <view class="player-phase-title">{{view.title}}</view>
     <view class="player-track-line">{{view.trackLine}}</view>
-    <view class="player-output-pill" bindtap="showOutputHint" hover-class="player-pressed">
+    <view class="player-output-pill" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="选择音量">
       <image class="player-output-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
       <text>{{view.output}}</text>
     </view>
   </view>
 
-  <view wx:if="{{view.guideVisible}}" class="player-guide-card">
-    <view class="player-guide-head">开场引导 · {{view.guideLabel}}</view>
+  <view wx:if="{{view.guideVisible}}" class="player-guide-card" bindtap="toggleGuide" hover-class="player-pressed" aria-role="button" aria-label="调整开场引导">
     <view class="player-guide-body">{{view.guideText}}</view>
   </view>
 
@@ -35,7 +40,7 @@
       <view class="heart-left">
         <image class="heart-icon" src="/assets/prototype/icons/heart-line.svg" mode="aspectFit" />
         <text class="bpm-value">{{view.bpmText}}</text>
-        <text class="bpm-unit">bpm</text>
+        <text wx:if="{{view.showBpmUnit}}" class="bpm-unit">bpm</text>
       </view>
       <view class="heart-right">
         <view class="heart-right-top">{{view.heartRight}}</view>
@@ -58,35 +63,29 @@
   </view>
 
   <view class="player-controls">
-    <view class="ctrl-small" bindtap="toggleGuide" hover-class="player-pressed" aria-label="开场引导">
+    <view id="player-guide-btn" class="ctrl-small" bindtap="toggleGuide" hover-class="player-pressed" aria-role="button" aria-label="开场引导">
       <text class="ctrl-half">◐</text>
     </view>
-    <view class="ctrl-main" bindtap="togglePlay" hover-class="player-main-pressed" aria-label="{{view.running ? '暂停' : '继续播放'}}">
-      <view wx:if="{{view.running}}" class="pause-bars"><text></text><text></text></view>
+    <view id="player-play-btn" class="ctrl-main" bindtap="togglePlay" hover-class="player-main-pressed" aria-role="button" aria-label="{{view.running ? '暂停' : '继续播放'}}">
+      <view wx:if="{{audioLoading}}" class="u-spinner"></view>
+      <view wx:elif="{{view.running}}" class="pause-bars"><text></text><text></text></view>
       <view wx:else class="play-triangle"></view>
     </view>
-    <view class="ctrl-small" bindtap="switchSound" hover-class="player-pressed" aria-label="背景声开关">
+    <view id="player-sound-btn" class="ctrl-small {{backgroundMuted ? 'is-muted' : ''}}" bindtap="switchSound" hover-class="player-pressed" aria-label="背景声开关">
       <text class="ctrl-note">♪</text>
     </view>
   </view>
 
   <view class="player-actions">
-    <view class="player-end-btn" bindtap="openEndConfirm" hover-class="player-pressed">{{view.endLabel}}</view>
-    <view class="player-volume-btn {{showVolume ? 'is-open' : ''}}" bindtap="toggleVolume" hover-class="player-pressed">
+    <view id="player-end-btn" class="player-end-btn" bindtap="openEndConfirm" hover-class="player-pressed" aria-role="button" aria-label="结束体验">{{view.endLabel}}</view>
+    <view id="player-volume-btn" class="player-volume-btn {{showVolume ? 'is-open' : ''}}" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="音量">
       <image class="player-volume-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
       <text>{{view.volumeLabel}}</text>
     </view>
   </view>
 
-  <view wx:if="{{showVolume}}" class="player-volume-panel">
-    <view class="volume-panel-head" bindtap="toggleVolume"><text>颂钵音量</text><text>{{bowlVolumePercent}}%</text></view>
-    <slider class="volume-slider" min="0" max="100" value="{{bowlVolumePercent}}" data-kind="bowl" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
-    <view class="volume-panel-head"><text>背景声音量</text><text>{{backgroundVolumePercent}}%</text></view>
-    <slider class="volume-slider" min="0" max="100" value="{{backgroundVolumePercent}}" data-kind="background" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
-  </view>
-
   <view wx:if="{{showEndConfirm}}" class="end-mask" bindtap="cancelEnd">
-    <view class="end-dialog" catchtap="noop">
+    <view class="end-dialog" catchtap="noop" aria-role="dialog" aria-label="结束体验确认">
       <image class="end-leaf" src="/assets/prototype/icons/leaf-line.svg" mode="aspectFit" />
       <view class="end-title">{{view.confirmTitle}}</view>
       <view class="end-message">
@@ -99,5 +98,14 @@
         <view class="end-action end-quit" bindtap="confirmEnd" hover-class="end-pressed">{{view.confirmEnd}}</view>
       </view>
     </view>
+  </view>
+</view>
+
+<view wx:if="{{showVolume}}" class="player-sheet-mask" bindtap="toggleVolume">
+  <view class="player-sheet player-volume-panel" catchtap="noop">
+    <view class="volume-panel-head"><text>颂钵音量</text><text>{{bowlVolumePercent}}%</text></view>
+    <slider class="volume-slider" min="0" max="100" value="{{bowlVolumePercent}}" data-kind="bowl" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
+    <view class="volume-panel-head"><text>背景声音量</text><text>{{backgroundVolumePercent}}%</text></view>
+    <slider class="volume-slider" min="0" max="100" value="{{backgroundVolumePercent}}" data-kind="background" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
   </view>
 </view>

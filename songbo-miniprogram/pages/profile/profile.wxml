@@ -1,6 +1,6 @@
 <view class="proto-page profile-page">
   <view class="proto-hero profile-hero">
-    <image class="proto-hero-bg profile-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <image class="proto-hero-bg profile-bg" src="/assets/prototype/original/hero-profile.jpg" mode="aspectFill" />
     <view class="proto-hero-shade profile-shade"></view>
 
     <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
@@ -57,12 +57,11 @@
         bindtap="handleEntry"
         hover-class="entry-hover"
       >
-        <view class="entry-glyph">{{item.glyph}}</view>
+        <image class="entry-icon" src="{{item.icon}}" mode="aspectFit" />
         <text class="entry-title">{{item.title}}</text>
         <text class="entry-arrow">›</text>
       </view>
     </view>
 
-    <view class="proto-demo-note">体验记录先保存在本机，登录后可同步到账号。</view>
   </view>
 </view>

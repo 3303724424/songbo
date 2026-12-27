@@ -17,7 +17,7 @@
           <view wx:else class="disc-play-triangle"></view>
           <text>{{heroPlaying ? '暂停' : '试听'}}</text>
         </view>
-        <view class="disc-heart {{hearted ? 'is-on' : ''}}" bindtap="toggleFavorite" hover-class="disc-pressed">{{hearted ? '♥' : '♡'}}</view>
+        <view class="disc-heart {{hearted ? 'is-on' : ''}}" bindtap="toggleFavorite" hover-class="disc-pressed" aria-label="{{hearted ? '取消收藏' : '收藏'}}"><image class="disc-heart__icon" src="/assets/prototype/original/{{hearted ? 'heart-filled-gold.png' : 'heart-outline-cream.png'}}" mode="aspectFit" /></view>
       </view>
     </view>
   </view>
@@ -46,6 +46,5 @@
       <view class="disc-cta-icon"><text class="c1"></text><text class="c2"></text><text class="c3"></text><text class="c4"></text><text class="c5"></text></view>
       <text>五音定制   ·   开始匹配</text>
     </view>
-    <view class="disc-demo-note">本地演示：试听共用通用短示例音频，曲目与统计为原型样稿</view>
   </view>
 </view>

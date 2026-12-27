@@ -1,0 +1,401 @@
+{
+  "title": "钵语知心 · 五音交互版｜双声展示片",
+  "version": "v5-dual-voice",
+  "generatedAt": "2026-12-26T23:01:22+08:00",
+  "strategy": "S2 FFMPEG-FINISH · 双声共用时间线 · DeepSeek 云端 TTS · 柔化收尾",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "video": "H.264 yuv420p",
+    "audio": "AAC 48k stereo",
+    "totalDuration": 124.167,
+    "totalFrames": 3725
+  },
+  "disclaimer": "数据仅用于演示，未进行真实后端联调。",
+  "disclaimerPersistence": "片头大号声明卡 + 片尾声明卡 + 每一帧底部常驻声明条",
+  "voiceProvider": "deepseek-tts",
+  "voices": {
+    "male": {
+      "id": "tide",
+      "label": "男声",
+      "displayName": "tide"
+    },
+    "female": {
+      "id": "stella",
+      "label": "女声",
+      "displayName": "stella"
+    }
+  },
+  "sharedTimeline": true,
+  "timing": {
+    "narrationLeadSec": 0.42,
+    "narrationTailSec": 0.82,
+    "finalLeadSec": 0.55,
+    "finalTailSec": 3.6,
+    "sceneDurationRule": "max(duration_tide, duration_stella) + lead + tail，四舍五入到30fps帧；两版共用同一画面、字幕窗口和切点",
+    "transition": "每场视觉首尾各0.28s深绿底淡入淡出"
+  },
+  "endTreatment": {
+    "voiceClips": "每场开头12ms、结尾75ms防爆音淡入淡出；片尾场改为末尾0.98s余弦释放，之后叠加8路低增益衰减房尾",
+    "roomTail": "105–2250ms 多级反射，增益16%→0.6%，尾部再以1.15s余弦归零",
+    "ambientPad": "原创合成暖垫，最后4.2s余弦淡出至零",
+    "master": "首0.35s柔入，末3.1s qsin柔和淡出；AAC 48k立体声"
+  },
+  "sourceRecording": {
+    "file": "_build_assets/recording/simulator-run.mp4",
+    "tool": "ffmpeg gdigrab real screen recording of WeChat DevTools simulator",
+    "fps": 15,
+    "region": "348x752 at (784,150)",
+    "usedFor": "仅 S05–S08 片段（方案/设备/聆听/抽屉，均为v5未改版界面）；其余为重建后的真实截图或设计章节卡"
+  },
+  "storyboard": [
+    {
+      "id": "S01",
+      "index": 1,
+      "act": "序 · 慢下来",
+      "kind": "title",
+      "kicker": "SONGBO · A MOMENT FOR YOURSELF",
+      "title": "钵语知心",
+      "lead": "让声音回归自然，让注意力回到自己。",
+      "bullets": [
+        "一段安静的五音交互体验",
+        "真实模拟器录屏 × OpenPencil 原型",
+        "纯前端开发阶段 · 演示数据全程标注"
+      ],
+      "narration": "钵语知心，五音交互版。此刻，先把脚步放慢一点，听一听钵音，也听一听自己。",
+      "start": 0.0,
+      "end": 9.433,
+      "duration": 9.433,
+      "frames": 283,
+      "voiceDuration": {
+        "tide": 8.2,
+        "stella": 7.64
+      },
+      "leadIn": 0.42,
+      "tailAfterVoice": 0.82,
+      "stills": null,
+      "clip": null,
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    },
+    {
+      "id": "S02",
+      "index": 2,
+      "act": "源 · 设计依据",
+      "kind": "compare",
+      "kicker": "01 / DESIGN ORIGIN · PROTOTYPE × ACTUAL",
+      "title": "原型 1:1 复刻对照",
+      "lead": "原稿，是创作的起点",
+      "bullets": [
+        "底栏、爱心与五音图标，直接复用 OpenPencil 原稿素材",
+        "尺寸、间距与墨色逐项校准，避免近似手绘",
+        "18 条生效路由 · 32 组状态逐页复核"
+      ],
+      "narration": "设计的起点，是 OpenPencil 的一笔一画。底栏的叶标、收藏的爱心、五音图标的线条，都从原稿还原；三十二组状态逐页复核，让小程序离原稿更近。",
+      "start": 9.433,
+      "end": 23.467,
+      "duration": 14.033,
+      "frames": 421,
+      "voiceDuration": {
+        "tide": 12.48,
+        "stella": 12.8
+      },
+      "leadIn": 0.42,
+      "tailAfterVoice": 0.82,
+      "stills": null,
+      "clip": null,
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    },
+    {
+      "id": "S03",
+      "index": 3,
+      "act": "启 · 此刻想要",
+      "kind": "gallery",
+      "kicker": "02 / ENTRY · QUESTIONNAIRE",
+      "title": "从此刻想要开始",
+      "lead": "首页 → 第一题：把需要说清楚",
+      "bullets": [
+        "三枚快捷入口：放松减压、恢复专注、舒缓助眠",
+        "原稿磨砂底纹透出森林光影，底栏复用原稿切图",
+        "点选方向自动带入问卷，四枚原稿线性图标清晰可选"
+      ],
+      "narration": "从首页开始，选一个此刻想要的方向，它会自然带入第一题。放松、专注，或好好睡一觉，只选最接近自己的那一个。",
+      "start": 23.467,
+      "end": 35.667,
+      "duration": 12.2,
+      "frames": 366,
+      "voiceDuration": {
+        "tide": 10.96,
+        "stella": 10.68
+      },
+      "leadIn": 0.42,
+      "tailAfterVoice": 0.82,
+      "stills": [
+        {
+          "asset": "home",
+          "label": "首页 · 原稿磨砂与底栏"
+        },
+        {
+          "asset": "survey-q1-active",
+          "label": "Q1 · 原稿方向图标选中态"
+        }
+      ],
+      "clip": null,
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    },
+    {
+      "id": "S04",
+      "index": 4,
+      "act": "听 · 听感试验",
+      "kind": "gallery",
+      "kicker": "03 / LISTEN · CHOOSE YOUR PACE",
+      "title": "让选择，来自耳朵",
+      "lead": "八题轻量问卷 → 听感与时长",
+      "bullets": [
+        "低沉浑厚、温润柔和、清亮通透，三种听感逐项试听",
+        "播放中有轻量音柱，试听为本地占位音频约四秒自动停",
+        "五档常用时长与午休小憩；完成页明确为宫音样稿"
+      ],
+      "narration": "八道小题，从当下感受走向听感偏好；三种声音可逐一试听。确认后，再选一段合适的时长，把这一小段时间交给自己。",
+      "start": 35.667,
+      "end": 48.467,
+      "duration": 12.8,
+      "frames": 384,
+      "voiceDuration": {
+        "tide": 11.56,
+        "stella": 11.28
+      },
+      "leadIn": 0.42,
+      "tailAfterVoice": 0.82,
+      "stills": [
+        {
+          "asset": "survey-q8",
+          "label": "Q8 · 听感与试听"
+        },
+        {
+          "asset": "duration",
+          "label": "时长 · 五档与午休"
+        }
+      ],
+      "clip": null,
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    },
+    {
+      "id": "S05",
+      "index": 5,
+      "act": "定 · 五音方案",
+      "kind": "live",
+      "kicker": "04 / PLAN · THREE PHASES",
+      "title": "先安顿，再聆听",
+      "lead": "静息基线 → 五音声浴 → 静默收尾",
+      "bullets": [
+        "固定展示宫音《归心》方案样稿：3 / 10 / 5 分钟",
+        "开场引导与背景声按喜好选择，所选内容会带入聆听",
+        "不连接手环也能继续；方案不按答卷实时计算"
+      ],
+      "narration": "确认之后，宫音归心的方案样稿清晰呈现：静息、声浴、静默收尾，各有时长；开场引导与背景声都能自选。",
+      "start": 48.467,
+      "end": 59.933,
+      "duration": 11.467,
+      "frames": 344,
+      "voiceDuration": {
+        "tide": 10.24,
+        "stella": 10.16
+      },
+      "leadIn": 0.42,
+      "tailAfterVoice": 0.82,
+      "stills": null,
+      "clip": {
+        "start": 48.6,
+        "end": 56.2,
+        "speed": 0.663,
+        "source": "simulator-run.mp4",
+        "nature": "真实模拟器录屏片段，淡入淡出衔接；未合成 UI"
+      },
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    },
+    {
+      "id": "S06",
+      "index": 6,
+      "act": "轻 · 连接有边界",
+      "kind": "live",
+      "kicker": "05 / DEVICE · CONSENT FIRST",
+      "title": "连接克制，体验不设门槛",
+      "lead": "模拟手环：先授权，再同步",
+      "bullets": [
+        "未连接不可授权，未同意不采集；可暂不连接继续",
+        "连接、电量与后续体征均为前端模拟，不访问真实蓝牙或健康接口",
+        "界面只保留原型字段与克制反馈"
+      ],
+      "narration": "设备连接保持克制：未授权，不采集；不连接，也能继续聆听。模拟手环、电量与心率都只是前端演示数据。",
+      "start": 59.933,
+      "end": 71.933,
+      "duration": 12.0,
+      "frames": 360,
+      "voiceDuration": {
+        "tide": 10.12,
+        "stella": 10.76
+      },
+      "leadIn": 0.42,
+      "tailAfterVoice": 0.82,
+      "stills": null,
+      "clip": {
+        "start": 57.4,
+        "end": 70.8,
+        "speed": 1.117,
+        "source": "simulator-run.mp4",
+        "nature": "真实模拟器录屏片段，淡入淡出衔接；未合成 UI"
+      },
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    },
+    {
+      "id": "S07",
+      "index": 7,
+      "act": "静 · 声浴开始",
+      "kind": "live",
+      "kicker": "06 / IMMERSION · SOFT GLASS",
+      "title": "让声音，接住此刻",
+      "lead": "铜钵暖光上的半透明磨砂心率卡",
+      "bullets": [
+        "原稿摄影背景不加压暗遮罩，暖金光透过透明渐变心率卡",
+        "开场引导自动响起，真实播完后切回纯净钵音",
+        "进度按实际秒数推进；心率与基线为演示样稿"
+      ],
+      "narration": "进入声浴，半透明磨砂心率卡浮在铜钵的暖光上，开场引导轻轻响起；播完回到纯净钵音，进度按真实秒数推进。",
+      "start": 71.933,
+      "end": 84.3,
+      "duration": 12.367,
+      "frames": 371,
+      "voiceDuration": {
+        "tide": 9.84,
+        "stella": 11.12
+      },
+      "leadIn": 0.42,
+      "tailAfterVoice": 0.82,
+      "stills": null,
+      "clip": {
+        "start": 79.0,
+        "end": 92.5,
+        "speed": 1.092,
+        "source": "simulator-run.mp4",
+        "nature": "真实模拟器录屏片段，淡入淡出衔接；未合成 UI"
+      },
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    },
+    {
+      "id": "S08",
+      "index": 8,
+      "act": "柔 · 反馈有分寸",
+      "kind": "live",
+      "kicker": "07 / MOTION · QUIET RESPONSE",
+      "title": "动效克制，反馈清楚",
+      "lead": "声音与音量抽屉：先预览，再确认",
+      "bullets": [
+        "遮罩淡入、面板轻弹，按压回弹只作用于位移与透明度",
+        "选中只改草稿，点完成才更新音量、引导或钵音声源",
+        "暖金呼吸光与加载态服务于状态，不遮挡读数与操作"
+      ],
+      "narration": "遮罩淡入，面板轻弹，音量先预览再确认；按下与松开都有柔和回应。动效只服务反馈，从不打扰聆听。",
+      "start": 84.3,
+      "end": 95.733,
+      "duration": 11.433,
+      "frames": 343,
+      "voiceDuration": {
+        "tide": 10.2,
+        "stella": 9.76
+      },
+      "leadIn": 0.42,
+      "tailAfterVoice": 0.82,
+      "stills": null,
+      "clip": {
+        "start": 133.0,
+        "end": 144.2,
+        "speed": 0.98,
+        "source": "simulator-run.mp4",
+        "nature": "真实模拟器录屏片段，淡入淡出衔接；未合成 UI"
+      },
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    },
+    {
+      "id": "S09",
+      "index": 9,
+      "act": "归 · 留住变化",
+      "kind": "gallery",
+      "kicker": "08 / REFLECT · LOCAL ARCHIVE",
+      "title": "把细微变化，留在本机",
+      "lead": "体验复测 → 五音档案",
+      "bullets": [
+        "复测记录实际完成度、主观感受与原型样稿曲线",
+        "档案展示累计体验、收藏、最近方案与回放状态",
+        "仅本机存储，不登录、不上传、不跨设备同步"
+      ],
+      "narration": "体验结束，复测记下当下的感受，五音档案累积每次停留。所有记录只保存本机，不登录、不上传，也不同步。",
+      "start": 95.733,
+      "end": 107.167,
+      "duration": 11.433,
+      "frames": 343,
+      "voiceDuration": {
+        "tide": 10.16,
+        "stella": 10.2
+      },
+      "leadIn": 0.42,
+      "tailAfterVoice": 0.82,
+      "stills": [
+        {
+          "asset": "review-connected",
+          "label": "复测 · 完成度与反馈"
+        },
+        {
+          "asset": "records",
+          "label": "五音档案 · 本机记录"
+        }
+      ],
+      "clip": null,
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    },
+    {
+      "id": "S10",
+      "index": 10,
+      "act": "尾 · 回到日常",
+      "kind": "outro",
+      "kicker": "SONGBO · PRODUCT SHOWCASE · END",
+      "title": "把安静，带回日常。",
+      "lead": "先听一听自己，再慢慢回到生活。",
+      "bullets": [
+        "已实现并演示：本地问卷、固定方案样稿、模拟设备、聆听状态机、本机档案",
+        "占位音频、固定样稿与模拟体征仅用于演示，不代表正式算法、疗效或真实医疗结论",
+        "纯前端开发阶段源码：尚未对接后端及相关接口"
+      ],
+      "narration": "钵语知心，愿每一次聆听，都让你更靠近自己。这是一段纯前端阶段的产品演示，所有数据仅用于演示，未进行真实后端联调。谢谢你的聆听。",
+      "start": 107.167,
+      "end": 124.167,
+      "duration": 17.0,
+      "frames": 510,
+      "voiceDuration": {
+        "tide": 12.64,
+        "stella": 12.84
+      },
+      "leadIn": 0.55,
+      "tailAfterVoice": 3.6,
+      "stills": null,
+      "clip": null,
+      "transitionIn": "0.28s fade from/to #0f... 深绿底",
+      "transitionOut": "0.28s fade"
+    }
+  ],
+  "deliverables": {
+    "male": "钵语知心-产品展示片-男声版-tide-1080p.mp4",
+    "female": "钵语知心-产品展示片-女声版-stella-1080p.mp4",
+    "srt": "钵语知心-产品展示片-双声版-字幕.srt",
+    "script": "script-v5.json"
+  }
+}

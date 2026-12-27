@@ -1,6 +1,6 @@
 <view class="proto-page plan-page">
   <view class="proto-hero plan-hero">
-    <image class="proto-hero-bg plan-bg" src="/assets/cover-focus-echo.jpg" mode="aspectFill" />
+    <image class="proto-hero-bg plan-bg" src="/assets/prototype/original/hero-incense-plan.jpg" mode="aspectFill" />
     <view class="proto-hero-shade plan-shade"></view>
 
     <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
@@ -47,6 +47,7 @@
       <view
         wx:for="{{guides}}"
         wx:key="id"
+        id="plan-guide-{{item.id}}"
         class="plan-guide {{item.selected ? 'is-selected' : ''}}"
         data-id="{{item.id}}"
         bindtap="selectGuide"
@@ -72,6 +73,5 @@
       <text>{{copy.devicesLabel}}</text>
     </view>
 
-    <view class="proto-demo-note">{{copy.demoNote}}</view>
   </view>
 </view>

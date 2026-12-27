@@ -1,6 +1,6 @@
 <view class="archive-page">
   <view class="archive-hero">
-    <image class="archive-hero-bg" src="/assets/cover-morning-light.jpg" mode="aspectFill" />
+    <image class="archive-hero-bg" src="/assets/prototype/original/hero-archive.jpg" mode="aspectFill" />
     <view class="archive-hero-shade"></view>
     <view class="proto-topbar archive-topbar" style="padding-top: {{statusBarHeight}}px;">
       <view class="proto-round-btn archive-back" bindtap="goBack"><text class="back-glyph">‹</text></view>
@@ -19,7 +19,8 @@
     </view>
   </view>
   <view class="archive-panel">
-    <view wx:if="{{!records.length}}" class="archive-offline"><view class="archive-offline-title">暂无体验记录</view><view class="archive-offline-body">完成一次体验后，可在这里查看曲线和下载报告。</view></view>
+    <view wx:if="{{archiveError}}" class="archive-error">{{archiveError}}<view class="archive-error__retry" bindtap="retryArchive">重试</view></view>
+    <view wx:elif="{{!records.length}}" class="archive-offline"><view class="archive-offline-title">暂无体验记录</view><view class="archive-offline-body">完成一次体验后，可在这里查看曲线和下载报告。</view></view>
     <view wx:for="{{records}}" wx:key="id" class="archive-record-card">
       <view class="archive-record-head"><view class="archive-record-title">{{item.title}}</view><view class="archive-sim-badge">{{item.sourceLabel}}</view></view>
       <view class="archive-record-date">{{item.dateLabel}} · {{item.minutes}} 分钟</view>

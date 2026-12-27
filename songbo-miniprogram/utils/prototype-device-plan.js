@@ -89,23 +89,85 @@ function nextGuideId(currentId, requestedId) {
   return target ? target.id : (GUIDE_OPTIONS.some(item => item.id === currentId) ? currentId : GUIDE_OPTIONS[0].id);
 }
 
+function parseDurationSelection(durationText, durationId) {
+  const rawId = typeof durationId === 'string' ? durationId.trim() : '';
+  let minutes = 0;
+  const customMatch = rawId.match(/^custom-(\d{1,2})$/);
+  if (customMatch) minutes = Number(customMatch[1]);
+  else if (/^\d{1,2}$/.test(rawId)) minutes = Number(rawId);
+  if (!minutes) {
+    const textMatch = String(durationText || '').match(/(\d{1,2})/);
+    if (textMatch) minutes = Number(textMatch[1]);
+  }
+  if (!minutes || minutes < 1 || minutes > 60) minutes = 10;
+  const isLunch = rawId === '40' || (rawId === '' && minutes === 40) || (rawId === '' && /午休/.test(String(durationText || '')));
+  if (isLunch) {
+    return { durationId: '40', durationMinutes: 40, bathMinutes: 22, isLunch: true };
+  }
+  return {
+    durationId: customMatch ? `custom-${minutes}` : String(minutes),
+    durationMinutes: minutes,
+    bathMinutes: minutes,
+    isLunch: false
+  };
+}
+
 // 供 Batch 4 播放器接续的本地演示会话参数。未接硬件，不写入任何真实体征数据。
-function buildLocalPlanState({ guideId, deviceConnected, durationText }) {
+// 常规/自定义分钟数 = 五音声浴时长；午休 40 分钟按问卷说明为全程（含建档与复测），
+// 播放状态机只运行可听的三段（基线 + 声浴 22 分 + 收尾），完整完成后完成度记为 100%。
+function buildLocalPlanState({ guideId, deviceConnected, durationText, durationId, emotionId }) {
   const normalizedGuide = nextGuideId('morning', guideId);
   const connected = Boolean(deviceConnected);
+  const selection = parseDurationSelection(durationText, durationId);
+  const nominalBaselineMinutes = 3;
+  const closingMinutes = 5;
+  const bathMinutes = selection.bathMinutes;
+  const totalMinutesConnected = selection.isLunch ? 40 : nominalBaselineMinutes + bathMinutes + closingMinutes;
+  const totalMinutesOffline = selection.isLunch ? 37 : bathMinutes + closingMinutes;
   return {
     demo: true,
     guideId: normalizedGuide,
     trackTitle: '宫音《归心》',
-    bathMinutes: 10,
-    baselineMinutes: connected ? 3 : 0,
-    closingMinutes: 5,
-    totalMinutes: connected ? 18 : 15,
-    durationText: durationText || '10 分钟',
+    bathMinutes,
+    baselineMinutes: connected ? nominalBaselineMinutes : 0,
+    nominalBaselineMinutes,
+    closingMinutes,
+    totalMinutes: connected ? totalMinutesConnected : totalMinutesOffline,
+    totalMinutesConnected,
+    totalMinutesOffline,
+    timedMinutesConnected: selection.isLunch ? nominalBaselineMinutes + bathMinutes + closingMinutes : totalMinutesConnected,
+    timedMinutesOffline: selection.isLunch ? bathMinutes + closingMinutes : totalMinutesOffline,
+    durationMinutes: selection.durationMinutes,
+    durationText: `${selection.durationMinutes} 分钟`,
+    durationId: selection.durationId,
+    isLunch: selection.isLunch,
+    emotionId: emotionId || '',
     deviceConnected: connected,
     realHardware: false,
     realHealthData: false
   };
+}
+
+function buildPlanMetrics(plan) {
+  const source = plan || {};
+  const baseline = Number.isFinite(Number(source.nominalBaselineMinutes)) ? Number(source.nominalBaselineMinutes) : 3;
+  const bath = Number.isFinite(Number(source.bathMinutes)) ? Number(source.bathMinutes) : 10;
+  const closing = Number.isFinite(Number(source.closingMinutes)) ? Number(source.closingMinutes) : 5;
+  return [
+    { id: 'baseline', icon: 'leaf', label: `静息基线 ${baseline} 分` },
+    { id: 'bath', icon: 'pause', label: `五音声浴 ${bath} 分` },
+    { id: 'closing', icon: 'wave', label: `静默收尾 ${closing} 分` }
+  ];
+}
+
+function buildPlanNote(plan) {
+  const source = plan || {};
+  const connected = Number(source.totalMinutesConnected) || 18;
+  const offline = Number(source.totalMinutesOffline) || 15;
+  if (source.isLunch) {
+    return `午休小憩全程 ${connected} 分钟（含建档与复测 10 分钟）；不连接则跳过基线，共 ${offline} 分钟。`;
+  }
+  return `连接手环全程 ${connected} 分钟，不连接则跳过基线，共 ${offline} 分钟。`;
 }
 
 module.exports = {
@@ -119,5 +181,8 @@ module.exports = {
   syncEnabled,
   guideOptions,
   nextGuideId,
-  buildLocalPlanState
+  parseDurationSelection,
+  buildLocalPlanState,
+  buildPlanMetrics,
+  buildPlanNote
 };

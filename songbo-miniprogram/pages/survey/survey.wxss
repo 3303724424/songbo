@@ -92,12 +92,12 @@
   position: absolute;
   top: 72rpx;
   left: 38rpx;
-  max-width: 590rpx;
+  max-width: 548rpx;
   color: #253a23;
   font-size: 31.2rpx;
   font-weight: 400;
   line-height: 42rpx;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .survey-qcount {
@@ -114,7 +114,8 @@
 /* Q1 ---------------------------------------------------------------------- */
 .survey-directions {
   position: absolute;
-  top: 178.8rpx;
+  top: 145rpx;
+  flex-wrap: wrap;
   left: 37.1rpx;
   display: flex;
   gap: 13.5rpx;
@@ -123,13 +124,14 @@
 
 .survey-direction {
   display: flex;
-  flex: 0 0 158.5rpx;
+  flex: 0 0 329rpx;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  width: 158.5rpx;
-  height: 114.8rpx;
-  padding-top: 12rpx;
+  width: 329rpx;
+  height: 124rpx;
+  padding: 6rpx 12rpx;
+  text-align: center;
   border: 1rpx solid rgba(179, 155, 118, 0.42);
   border-radius: 21rpx;
   background: rgba(255, 251, 244, 0.47);
@@ -149,7 +151,7 @@
   font-size: 23.6rpx;
   font-weight: 400;
   line-height: 32rpx;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .survey-direction.is-selected {
@@ -168,7 +170,7 @@
 }
 
 .survey-rule--direction {
-  top: 385.5rpx;
+  top: 563rpx;
   left: 38.8rpx;
   width: 672.4rpx;
   background: rgba(169, 130, 89, 0.46);
@@ -176,7 +178,7 @@
 
 .survey-direction-hint {
   position: absolute;
-  top: 433rpx;
+  top: 582rpx;
   left: 38.8rpx;
   color: #253a23;
   font-size: 26.2rpx;
@@ -185,7 +187,7 @@
 
 .survey-direction-sub {
   position: absolute;
-  top: 491rpx;
+  top: 629rpx;
   left: 38.8rpx;
   color: #776853;
   font-size: 22rpx;
@@ -194,7 +196,7 @@
 
 .survey-welcome {
   position: absolute;
-  top: 601.5rpx;
+  top: 678rpx;
   left: 32.1rpx;
   width: 685.9rpx;
   height: 149.3rpx;
@@ -323,7 +325,7 @@
 /* Q7 ----------------------------------------------------------------------- */
 .survey-hint {
   position: absolute;
-  top: 148rpx;
+  top: 176rpx;
   left: 39.65rpx;
   color: #776853;
   font-size: 22.8rpx;
@@ -341,6 +343,8 @@
 }
 
 .survey-choice--discomfort {
+  text-align: center;
+  padding: 0 24rpx;
   height: 121.48rpx;
   border-radius: 21.09rpx;
   font-size: 26.15rpx;
@@ -381,7 +385,8 @@
   font-size: 26.15rpx;
   line-height: 37rpx;
   text-align: center;
-  white-space: nowrap;
+  padding: 0 16rpx;
+  white-space: normal;
 }
 
 .survey-sound-main.is-selected {
@@ -539,7 +544,7 @@
 
 .survey-duration-custom.is-selected .survey-duration-custom__title {
   color: #2c4029;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .survey-duration-custom__entry {
@@ -568,30 +573,30 @@
 /* Completion --------------------------------------------------------------- */
 .survey-match-title {
   position: absolute;
-  top: 100rpx;
+  top: calc(100rpx * var(--fit-scale, 1));
   left: 37.96rpx;
   color: #253a23;
-  font-size: 31.2rpx;
+  font-size: calc(31.2rpx * var(--type-scale, 1));
   font-weight: 400;
   line-height: 42rpx;
 }
 
 .survey-match-count {
   position: absolute;
-  top: 114rpx;
+  top: calc(114rpx * var(--fit-scale, 1));
   right: 38.8rpx;
   color: #995526;
-  font-size: 17.7rpx;
+  font-size: calc(17.7rpx * var(--type-scale, 1));
   line-height: 24rpx;
   letter-spacing: 0.3rpx;
 }
 
 .survey-match-card {
   position: absolute;
-  top: 195.7rpx;
+  top: calc(195.7rpx * var(--fit-scale, 1));
   left: 32.9rpx;
   width: 684.2rpx;
-  height: 183.9rpx;
+  height: calc(183.9rpx * var(--type-scale, 1));
   border: 1rpx solid rgba(180, 156, 118, 0.23);
   border-radius: 31.2rpx;
   background: rgba(239, 223, 202, 0.58);
@@ -604,7 +609,7 @@
   left: 13.8rpx;
   display: block;
   width: 192.35rpx;
-  height: 155.23rpx;
+  height: calc(155.23rpx * var(--type-scale, 1));
   border-radius: 21.93rpx;
 }
 
@@ -650,9 +655,12 @@
 .survey-match-name {
   position: absolute;
   top: 22rpx;
+  right: 78rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
   left: 235.4rpx;
   color: #253a23;
-  font-size: 27.84rpx;
+  font-size: calc(27.84rpx * var(--type-scale, 1));
   font-weight: 400;
   line-height: 37rpx;
   white-space: nowrap;
@@ -663,7 +671,7 @@
   top: 79rpx;
   left: 235.4rpx;
   color: #776853;
-  font-size: 21.1rpx;
+  font-size: calc(21.1rpx * var(--type-scale, 1));
   line-height: 28rpx;
   white-space: pre;
 }
@@ -673,7 +681,7 @@
   top: 123rpx;
   left: 235.4rpx;
   color: #995526;
-  font-size: 16.9rpx;
+  font-size: calc(16.9rpx * var(--type-scale, 1));
   line-height: 23rpx;
   letter-spacing: 1.2rpx;
 }
@@ -691,34 +699,40 @@
 
 .survey-match-feedback {
   position: absolute;
-  top: 441rpx;
+  top: calc(441rpx * var(--fit-scale, 1));
   left: 40.5rpx;
   color: #253a23;
-  font-size: 24.46rpx;
+  font-size: calc(24.46rpx * var(--type-scale, 1));
   line-height: 34rpx;
 }
 
 .survey-rule--complete {
-  top: 549.5rpx;
+  top: calc(549.5rpx * var(--fit-scale, 1));
   left: 38.8rpx;
   width: 672.4rpx;
 }
 
 .survey-match-device {
   position: absolute;
-  top: 611.5rpx;
+  top: calc(611.5rpx * var(--fit-scale, 1));
   left: 40.5rpx;
   color: #776853;
-  font-size: 23.62rpx;
+  font-size: calc(23.62rpx * var(--type-scale, 1));
   line-height: 33rpx;
 }
 
 .survey-action--plan {
-  top: 760.12rpx;
+  top: calc(760.12rpx * var(--fit-scale, 1));
+  height: calc(91.96rpx * var(--fit-scale, 1));
+  border-radius: calc(45.98rpx * var(--fit-scale, 1));
+  font-size: calc(29.53rpx * var(--type-scale, 1));
 }
 
 .survey-action--devices {
-  top: 875.7rpx;
+  top: calc(875.7rpx * var(--fit-scale, 1));
+  height: calc(91.96rpx * var(--fit-scale, 1));
+  border-radius: calc(45.98rpx * var(--fit-scale, 1));
+  font-size: calc(29.53rpx * var(--type-scale, 1));
 }
 
 /* Custom duration sheet ---------------------------------------------------- */
@@ -730,6 +744,7 @@
   bottom: 0;
   left: 0;
   background: rgba(11, 21, 12, 0.67);
+  animation: protoMaskIn .24s ease-out both;
 }
 
 .survey-sheet {
@@ -743,6 +758,7 @@
   border-radius: 40.5rpx 40.5rpx 0 0;
   background: linear-gradient(155deg, #f3e7d6 0%, #f6ebdf 55%, #f1e5d6 100%);
   box-sizing: border-box;
+  animation: protoSpringUp .3s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .survey-sheet-title {

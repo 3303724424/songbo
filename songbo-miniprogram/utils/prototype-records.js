@@ -49,8 +49,9 @@ const ARCHIVE_COPY = {
   offlineTitle: '未接入体征数据',
   offlineBody: '本次未连接手环，没有采集心率或估计紧张程度。',
   replayLabel: '历史回放 · 4倍速 0:19',
+  replayCompleteLabel: '历史回放 · 4倍速 0:59',
   replayButton: '重新回放本次心率',
-  footer: '本地演示：档案、统计与曲线为模拟样稿，仅保存在当前设备，不上传云端。'
+  footer: '登录后可跨设备同步，本机记录仅保存在当前设备。'
 };
 
 const DEFAULT_ARCHIVE_RECORDS = [
@@ -90,28 +91,43 @@ const DEFAULT_ARCHIVE_RECORDS = [
   }
 ];
 
-function readSavedReviews() {
+function readSavedReviewsSafe() {
   try {
     const stored = wx.getStorageSync(REVIEWS_KEY);
-    if (!Array.isArray(stored)) return [];
-    return stored.filter(item => item && typeof item === 'object').map(item => ({ ...item }));
+    if (!Array.isArray(stored)) return { ok: true, records: [] };
+    return { ok: true, records: stored.filter(item => item && typeof item === 'object').map(item => ({ ...item })) };
   } catch (error) {
-    return [];
+    return { ok: false, records: [] };
   }
+}
+
+function readSavedReviews() {
+  return readSavedReviewsSafe().records;
 }
 
 function writeSavedReviews(records) {
   const clean = (Array.isArray(records) ? records : []).slice(0, 50).map(item => ({ ...item }));
-  try { wx.setStorageSync(REVIEWS_KEY, clean); } catch (error) { /* local demo storage unavailable */ }
-  return clean.map(item => ({ ...item }));
+  try {
+    wx.setStorageSync(REVIEWS_KEY, clean);
+    return { ok: true, records: clean.map(item => ({ ...item })) };
+  } catch (error) {
+    return { ok: false, records: clean.map(item => ({ ...item })), error: String(error && error.message || error) };
+  }
 }
 
 function saveReview(record) {
-  const list = readSavedReviews();
+  const read = readSavedReviewsSafe();
+  if (!read.ok) {
+    return { ok: false, record: null, count: 0, error: 'READ_FAILED' };
+  }
+  const list = read.records;
   const next = { ...record, id: record.id || `local-review-${Date.now()}` };
   const updated = [next].concat(list).slice(0, 50);
-  writeSavedReviews(updated);
-  return { record: { ...next }, count: updated.length };
+  const written = writeSavedReviews(updated);
+  if (!written.ok) {
+    return { ok: false, record: null, count: list.length, error: 'WRITE_FAILED' };
+  }
+  return { ok: true, record: { ...next }, count: updated.length };
 }
 
 function pad2(value) { return String(value).padStart(2, '0'); }
@@ -141,18 +157,29 @@ function resolveReviewSession(session) {
       trackTitle: '宫音《归心》',
       durationMinutes: 10,
       elapsedSeconds: 0,
+      completion: 100,
       guideId: 'morning',
       fromPlayer: false
     };
   }
   const connected = Boolean(source.connected || source.simulatedDevice) && source.mode !== 'local-offline';
+  const durationMinutes = Number(source.durationMinutes) > 0 ? Number(source.durationMinutes) : 10;
+  const elapsedSeconds = Math.max(0, Number(source.elapsedSeconds) || 0);
+  const rawCompletion = Number(source.completion);
+  const completion = Number.isFinite(rawCompletion) && source.completion !== null && source.completion !== undefined
+    ? Math.max(0, Math.min(100, Math.round(rawCompletion)))
+    : 100;
   return {
     connected,
     simulated: connected,
     mode: connected ? 'simulated' : 'offline',
     trackTitle: source.trackTitle || '宫音《归心》',
-    durationMinutes: 10,
-    elapsedSeconds: Math.max(0, Number(source.elapsedSeconds) || 0),
+    durationMinutes,
+    elapsedSeconds,
+    completion,
+    finished: Boolean(source.finished),
+    plannedTotalMinutes: Number(source.plannedTotalMinutes) || 0,
+    bathMinutes: Number(source.bathMinutes) || durationMinutes,
     guideId: source.guideId || 'morning',
     phaseId: source.phaseId || '',
     fromPlayer: source.source === 'local-prototype-player'
@@ -162,14 +189,18 @@ function resolveReviewSession(session) {
 function buildReviewRecord({ session, feedback, connected, now }) {
   const timestamp = Number(now) || Date.now();
   const title = (session && session.trackTitle) || '宫音《归心》';
+  const durationMinutes = Math.max(1, Number(session && session.durationMinutes) || 10);
+  const completion = session && Number.isFinite(Number(session.completion)) ? Number(session.completion) : 100;
   return {
     id: `review-${timestamp}`,
     createdAt: timestamp,
     title,
-    durationMinutes: 10,
-    completion: 100,
+    durationMinutes,
+    completion: Math.max(0, Math.min(100, completion)),
     guideId: (session && session.guideId) || 'morning',
     elapsedSeconds: Math.max(0, Number(session && session.elapsedSeconds) || 0),
+    plannedTotalMinutes: Number(session && session.plannedTotalMinutes) || 0,
+    bathMinutes: Number(session && session.bathMinutes) || durationMinutes,
     simulated: Boolean(connected),
     tensionBefore: connected ? DEMO_REPORT.tensionBefore : null,
     tensionAfter: connected ? DEMO_REPORT.tensionAfter : null,
@@ -181,6 +212,7 @@ function buildReviewRecord({ session, feedback, connected, now }) {
 function savedToArchiveRecord(saved, index) {
   const timestamp = Number(saved.createdAt) || Date.now();
   const simulated = Boolean(saved.simulated);
+  const completion = Number.isFinite(Number(saved.completion)) ? Math.max(0, Math.min(100, Number(saved.completion))) : 100;
   const dateLabel = formatDate(timestamp);
   const endText = formatTime(timestamp);
   const startText = formatTime(timestamp - Math.max(0, Number(saved.elapsedSeconds) || 0) * 1000);
@@ -189,26 +221,44 @@ function savedToArchiveRecord(saved, index) {
     title: `${saved.title || '宫音《归心》'} · ${saved.durationMinutes || 10} 分钟`,
     dateLabel,
     timeRange: `${startText}–${endText}`,
-    subtitle: simulated ? '个性化定制颂钵   ·   完成度 100%' : '未接入体征数据',
+    subtitle: simulated ? `个性化定制颂钵   ·   完成度 ${completion}%` : '未接入体征数据',
     meta: simulated ? '主音宫   ·   辅音羽   ｜   土 · 脾 · 思   ｜   C3 130.81 Hz' : '五音方案与感受已保存',
     tensionBefore: simulated ? 5 : null,
     tensionAfter: simulated ? 2 : null,
     drop: simulated ? 3 : null,
     weekAvgDrop: simulated ? 2 : null,
     simulated,
-    heartSource: simulated ? `模拟记录   ·   ${startText}–${endText}` : '',
+    heartSource: simulated ? `手环采集   ·   ${startText}–${endText}` : '',
     feedback: saved.feedback || '',
     guideId: saved.guideId || 'morning',
     durationMinutes: saved.durationMinutes || 10,
+    completion,
+    elapsedSeconds: Math.max(0, Number(saved.elapsedSeconds) || 0),
     savedLocally: true
   };
+}
+
+function effectiveMinutes(saved) {
+  const item = saved || {};
+  if (item.completion !== undefined && item.completion !== null && Number.isFinite(Number(item.completion))) {
+    return Math.max(0, Math.round((Number(item.elapsedSeconds) || 0) / 60));
+  }
+  return Math.max(0, Number(item.durationMinutes) || 0);
+}
+
+function buildReviewSubtitle(session) {
+  const source = session || {};
+  const minutes = Number(source.durationMinutes) || 10;
+  const bathMinutes = Number(source.bathMinutes) > 0 ? Number(source.bathMinutes) : minutes;
+  const completion = Number.isFinite(Number(source.completion)) ? Math.max(0, Math.min(100, Number(source.completion))) : 100;
+  return `个性化定制颂钵   ·   声浴 ${bathMinutes} 分钟   ·   完成度 ${completion}%`;
 }
 
 function buildArchive(savedReviews) {
   const saved = Array.isArray(savedReviews) ? savedReviews : readSavedReviews();
   const savedRecords = saved.map(savedToArchiveRecord);
   const records = savedRecords.concat(DEFAULT_ARCHIVE_RECORDS);
-  const addedMinutes = saved.reduce((sum, item) => sum + (Number(item.durationMinutes) || 10), 0);
+  const addedMinutes = saved.reduce((sum, item) => sum + effectiveMinutes(item), 0);
   const totalCount = 13 + saved.length;
   const weekCount = 3 + saved.length;
   return {
@@ -231,6 +281,7 @@ module.exports = {
   DEFAULT_ARCHIVE_RECORDS,
   DEMO_REPORT,
   readSavedReviews,
+  readSavedReviewsSafe,
   writeSavedReviews,
   saveReview,
   formatDate,
@@ -239,5 +290,7 @@ module.exports = {
   resolveReviewSession,
   buildReviewRecord,
   savedToArchiveRecord,
-  buildArchive
+  buildArchive,
+  buildReviewSubtitle,
+  effectiveMinutes
 };

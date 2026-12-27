@@ -13,7 +13,7 @@ Page({
   data: {
     statusBarHeight: 20, copy: REVIEW_COPY, connected: false,
     feedbackOptions: REVIEW_COPY.feedbackOptions, feedback: '', checked: true,
-    primaryLabel: '保存本次体验', saved: false, saveStatus: ''
+    primaryLabel: '保存本次体验', saved: false, saveStatus: '', saveError: ''
   },
   onLoad() {
     try {
@@ -33,7 +33,7 @@ Page({
       tensionAfter: values.length ? String(Math.round(values[values.length - 1])) : '—',
       tensionBadge: session.dataMode === 'real_device' ? '手环数据估计' : '模拟数据估计',
       baselineLabel: '开始采集', endLabel: '结束采集',
-      demoNote: connected ? '曲线根据本次体验采集的数据生成，仅供参考' : '未连接手环，本次不生成生理曲线' }
+      sourceNote: connected ? '曲线根据本次体验采集的数据生成，仅供参考' : '未连接手环，本次不生成生理曲线' }
     }, () => this.drawTrend(values));
   },
   onReady() { this.drawTrend(tensionValues(app.globalData.session || {})); },
@@ -55,7 +55,8 @@ Page({
         values.forEach((value, i) => {
           const x = pad + i / Math.max(1, values.length - 1) * (w - 2 * pad);
           const y = h - pad - Math.max(0, Math.min(10, value)) / 10 * (h - 2 * pad);
-          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+          if (values.length === 1) ctx.arc(x, y, 2, 0, Math.PI * 2);
+          else if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
         });
         ctx.stroke();
       }
@@ -66,7 +67,8 @@ Page({
     if (!this.data.saved) this.setData({ feedback: e.currentTarget.dataset.value });
   },
   toggleConsent() {
-    if (!this.data.saved) this.setData({ checked: !this.data.checked });
+    if (!this.data.saved && !this.saving) this.setData({ checked: !this.data.checked,
+      primaryLabel: this.data.checked ? '不保存，返回首页' : '保存本次体验', saveError: '' });
   },
   record() {
     const session = app.globalData.session || {};
@@ -87,37 +89,43 @@ Page({
     if (!this.data.checked) { wx.showToast({ title: '请先勾选保存说明', icon: 'none' }); return null; }
     if (this.saving) return null;
     this.saving = true;
+    this.setData({ saveError: '' });
     try {
       const sessionId = (app.globalData.session || {}).backendSessionId;
-      if (sessionId) {
+      if (sessionId && !this.closed) {
         try { await api.selfReport(sessionId, { comfort: this.data.feedback === '更放松一些' ? 8 : 5,
           discomfort: this.data.feedback || undefined }); } catch (error) { console.warn(error); }
-        try { await api.closeSession(sessionId); } catch (error) { console.warn(error); }
+        try { await api.closeSession(sessionId); this.closed = true; } catch (error) { console.warn(error); }
       }
       const record = this.record();
       const result = await recordsStore.save(record);
       this.savedRecord = record;
       app.globalData.lastReviewRecord = record;
-      wx.setStorageSync('songbo_has_used', true);
+      try { wx.setStorageSync('songbo_has_used', true); } catch (error) { console.warn(error); }
       this.setData({ saved: true, saveStatus: result.storage === 'synced' ? '已同步到账号' : '已保存在本机',
         primaryLabel: '返回首页' });
       return record;
     } catch (error) {
-      wx.showToast({ title: error.message || '保存失败', icon: 'none' });
+      this.setData({ saveError: '保存失败，请重试' });
       return null;
     } finally { this.saving = false; }
   },
   async downloadReport() {
-    const record = await this.saveExperience();
+    const record = this.data.checked ? await this.saveExperience() : this.record();
     if (!record) return;
     try { await report.download(record); }
     catch (error) { wx.showToast({ title: error.message, icon: 'none' }); }
   },
   async pressPrimary() {
-    if (this.data.saved || await this.saveExperience()) wx.reLaunch({ url: '/pages/home/home' });
+    if (this.saving) return;
+    if (!this.data.checked) {
+      const id = (app.globalData.session || {}).backendSessionId;
+      if (id && !this.closed) {
+        try { await api.closeSession(id); this.closed = true; }
+        catch (error) { console.warn(error); }
+      }
+    } else if (!this.data.saved && !await this.saveExperience()) return;
+    wx.reLaunch({ url: '/pages/home/home' });
   },
-  async goHome() {
-    if (this.savedRecord || await this.saveExperience()) wx.reLaunch({ url: '/pages/home/home' });
-  },
-  goBack() { this.goHome(); }
+  goBack() { return this.pressPrimary(); }
 });

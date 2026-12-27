@@ -3,6 +3,7 @@ const {
   SEARCH_COPY: COPY,
   SEARCH_CHIPS,
   searchTracks,
+  recentIsSample,
   readStatusBarHeight
 } = require('../../utils/prototype-discovery');
 const { createPreviewController } = require('../../utils/prototype-preview');
@@ -45,13 +46,18 @@ Page({
   onUnload() { if (this.preview) this.preview.destroy(); },
 
   refreshResults(query, chip) {
-    const results = searchTracks(query, chip).map(item => ({
+    const source = searchTracks(query, chip);
+    const currentId = this.data.activeTrackId;
+    const stillVisible = Boolean(currentId) && source.some(item => item.id === currentId);
+    if (currentId && !stillVisible && this.preview) this.preview.pause();
+    const results = source.map(item => ({
       ...item,
-      playing: this.data.activeTrackId === item.id
+      playing: stillVisible && currentId === item.id
     }));
     const filtering = Boolean(String(query || '').trim() || chip);
     this.setData({
       results,
+      activeTrackId: stillVisible ? currentId : '',
       empty: results.length === 0,
       listTitle: filtering ? COPY.resultTitle : COPY.recentTitle,
       listEn: filtering ? 'RESULTS' : COPY.recentEn,

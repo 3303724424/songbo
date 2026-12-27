@@ -127,7 +127,7 @@ module.exports = {
       const guiding = this.audioKind === 'guide';
       console.log('[songbo] audio playing', this.audio.src);
       this.setData({
-        paused: false,
+        paused: false, audioErrorMessage: '',
         statusText: guiding ? '' : this.sessionId ? '颂钵播放中' : '播放中',
         debugText: guiding ? '人声引导播放中' : '颂钵音频播放中'
       });
@@ -202,8 +202,7 @@ module.exports = {
         wx.showToast({ title: '网络音频加载失败，已切换本地试听', icon: 'none' });
         return;
       }
-      this.setData({ paused: true });
-      wx.showToast({ title: `音频加载失败(${err && err.errCode})，请查看 Console`, icon: 'none' });
+      this.setData({ paused: true, audioErrorMessage: '音频加载失败' });
     });
     this.audio.onTimeUpdate(() => {
       if (this.audio !== owner) return;
@@ -283,7 +282,7 @@ module.exports = {
     audio.src = '/assets/singing-bowl-preview.wav';
     audio.loop = true;
     audio.obeyMuteSwitch = false;
-    audio.volume = this.baselineGuideEnded ? 0.7 : 0.4;
+    audio.volume = (this.bowlVolume == null ? 0.7 : this.bowlVolume) * (this.baselineGuideEnded ? 1 : 0.57);
     audio.onPlay(() => this.setData({ paused: false, debugText: '基线颂钵播放中（模拟生理数据）' }));
     audio.onEnded(() => {
       if (this.pageActive && !this.experienceEnded && this.calibrationAudio === audio) audio.play();
@@ -566,7 +565,7 @@ module.exports = {
     this.initialBaselineFinalizing = true;
     try {
       this.baselineGuideEnded = true;
-      if (this.calibrationAudio) this.calibrationAudio.volume = 0.7;
+      if (this.calibrationAudio) this.calibrationAudio.volume = this.bowlVolume;
       else this.startBaselineBowl();
       this.startBackground();
       const status = await api.getSession(this.sessionId);
@@ -697,9 +696,12 @@ module.exports = {
           : [this.backgroundKind];
       this.setData({ debugText: '正在下载完整背景音轨，颂钵继续播放…' });
       const audios = [];
+      // 用户可能在第二条音轨下载完成前按下暂停。
+      let paused = false;
       this.backgroundAudio = {
-        play: () => audios.forEach(audio => audio.play()),
-        pause: () => audios.forEach(audio => audio.pause()),
+        play: () => { paused = false; audios.forEach(audio => audio.play()); },
+        pause: () => { paused = true; audios.forEach(audio => audio.pause()); },
+        setVolume: value => audios.forEach(audio => { audio.volume = value; }),
         stop: () => audios.forEach(audio => audio.stop()),
         destroy: () => audios.forEach(audio => audio.destroy())
       };
@@ -728,21 +730,14 @@ module.exports = {
           wx.showToast({ title: `${kind === 'story' ? '故事声' : '自然声'}播放失败`, icon: 'none' });
         });
         audios.push(audio);
-        audio.play();
+        if (!paused) audio.play();
         return { kind, item, src };
       }));
-      if (!this.pageActive || this.experienceEnded || generation !== this.backgroundGeneration) { this.backgroundStarted = false; return; }
+      if (generation !== this.backgroundGeneration) return;
+      if (!this.pageActive || this.experienceEnded) { this.stopBackground(); return; }
       const tracks = results.filter(r => r.status === 'fulfilled' && r.value).map(r => r.value);
       if (results.some(r => r.status === 'rejected')) wx.showToast({ title: '部分背景声加载失败', icon: 'none' });
       if (!audios.length) { this.backgroundAudio = null; throw new Error('背景声未加载成功'); }
-      // 一个控制入口管理两条独立音轨，颂钵切换不调用此入口。
-      this.backgroundAudio = {
-        play: () => audios.forEach(audio => audio.play()),
-        setVolume: value => audios.forEach(audio => { audio.volume = Math.max(0, Math.min(1, value)); }),
-        pause: () => audios.forEach(audio => audio.pause()),
-        stop: () => audios.forEach(audio => audio.stop()),
-        destroy: () => audios.forEach(audio => audio.destroy())
-      };
       this.setData({ debugText: `背景声：${tracks.map(track => track.item.title).join(' ＋ ')}` });
     } catch (error) {
       this.backgroundStarted = false;
@@ -872,6 +867,19 @@ module.exports = {
       return;
     }
     if (this.sessionId && ['baseline_collecting', 'steady'].includes(this.data.backendState)) {
+      if (this.baselineGuideEnded) {
+        const resume = this.data.paused;
+        if (resume) {
+          this.startBaselineBowl();
+          if (this.backgroundAudio) this.backgroundAudio.play();
+          else this.startBackground();
+        } else {
+          if (this.calibrationAudio) this.calibrationAudio.pause();
+          if (this.backgroundAudio) this.backgroundAudio.pause();
+        }
+        this.setData({ paused: !resume });
+        return;
+      }
       if (this.audioKind === 'guide' && this.audio) {
         if (!this.data.paused) {
           this.audio.pause();
@@ -983,6 +991,10 @@ module.exports = {
   },
 
   async endExperience() {
+        if (this.ending) return;
+        this.ending = true;
+        this.pageActive = false;
+        clearTimeout(this.playTimer);
         this.stopBowlSwitch();
         clearTimeout(this.displayClockTimer);
         this.cancelCrossfade();
@@ -1003,7 +1015,10 @@ module.exports = {
             // 尚未开始播放时后端不接受 stop，直接进入复测页关闭会话。
           }
         }
-        wx.navigateTo({ url: '/pages/review/review' });
+        wx.redirectTo({ url: '/pages/review/review', fail: () => {
+          this.ending = false;
+          wx.showToast({ title: '打开复盘失败，请重试', icon: 'none' });
+        } });
   },
 
   async emergency() {

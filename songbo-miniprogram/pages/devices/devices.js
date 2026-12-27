@@ -5,6 +5,7 @@ const {
   DEVICE_PAGE_COPY: COPY,
   createInitialDeviceState
 } = require('../../utils/prototype-device-plan');
+const persistence = require('../../utils/prototype-persistence');
 
 Page({
   data: {
@@ -35,9 +36,9 @@ Page({
 
   onShow() {
     const devices = app.globalData.devices || {};
-    if (devices.heartRate && this._state) {
-      this.applyState({ ...this._state, connected: true, consent: Boolean(devices.consent), dataMode: devices.dataMode });
-    }
+    if (devices.heartRate) {
+      this.applyState({ showSheet: false, connected: true, consent: Boolean(devices.consent), dataMode: devices.dataMode });
+    } else this.applyState(createInitialDeviceState());
   },
 
   applyState(state) {
@@ -65,30 +66,34 @@ Page({
   connectBand() {
     const state = { connected: true, consent: false, showSheet: false, dataMode: 'simulated_device' };
     this.applyState(state);
-    app.globalData.devices = {
+    this.storeDevices({
       heartRate: true,
       connected: true,
       simulated: true,
       consent: false,
       synced: false,
       dataMode: 'simulated_device'
-    };
+    });
     wx.showToast({ title: '已选择模拟手环', icon: 'none' });
   },
 
   async connectOther() {
-    this.closeSheet();
+    if (this._connecting) return;
+    this._connecting = true;
+    this.applyState(createInitialDeviceState());
+    this.storeDevices({ heartRate: false, consent: false, connected: false });
+    wx.showLoading({ title: '正在检查手环', mask: true });
     try {
       const status = await api.request('/api/devices/ppg');
       if (!status.connected || !status.signalUsable) throw new Error(status.message || '尚未收到有效手环数据');
       const state = { connected: true, consent: false, showSheet: false, dataMode: 'real_device' };
       this.applyState(state);
-      app.globalData.devices = { heartRate: true, connected: true, simulated: false,
-        consent: false, dataMode: 'real_device' };
+      this.storeDevices({ heartRate: true, connected: true, simulated: false,
+        consent: false, dataMode: 'real_device' });
       wx.showToast({ title: '已收到手环数据', icon: 'success' });
     } catch (error) {
       wx.showModal({ title: '手环尚未连接', content: error.message, showCancel: false });
-    }
+    } finally { this._connecting = false; wx.hideLoading(); }
   },
 
   toggleConsent() {
@@ -98,17 +103,27 @@ Page({
     }
     const next = { ...this._state, consent: !this.data.consent };
     this.applyState(next);
-    app.globalData.devices = { ...(app.globalData.devices || {}), consent: next.consent };
+    this.storeDevices({ ...(app.globalData.devices || {}), consent: next.consent });
+  },
+
+  storeDevices(devices) {
+    app.globalData.devices = devices;
+    persistence.saveDevices(devices);
   },
 
   async begin(dataMode) {
-    if (this._starting) return;
+    if (this._starting || this._connecting) return;
+    try { flow.choices(app); }
+    catch (error) {
+      wx.navigateTo({ url: '/pages/survey/survey' });
+      return;
+    }
     this._starting = true;
     wx.showLoading({ title: '正在准备体验' });
     try {
       await flow.start(app, dataMode);
-      app.globalData.devices = { ...(app.globalData.devices || {}),
-        heartRate: dataMode !== 'questionnaire', dataMode };
+      this.storeDevices({ ...(app.globalData.devices || {}),
+        heartRate: dataMode !== 'questionnaire', dataMode });
       wx.navigateTo({ url: '/pages/listening/listening' });
     } catch (error) {
       wx.showModal({ title: '暂时无法开始', content: error.message, showCancel: false });
@@ -124,18 +139,21 @@ Page({
       wx.showToast({ title: '请先勾选同意数据用途说明', icon: 'none' });
       return;
     }
-    this.begin(this.data.dataMode);
+    return this.begin(this.data.dataMode);
   },
 
   skipDevice() {
-    app.globalData.devices = {
+    this.storeDevices({
       heartRate: false,
       connected: false,
       simulated: false,
+      consent: false,
+      synced: false,
       skipped: true,
       dataMode: 'questionnaire'
-    };
-    this.begin('questionnaire');
+    });
+    this.applyState(createInitialDeviceState());
+    return this.begin('questionnaire');
   },
 
   goBack() {

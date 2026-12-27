@@ -77,7 +77,7 @@ const COPY = {
     title: '本次匹配',
     count: '8 / 8',
     cardTitle: '个性化定制颂钵',
-    cardSuffix: '   ·   根据问卷推荐',
+    cardSuffix: ' · 根据问卷推荐',
     cardEn: 'SOUND BOWL',
     feedback: '已根据本次问卷生成推荐。',
     deviceNote: '连接手环可查看心率变化，不连接也可以聆听。',
@@ -87,7 +87,7 @@ const COPY = {
   a11y: {
     back: '返回',
     preview: '试听本地示例音频',
-    matchPreview: '播放或暂停匹配样稿的本地示例音频'
+    matchPreview: '播放或暂停本次推荐音频'
   },
   // Batch 3 已接入本地原型方案/设备页，仅保留未选择方向时的校验提示。
   toast: {
@@ -96,13 +96,23 @@ const COPY = {
 };
 
 const DIRECTIONS = [
-  { id: 'explore', code: 'A', label: '心情不错，随便听听今天的专属声音', icon: 'survey-relax', iconActive: 'survey-relax-active', goal: '随意聆听' },
-  { id: 'meditate', code: 'B', label: '给大脑留点白，静心放空一会儿', icon: 'survey-meditate', iconActive: 'survey-meditate-active', goal: '冥想' },
-  { id: 'focus', code: 'C', label: '沉淀一下思绪，更专注地做手头的事', icon: 'survey-focus', iconActive: 'survey-focus-active', goal: '恢复专注' },
-  { id: 'relax', code: 'D', label: '卸下忙碌的节奏，让身心慢慢舒缓', icon: 'survey-relax', iconActive: 'survey-relax-active', goal: '放松安定' },
-  { id: 'recharge', code: 'E', label: '轻轻蓄个电，找回松弛轻盈的状态', icon: 'survey-focus', iconActive: 'survey-focus-active', goal: '轻盈修复' },
-  { id: 'sleep', code: 'F', label: '告别白天喧嚣，安稳迎接好眠', icon: 'survey-sleep', iconActive: 'survey-sleep-active', goal: '准备入睡' }
+  { id: 'explore', code: 'A', label: '心情不错，随便听听今天的专属声音', icon: 'survey-direction-relax', iconActive: 'survey-direction-relax-active', goal: '随意聆听' },
+  { id: 'meditate', code: 'B', label: '给大脑留点白，静心放空一会儿', icon: 'survey-direction-meditate', iconActive: 'survey-direction-meditate-active', goal: '冥想' },
+  { id: 'focus', code: 'C', label: '沉淀一下思绪，更专注地做手头的事', icon: 'survey-direction-focus', iconActive: 'survey-direction-focus-active', goal: '恢复专注' },
+  { id: 'relax', code: 'D', label: '卸下忙碌的节奏，让身心慢慢舒缓', icon: 'survey-direction-relax', iconActive: 'survey-direction-relax-active', goal: '放松安定' },
+  { id: 'recharge', code: 'E', label: '轻轻蓄个电，找回松弛轻盈的状态', icon: 'survey-direction-focus', iconActive: 'survey-direction-focus-active', goal: '轻盈修复' },
+  { id: 'sleep', code: 'F', label: '告别白天喧嚣，安稳迎接好眠', icon: 'survey-direction-sleep', iconActive: 'survey-direction-sleep-active', goal: '准备入睡' }
 ];
+
+// 五志场景到 Q1 方向的本地预选映射（仅用于带入问卷，不声称是正式五音算法）。
+// 情绪原值会随草稿/完成状态保留，用户仍可在 Q1 修改方向。
+const EMOTION_PRESETS = {
+  anger: { id: 'anger', tag: '怒 · 角', directionId: 'relax' },
+  joy: { id: 'joy', tag: '喜 · 徵', directionId: 'focus' },
+  worry: { id: 'worry', tag: '思 · 宫', directionId: 'meditate' },
+  sad: { id: 'sad', tag: '悲 · 商', directionId: 'relax' },
+  fear: { id: 'fear', tag: '恐 · 羽', directionId: 'sleep' }
+};
 
 const SCALE_OPTIONS = ['完全不符合', '不太符合', '一般', '比较符合', '非常符合']
   .map((label, index) => ({ id: 'ABCDE'[index], code: 'ABCDE'[index], label }));
@@ -183,7 +193,9 @@ function clone(value) {
 // 首页只预选方向，不跳过 Q1，也不提交任何选择。
 function directionForPreset(raw) {
   if (raw && typeof raw === 'object') {
-    const fromObject = directionForPreset(raw.goalKey) || directionForPreset(raw.goal) || directionForPreset(raw.label);
+    const emotion = EMOTION_PRESETS[raw.emotionId];
+    const fromObject = directionForPreset(raw.directionId) || (emotion && emotion.directionId)
+      || directionForPreset(raw.goalKey) || directionForPreset(raw.goal) || directionForPreset(raw.label);
     return fromObject;
   }
   if (!raw || typeof raw !== 'string') return '';
@@ -193,14 +205,29 @@ function directionForPreset(raw) {
   return '';
 }
 
+function emotionIdForPreset(raw) {
+  if (raw && typeof raw === 'object') {
+    return EMOTION_PRESETS[raw.emotionId] ? raw.emotionId : '';
+  }
+  return '';
+}
+
+function directionForEmotion(emotionId) {
+  const preset = EMOTION_PRESETS[emotionId];
+  return preset ? preset.directionId : '';
+}
+
 function createDraft(options) {
-  const directionId = directionForPreset(options && options.directionId);
+  const emotionId = options && EMOTION_PRESETS[options.emotionId] ? options.emotionId : '';
+  const directionId = directionForPreset(options && options.directionId)
+    || (emotionId ? directionForEmotion(emotionId) : '');
   return {
     version: VERSION,
     status: 'in_progress',
     step: 0,
     answers: directionId ? { Q1: directionId } : {},
     entryPreset: Boolean(directionId),
+    emotionId,
     selectedDurationId: DEFAULT_DURATION,
     customMinutes: CUSTOM_PRESETS[0]
   };
@@ -236,6 +263,7 @@ function restoreDraft(input) {
     step,
     answers,
     entryPreset: Boolean(input.entryPreset),
+    emotionId: EMOTION_PRESETS[input.emotionId] ? input.emotionId : '',
     selectedDurationId,
     customMinutes: CUSTOM_PRESETS.includes(custom) ? custom : CUSTOM_PRESETS[0]
   };
@@ -321,6 +349,7 @@ function toLegacyState(draft, completion) {
   const direction = DIRECTION_BY_ID[draft.answers.Q1] || DIRECTIONS[0];
   const sound = QUESTION_BY_ID.Q8.options.find(item => item.id === draft.answers.Q8);
   return {
+    emotionId: draft.emotionId || '',
     survey: {
       answers,
       event: '没有补充',
@@ -336,6 +365,21 @@ function toLegacyState(draft, completion) {
   };
 }
 
+// 问卷是绝对值排版，不能只按 750rpx 宽度缩放：以实际「可用高度 / 原型面板基准高度」计算纵向舒展系数。
+// 以 390×844 的常见高屏为例，面板约 1170rpx 高于 1040rpx 基准，纵向间距与完成页字号分别舒展 12.5% / 6.25%。
+// 矮屏保持基准不小于 1，由页面最小高度与滚动兜底；上限 1.18 防止折叠屏/超长屏把内容拉散。
+function viewportFit(info) {
+  const width = info && Number(info.windowWidth);
+  const height = info && Number(info.windowHeight);
+  if (!width || !height || width <= 0 || height <= 0) return { fitScale: 1, typeScale: 1, panelRpx: 1040, viewportRpx: 1493 };
+  const viewportRpx = (height * 750) / width;
+  const panelRpx = Math.max(1040, viewportRpx - 453);
+  const raw = Math.max(1, Math.min(1.18, panelRpx / 1040));
+  const fitScale = Math.round(raw * 1000) / 1000;
+  const typeScale = Math.round((1 + (fitScale - 1) * 0.5) * 10000) / 10000;
+  return { fitScale, typeScale, panelRpx: Math.round(panelRpx * 100) / 100, viewportRpx: Math.round(viewportRpx * 100) / 100 };
+}
+
 module.exports = {
   VERSION,
   TOTAL_QUESTIONS,
@@ -346,6 +390,7 @@ module.exports = {
   DURATION_LIMITS,
   COPY,
   DIRECTIONS,
+  EMOTION_PRESETS,
   SCALE_OPTIONS,
   QUESTIONS,
   DURATIONS,
@@ -355,6 +400,8 @@ module.exports = {
   GOAL_BY_DIRECTION,
   clone,
   directionForPreset,
+  emotionIdForPreset,
+  directionForEmotion,
   createDraft,
   restoreDraft,
   isValidAnswer,
@@ -368,5 +415,6 @@ module.exports = {
   selectedMinutes,
   customOptions,
   buildCompletion,
-  toLegacyState
+  toLegacyState,
+  viewportFit
 };

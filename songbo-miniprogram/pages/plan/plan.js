@@ -4,6 +4,7 @@ const {
   guideOptions,
   nextGuideId
 } = require('../../utils/prototype-device-plan');
+const persistence = require('../../utils/prototype-persistence');
 
 Page({
   data: {
@@ -30,20 +31,7 @@ Page({
     const existingPlan = app.globalData.plan || {};
     const guideId = nextGuideId('morning', existingPlan.guideId);
     const preferences = app.globalData.preferences || {};
-    const plan = app.globalData.initialRecommendation || {};
-    const minutes = parseInt(preferences.duration, 10) || 10;
     this.setData({
-      copy: { ...COPY,
-        trackTitle: plan.title || plan.trackTitle || '个性化定制颂钵',
-        meta: `根据问卷推荐 · ${minutes} 分钟`,
-        reasoning: plan.reason || '已根据你的问卷结果推荐颂钵。连接手环后将结合生理数据调整。',
-        deviceNote: '选择手环后会在开场引导期间采集基线；不连接则仅按问卷推荐。',
-        demoNote: '' },
-      metrics: [
-        { id: 'baseline', icon: 'leaf', label: '开场引导与基线' },
-        { id: 'bath', icon: 'pause', label: `颂钵播放 ${minutes} 分` },
-        { id: 'closing', icon: 'wave', label: '结束后查看报告' }
-      ],
       selectedGuideId: guideId,
       guides: guideOptions(guideId),
       selectedDurationText: preferences.duration || '10 分钟',
@@ -54,6 +42,7 @@ Page({
 
   onShow() {
     this.refreshDevice();
+    this.rebuildPlan();
   },
 
   refreshDevice() {
@@ -61,10 +50,41 @@ Page({
     this.setData({ deviceConnected: Boolean(devices.heartRate) });
   },
 
+  rebuildPlan() {
+    const globalData = app.globalData || {};
+    const preferences = globalData.preferences || {};
+    const existingPlan = globalData.plan || {};
+    const recommendation = globalData.initialRecommendation || {};
+    const minutes = Math.max(1, Math.min(60, parseInt(preferences.duration, 10) || 10));
+    const guideId = nextGuideId('morning', this.data.selectedGuideId || existingPlan.guideId);
+    const plan = { ...existingPlan, guideId, durationMinutes: minutes,
+      durationText: preferences.duration || `${minutes} 分钟`,
+      backgroundKind: this.data.backgroundKind || preferences.backgroundKind || 'mixed',
+      trackTitle: recommendation.title || recommendation.trackTitle || '个性化定制颂钵' };
+    globalData.plan = plan;
+    persistence.savePlan(plan);
+    this.setData({
+      selectedGuideId: plan.guideId,
+      guides: guideOptions(plan.guideId),
+      selectedDurationText: plan.durationText,
+      metrics: [
+        { id: 'baseline', icon: 'leaf', label: '开场引导与基线' },
+        { id: 'bath', icon: 'pause', label: `颂钵播放 ${minutes} 分` },
+        { id: 'closing', icon: 'wave', label: '结束后查看报告' }
+      ],
+      copy: { ...COPY, trackTitle: plan.trackTitle,
+        meta: `根据问卷推荐 · ${minutes} 分钟`,
+        reasoning: recommendation.reason || '已根据你的问卷结果推荐颂钵。连接手环后将结合生理数据调整。',
+        deviceNote: '连接手环时会在开场引导期间采集基线；不连接则仅按问卷推荐。',
+        demoNote: '' }
+    });
+    return plan;
+  },
+
   selectGuide(e) {
     const id = nextGuideId(this.data.selectedGuideId, e.currentTarget.dataset.id);
     this.setData({ selectedGuideId: id, guides: guideOptions(id) });
-    app.globalData.plan = { guideId: id };
+    this.rebuildPlan();
   },
 
   selectBackground(e) {
@@ -72,11 +92,14 @@ Page({
     if (!this.data.backgroundOptions.some(item => item.id === id)) return;
     this.setData({ backgroundKind: id });
     app.globalData.preferences.backgroundKind = id;
+    persistence.savePreferences(app.globalData.preferences);
+    this.rebuildPlan();
   },
 
   openDevices() {
-    app.globalData.plan = { guideId: this.data.selectedGuideId };
+    this.rebuildPlan();
     app.globalData.preferences.backgroundKind = this.data.backgroundKind;
+    persistence.savePreferences(app.globalData.preferences);
     wx.navigateTo({ url: '/pages/devices/devices' });
   },
 

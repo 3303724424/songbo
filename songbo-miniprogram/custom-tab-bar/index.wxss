@@ -4,53 +4,31 @@
   right: 0;
   bottom: 0;
   z-index: 999;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-around;
-  height: calc(132rpx + env(safe-area-inset-bottom));
-  padding: 10rpx 16rpx env(safe-area-inset-bottom);
-  box-sizing: border-box;
-  background: #123B33;
-  border-top-left-radius: 34rpx;
-  border-top-right-radius: 34rpx;
-  box-shadow: 0 -10rpx 32rpx rgba(8, 34, 27, .24);
+  width: 750rpx;
+  height: 168rpx;
+  overflow: hidden;
+  /* 下沿延伸色取自原稿底栏底边 (#25311f)，让系统 Home 指示条落在安全区内，不遮挡原稿标签。 */
+  background: #25311f;
 }
-.tab-item {
-  flex: 1;
-  min-width: 0;
-  height: 108rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 8rpx;
-  box-sizing: border-box;
-  color: rgba(255, 246, 228, .58);
+/* 原稿切图 889×171 → 750×144.3rpx；与页面底部安全区重叠由小程序系统指示条覆盖，不再额外抬升整条底栏。 */
+.tabbar-art {
+  position: absolute;
+  left: 0;
+  bottom: 24rpx;
+  width: 750rpx;
+  height: 144rpx;
+  display: block;
 }
-.tab-icon-wrap {
-  width: 52rpx;
-  height: 52rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 6rpx;
-  opacity: .62;
+.tab-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  flex: none;
+  transition: opacity 120ms ease;
 }
-.tab-icon { width: 42rpx; height: 42rpx; display: block; }
-.tab-label { font-size: 20rpx; line-height: 1.2; letter-spacing: 2rpx; }
-.tab-item.is-active { color: #F6E1AE; }
-.tab-item.is-active .tab-icon-wrap { opacity: 1; }
-.tab-item.is-center { transform: translateY(-20rpx); }
-.tab-item.is-center .center-wrap {
-  width: 96rpx;
-  height: 96rpx;
-  margin-bottom: 0;
-  border-radius: 50%;
-  opacity: 1;
-  background: linear-gradient(145deg, #E0A25D 0%, #C4713F 58%, #9C5633 100%);
-  border: 4rpx solid rgba(247, 240, 228, .92);
-  box-shadow: 0 8rpx 20rpx rgba(3, 24, 18, .35);
-}
-.tab-item.is-center .tab-icon { width: 52rpx; height: 52rpx; }
-.tab-item.is-center .tab-label { margin-top: 2rpx; color: #F8E7C4; }
-.tab-item.is-center.is-active .center-wrap { box-shadow: 0 0 0 4rpx rgba(246, 225, 174, .35), 0 8rpx 20rpx rgba(3, 24, 18, .35); }
+.tab-hit-pressed { opacity: .72; }
+.tab-hit:nth-child(2) { left: 0; width: 165rpx; }
+.tab-hit:nth-child(3) { left: 165rpx; width: 160rpx; }
+.tab-hit:nth-child(4) { left: 325rpx; width: 155rpx; }
+.tab-hit:nth-child(5) { left: 480rpx; width: 145rpx; }
+.tab-hit:nth-child(6) { left: 625rpx; width: 125rpx; }

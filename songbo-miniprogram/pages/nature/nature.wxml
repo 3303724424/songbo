@@ -1,6 +1,6 @@
 <view class="proto-page nature-page">
   <view class="proto-hero nature-hero">
-    <image class="proto-hero-bg nature-bg" src="/assets/cover-still-water.jpg" mode="aspectFill" />
+    <image class="proto-hero-bg nature-bg" src="/assets/prototype/original/hero-nature.jpg" mode="aspectFill" />
     <view class="proto-hero-shade nature-shade"></view>
 
     <view class="proto-topbar" style="padding-top: {{statusBarHeight}}px;">
@@ -42,7 +42,7 @@
         <view class="nature-circle">
           <image src="{{item.cover}}" mode="aspectFill" />
           <view class="nature-play">
-            <view wx:if="{{activeTrackId === item.id}}" class="pause-bars small"><text></text><text></text></view>
+            <view wx:if="{{activeTrackId === item.id}}" class="pause-bars small is-eq"><text></text><text></text><text></text></view>
             <view wx:else class="play-triangle tiny"></view>
           </view>
         </view>
@@ -61,7 +61,7 @@
       <view class="proto-cover proto-track-cover still-cover">
         <image src="{{stillWater.cover}}" mode="aspectFill" />
         <view class="play-badge">
-          <view wx:if="{{activeTrackId === stillWater.id}}" class="pause-bars"><text></text><text></text></view>
+          <view wx:if="{{activeTrackId === stillWater.id}}" class="pause-bars is-eq"><text></text><text></text><text></text></view>
           <view wx:else class="play-triangle"></view>
         </view>
       </view>
@@ -73,6 +73,5 @@
       <text class="proto-arrow">›</text>
     </view>
 
-    <view class="proto-demo-note">自然声与颂钵共用本地短音频试听，三项自然之声为原型演示入口</view>
   </view>
 </view>

@@ -13,12 +13,12 @@ const COLLECTION_VIEWS = {
     kicker: 'SOUND BOWL',
     heroTrackId: 'guixin',
     heroSubtitle: '10 分钟   ·   土 · 脾 · 思   ·   C3 130.81 Hz',
-    heroImage: '/assets/cover-morning-light.jpg',
+    heroImage: '/assets/prototype/original/hero-soundbowl.jpg',
     sectionTitle: '五音曲库',
     sectionEn: 'MORE TO EXPLORE',
     tracks: [
-      { id: 'morning-bowl', contentId: 'morning', subtitle: '5 分钟   ·   开启清晨', image: '/assets/prototype/audio-morning.png' },
-      { id: 'focus-bowl', contentId: 'focus-echo', subtitle: '15 分钟   ·   恢复专注', image: '/assets/prototype/audio-focus.png' }
+      { id: 'morning-bowl', contentId: 'morning', subtitle: '5 分钟   ·   开启清晨', image: '/assets/prototype/audio-morning.jpg' },
+      { id: 'focus-bowl', contentId: 'focus-echo', subtitle: '15 分钟   ·   恢复专注', image: '/assets/prototype/audio-focus.jpg' }
     ]
   },
   natural: {
@@ -27,12 +27,12 @@ const COLLECTION_VIEWS = {
     kicker: 'NATURAL SOUND',
     heroTrackId: 'jue-nature',
     heroSubtitle: '8 分钟   ·   叶间微风，溪水潺潺',
-    heroImage: '/assets/cover-pine-wind.jpg',
+    heroImage: '/assets/prototype/original/hero-natural-sounds.jpg',
     sectionTitle: '自然声库',
     sectionEn: 'MORE TO EXPLORE',
     tracks: [
-      { id: 'rain-bowl', contentId: 'rain-bowl', subtitle: '12 分钟   ·   春日微雨', image: '/assets/cover-rain-eaves.jpg' },
-      { id: 'moon-water', contentId: 'moonlight', subtitle: '20 分钟   ·   月下湖水', image: '/assets/prototype/audio-moon.png' }
+      { id: 'rain-bowl', contentId: 'rain-bowl', subtitle: '12 分钟   ·   春日微雨', image: '/assets/prototype/original/thumb-rain.jpg' },
+      { id: 'moon-water', contentId: 'moonlight', subtitle: '20 分钟   ·   月下湖水', image: '/assets/prototype/audio-moon.jpg' }
     ]
   },
   meditation: {
@@ -41,12 +41,12 @@ const COLLECTION_VIEWS = {
     kicker: 'MEDITATION',
     heroTrackId: 'quiet-lamp',
     heroSubtitle: '20 分钟   ·   沉静呼吸，慢慢入睡',
-    heroImage: '/assets/cover-focus-echo.jpg',
+    heroImage: '/assets/prototype/original/hero-meditation.jpg',
     sectionTitle: '引导冥想',
     sectionEn: 'MORE TO EXPLORE',
     tracks: [
-      { id: 'candle-dream', contentId: 'candle-dream', subtitle: '15 分钟   ·   入睡准备', image: '/assets/prototype/audio-still-water.png' },
-      { id: 'morning-meditate', contentId: 'morning', subtitle: '5 分钟   ·   晨间冥想', image: '/assets/prototype/audio-morning.png' }
+      { id: 'candle-dream', contentId: 'candle-dream', subtitle: '15 分钟   ·   入睡准备', image: '/assets/prototype/audio-morning.jpg' },
+      { id: 'morning-meditate', contentId: 'morning', subtitle: '5 分钟   ·   晨间冥想', image: '/assets/prototype/audio-morning.jpg' }
     ]
   }
 };
@@ -71,6 +71,7 @@ function buildCollection(view) {
         title: track.title,
         subtitle: item.subtitle,
         stats: track.stats,
+        audio: track.audio,
         image: item.image
       };
     })
@@ -95,19 +96,21 @@ const SEARCH_COPY = {
   recentTitle: '最近聆听',
   recentEn: 'RECENTLY PLAYED',
   resultTitle: '搜索结果',
+  sampleTitle: '示例推荐',
+  sampleEn: 'SAMPLES',
   empty: '没有找到相关声音，试试宫、商、角、徵、羽，或清晨 / 睡前 / 专注 / 放松。',
-  demoNote: '本地演示：试听共用一段短示例音频，最近聆听与收藏仅存本机，目录与统计为原型样稿'
+  demoNote: '本地演示：试听使用各曲目占位音频，最近聆听与收藏仅存本机，目录与统计为原型样稿'
 };
 
 const SEARCH_CHIPS = ['清晨', '睡前', '专注', '放松'];
 const SEARCH_ITEMS = [
-  { id: 'gui', contentId: 'guixin', subtitle: '10 分钟   ·   放松安定', image: '/assets/prototype/audio-quiet.png', tags: ['放松'] },
-  { id: 'morning-bowl', contentId: 'morning', subtitle: '5 分钟   ·   开启清晨', image: '/assets/prototype/audio-morning.png', tags: ['清晨', '放松'] },
-  { id: 'jue-nature', contentId: 'jue-nature', subtitle: '8 分钟   ·   叶间微风，溪水潺潺', image: '/assets/cover-pine-wind.jpg', tags: ['清晨', '放松'] },
-  { id: 'rain-bowl', contentId: 'rain-bowl', subtitle: '12 分钟   ·   春日微雨', image: '/assets/cover-rain-eaves.jpg', tags: ['清晨', '放松'] },
-  { id: 'moon-water', contentId: 'moonlight', subtitle: '20 分钟   ·   月下湖水', image: '/assets/prototype/audio-moon.png', tags: ['睡前'] },
-  { id: 'focus-bowl', contentId: 'focus-echo', subtitle: '15 分钟   ·   恢复专注', image: '/assets/prototype/audio-focus.png', tags: ['专注'] },
-  { id: 'candle-dream', contentId: 'candle-dream', subtitle: '15 分钟   ·   入睡准备', image: '/assets/prototype/audio-still-water.png', tags: ['睡前'] }
+  { id: 'gui', contentId: 'guixin', subtitle: '10 分钟   ·   放松安定', image: '/assets/prototype/audio-still-water.jpg', tags: ['放松'] },
+  { id: 'morning-bowl', contentId: 'morning', subtitle: '5 分钟   ·   开启清晨', image: '/assets/prototype/audio-morning.jpg', tags: ['清晨', '放松'] },
+  { id: 'jue-nature', contentId: 'jue-nature', subtitle: '8 分钟   ·   叶间微风，溪水潺潺', image: '/assets/prototype/original/nature-stream.jpg', tags: ['清晨', '放松'] },
+  { id: 'rain-bowl', contentId: 'rain-bowl', subtitle: '12 分钟   ·   春日微雨', image: '/assets/prototype/original/thumb-rain.jpg', tags: ['清晨', '放松'] },
+  { id: 'moon-water', contentId: 'moonlight', subtitle: '20 分钟   ·   月下湖水', image: '/assets/prototype/audio-moon.jpg', tags: ['睡前'] },
+  { id: 'focus-bowl', contentId: 'focus-echo', subtitle: '15 分钟   ·   恢复专注', image: '/assets/prototype/audio-focus.jpg', tags: ['专注'] },
+  { id: 'candle-dream', contentId: 'candle-dream', subtitle: '15 分钟   ·   入睡准备', image: '/assets/prototype/audio-morning.jpg', tags: ['睡前'] }
 ];
 const SEARCH_TRACKS = SEARCH_ITEMS.map(item => {
   const track = catalog.getTrack(item.contentId);
@@ -150,11 +153,12 @@ const EMOTIONS = [
 const DEFAULT_EMOTION = 'worry';
 
 const FIVE_TONES = [
-  { id: 'gong', left: '宫   土 · 脾 · 思', right: '归心' },
-  { id: 'shang', left: '商   金 · 肺 · 悲', right: '专注回声' },
-  { id: 'jue', left: '角   木 · 肝 · 怒', right: '林间轻响' },
-  { id: 'zhi', left: '徵   火 · 心 · 喜', right: '晨间清音' },
-  { id: 'yu', left: '羽   水 · 肾 · 恐', right: '月色微光' }
+  // 四空格分隔与 OpenPencil 27:2849 等原稿逐字一致。
+  { id: 'gong', left: '宫    土 · 脾 · 思', right: '归心' },
+  { id: 'shang', left: '商    金 · 肺 · 悲', right: '专注回声' },
+  { id: 'jue', left: '角    木 · 肝 · 怒', right: '林间轻响' },
+  { id: 'zhi', left: '徵    火 · 心 · 喜', right: '晨间清音' },
+  { id: 'yu', left: '羽    水 · 肾 · 恐', right: '月色微光' }
 ];
 const INFO_DISCLAIMER = '五音对应关系源自传统文化。体验内容与模拟手环数据仅用于演示，不用于医疗诊断。';
 const INFO_BUTTON = '返回首页';
@@ -205,6 +209,10 @@ function searchTracks(query, chip) {
   }).map(searchResultCopy);
 }
 
+function recentIsSample() {
+  return !store.readRecentIds().some(contentId => Boolean(SEARCH_ID_BY_CONTENT_ID[contentId]));
+}
+
 function emotionOptions(selectedId) {
   return EMOTIONS.map(item => ({ ...item, selected: item.id === selectedId }));
 }
@@ -230,7 +238,7 @@ function createDetailPageDefinition(key, app) {
   const initial = collectionViewModel(key);
   const heroTrackId = initial ? initial.heroTrackId : '';
   function favoriteState() {
-    return heroTrackId ? store.isFavorite(heroTrackId) : false;
+    return heroTrackId ? store.isDetailHearted(heroTrackId) : false;
   }
   return {
     data: {
@@ -243,7 +251,8 @@ function createDetailPageDefinition(key, app) {
     },
     onLoad() {
       this.setData({ statusBarHeight: readStatusBarHeight() });
-      this.refreshFavorite();
+      this._hearted = favoriteState();
+      this.setData({ hearted: this._hearted });
       this.preview = createPreviewController(
         ({ playingId }) => {
           const tracks = (initial ? initial.tracks : []).map(item => ({ ...item, playing: playingId === `${key}-${item.id}` }));
@@ -252,12 +261,16 @@ function createDetailPageDefinition(key, app) {
         () => wx.showToast({ title: '试听暂不可用，请稍后重试', icon: 'none' })
       );
     },
-    onShow() { this.refreshFavorite(); },
+    onShow() {
+      this._hearted = favoriteState();
+      this.setData({ hearted: this._hearted });
+    },
     onHide() { if (this.preview) this.preview.pause(); },
     onUnload() { if (this.preview) this.preview.destroy(); },
     refreshFavorite() {
-      if (!heroTrackId) return;
-      this.setData({ hearted: favoriteState() });
+      this._hearted = favoriteState();
+      this.setData({ hearted: this._hearted });
+      return this._hearted;
     },
     toggleHero() {
       if (!this.preview) return;
@@ -269,15 +282,15 @@ function createDetailPageDefinition(key, app) {
       const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
       if (!id) return;
       const item = initial ? initial.tracks.find(track => track.id === id) : null;
-      const started = this.preview.toggle(`${key}-${id}`);
+      const started = this.preview.toggle(`${key}-${id}`, item && item.audio ? { src: item.audio } : undefined);
       if (started && item && item.contentId) store.recordRecent(item.contentId);
     },
     toggleFavorite() {
       if (!heroTrackId) return;
-      const result = store.toggleFavorite(heroTrackId);
-      if (!result.changed) return;
-      this.setData({ hearted: result.favorited });
-      wx.showToast({ title: result.favorited ? '已收藏（本地演示）' : '已取消收藏', icon: 'none' });
+      store.toggleDetailFavorite(heroTrackId);
+      this._hearted = favoriteState();
+      this.setData({ hearted: this._hearted });
+      wx.showToast({ title: this._hearted ? '已收藏' : '已取消收藏', icon: 'none' });
     },
     goSurvey() {
       if (app && app.globalData) app.globalData.surveyPreset = null;
@@ -304,6 +317,7 @@ module.exports = {
   collectionKeys,
   collectionViewModel,
   searchTracks,
+  recentIsSample,
   emotionOptions,
   normalizeEmotion,
   infoViewModel,

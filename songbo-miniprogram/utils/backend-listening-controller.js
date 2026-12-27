@@ -1,4 +1,6 @@
 const app = getApp();
+const { computePlayerFit } = require('./prototype-player-fit');
+const { guideOptions } = require('./prototype-device-plan');
 const core = require('./backend-player-controller');
 
 function clock(seconds) {
@@ -18,16 +20,19 @@ function view(page) {
   const shownRemaining = typeof page.data.remaining === 'string' && /^\d+:\d{2}$/.test(page.data.remaining)
     ? page.data.remaining : clock(duration - elapsed);
   const heartRate = Number(page.data.heartRate);
-  const hasHeart = session.dataMode !== 'questionnaire' && Number.isFinite(heartRate) && heartRate > 0;
+  const monitoring = ['real_device', 'simulated_device'].includes(session.dataMode);
+  const guide = guideOptions(session.guideId).find(option => option.id === session.guideId);
+  const hasHeart = monitoring && Number.isFinite(heartRate) && heartRate > 0;
   return {
     headerTitle: '体验进行中', brand: '知心', brandEn: 'ZHIXIN',
     title: session.mode === 'generic' ? session.trackTitle : '个性化定制颂钵',
     trackLine: plan.title || plan.trackTitle || '', output: page.data.output || '外放',
     guideVisible: !!page.data.guideVisible,
-    guideLabel: '开场引导', guideText: '',
+    guideLabel: '开场引导', guideText: guide ? `开场引导 · ${guide.label}` : '开场引导',
+    showBpmUnit: hasHeart,
     bpmText: hasHeart ? String(Math.round(heartRate)) : '--',
-    heartRight: hasHeart ? '实时心率' : '问卷推荐',
-    heartSub: hasHeart ? (session.dataMode === 'real_device' ? '手环数据' : '模拟数据') : '未连接手环',
+    heartRight: monitoring ? (hasHeart ? '实时心率' : '等待心率数据') : (session.mode === 'generic' ? '声音体验' : '问卷推荐'),
+    heartSub: monitoring ? (session.dataMode === 'real_device' ? '手环数据' : '模拟数据') : '未连接手环',
     status: page.data.statusText || '',
     progress: Math.min(100, Math.max(0, Number(page.data.progressPercent) || 0)),
     elapsedText: shownElapsed, remainingText: shownRemaining,
@@ -42,12 +47,16 @@ function view(page) {
 const controller = {
   ...core,
   data: { ...core.data, statusBarHeight: 20, view: {}, showEndConfirm: false,
-    showVolume: false, backgroundMuted: false },
+    showVolume: false, backgroundMuted: false, fitStyle: '', audioLoading: false, audioErrorMessage: '' },
   onLoad() {
     try {
       const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
-      if (info && info.statusBarHeight) this.setData({ statusBarHeight: info.statusBarHeight });
+      this.setData({ statusBarHeight: info.statusBarHeight || 20, fitStyle: computePlayerFit(info.windowWidth, info.windowHeight).style });
     } catch (error) { /* use default */ }
+  },
+  onResize({ size }) {
+    this.setData({ fitStyle: computePlayerFit(size.windowWidth, size.windowHeight).style });
+    core.onResize.call(this);
   },
   onShow() {
     core.onShow.call(this);
@@ -57,22 +66,35 @@ const controller = {
   },
   onReady() { if (this.visuals) this.visuals.show(); },
   onHide() {
+    clearTimeout(this.volumeHideTimer);
     clearInterval(this.viewTimer);
+    this.setData({ showVolume: false });
     core.onHide.call(this);
   },
   onUnload() {
+    clearTimeout(this.volumeHideTimer);
     clearInterval(this.viewTimer);
     core.onUnload.call(this);
   },
   renderView() { this.setData({ view: view(this) }); },
-  togglePlay() { core.toggle.call(this).catch(error => wx.showToast({ title: error.message, icon: 'none' })); },
-  cycleStage() {},
-  toggleGuide() { this.setData({ guideVisible: !this.data.guideVisible }); },
+  async togglePlay() {
+    if (this.data.audioLoading || this.ending) return;
+    this.setData({ audioLoading: true, audioErrorMessage: '' });
+    try { await core.toggle.call(this); }
+    catch (error) {
+      this.setData({ paused: true, audioErrorMessage: error.message || '音频加载失败' });
+    } finally {
+      this.setData({ audioLoading: false });
+      this.renderView();
+    }
+  },
+  retryAudio() { return this.togglePlay(); },
+  toggleGuide() { this.setData({ guideVisible: !this.data.guideVisible }); this.renderView(); },
   switchSound() {
     if (this.data.backgroundMuted) {
       this.backgroundKind = (app.globalData.session || {}).backgroundKind || 'mixed';
       this.backgroundStarted = false;
-      this.startBackground();
+      if (!this.data.paused) this.startBackground();
     } else {
       this.stopBackground();
       this.backgroundKind = '';
@@ -108,7 +130,7 @@ const controller = {
   cancelEnd() { this.setData({ showEndConfirm: false }); },
   confirmEnd() {
     this.setData({ showEndConfirm: false });
-    core.endExperience.call(this).catch(error => wx.showToast({ title: error.message, icon: 'none' }));
+    return core.endExperience.call(this).catch(error => wx.showToast({ title: error.message, icon: 'none' }));
   },
   goBack() { this.openEndConfirm(); },
   noop() {}

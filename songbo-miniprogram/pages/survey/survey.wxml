@@ -1,5 +1,5 @@
-<view class="zx-screen survey-screen">
-  <image class="survey-hero" src="/assets/prototype/survey-hero.png" mode="scaleToFill" />
+<view class="zx-screen survey-screen" style="--fit-scale:{{fitScale}};--type-scale:{{typeScale}};">
+  <image class="survey-hero" src="/assets/prototype/survey-hero.jpg" mode="scaleToFill" />
 
   <!-- 共享的顶部信息层：文案全部来自 utils/prototype-survey.js。 -->
   <view class="zx-back survey-back" bindtap="back" hover-class="survey-pressed" aria-role="button" aria-label="{{copy.a11y.back}}">
@@ -26,6 +26,7 @@
         <view
           wx:for="{{question.options}}"
           wx:key="id"
+          id="direction-{{item.id}}"
           class="survey-direction {{selectedId===item.id?'is-selected':''}}"
           data-id="{{item.id}}"
           bindtap="choose"
@@ -33,7 +34,7 @@
           aria-role="button"
           aria-label="{{item.label}}"
         >
-          <image class="survey-direction__icon" src="/assets/prototype/icons/{{selectedId===item.id?item.iconActive:item.icon}}.svg" mode="aspectFit" />
+          <image class="survey-direction__icon" src="/assets/prototype/original/{{selectedId===item.id?item.iconActive:item.icon}}.png" mode="aspectFit" />
           <text class="survey-direction__label">{{item.label}}</text>
         </view>
       </view>
@@ -56,7 +57,7 @@
       <view
         wx:else
         class="survey-action survey-action--outline survey-action--bottom"
-        bindtap="backHome"
+        bindtap="goHome"
         hover-class="survey-action--pressed"
         aria-role="button"
         aria-label="{{copy.direction.backHome}}"
@@ -72,6 +73,7 @@
         <view
           wx:for="{{question.options}}"
           wx:key="id"
+          id="scale-{{item.id}}"
           class="survey-choice survey-choice--scale {{selectedId===item.id?'is-selected':''}}"
           data-id="{{item.id}}"
           bindtap="choose"
@@ -89,7 +91,7 @@
       >{{copy.actions.previous}}</view>
     </block>
 
-    <!-- Q7 · 不适筛查。每个回答都只作本地记录，界面按原型进入下一题。 -->
+    <!-- Q7 · 不适筛查；与 OpenPencil 画框 26:474 一致：普通三档选项 + 返回上一题，选择后短高亮进入下一题。 -->
     <block wx:if="{{kind==='discomfort'}}">
       <view class="survey-qtitle zx-serif">{{question.title}}</view>
       <view class="survey-qcount zx-en">{{counter}}</view>
@@ -98,6 +100,7 @@
         <view
           wx:for="{{question.options}}"
           wx:key="id"
+          id="discomfort-{{item.id}}"
           class="survey-choice survey-choice--discomfort {{selectedId===item.id?'is-selected':''}}"
           data-id="{{item.id}}"
           bindtap="choose"
@@ -115,7 +118,7 @@
       >{{copy.actions.previous}}</view>
     </block>
 
-    <!-- Q8 · 听感偏好。 -->
+    <!-- Q8 · 听感偏好；试听只是通用本地示例，4 秒后自动停。 -->
     <block wx:if="{{kind==='sound'}}">
       <view class="survey-qtitle zx-serif">{{question.title}}</view>
       <view class="survey-qcount zx-en">{{counter}}</view>
@@ -124,12 +127,29 @@
         <view wx:for="{{question.options}}" wx:key="id" class="survey-sound-row">
           <view
             class="survey-sound-main {{selectedId===item.id?'is-selected':''}}"
+            id="sound-{{item.id}}"
             data-id="{{item.id}}"
             bindtap="choose"
             hover-class="survey-option--pressed"
             aria-role="radio"
             aria-checked="{{selectedId===item.id}}"
           >{{item.label}}</view>
+          <view
+            class="survey-sound-preview {{playingId==='q8-'+item.id?'is-playing':''}}"
+            id="preview-{{item.id}}"
+            data-id="{{item.id}}"
+            catchtap="previewTone"
+            hover-class="survey-option--pressed"
+            aria-role="button"
+            aria-label="{{copy.a11y.preview}}"
+          >
+            <view wx:if="{{playingId==='q8-'+item.id}}" class="survey-preview-pause">
+              <view class="survey-preview-pause__bar"></view>
+              <view class="survey-preview-pause__bar"></view>
+            </view>
+            <view wx:else class="survey-preview-triangle"></view>
+            <text class="survey-preview-label">{{copy.sounds.preview}}</text>
+          </view>
         </view>
       </view>
       <view
@@ -149,6 +169,7 @@
         <view
           wx:for="{{durationOptions}}"
           wx:key="id"
+          id="duration-{{item.id}}"
           class="survey-duration-option {{item.kind==='lunch'?'is-wide':''}} {{selectedDurationId===item.id?'is-selected':''}}"
           data-id="{{item.id}}"
           bindtap="selectDuration"
@@ -179,12 +200,25 @@
       >{{copy.duration.confirm}}</view>
     </block>
 
-    <!-- 06 · 后端根据本次问卷生成的推荐结果。 -->
+    <!-- 06 · 问卷推荐结果。 -->
     <block wx:if="{{kind==='complete'}}">
       <view class="survey-match-title zx-serif">{{completed.title}}</view>
       <view class="survey-match-count zx-en">{{completed.count}}</view>
       <view class="survey-match-card">
-        <image class="survey-match-cover" src="/assets/prototype/audio-quiet.png" mode="scaleToFill" />
+        <image class="survey-match-cover" src="/assets/prototype/audio-quiet.jpg" mode="scaleToFill" />
+        <view
+          class="survey-match-play"
+          catchtap="toggleMatchPreview"
+          hover-class="survey-option--pressed"
+          aria-role="button"
+          aria-label="{{copy.a11y.matchPreview}}"
+        >
+          <view wx:if="{{playingId==='match'}}" class="survey-match-pause">
+            <view class="survey-match-pause__bar"></view>
+            <view class="survey-match-pause__bar"></view>
+          </view>
+          <view wx:else class="survey-match-triangle"></view>
+        </view>
         <view class="survey-match-name zx-serif">{{completed.cardTitle}}</view>
         <view class="survey-match-meta">{{completed.meta}}</view>
         <view class="survey-match-en zx-en">{{completed.cardEn}}</view>
@@ -221,6 +255,7 @@
         <view
           wx:for="{{customOptions}}"
           wx:key="minutes"
+          id="custom-{{item.minutes}}"
           class="survey-sheet-option {{sheetMinutes===item.minutes?'is-selected':''}}"
           data-minutes="{{item.minutes}}"
           bindtap="selectSheetPreset"

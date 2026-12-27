@@ -277,6 +277,17 @@
         "enabled": true
       },
       {
+        "rule_id": "exclude-vendored-aoci-tool",
+        "action": "exclude",
+        "pattern": "tools/aoci",
+        "pattern_kind": "directory",
+        "reason": "随仓库分发的 AOCI 二进制、许可证与上游说明属于第三方工具资产，不是项目业务认知对象。",
+        "source": "user",
+        "created_by": "dsh-agent",
+        "order": 0,
+        "enabled": true
+      },
+      {
         "rule_id": "frontend-tests-index",
         "action": "index",
         "pattern": "songbo-miniprogram/tests",
