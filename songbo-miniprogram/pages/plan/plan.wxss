@@ -13,7 +13,7 @@
 .plan-metrics { position: absolute; z-index: 2; left: 33rpx; right: 33rpx; top: 616rpx; display: flex; gap: 17rpx; padding: 0; }
 .metric-card { flex: 1; min-width: 0; height: 118rpx; border-radius: 22rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(22, 48, 37, .54); border: 1rpx solid rgba(255, 242, 214, .22); color: #FFF1D6; }
 .metric-glyph { height: 32rpx; display: flex; align-items: center; justify-content: center; margin-bottom: 6rpx; }
-.metric-leaf { font-family: "Noto Sans Symbols 2", serif; font-size: 35rpx; line-height: 1; color: #EFD397; }
+.metric-leaf-icon { display: block; width: 34rpx; height: 34rpx; }
 .metric-pause { display: flex; align-items: center; gap: 6rpx; }
 .metric-pause text { display: block; width: 6rpx; height: 24rpx; border-radius: 2rpx; background: #F7E8C8; }
 .metric-wave { display: flex; align-items: center; gap: 4rpx; height: 26rpx; }

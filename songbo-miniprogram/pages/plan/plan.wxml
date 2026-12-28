@@ -26,7 +26,7 @@
     <view class="plan-metrics">
       <view wx:for="{{metrics}}" wx:key="id" class="metric-card">
         <view class="metric-glyph">
-          <text wx:if="{{item.icon === 'leaf'}}" class="metric-leaf">❧</text>
+          <image wx:if="{{item.icon === 'leaf'}}" class="metric-leaf-icon" src="/assets/prototype/icons/plan-leaf-guide.svg" mode="aspectFit" aria-hidden="true" />
           <view wx:elif="{{item.icon === 'pause'}}" class="metric-pause"><text></text><text></text></view>
           <view wx:else class="metric-wave">
             <text class="w1"></text><text class="w2"></text><text class="w3"></text><text class="w4"></text><text class="w5"></text>

@@ -26,6 +26,12 @@ page { background: #F4E9DA; }
 .archive-badge-dot { font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 24rpx; }
 .archive-record-date { margin-top: 18rpx; font-size: 22rpx; color: #7F6F5E; letter-spacing: .2rpx; }
 .archive-record-meta { margin-top: 12rpx; font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 22rpx; color: #7F6E5D; letter-spacing: .8rpx; white-space: nowrap; }
+.archive-report-actions { margin-top: 24rpx; }
+.archive-download-btn { height: 82rpx; border-radius: 999rpx; display: flex; align-items: center; justify-content: center; gap: 12rpx; background: linear-gradient(135deg, #2C4839 0%, #1D392C 100%); border: 1rpx solid rgba(255, 243, 218, .16); color: #FFF5E2; font-size: 27rpx; font-weight: 600; letter-spacing: 1rpx; box-shadow: 0 10rpx 22rpx rgba(17, 45, 32, .16), inset 0 1rpx 0 rgba(255, 246, 224, .13); }
+.archive-download-btn.is-busy { opacity: .68; }
+.archive-download-icon { width: 34rpx; height: 34rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1rpx solid rgba(255, 242, 213, .34); font-family: Tinos, "Noto Serif SC", serif; font-size: 24rpx; line-height: 1; color: #F3D69D; box-sizing: border-box; }
+.archive-pdf-error { margin-top: 14rpx; padding: 14rpx 20rpx; border-radius: 14rpx; background: #F4DDD2; color: #8F3D28; font-size: 22rpx; line-height: 1.55; text-align: center; }
+.archive-pdf-note { margin-top: 12rpx; text-align: center; font-size: 20rpx; line-height: 1.5; color: #84725F; letter-spacing: .2rpx; }
 .archive-rule { height: 1rpx; margin-top: 28rpx; background: rgba(151, 123, 90, .22); }
 .archive-body { padding-top: 28rpx; }
 .archive-tension-chart { height: 136rpx; }

@@ -43,6 +43,21 @@
     </view>
     <view class="archive-record-date">{{archive.primary.dateLabel}}   {{archive.primary.timeRange}}   ·   {{archive.primary.subtitle}}</view>
     <view class="archive-record-meta">{{archive.primary.meta}}</view>
+    <view class="archive-report-actions">
+      <view
+        class="archive-download-btn {{downloadingPdf ? 'is-busy' : ''}}"
+        bindtap="downloadArchivePdf"
+        hover-class="archive-pressed"
+        aria-role="button"
+        aria-label="下载当前档案报告 PDF"
+        aria-disabled="{{downloadingPdf}}"
+      >
+        <text class="archive-download-icon">↓</text>
+        <text>{{downloadingPdf ? '正在生成 PDF…' : '下载档案报告 PDF'}}</text>
+      </view>
+      <view wx:if="{{pdfError}}" class="archive-pdf-error" aria-role="alert">{{pdfError}}</view>
+      <view class="archive-pdf-note">导出当前选中记录 · 缺失的实测/问卷字段将如实留空</view>
+    </view>
     <view class="archive-rule"></view>
 
     <view wx:if="{{archive.primary.simulated}}" class="archive-body">

@@ -312,3 +312,37 @@ def test_session_view_has_emotion_fields_on_websocket_payload(client):
     ):
         assert field in view, f"SessionView 缺少字段 {field}"
 
+
+# ------------------------------------------------------- 档案报告 PDF ----
+def test_archive_pdf_keeps_display_alias_and_marks_missing_curves(client):
+    """本地原型档案没有逐点体征；PDF 保留展示别名并按缺失数据如实输出。"""
+    import pymupdf
+
+    tc, _ = client
+    payload = {
+        "id": "demo-yu-20",
+        "title": "羽音《月色微光》· 20 分钟",
+        "displayTone": "羽音《月色微光》",
+        "at": 1797426360000,
+        "durationSeconds": 1200,
+        "dataMode": "questionnaire",
+        "fiveTonePlan": {"trackId": "03_yu"},
+        "timeline": [],
+        "heartRateTimeline": [],
+        "questionnaire": {},
+        "feedback": "",
+    }
+    response = tc.post("/api/reports/pdf", json=payload)
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("application/pdf")
+    assert "songbo-experience-report.pdf" in response.headers["content-disposition"]
+    assert response.content[:5] == b"%PDF-"
+    doc = pymupdf.open(stream=response.content, filetype="pdf")
+    text = "\n".join(page.get_text() for page in doc)
+    doc.close()
+    assert "本次五音匹配 · 羽音《月色微光》" in text
+    assert "本次五音匹配 · 羽音《静夜》" not in text
+    assert "demo-yu-20" in text
+    assert "暂无有效心率曲线" in text
+    assert "暂无有效紧绷曲线" in text
+    assert "仅问卷" in text

@@ -830,3 +830,57 @@
   font-size: 29.53rpx;
   line-height: 42rpx;
 }
+
+/* ── 原型比例自适应 · 全题型统一 ──────────────────────────────────────────
+   原型画框高 1493rpx（面板 1040rpx）。真机/模拟器更高时，fitScale（面板实高/1040）
+   与 typeScale（字号轻量跟随）同时作用在所有题型，纵向间距、选项高度、按钮与文字
+   按同一比例舒展；不再只有完成页生效、其余题在底部留下大片死白。
+   高度不足 1493rpx 时 viewportFit 仍返回 1，不压缩原型基准尺寸。 */
+.survey-qtitle { top: calc(72rpx * var(--fit-scale, 1)); font-size: calc(31.2rpx * var(--type-scale, 1)); line-height: calc(42rpx * var(--type-scale, 1)); }
+.survey-qcount { top: calc(86rpx * var(--fit-scale, 1)); font-size: calc(17.7rpx * var(--type-scale, 1)); }
+
+/* Q1 direction */
+.survey-directions { top: calc(178.8rpx * var(--fit-scale, 1)); }
+.survey-direction { height: calc(114.8rpx * var(--type-scale, 1)); padding-top: calc(12rpx * var(--type-scale, 1)); }
+.survey-direction__icon { width: calc(42rpx * var(--type-scale, 1)); height: calc(42rpx * var(--type-scale, 1)); }
+.survey-direction__label { font-size: calc(23.6rpx * var(--type-scale, 1)); line-height: calc(32rpx * var(--type-scale, 1)); }
+.survey-rule--direction { top: calc(385.5rpx * var(--fit-scale, 1)); }
+.survey-direction-hint { top: calc(433rpx * var(--fit-scale, 1)); font-size: calc(26.2rpx * var(--type-scale, 1)); line-height: calc(35rpx * var(--type-scale, 1)); }
+.survey-direction-sub { top: calc(491rpx * var(--fit-scale, 1)); font-size: calc(22rpx * var(--type-scale, 1)); line-height: calc(29rpx * var(--type-scale, 1)); }
+.survey-welcome { top: calc(601.5rpx * var(--fit-scale, 1)); height: calc(149.3rpx * var(--type-scale, 1)); }
+.survey-welcome__en { top: calc(25rpx * var(--type-scale, 1)); font-size: calc(20.3rpx * var(--type-scale, 1)); line-height: calc(27rpx * var(--type-scale, 1)); }
+.survey-welcome__text { top: calc(69rpx * var(--type-scale, 1)); font-size: calc(25.3rpx * var(--type-scale, 1)); line-height: calc(34rpx * var(--type-scale, 1)); }
+
+/* shared actions: scale the pill and typography with the same panel factor */
+.survey-action { height: calc(91.96rpx * var(--fit-scale, 1)); border-radius: calc(45.98rpx * var(--fit-scale, 1)); font-size: calc(29.53rpx * var(--type-scale, 1)); line-height: calc(42rpx * var(--type-scale, 1)); }
+.survey-action--bottom { top: calc(891.7rpx * var(--fit-scale, 1)); }
+.survey-action--confirm { top: calc(868.95rpx * var(--fit-scale, 1)); }
+
+/* Q2–Q6 scale */
+.survey-statement { top: calc(151rpx * var(--fit-scale, 1)); font-size: calc(25.3rpx * var(--type-scale, 1)); line-height: calc(41.8rpx * var(--type-scale, 1)); }
+.survey-scale { top: calc(330.7rpx * var(--fit-scale, 1)); gap: calc(18.56rpx * var(--fit-scale, 1)); }
+.survey-choice--scale { height: calc(84.36rpx * var(--fit-scale, 1)); font-size: calc(26.15rpx * var(--type-scale, 1)); line-height: calc(37rpx * var(--type-scale, 1)); }
+
+/* Q7 discomfort screening + Q8 sound preference */
+.survey-hint { top: calc(148rpx * var(--fit-scale, 1)); font-size: calc(22.8rpx * var(--type-scale, 1)); line-height: calc(31rpx * var(--type-scale, 1)); }
+.survey-discomfort, .survey-sounds { top: calc(264.06rpx * var(--fit-scale, 1)); gap: calc(48.1rpx * var(--fit-scale, 1)); }
+.survey-choice--discomfort { height: calc(121.48rpx * var(--fit-scale, 1)); font-size: calc(26.15rpx * var(--type-scale, 1)); line-height: calc(37rpx * var(--type-scale, 1)); }
+.survey-sound-row { height: calc(121.48rpx * var(--fit-scale, 1)); }
+.survey-sound-main, .survey-sound-preview { height: calc(121.48rpx * var(--fit-scale, 1)); }
+.survey-sound-main { font-size: calc(26.15rpx * var(--type-scale, 1)); line-height: calc(37rpx * var(--type-scale, 1)); }
+.survey-preview-label { font-size: calc(23.62rpx * var(--type-scale, 1)); line-height: calc(34rpx * var(--type-scale, 1)); }
+
+/* Duration */
+.survey-duration-title { top: calc(52rpx * var(--fit-scale, 1)); font-size: calc(31.2rpx * var(--type-scale, 1)); line-height: calc(42rpx * var(--type-scale, 1)); }
+.survey-duration-en { top: calc(65rpx * var(--fit-scale, 1)); font-size: calc(17.7rpx * var(--type-scale, 1)); }
+.survey-duration-options { top: calc(150.2rpx * var(--fit-scale, 1)); gap: calc(19.4rpx * var(--fit-scale, 1)) 17.72rpx; }
+.survey-duration-option { height: calc(87.74rpx * var(--fit-scale, 1)); font-size: calc(24.46rpx * var(--type-scale, 1)); line-height: calc(34rpx * var(--type-scale, 1)); }
+.survey-lunch-note { top: calc(487rpx * var(--fit-scale, 1)); font-size: calc(22.8rpx * var(--type-scale, 1)); line-height: calc(38.8rpx * var(--type-scale, 1)); }
+.survey-rule--duration { top: calc(605.7rpx * var(--fit-scale, 1)); }
+.survey-duration-custom { top: calc(627rpx * var(--fit-scale, 1)); height: calc(72rpx * var(--fit-scale, 1)); }
+.survey-duration-custom__title { font-size: calc(27.8rpx * var(--type-scale, 1)); line-height: calc(38rpx * var(--type-scale, 1)); }
+.survey-duration-custom__entry { font-size: calc(25.3rpx * var(--type-scale, 1)); line-height: calc(34rpx * var(--type-scale, 1)); }
+.survey-duration-summary { top: calc(718rpx * var(--fit-scale, 1)); font-size: calc(22.8rpx * var(--type-scale, 1)); line-height: calc(32rpx * var(--type-scale, 1)); }
+
+/* Match completion: keep its already-responsive positions, make shared pill sizing explicit. */
+.survey-action--plan, .survey-action--devices { height: calc(91.96rpx * var(--fit-scale, 1)); border-radius: calc(45.98rpx * var(--fit-scale, 1)); font-size: calc(29.53rpx * var(--type-scale, 1)); }

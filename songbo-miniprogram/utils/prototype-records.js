@@ -218,6 +218,7 @@ function savedToArchiveRecord(saved, index) {
   const startText = formatTime(timestamp - Math.max(0, Number(saved.elapsedSeconds) || 0) * 1000);
   return {
     id: saved.id || `saved-${index}`,
+    at: timestamp,
     title: `${saved.title || '宫音《归心》'} · ${saved.durationMinutes || 10} 分钟`,
     dateLabel,
     timeRange: `${startText}–${endText}`,

@@ -7,7 +7,12 @@
       <image class="home-logo" src="/assets/prototype/original/home-logo.png" mode="aspectFit" aria-label="知心 ZHIXIN" />
       <view class="home-greeting">钵语知心 <text class="home-greeting-dot">·</text> {{greeting}}</view>
       <view class="home-search-btn" bindtap="tapSearch" hover-class="proto-btn-hover" aria-role="button" aria-label="搜索">
-        <image class="home-search-img" src="/assets/prototype/original/home-search.png" mode="aspectFit" />
+        <view class="home-search-surface">
+          <view class="home-search-glyph" aria-hidden="true">
+            <view class="home-search-ring"></view>
+            <view class="home-search-handle"></view>
+          </view>
+        </view>
       </view>
     </view>
 

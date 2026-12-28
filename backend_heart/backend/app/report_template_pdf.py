@@ -46,6 +46,12 @@ def render_report(record: dict) -> bytes:
     plan = record.get("fiveTonePlan") if isinstance(record.get("fiveTonePlan"), dict) else {}
     track = plan.get("trackId")
     prefix, color, tone = TRACKS.get(track, TRACKS["01_gong"])
+    # MOCK/local archive exports may carry a display alias from the prototype
+    # (for example 羽音《月色微光》 while the backend catalog calls it 静夜).
+    # Prefer that explicit display label; telemetry/report layout still comes
+    # only from the supplied record and never from the alias.
+    display_tone = record.get("displayTone")
+    display_tone = display_tone.strip()[:24] if isinstance(display_tone, str) and display_tone.strip() else tone
     matches = sorted(ROOT.glob(prefix + "*.pdf"))
     if not matches:
         raise FileNotFoundError("A4 报告模板缺失：" + prefix)
@@ -113,10 +119,10 @@ def render_report(record: dict) -> bytes:
     put(171, 103, "目标：" + goal, 8, theme_text)
     put(308, 103, "六气：" + str(plan.get("sixQi") or "未记录")[:10], 7, _rgb("#2F5FAF"))
     put(425, 103, "时段：" + str(plan.get("timeElement") or "未记录")[:7], 7, _rgb("#6245AB"))
-    put(166, 125, "本次五音匹配 · " + tone, 13, dark)
+    put(166, 125, "本次五音匹配 · " + display_tone, 13, dark)
     put(166, 141, f"本次完成 {duration_text} 的声音体验。报告仅呈现实际保存的数据。", 8, muted)
     put(166, 154, "数据来源：" + source + "；推荐曲目与实际播放分开记录。", 8, muted)
-    put(496, 161, tone, 7, theme_text)
+    put(496, 161, display_tone, 7, theme_text)
 
     section(50, 209, "01 · 身体变化实测一览（体验前 → 体验后）")
     put(435, 209, "采集来源：" + source, 7, muted)
@@ -185,15 +191,15 @@ def render_report(record: dict) -> bytes:
     put(331, 471, energy, 9)
     put(448, 458, "顺时节气加权", 8, muted)
     put(448, 471, str(plan.get("sixQi") or "未记录")[:14], 8)
-    put(214, 500, "为什么为你定制了" + tone + "？", 9, theme_text)
+    put(214, 500, "为什么为你定制了" + display_tone + "？", 9, theme_text)
     put(214, 517, "依据本次问卷、能量状态与顺时参考匹配五音。", 8)
     put(214, 532, "实际感受以用户反馈为准；本结果不作诊断。", 8, muted)
 
     section(50, 604, "03 · 专属五音处方")
-    put(82, 633, tone + " · 问卷建议主曲", 10, theme_text)
+    put(82, 633, display_tone + " · 问卷建议主曲", 10, theme_text)
     put(82, 645, "实际播放：" + actual, 7)
     put(64, 671, "对应五音", 7, muted)
-    put(58, 683, tone, 8, theme_text)
+    put(58, 683, display_tone, 8, theme_text)
     put(139, 671, "调和方向", 7, muted)
     put(137, 683, energy, 8)
     put(214, 671, "建议复听", 7, muted)

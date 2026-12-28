@@ -1,4 +1,6 @@
 const recordsUtil = require('../../utils/prototype-records');
+const archiveReport = require('../../utils/archive-report');
+const reportDownload = require('../../utils/report-download');
 
 Page({
   data: {
@@ -10,7 +12,9 @@ Page({
     replayLeft: 4,
     replayCompleted: false,
     heartLabel: '',
-    archiveError: ''
+    archiveError: '',
+    downloadingPdf: false,
+    pdfError: ''
   },
 
   onLoad() {
@@ -36,7 +40,10 @@ Page({
   refreshArchive() {
     const read = recordsUtil.readSavedReviewsSafe();
     const archive = recordsUtil.buildArchive(read.ok ? read.records : []);
-    this.setData({ archiveError: read.ok ? '' : '本机记录读取失败，请点“重新读取”再试。' });
+    this.setData({
+      archiveError: read.ok ? '' : '本机记录读取失败，请点“重新读取”再试。',
+      pdfError: ''
+    });
     this._archive = archive;
     this._activeRecordId = archive.primary ? archive.primary.id : '';
     this.stopReplay({ silent: true });
@@ -67,7 +74,41 @@ Page({
     if (!exists || id === this._activeRecordId) return;
     if (this.data.replaying) this.stopReplay();
     this._activeRecordId = id;
+    this.setData({ pdfError: '' });
     this.applyArchiveView();
+  },
+
+  // 仅导出当前选中的档案记录；本地原型没有逐点体征/完整问卷，适配层会如实留空。
+  async downloadArchivePdf() {
+    if (this._pdfBusy) return;
+    const active = this.data.archive && this.data.archive.primary;
+    if (!active || !active.id) {
+      wx.showToast({ title: '暂无可导出的档案记录', icon: 'none' });
+      return;
+    }
+    let payload;
+    try {
+      payload = archiveReport.buildReportPayload(active);
+    } catch (error) {
+      const message = (error && error.message) || '档案记录不正确';
+      this.setData({ pdfError: message });
+      wx.showToast({ title: message, icon: 'none' });
+      return;
+    }
+    this._pdfBusy = true;
+    this.setData({ downloadingPdf: true, pdfError: '' });
+    try {
+      const filePath = await reportDownload.download(payload);
+      this._lastPdfPath = filePath;
+      this.setData({ downloadingPdf: false });
+      wx.showToast({ title: 'PDF 报告已生成', icon: 'none' });
+    } catch (error) {
+      const message = (error && error.message) || '报告生成失败，请稍后重试';
+      this.setData({ downloadingPdf: false, pdfError: message });
+      wx.showToast({ title: message, icon: 'none', duration: 2600 });
+    } finally {
+      this._pdfBusy = false;
+    }
   },
 
   selectPrevious() {
