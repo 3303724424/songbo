@@ -5,6 +5,7 @@ data/sessions/
 data/*.sqlite3
 data/*.sqlite3-shm
 data/*.sqlite3-wal
+data/mock/
 data/*.pwd
 data/mysql-local-setup.status
 *.egg-info/
