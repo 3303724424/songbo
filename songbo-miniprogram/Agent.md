@@ -1,0 +1,55 @@
+# 钵语知心小程序 · 工程交接与 Agent 协作说明
+
+> 更新时间：2026-12-28。适用于 `qianduan` 分支当前 V5 三阶段流程版本；下方旧 README 若与该说明冲突，以本文件和当前源码/测试为准。
+
+## 当前版本
+
+- 技术栈：原生微信小程序，无 npm 运行时依赖；页面 JS/WXML/WXSS/JSON，逻辑 CommonJS。
+- 主流程：`首页「开始匹配」→ 设备与数据 → 五音问卷 Q1–Q8 + 时长 → 匹配完成页 → 你的五音方案 → 聆听 → 复测 → 返首页/档案`。
+- 三阶段流程条已统一：**设备准备（设备页，第1段）→ 五音匹配（问卷/时长/完成页，第2段）→ 方案确认（方案页，第3段）**。共享样式在 `styles/prototype.wxss` 的 `.onboarding-steps`；已完成暖金、当前铜棕、未到浅米，三段均有文字标签。
+- 设备前置后的文案已同步：引导“先选择是否连接手环，再继续五音匹配。”；主按钮“确认手环设置，继续下一步”。连接、待同意、已同意三种状态都属于第1阶段，确认后进入下一阶段，不是同一页点三次。
+- 档案页 `pages/records/records` 已接通真实后端 `POST /api/reports/pdf`：按钮“下载档案报告 PDF”，加载/忙碌锁/内联错误/Toast；`utils/report-download.js` 校验 `%PDF-` 后写文件并 `wx.openDocument`；`utils/archive-report.js` 只发送本机真实已有字段。
+- 数据诚实边界：本机原型档案没有逐点心率/紧绷曲线、完整问卷、五音评分，导出时这些字段留空并由后端显示“暂无有效曲线/未记录”，绝不把界面固定样稿当实测。保存记录有真实时间、体验秒数、用户反馈；原型模拟记录标明模拟来源。
+- 问卷/方案 5 处批注：首页圆形玻璃搜索入口、方案叶脉 SVG、问卷全题型响应式舒展、复测标题/主按钮层级、设备三阶段进度与文案。
+
+## 关键文件
+
+| 路径 | 责任 |
+|---|---|
+| `app.json/app.js/app.wxss/app.wxss` | 路由、启动水合、全局样式 |
+| `pages/devices/` + `utils/prototype-device-plan.js` | 设备三态、弹层、同意门禁、引导/按钮文案 |
+| `pages/survey/` + `utils/prototype-survey.js` | 八题问卷、Q7不适筛查、Q8试听、时长、完成后端调用 |
+| `pages/plan/` | 最新版个性化方案页、开场引导/背景声、三阶段第3段 |
+| `pages/listening/` + `utils/prototype-listening.js` | 本地聆听状态机、音量/结束确认、完成度 |
+| `pages/review/` + `utils/prototype-records.js` | 复测保存、本机档案、历史回放 |
+| `pages/records/` + `utils/archive-report.js` + `utils/report-download.js` | 选中记录、适配PDF请求、写文件打开 |
+| `styles/prototype.wxss` | 共享原型视觉与三阶段进度组件 |
+| `backend_heart/backend/app/report_template_pdf.py` | 五音模板填充、可选 `displayTone`、缺失字段占位 |
+| `tests/*.test.js` | Node 内置测试 + 轻量 wx/Page fixture |
+
+## 验证
+
+在仓库根目录执行：
+
+```powershell
+node --test songbo-miniprogram/tests/*.test.js
+```
+
+当前 **46/46 通过**。覆盖历史原型页、PDF下载器(8)、档案适配(5)、档案页入口(5)、设备时序文案(2)、三阶段贯通(4)等。
+
+后端 MOCK 可选；PDF下载/全流程需要本地 MOCK 服务运行在 `127.0.0.1:8005`：
+
+```powershell
+cd backend_heart/backend
+python -m scripts.mock_data serve --port 8005 --reset
+```
+
+后端专项：`python -m scripts.mock_data drive --scenario all` 15/15、`smoke` 62/62、`pytest -q tests/test_mock_data.py` 8 passed；全量 pytest 历史基线仍有3项硬件/旧字段失败（PPG信号2+旧 simulator 断言1），不是 MOCK/前端引入。
+
+## Agent 注意
+
+- 修改前先读当前测试；保持设备前置、三阶段统一、PDF不伪造数据等既定约束。
+- 真机主流程需运行 MOCK；保存一次体验会增本地档案。用 `wx.clearStorageSync()` 只清测试存储，不要清仓库文件。
+- 小程序不依赖 `_build_assets`；视频/对比页面制作脚本在工作区父级 `_build_assets/e2e_video`，非前端运行时依赖。
+- 不提交密钥/凭据；本次及历史构建从用户环境读取凭据且不打印。
+- 只维护 `qianduan`；除非用户明确要求，不推送 `main`、不强推。提交前 `git diff --check` 并跑46项测试。

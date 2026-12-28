@@ -14,8 +14,17 @@
   <view class="zx-tab-lead">{{chrome.lead}}</view>
 
   <view class="survey-panel">
-    <view wx:if="{{showProgress}}" class="survey-progress">
-      <view wx:for="{{progress}}" wx:key="index" class="survey-progress__bar {{item.active?'is-active':''}}"></view>
+    <view class="survey-progress onboarding-steps" aria-role="group" aria-label="定制流程进度：第 2 步，共 3 步，五音匹配">
+      <view class="onboarding-track">
+        <view class="onboarding-segment is-done"></view>
+        <view class="onboarding-segment is-current"></view>
+        <view class="onboarding-segment"></view>
+      </view>
+      <view class="onboarding-labels">
+        <text class="onboarding-label is-done">设备准备</text>
+        <text class="onboarding-label is-current">五音匹配</text>
+        <text class="onboarding-label">方案确认</text>
+      </view>
     </view>
 
     <!-- Q1 · 体验方向（待核文案，原样采用）。 -->

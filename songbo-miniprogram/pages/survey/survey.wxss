@@ -70,22 +70,7 @@
   top: 36rpx;
   left: 39.6rpx;
   right: 39.6rpx;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 5rpx;
-}
-
-.survey-progress__bar {
-  display: block;
-  width: 76.7rpx;
-  height: 5rpx;
-  border-radius: 3rpx;
-  background: #ddd0bb;
-}
-
-.survey-progress__bar.is-active {
-  background: #995526;
+  width: auto;
 }
 
 .survey-qtitle {
@@ -836,8 +821,8 @@
    与 typeScale（字号轻量跟随）同时作用在所有题型，纵向间距、选项高度、按钮与文字
    按同一比例舒展；不再只有完成页生效、其余题在底部留下大片死白。
    高度不足 1493rpx 时 viewportFit 仍返回 1，不压缩原型基准尺寸。 */
-.survey-qtitle { top: calc(72rpx * var(--fit-scale, 1)); font-size: calc(31.2rpx * var(--type-scale, 1)); line-height: calc(42rpx * var(--type-scale, 1)); }
-.survey-qcount { top: calc(86rpx * var(--fit-scale, 1)); font-size: calc(17.7rpx * var(--type-scale, 1)); }
+.survey-qtitle { top: calc(82rpx * var(--fit-scale, 1)); font-size: calc(31.2rpx * var(--type-scale, 1)); line-height: calc(42rpx * var(--type-scale, 1)); }
+.survey-qcount { top: calc(96rpx * var(--fit-scale, 1)); font-size: calc(17.7rpx * var(--type-scale, 1)); }
 
 /* Q1 direction */
 .survey-directions { top: calc(178.8rpx * var(--fit-scale, 1)); }
@@ -871,8 +856,8 @@
 .survey-preview-label { font-size: calc(23.62rpx * var(--type-scale, 1)); line-height: calc(34rpx * var(--type-scale, 1)); }
 
 /* Duration */
-.survey-duration-title { top: calc(52rpx * var(--fit-scale, 1)); font-size: calc(31.2rpx * var(--type-scale, 1)); line-height: calc(42rpx * var(--type-scale, 1)); }
-.survey-duration-en { top: calc(65rpx * var(--fit-scale, 1)); font-size: calc(17.7rpx * var(--type-scale, 1)); }
+.survey-duration-title { top: calc(82rpx * var(--fit-scale, 1)); font-size: calc(31.2rpx * var(--type-scale, 1)); line-height: calc(42rpx * var(--type-scale, 1)); }
+.survey-duration-en { top: calc(96rpx * var(--fit-scale, 1)); font-size: calc(17.7rpx * var(--type-scale, 1)); }
 .survey-duration-options { top: calc(150.2rpx * var(--fit-scale, 1)); gap: calc(19.4rpx * var(--fit-scale, 1)) 17.72rpx; }
 .survey-duration-option { height: calc(87.74rpx * var(--fit-scale, 1)); font-size: calc(24.46rpx * var(--type-scale, 1)); line-height: calc(34rpx * var(--type-scale, 1)); }
 .survey-lunch-note { top: calc(487rpx * var(--fit-scale, 1)); font-size: calc(22.8rpx * var(--type-scale, 1)); line-height: calc(38.8rpx * var(--type-scale, 1)); }

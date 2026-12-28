@@ -33,8 +33,6 @@ Page({
     question: QUESTIONS[0],
     selectedId: '',
     counter: 'Q1 / 8',
-    progress: [],
-    showProgress: true,
     chrome: {},
     durationOptions: [],
     selectedDurationId: '10',
@@ -140,12 +138,6 @@ Page({
     const step = draft.step;
     const question = survey.questionAt(step);
     const kind = question ? question.kind : step === 8 ? 'duration' : 'complete';
-    const showProgress = step < TOTAL_QUESTIONS || step === 9;
-    const activeCount = step === 9 ? TOTAL_QUESTIONS : Math.min(step + 1, TOTAL_QUESTIONS);
-    const progress = [];
-    for (let index = 0; index < TOTAL_QUESTIONS; index += 1) {
-      progress.push({ index, active: index < activeCount });
-    }
     const model = {
       copy: COPY,
       step,
@@ -154,8 +146,6 @@ Page({
       // OpenPencil 26:474 的 Q7 默认高亮首项“没有”；这里只预选展示，用户仍可改选并保存真实选择。
       selectedId: question ? draft.answers[question.id] || (question.id === 'Q7' ? 'none' : '') : '',
       counter: question ? `${question.id} / ${TOTAL_QUESTIONS}` : '',
-      progress,
-      showProgress,
       chrome: this.chromeFor(draft, kind),
       durationOptions: survey.durationOptionsFor(draft.selectedDurationId),
       selectedDurationId: draft.selectedDurationId,

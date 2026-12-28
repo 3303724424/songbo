@@ -38,6 +38,18 @@
   </view>
 
   <view class="proto-panel plan-panel">
+    <view class="onboarding-steps plan-steps" aria-role="group" aria-label="定制流程进度：第 3 步，共 3 步，方案确认">
+      <view class="onboarding-track">
+        <view class="onboarding-segment is-done"></view>
+        <view class="onboarding-segment is-done"></view>
+        <view class="onboarding-segment is-current"></view>
+      </view>
+      <view class="onboarding-labels">
+        <text class="onboarding-label is-done">设备准备</text>
+        <text class="onboarding-label is-done">五音匹配</text>
+        <text class="onboarding-label is-current">方案确认</text>
+      </view>
+    </view>
     <view class="plan-guide-head">
       <text class="plan-guide-title">{{copy.guideTitle}}</text>
       <text class="plan-guide-en">{{copy.guideEn}}</text>

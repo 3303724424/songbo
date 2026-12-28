@@ -25,10 +25,17 @@
   </view>
 
   <view class="proto-panel device-panel">
-    <view class="device-steps">
-      <view class="device-step"></view>
-      <view class="device-step"></view>
-      <view class="device-step is-current"></view>
+    <view class="onboarding-steps device-steps" aria-role="group" aria-label="定制流程进度：第 1 步，共 3 步，设备准备">
+      <view class="onboarding-track">
+        <view class="onboarding-segment is-current"></view>
+        <view class="onboarding-segment"></view>
+        <view class="onboarding-segment"></view>
+      </view>
+      <view class="onboarding-labels">
+        <text class="onboarding-label is-current">设备准备</text>
+        <text class="onboarding-label">五音匹配</text>
+        <text class="onboarding-label">方案确认</text>
+      </view>
     </view>
 
     <view class="device-card">

@@ -452,3 +452,18 @@ page {
   font-size: 25rpx;
   text-align: center;
 }
+
+/* 三步定制流程指示器（与产品确认的当前真实流程一致）：
+   设备准备 → 五音匹配 → 方案确认。原型旧稿是“感受/偏好/设备”，
+   设备前置后不再沿用旧含义；三段属于跨页面阶段，不是设备页内点击次数。 */
+.onboarding-steps { width: 100%; }
+.onboarding-track { display: flex; align-items: center; gap: 9rpx; height: 5rpx; }
+.onboarding-segment { flex: 1; height: 5rpx; border-radius: 99rpx; background: rgba(130, 118, 88, .22); }
+.onboarding-segment.is-done { background: #C5A272; }
+.onboarding-segment.is-current { background: #9A572E; }
+.onboarding-labels { display: flex; align-items: center; margin-top: 9rpx; }
+.onboarding-label { flex: 1; font-family: "Noto Sans SC", "Noto Sans Symbols", sans-serif; font-size: 17rpx; line-height: 24rpx; letter-spacing: .3rpx; color: rgba(119, 104, 83, .56); white-space: nowrap; }
+.onboarding-label:nth-child(2) { text-align: center; }
+.onboarding-label:nth-child(3) { text-align: right; }
+.onboarding-label.is-done { color: #9D805C; }
+.onboarding-label.is-current { color: #995526; font-weight: 600; }
