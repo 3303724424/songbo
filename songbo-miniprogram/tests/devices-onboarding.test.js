@@ -24,8 +24,9 @@ test('设备前置到问卷之前：三段流程第一段设备准备为当前',
 });
 
 test('设备页前置后的文案不再提前宣称方案已生成或已经采集基线', () => {
-  assert.equal(copy.lead, '先选择是否连接手环，再继续五音匹配。');
-  assert.equal(copy.syncLabel, '确认手环设置，继续下一步');
+  // 合并远端“手环改动”后，页面运行时 COPY 与共享常量统一为远端新引导；旧时序宣称仍被禁止。
+  assert.equal(copy.lead, '选择是否连接手环，然后填写问卷。');
+  assert.equal(copy.syncLabel, '继续填写问卷');
   for (const stale of ['已按你的感受生成', '已生成', '开始采集基线']) {
     assert.equal(Object.values(copy).some(value => typeof value === 'string' && value.includes(stale)), false, `stale copy: ${stale}`);
   }

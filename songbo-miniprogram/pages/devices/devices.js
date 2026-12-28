@@ -3,17 +3,17 @@ const api = require('../../utils/api');
 const flow = require('../../utils/experience-flow');
 const {
   DEVICE_PAGE_COPY: COPY,
-  createInitialDeviceState,
-  connectDemo,
-  toggleConsent,
-  syncEnabled
+  createInitialDeviceState
 } = require('../../utils/prototype-device-plan');
 const persistence = require('../../utils/prototype-persistence');
 
 Page({
   data: {
     statusBarHeight: 20,
-    copy: COPY,
+    copy: { ...COPY, lead: '选择是否连接手环，然后填写问卷。', idleMeta: '可选模拟数据或本机硬件采集服务',
+      connectedName: '手环数据', connectedMeta: '将在开场引导期间采集体征',
+      connectedStatus: '已选择', syncLabel: '继续填写问卷', sheetDevice: '使用模拟手环数据',
+      sheetOther: '连接本机硬件采集服务', demoNote: '模拟手环用于演示；真实手环需先启动本机采集服务。' },
     connected: false,
     consent: false,
     showSheet: false,
@@ -21,15 +21,15 @@ Page({
     dataMode: ''
   },
 
-  onLoad() {
+  onLoad(options) {
+    this.surveyFirst = options && options.flow === 'survey';
     try {
       const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
       if (info && info.statusBarHeight) this.setData({ statusBarHeight: info.statusBarHeight });
     } catch (error) { /* default height */ }
     const devices = app.globalData.devices || {};
-    if (devices.connected && devices.dataMode && devices.dataMode !== 'questionnaire') {
-      this.setData({ dataMode: devices.dataMode });
-      this.applyState({ connected: true, consent: Boolean(devices.consent), showSheet: false });
+    if (devices.heartRate) {
+      this.applyState({ connected: true, consent: Boolean(devices.consent), showSheet: false, dataMode: devices.dataMode });
     } else {
       this.applyState(createInitialDeviceState());
     }
@@ -37,10 +37,9 @@ Page({
 
   onShow() {
     const devices = app.globalData.devices || {};
-    if (devices.connected && devices.dataMode && devices.dataMode !== 'questionnaire' && this._state) {
-      this.setData({ dataMode: devices.dataMode });
-      this.applyState({ ...this._state, connected: true, consent: Boolean(devices.consent) });
-    }
+    if (devices.heartRate) {
+      this.applyState({ showSheet: false, connected: true, consent: Boolean(devices.consent), dataMode: devices.dataMode });
+    } else this.applyState(createInitialDeviceState());
   },
 
   applyState(state) {
@@ -49,7 +48,8 @@ Page({
       connected: Boolean(state.connected),
       consent: Boolean(state.consent),
       showSheet: Boolean(state.showSheet),
-      syncReady: syncEnabled(state)
+      syncReady: Boolean(state.connected && state.consent),
+      dataMode: state.dataMode || ''
     });
   },
 
@@ -65,16 +65,14 @@ Page({
   noop() {},
 
   connectBand() {
-    const state = connectDemo(this._state || createInitialDeviceState());
+    const state = { connected: true, consent: false, showSheet: false, dataMode: 'simulated_device' };
     this.applyState(state);
-    this.setData({ dataMode: 'simulated_device' });
     this.storeDevices({
-      heartRate: false,
+      heartRate: true,
       connected: true,
       simulated: true,
       consent: false,
       synced: false,
-      battery: 86,
       dataMode: 'simulated_device'
     });
     wx.showToast({ title: '已选择模拟手环', icon: 'none' });
@@ -83,34 +81,28 @@ Page({
   async connectOther() {
     if (this._connecting) return;
     this._connecting = true;
-    wx.showLoading({ title: '正在连接手环', mask: true });
+    this.applyState(createInitialDeviceState());
+    this.storeDevices({ heartRate: false, consent: false, connected: false });
+    wx.showLoading({ title: '正在检查手环', mask: true });
     try {
-      // 新版本保留本机硬件采集服务入口；失败时仍使用原型提供的模拟手环。
       const status = await api.request('/api/devices/ppg');
-      if (!status.connected || !status.signalUsable) {
-        throw new Error(status.message || '尚未收到有效手环数据');
-      }
-      this.setData({ dataMode: 'real_device', showSheet: false });
-      this.applyState({ connected: true, consent: false, showSheet: false });
-      this.storeDevices({
-        heartRate: true, connected: true, simulated: false, consent: false,
-        synced: false, dataMode: 'real_device'
-      });
+      if (!status.connected || !status.signalUsable) throw new Error(status.message || '尚未收到有效手环数据');
+      const state = { connected: true, consent: false, showSheet: false, dataMode: 'real_device' };
+      this.applyState(state);
+      this.storeDevices({ heartRate: true, connected: true, simulated: false,
+        consent: false, dataMode: 'real_device' });
       wx.showToast({ title: '已收到手环数据', icon: 'success' });
     } catch (error) {
       wx.showModal({ title: '手环尚未连接', content: error.message, showCancel: false });
-    } finally {
-      this._connecting = false;
-      wx.hideLoading();
-    }
+    } finally { this._connecting = false; wx.hideLoading(); }
   },
 
   toggleConsent() {
     if (!this.data.connected) {
-      wx.showToast({ title: '请先连接模拟手环', icon: 'none' });
+      wx.showToast({ title: '请先选择手环', icon: 'none' });
       return;
     }
-    const next = toggleConsent(this._state);
+    const next = { ...this._state, consent: !this.data.consent };
     this.applyState(next);
     this.storeDevices({ ...(app.globalData.devices || {}), consent: next.consent });
   },
@@ -120,40 +112,53 @@ Page({
     persistence.saveDevices(devices);
   },
 
-  async syncBaseline() {
+  async begin(dataMode) {
+    if (this._starting || this._connecting) return;
+    if (this.surveyFirst) {
+      wx.navigateTo({ url: '/pages/survey/survey' });
+      return;
+    }
+    try { flow.choices(app); }
+    catch (error) {
+      wx.navigateTo({ url: '/pages/survey/survey' });
+      return;
+    }
+    this._starting = true;
+    wx.showLoading({ title: '正在准备体验' });
+    try {
+      await flow.start(app, dataMode);
+      this.storeDevices({ ...(app.globalData.devices || {}),
+        heartRate: dataMode !== 'questionnaire', dataMode });
+      wx.navigateTo({ url: '/pages/listening/listening' });
+    } catch (error) {
+      wx.showModal({ title: '暂时无法开始', content: error.message, showCancel: false });
+    } finally { this._starting = false; wx.hideLoading(); }
+  },
+
+  syncBaseline() {
     if (!this.data.connected) {
-      wx.showToast({ title: '请先连接模拟手环', icon: 'none' });
+      wx.showToast({ title: '请先选择手环', icon: 'none' });
       return;
     }
     if (!this.data.consent) {
       wx.showToast({ title: '请先勾选同意数据用途说明', icon: 'none' });
       return;
     }
-    const dataMode = this.data.dataMode === 'real_device' ? 'real_device' : 'simulated_device';
-    this.storeDevices({
-      ...(app.globalData.devices || {}),
-      heartRate: true, connected: true, simulated: dataMode === 'simulated_device',
-      consent: true, synced: true, skipped: false, dataMode
-    });
-    return this.continueWithMode(dataMode, '已选择手环，继续完成问卷');
+    return this.begin(this.data.dataMode);
   },
 
-  async skipDevice() {
+  skipDevice() {
     this.storeDevices({
-      heartRate: false, connected: false, simulated: false, consent: false,
-      synced: false, skipped: true, dataMode: 'questionnaire'
+      heartRate: false,
+      connected: false,
+      simulated: false,
+      consent: false,
+      synced: false,
+      skipped: true,
+      dataMode: 'questionnaire'
     });
-    return this.continueWithMode('questionnaire', '未连接手环，继续完成问卷');
-  },
-
-  // 新流程：先选好手环/是否跳过，再进入问卷；是否开始体验只在方案页决定。
-  continueWithMode(dataMode, toastTitle) {
-    this.setData({ dataMode });
-    wx.showToast({ title: toastTitle, icon: 'none' });
-    let surveyReady = true;
-    try { flow.choices(app); } catch (error) { surveyReady = false; }
-    // 首次进入一定是“设备→问卷”；问卷已完成后再调整设备则回到方案，不跳过问卷与方案。
-    wx.navigateTo({ url: surveyReady ? '/pages/plan/plan' : '/pages/survey/survey' });
+    this.applyState(createInitialDeviceState());
+    return this.begin('questionnaire');
   },
 
   goBack() {

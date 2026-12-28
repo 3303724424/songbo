@@ -27,3 +27,5 @@
 .entry-arrow { font-family: Tinos, "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 38rpx; font-weight: 400; color: #7D6951; }
 .entry-hover { background: rgba(232, 217, 195, .24); }
 .proto-btn-hover { opacity: .72; }
+.profile-account-row { display: flex; align-items: center; justify-content: space-between; margin: 24rpx 0; color: #234a3c; }
+.profile-account-button { border: 1rpx solid #378167; border-radius: 20rpx; padding: 12rpx 20rpx; color: #1b644d; font-weight: 600; }

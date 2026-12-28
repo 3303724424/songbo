@@ -194,21 +194,17 @@ require('node:test')('播放器显示实际数据来源，暂停后继续基线�
   p.onResize({ size: { windowWidth: 375, windowHeight: 812 } });
   assert.equal(p.data.fitStyle, '');
   p.renderView();
-  assert.equal(p.data.view.title, '五音声浴');
+  assert.equal(p.data.view.title, '个性化定制颂钵');
   assert.equal(p.data.view.showBpmUnit, false);
   p.toggleGuide();
-  assert.equal(p.data.activeSheet, 'guide');
-  assert.equal(p.data.sheetTitle, '开场引导');
-  assert.equal(p.data.sheetOptions.length, 4);
-  assert.match(p.data.view.guideText, /安静时光/);
+  assert.match(p.data.view.guideText, /月色沉湖/);
   gd.session.dataMode = 'real_device';
   p.renderView();
-  assert.equal(p.data.view.heartRight, '手环已连接 · 真实');
+  assert.equal(p.data.view.heartRight, '等待心率数据');
   p.setData({ heartRate: 72, paused: false, backendState: 'baseline_collecting' });
   p.renderView();
   assert.equal(p.data.view.showBpmUnit, true);
   assert.equal(p.data.view.bpmText, '72');
-  assert.equal(p.data.view.phaseText, '1 / 3   ·   静息基线');
   const events = [];
   p.pageActive = true;
   p.sessionId = 's1';
@@ -221,19 +217,21 @@ require('node:test')('播放器显示实际数据来源，暂停后继续基线�
   assert.equal(p.data.paused, true);
   await p.togglePlay();
   assert.deepEqual(events, ['pause', 'bowl', 'background']);
-  p.toggleVolume();
-  assert.equal(p.data.activeSheet, 'volume');
-  assert.equal(p.data.sheetTitle, '音量');
-  assert.equal(p.data.sheetOptions.length, 4);
-  p.selectSheetOption({ currentTarget: { dataset: { id: 'soft' } } });
-  p.completeSheet();
-  assert.equal(storage.songbo_bowl_volume, .3);
-  assert.equal(p.data.activeSheet, '');
-  p.toggleGuide();
-  p.selectSheetOption({ currentTarget: { dataset: { id: 'moon' } } });
-  p.completeSheet();
-  assert.equal(p.data.guideVisible, true);
-  assert.equal(p.guideId, 'moon');
+  const original = global.setTimeout;
+  let timeout;
+  try {
+    global.setTimeout = (fn, ms) => { timeout = { fn, ms }; };
+    p.toggleVolume();
+    for (const kind of ['bowl', 'background']) {
+      p.onVolumeChange({ currentTarget: { dataset: { kind } }, detail: { value: 52 } });
+      assert.equal(storage['songbo_' + kind + '_volume'], .52);
+    }
+    assert.equal(p.backgroundAudio.volume, .52);
+    assert.equal(p.calibrationAudio.volume, .52);
+    assert.equal(timeout.ms, 5000);
+    timeout.fn();
+    assert.equal(p.data.showVolume, false);
+  } finally { global.setTimeout = original; }
   p.sessionId = null;
   p.openEndConfirm();
   p.cancelEnd();

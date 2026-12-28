@@ -4,8 +4,8 @@ const {
   guideOptions,
   nextGuideId
 } = require('../../utils/prototype-device-plan');
-const experienceFlow = require('../../utils/experience-flow');
 const persistence = require('../../utils/prototype-persistence');
+const flow = require('../../utils/experience-flow');
 
 Page({
   data: {
@@ -77,7 +77,7 @@ Page({
         meta: `根据问卷推荐 · ${minutes} 分钟`,
         reasoning: recommendation.reason || '已根据你的问卷结果推荐颂钵。连接手环后将结合生理数据调整。',
         deviceNote: '连接手环时会在开场引导期间采集基线；不连接则仅按问卷推荐。',
-        demoNote: '' }
+        demoNote: '', devicesLabel: '开始体验' }
     });
     return plan;
   },
@@ -98,33 +98,22 @@ Page({
   },
 
   async openDevices() {
-    if (this._starting) return;
+    if (this.starting) return;
     this.rebuildPlan();
     app.globalData.preferences.backgroundKind = this.data.backgroundKind;
     persistence.savePreferences(app.globalData.preferences);
     const devices = app.globalData.devices || {};
-    const dataMode = devices.dataMode;
-    const validMode = ['simulated_device', 'real_device', 'questionnaire'].includes(dataMode);
-    const deviceReady = dataMode === 'questionnaire'
-      || (dataMode === 'simulated_device' && devices.connected)
-      || (dataMode === 'real_device' && devices.connected && devices.heartRate && devices.consent && devices.synced);
-    if (!validMode || !deviceReady) {
-      wx.showToast({ title: '请先完成手环选择', icon: 'none' });
-      wx.navigateTo({ url: '/pages/devices/devices' });
-      return;
-    }
-    this._starting = true;
+    const dataMode = devices.heartRate && devices.consent ? devices.dataMode : 'questionnaire';
+    this.starting = true;
     wx.showLoading({ title: '正在准备体验', mask: true });
     try {
-      // 新顺序：设备选择 → 问卷 → 五音方案 → 直接创建体验会话并进入聆听。
-      await experienceFlow.start(app, dataMode);
-      wx.hideLoading();
+      await flow.start(app, dataMode);
       wx.navigateTo({ url: '/pages/listening/listening' });
     } catch (error) {
-      wx.hideLoading();
       wx.showModal({ title: '暂时无法开始', content: error.message, showCancel: false });
     } finally {
-      this._starting = false;
+      this.starting = false;
+      wx.hideLoading();
     }
   },
 

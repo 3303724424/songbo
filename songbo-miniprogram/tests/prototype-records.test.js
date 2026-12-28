@@ -85,44 +85,47 @@ assert.equal(offlineRecord.note, '未接入体征数据');
   assert.equal(customRecord.bathMinutes, 15);
 }
 
-require('node:test')('复测沿用原型样稿并独立存档，档案与我的读取同一份本机统计', async () => {
-  // 后端会话存在时仍保留原型复测界面与固定样稿；自评/关闭接口失败不丢本机记录。
-  gd.session = { backendSessionId: 's-mock', dataMode: 'simulated_device', durationMinutes: 10,
-    elapsedSeconds: 120, guideId: 'morning', trackTitle: '羽音《静夜》' };
-  const connected = load('review');
-  assert.equal(connected.data.connected, true);
-  assert.equal(connected.data.copy.title, '宫音《归心》');
-  assert.equal(connected.data.checked, false);
-  connected.toggleConsent();
-  assert.equal(connected.data.primaryLabel, '保存并返回');
-  await connected.pressPrimary();
-  assert.equal(connected.data.saved, true);
-  await new Promise(resolve => setTimeout(resolve, 5));
-  // 第二份：未连接手环，检验离线文案与独立记录。
-  gd.session = { backendSessionId: null, dataMode: 'questionnaire', durationMinutes: 15,
-    elapsedSeconds: 0, guideId: 'moon', trackTitle: '宫音《归心》' };
-  const offline = load('review');
-  assert.equal(offline.data.connected, false);
-  assert.equal(offline.data.checked, true);
-  await offline.pressPrimary();
-  assert.equal(offline.data.saved, true);
-  assert.equal(storage.songbo_prototype_reviews_v1.length, 3, '原型固定一条测试记录 + 两次独立体验');
-
+require('node:test')('每次体验独立存档和下载，个人中心与记录页取同一份统计', async () => {
+  const downloads = [];
+  require('../utils/report-download').download = async r => downloads.push(r);
+  for (const [i, dataMode] of ['questionnaire', 'real_device'].entries()) {
+    gd.session = { recordId: 'id-' + i, dataMode, elapsedSeconds: 35, completedAt: 1000 + i,
+      timeline: i ? [{ at: 0, tension: 0 }, { at: 30, tension: 4 }] : [],
+      heartRateTimeline: i ? [{ at: 0, bpm: 72 }, { at: 30, bpm: 75 }] : [] };
+    const review = load('review');
+    review.onShow();
+    assert.equal(review.data.connected, !!i);
+    await review.saveExperience();
+    await review.saveExperience();
+  }
   const archive = load('records');
-  archive.onShow();
-  assert.equal(archive.data.archive.stats[0].value, '16 次');
-  assert.equal(archive.data.archive.records.length, 5);
-  assert.equal(archive.data.archive.primary.id, util.readSavedReviews()[0].id);
-  const recorded = archive.data.archive.records.find(item => item.savedLocally && item.simulated);
-  assert.ok(recorded);
-  archive.selectRecord({ currentTarget: { dataset: { id: recorded.id } } });
-  archive.toggleReplay();
-  assert.ok(archive._replayTimer);
+  await archive.onShow();
+  assert.equal(archive.data.count, 2);
+  assert.equal(archive.data.records[0].hasHeart, true);
+  assert.equal(archive.data.records[0].tensionBefore, 0);
+  assert.equal(archive.data.records[1].hasTension, false);
+  archive.replayHeart({ currentTarget: { dataset: { index: 0 } } });
+  assert.ok(archive.replayTimer);
   archive.onHide();
-  assert.equal(archive._replayTimer, null);
-
+  assert.equal(archive.replayTimer, null);
+  await archive.downloadReport({ currentTarget: { dataset: { id: 'id-1' } } });
+  assert.equal(downloads[0].heartRateTimeline[1].bpm, 75);
   const profile = load('profile');
-  profile.onShow();
-  assert.equal(profile.data.stats.length, 3);
-  assert.equal(profile.data.entries.length, 4);
+  await profile.refresh();
+  assert.equal(profile.data.stats[0].value, String(archive.data.count));
+  assert.equal(profile.data.stats[1].value, archive.data.minutes + ' 分钟');
+  const readStorage = wx.getStorageSync;
+  wx.getStorageSync = () => { throw new Error('read'); };
+  await archive.onShow();
+  assert.ok(archive.data.archiveError);
+  wx.getStorageSync = readStorage;
+  await archive.retryArchive();
+  assert.equal(archive.data.count, 2);
+  assert.equal(archive.data.archiveError, '');
+  const skip = load('review');
+  skip.toggleConsent();
+  await skip.downloadReport();
+  await skip.pressPrimary();
+  assert.equal(downloads.length, 2);
+  assert.equal(storage.songbo_saved_records.length, 2);
 });

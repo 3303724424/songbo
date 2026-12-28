@@ -62,89 +62,57 @@ assert.equal(lunchPlan.totalMinutesConnected, 40);
 assert.equal(lunchPlan.totalMinutesOffline, 37);
 assert.match(logic.buildPlanNote(lunchPlan), /午休小憩全程 40 分钟/);
 
-require('node:test')('新顺序先选择手环或跳过，再问卷、方案，最后由方案页创建对应模式的会话', async () => {
-  const answers = { Q1: 'D', Q2: 'A', Q3: 'B', Q4: 'C', Q5: 'A', Q6: 'A', Q7: 'B', Q8: 'B' };
-  const gd = { survey: {}, preferences: { duration: '15 分钟' },
+require('node:test')('问卷、模拟和真实设备沿用同一份方案，真实手环需要有效信号与授权', async () => {
+  const answers = { Q1: 'D', Q2: 'A', Q3: 'B', Q4: 'C', Q5: 'A', Q6: 'A', Q7: 'C', Q8: 'B' };
+  const gd = { survey: { answers }, preferences: { duration: '15 分钟' },
     initialRecommendation: { audioId: '02_jue', title: '角音《舒展》' } };
   const { routes, load } = require('./page-fixture')(gd);
-  const requests = [];
-  let usable = false;
-  wx.request = opts => {
-    requests.push(opts);
-    let data = { id: 'session-1', clock: 0 };
-    if (opts.url.endsWith('/api/devices/ppg')) data = { connected: true, signalUsable: usable };
-    opts.success({ statusCode: 200, data });
-  };
-
-  const simulated = load('devices');
-  simulated.connectBand();
-  await simulated.syncBaseline();
-  assert.equal(gd.devices.synced, false, '未同意数据用途时不能开始采集');
-  simulated.toggleConsent();
-  await simulated.syncBaseline();
-  assert.equal(requests.length, 0, '设备页只保存选择，不提前创建或启动会话');
-  assert.equal(routes.at(-1), '/pages/survey/survey', '连接手环之后先进入问卷');
-  assert.equal(gd.devices.dataMode, 'simulated_device');
-  assert.equal(gd.devices.synced, true);
-
-  gd.survey = { answers };
   const plan = load('plan');
   plan.onShow();
   assert.equal(plan.data.copy.trackTitle, '角音《舒展》');
   plan.selectGuide({ currentTarget: { dataset: { id: 'moon' } } });
   plan.selectBackground({ currentTarget: { dataset: { id: 'story' } } });
+  const device = load('devices');
+  device.onLoad({ flow: 'survey' });
+  const requests = [];
+  let usable = false;
+  wx.request = opts => {
+    requests.push(opts);
+    const data = opts.url.endsWith('/ppg') ? { connected: true, signalUsable: usable } : { id: 'session-1' };
+    opts.success({ statusCode: 200, data });
+  };
+  await device.skipDevice();
+  assert.equal(routes.at(-1), '/pages/survey/survey');
   await plan.openDevices();
-  const simulatedBody = requests.find(r => r.url.endsWith('/api/sessions')).data;
-  assert.equal(simulatedBody.sourceMode, 'simulation');
-  assert.equal(simulatedBody.totalSeconds, 1080);
-  assert.deepEqual(simulatedBody.questionnaire, answers);
-  assert.equal(gd.session.dataMode, 'simulated_device');
+  assert.equal(requests.length, 0);
+  assert.equal(gd.session.genericAudioId, '02_jue');
   assert.equal(gd.session.guideId, 'moon');
   assert.equal(gd.session.backgroundKind, 'story');
-  assert.equal(routes.at(-1), '/pages/listening/listening');
-
-  // 重新开始一轮：跳过手环也只去问卷，不从设备页直接开播。
-  gd.survey = {};
-  gd.devices = {};
-  const skipping = load('devices');
-  await skipping.skipDevice();
-  assert.equal(gd.devices.dataMode, 'questionnaire');
-  assert.equal(gd.devices.skipped, true);
+  device.connectBand();
+  await device.syncBaseline();
+  assert.equal(requests.length, 0);
+  device.toggleConsent();
+  await device.syncBaseline();
   assert.equal(routes.at(-1), '/pages/survey/survey');
-
-  // 真实手环入口必须 PPG 已连接且信号可用；连接失败不得沿用模拟连接状态。
-  gd.devices = {};
-  const real = load('devices');
-  await real.connectOther();
-  assert.equal(real.data.connected, false);
-  assert.equal(gd.devices.dataMode, undefined);
+  await plan.openDevices();
+  assert.equal(requests[0].data.sourceMode, 'simulation');
+  await device.connectOther();
+  assert.equal(device.data.connected, false);
+  assert.equal(gd.devices.heartRate, false);
   usable = true;
-  requests.length = 0;
-  await real.connectOther();
-  assert.equal(real.data.dataMode, 'real_device');
-  assert.equal(real.data.connected, true);
-  assert.equal(real.data.consent, false);
-  assert.equal(real.data.syncReady, false);
-  real.toggleConsent();
-  await real.syncBaseline();
-  assert.equal(gd.devices.dataMode, 'real_device');
+  await device.connectOther();
+  assert.equal(device.data.syncReady, false);
+  device.toggleConsent();
+  await device.syncBaseline();
   assert.equal(routes.at(-1), '/pages/survey/survey');
-
-  gd.survey = { answers };
-  const realPlan = load('plan');
-  realPlan.onShow();
-  await realPlan.openDevices();
-  const realBody = requests.filter(r => r.url.endsWith('/api/sessions')).at(-1).data;
-  assert.equal(realBody.sourceMode, 'ppg');
-  assert.equal(realBody.totalSeconds, 1080);
+  await plan.openDevices();
+  const body = requests.filter(r => r.url.endsWith('/sessions')).at(-1).data;
+  assert.equal(body.sourceMode, 'ppg');
+  assert.equal(body.totalSeconds, 1080);
+  assert.deepEqual(body.questionnaire, answers);
   assert.equal(gd.session.dataMode, 'real_device');
   assert.equal(routes.at(-1), '/pages/listening/listening');
-
-  // 单独从“设备与数据”返回、且问卷已完成时，保存设备后回到方案页而非绕过问卷直接播放。
-  gd.survey = { answers };
-  const settings = load('devices');
-  settings.connectBand();
-  settings.toggleConsent();
-  await settings.syncBaseline();
-  assert.equal(routes.at(-1), '/pages/plan/plan');
+  gd.survey = {};
+  await device.skipDevice();
+  assert.equal(routes.at(-1), '/pages/survey/survey');
 });

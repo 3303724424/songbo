@@ -44,7 +44,7 @@
           <image class="device-icon" src="/assets/prototype/icons/watch-line.svg" mode="aspectFit" />
         </view>
         <view class="device-info">
-          <view class="device-name">{{connected ? copy.connectedName : copy.idleName}}</view>
+          <view class="device-name">{{connected ? (dataMode === 'real_device' ? '真实手环' : '模拟手环') : copy.idleName}}</view>
           <view class="device-meta">{{connected ? copy.connectedMeta : copy.idleMeta}}</view>
         </view>
         <view class="device-status {{connected ? 'is-on' : ''}}">{{connected ? copy.connectedStatus : copy.idleStatus}}</view>

@@ -148,4 +148,9 @@ page { background: #172817; height: 100vh; overflow: hidden; }
 .end-stay { color: #2D4338; }
 .end-quit { color: #A05931; }
 .end-divider { width: 1rpx; margin: 22rpx 0; background: rgba(158, 127, 92, .25); }
-.end-pressed { opacity: .78; background: rgba(44, 64, 41, .07); transition: background-color 80ms ease, opacity 80ms ease; }
+.end-pressed { opacity: .7; }
+.player-visuals-canvas { position: absolute; left: 0; bottom: calc(100% + 24rpx); width: 100%; height: 160rpx; pointer-events: none; }
+.player-volume-panel { min-height: 0; }
+.volume-panel-head { display: flex; justify-content: space-between; font-size: 28rpx; }
+.volume-slider { margin: 24rpx 0 40rpx; }
+.ctrl-small.is-muted { opacity: .5; }

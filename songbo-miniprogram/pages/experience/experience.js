@@ -5,5 +5,5 @@ Page({
   onShow(){const tab=this.getTabBar&&this.getTabBar();if(tab)tab.setData({selected:1})},
   selectCategory(e){const selectedCategory=e.currentTarget.dataset.id;const filteredTracks=tracks.filter(track=>selectedCategory==='all'||track.type===selectedCategory);this.setData({selectedCategory,filteredTracks})},
   startTrack(e){const id=e.currentTarget.dataset.id||'pure-1';const track=tracks.find(item=>item.id===id);if(!track)return;app.globalData.session={recordId:`local-${Date.now()}`,output:'外放',mode:'generic',dataMode:'preview',trackTitle:track.title,durationMinutes:track.minutes,cover:track.cover,genericAudioId:track.audioId,backendSessionId:null,backendStatus:null,recommendation:null,timeline:[],heartRateTimeline:[],playedAudioHistory:[],elapsedSeconds:0};wx.navigateTo({url:'/pages/player/player'})},
-  customize(){wx.navigateTo({url:'/pages/survey/survey'})}
+  customize(){wx.navigateTo({url:'/pages/devices/devices?flow=survey'})}
 })

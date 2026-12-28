@@ -1,129 +1,131 @@
 const app = getApp();
 const api = require('../../utils/api');
-const records = require('../../utils/prototype-records');
-const persistence = require('../../utils/prototype-persistence');
+const recordsStore = require('../../utils/records-store');
+const report = require('../../utils/report-download');
+const { REVIEW_COPY } = require('../../utils/prototype-records');
+
+function tensionValues(session) {
+  return (session.timeline || []).filter(item => item && item.tension != null)
+    .map(item => Number(item.tension)).filter(Number.isFinite);
+}
 
 Page({
   data: {
-    statusBarHeight: 20,
-    copy: records.REVIEW_COPY,
-    connected: true,
-    feedbackOptions: records.REVIEW_COPY.feedbackOptions,
-    feedback: '',
-    checked: false,
-    primaryLabel: records.REVIEW_COPY.saveOff,
-    saved: false,
-    saveError: ''
+    statusBarHeight: 20, copy: REVIEW_COPY, connected: false,
+    feedbackOptions: REVIEW_COPY.feedbackOptions, feedback: '', checked: true,
+    primaryLabel: '保存本次体验', saved: false, saveStatus: '', saveError: ''
   },
-
   onLoad() {
     try {
       const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
       if (info && info.statusBarHeight) this.setData({ statusBarHeight: info.statusBarHeight });
-    } catch (error) { /* default height */ }
-    persistence.hydrateApp(app);
-    const raw = app.globalData.lastPrototypeSession || app.globalData.session || null;
-    const hasRealSession = Boolean(raw && (raw.backendSessionId || raw.dataMode
-      || raw.mode === 'questionnaire' || raw.completion !== undefined || Number(raw.elapsedSeconds) > 0));
-    // 后端联调会话沿用原型复测画面：连接模拟/真实手环时展示原型体征样稿，
-    // 问诊跳过或纯离线时展示“未接入体征数据”。数据展示不改变当前会话与保存结果。
-    const source = hasRealSession && raw
-      ? { ...raw }
-      : { connected: false, mode: 'local-offline', trackTitle: '宫音《归心》',
-        durationMinutes: 10, bathMinutes: 10, elapsedSeconds: 0, completion: 100, guideId: 'morning' };
-    if (source) {
-      const dataMode = source.dataMode || '';
-      const connected = ['simulated_device', 'real_device'].includes(dataMode)
-        || Boolean(source.connected || source.simulatedDevice);
-      const plannedSeconds = Math.max(1, (Number(source.durationMinutes) || 10) * 60
-        + (source.backendSessionId && connected ? 180 : 0));
-      source.connected = connected;
-      source.simulatedDevice = connected;
-      source.mode = connected ? 'simulated' : 'local-offline';
-      source.trackTitle = '宫音《归心》';
-      if (source.completion === undefined || source.completion === null) {
-        source.completion = Math.max(0, Math.min(100, Math.round((Number(source.elapsedSeconds) || 0) / plannedSeconds * 100)));
-      }
-    }
-    const session = records.resolveReviewSession(source);
-    this._session = session;
-    this._connected = Boolean(session.simulated);
-    const connected = this._connected;
-    this.setData({
-      connected,
-      checked: !connected,
-      primaryLabel: connected ? records.REVIEW_COPY.saveOff : records.REVIEW_COPY.saveOn,
-      copy: Object.assign({}, records.REVIEW_COPY, { subtitle: records.buildReviewSubtitle(session) })
-    });
+    } catch (error) { /* use default */ }
   },
-
-  selectFeedback(e) {
-    if (this.data.saved) {
-      wx.showToast({ title: '本次记录已保存', icon: 'none' });
-      return;
-    }
-    const value = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.value : '';
-    if (this.data.feedbackOptions.includes(value)) this.setData({ feedback: value });
+  onShow() {
+    const session = app.globalData.session || {};
+    const connected = ['simulated_device', 'real_device'].includes(session.dataMode);
+    const values = tensionValues(session);
+    this.setData({ connected, copy: { ...REVIEW_COPY,
+      title: session.mode === 'generic' ? (session.trackTitle || '声音体验') : '本次体验',
+      subtitle: `${session.mode === 'generic' ? '声音体验' : '个性化定制颂钵'} · ${Math.max(0, Math.floor((session.elapsedSeconds || 0) / 60))} 分钟`,
+      meta: (session.initialRecommendation || {}).title || (session.mode === 'generic' ? '声音库音频' : '根据问卷生成的颂钵方案'),
+      tensionBefore: values.length ? String(Math.round(values[0])) : '—',
+      tensionAfter: values.length ? String(Math.round(values[values.length - 1])) : '—',
+      tensionBadge: session.dataMode === 'real_device' ? '手环数据估计' : '模拟数据估计',
+      baselineLabel: '开始采集', endLabel: '结束采集',
+      sourceNote: connected ? '曲线根据本次体验采集的数据生成，仅供参考' : '未连接手环，本次不生成生理曲线' }
+    }, () => this.drawTrend(values));
   },
-
-  toggleConsent() {
-    if (this.data.saved) {
-      wx.showToast({ title: '本次记录已保存', icon: 'none' });
-      return;
-    }
-    const checked = !this.data.checked;
-    this.setData({
-      checked,
-      primaryLabel: checked ? records.REVIEW_COPY.saveOn : records.REVIEW_COPY.saveOff
-    });
-  },
-
-  async pressPrimary() {
-    if (this.data.saved) {
-      this.goHome();
-      return;
-    }
-    if (!this.data.checked) {
-      this.goHome();
-      return;
-    }
-    const record = records.buildReviewRecord({
-      session: this._session,
-      feedback: this.data.feedback,
-      connected: this._connected,
-      now: Date.now()
-    });
-    const result = records.saveReview(record);
-    if (!result || !result.ok) {
-      this.setData({ saved: false, saveError: '保存失败，请检查本机存储后重试。' });
-      wx.showToast({ title: '保存失败，请重试', icon: 'none' });
-      return;
-    }
-    this.savedRecord = result.record;
-    app.globalData.lastReviewRecord = result.record;
-    // 保留现行后端的自评与关闭会话调用；报告/档案仍可沿用原型本机记录。
-    const raw = app.globalData.session || {};
-    const backendId = raw.backendSessionId;
-    if (backendId) {
-      try {
-        await api.selfReport(backendId, {
-          comfort: this.data.feedback === '更放松一些' ? 8 : 5,
-          discomfort: this.data.feedback || undefined
+  onReady() { this.drawTrend(tensionValues(app.globalData.session || {})); },
+  drawTrend(values) {
+    if (!this.data.connected) return;
+    wx.createSelectorQuery().in(this).select('#reviewTrend').boundingClientRect(rect => {
+      if (!rect || !rect.width) return;
+      const ctx = wx.createCanvasContext('reviewTrend', this);
+      const w = rect.width, h = rect.height, pad = 14;
+      ctx.clearRect(0, 0, w, h);
+      ctx.setStrokeStyle('#d6e1d9'); ctx.setLineWidth(1);
+      [0, 5, 10].forEach(n => { const y = h - pad - n / 10 * (h - 2 * pad);
+        ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke(); });
+      if (!values.length) {
+        ctx.setFillStyle('#526d5d'); ctx.setFontSize(12);
+        ctx.fillText('有效数据不足，暂无曲线', pad, h / 2);
+      } else {
+        ctx.setStrokeStyle('#377e68'); ctx.setLineWidth(3); ctx.beginPath();
+        values.forEach((value, i) => {
+          const x = pad + i / Math.max(1, values.length - 1) * (w - 2 * pad);
+          const y = h - pad - Math.max(0, Math.min(10, value)) / 10 * (h - 2 * pad);
+          if (values.length === 1) ctx.arc(x, y, 2, 0, Math.PI * 2);
+          else if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
         });
-      } catch (error) { console.warn('复测自评同步失败，本机记录已保存', error.message); }
-      try { await api.closeSession(backendId); } catch (error) { console.warn('后端会话关闭失败', error.message); }
-    }
-    this.setData({ saved: true, saveError: '' });
-    wx.showToast({ title: '已保存到本机', icon: 'none' });
-    this.goHome();
+        ctx.stroke();
+      }
+      ctx.draw();
+    }).exec();
   },
-
-  goHome() {
+  selectFeedback(e) {
+    if (!this.data.saved) this.setData({ feedback: e.currentTarget.dataset.value });
+  },
+  toggleConsent() {
+    if (!this.data.saved && !this.saving) this.setData({ checked: !this.data.checked,
+      primaryLabel: this.data.checked ? '不保存，返回首页' : '保存本次体验', saveError: '' });
+  },
+  record() {
+    const session = app.globalData.session || {};
+    session.recordId = session.recordId || session.backendSessionId || `local-${Date.now()}`;
+    session.completedAt = session.completedAt || Date.now();
+    return { id: session.recordId, sessionId: session.backendSessionId || null,
+      at: session.completedAt, durationSeconds: Math.max(0, Number(session.elapsedSeconds) || 0),
+      timeline: session.timeline || [], heartRateTimeline: session.heartRateTimeline || [],
+      dataMode: session.mode === 'generic' ? 'preview' : (session.dataMode || 'questionnaire'),
+      title: session.mode === 'generic' ? (session.trackTitle || '声音体验') : '个性化定制颂钵',
+      fiveTonePlan: session.initialRecommendation || null,
+      playedAudioHistory: session.playedAudioHistory || [],
+      questionnaire: session.questionnaire || {}, backgroundKind: session.backgroundKind || null,
+      feedback: this.data.feedback || '' };
+  },
+  async saveExperience() {
+    if (this.savedRecord) return this.savedRecord;
+    if (!this.data.checked) { wx.showToast({ title: '请先勾选保存说明', icon: 'none' }); return null; }
+    if (this.saving) return null;
+    this.saving = true;
+    this.setData({ saveError: '' });
+    try {
+      const sessionId = (app.globalData.session || {}).backendSessionId;
+      if (sessionId && !this.closed) {
+        try { await api.selfReport(sessionId, { comfort: this.data.feedback === '更放松一些' ? 8 : 5,
+          discomfort: this.data.feedback || undefined }); } catch (error) { console.warn(error); }
+        try { await api.closeSession(sessionId); this.closed = true; } catch (error) { console.warn(error); }
+      }
+      const record = this.record();
+      const result = await recordsStore.save(record);
+      this.savedRecord = record;
+      app.globalData.lastReviewRecord = record;
+      try { wx.setStorageSync('songbo_has_used', true); } catch (error) { console.warn(error); }
+      this.setData({ saved: true, saveStatus: result.storage === 'synced' ? '已同步到账号' : '已保存在本机',
+        primaryLabel: '返回首页' });
+      return record;
+    } catch (error) {
+      this.setData({ saveError: '保存失败，请重试' });
+      return null;
+    } finally { this.saving = false; }
+  },
+  async downloadReport() {
+    const record = this.data.checked ? await this.saveExperience() : this.record();
+    if (!record) return;
+    try { await report.download(record); }
+    catch (error) { wx.showToast({ title: error.message, icon: 'none' }); }
+  },
+  async pressPrimary() {
+    if (this.saving) return;
+    if (!this.data.checked) {
+      const id = (app.globalData.session || {}).backendSessionId;
+      if (id && !this.closed) {
+        try { await api.closeSession(id); this.closed = true; }
+        catch (error) { console.warn(error); }
+      }
+    } else if (!this.data.saved && !await this.saveExperience()) return;
     wx.reLaunch({ url: '/pages/home/home' });
   },
-
-  goBack() {
-    if (getCurrentPages().length > 1) wx.navigateBack();
-    else wx.reLaunch({ url: '/pages/home/home' });
-  }
+  goBack() { return this.pressPrimary(); }
 });

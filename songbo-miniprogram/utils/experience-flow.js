@@ -9,22 +9,15 @@ function choices(app) {
   return answers;
 }
 
-function recommendationAnswers(app) {
-  const survey = app.globalData.survey || {};
-  return survey.recommendationAnswers || survey.answers || {};
-}
-
 async function initialPlan(app) {
-  choices(app);
-  const questionnaire = recommendationAnswers(app);
+  const questionnaire = choices(app);
   const plan = await api.request('/api/questionnaire-plan', { method: 'POST', data: questionnaire });
   app.globalData.initialRecommendation = plan;
   return plan;
 }
 
 async function start(app, dataMode) {
-  choices(app);
-  const questionnaire = recommendationAnswers(app);
+  const questionnaire = choices(app);
   const plan = app.globalData.initialRecommendation || await initialPlan(app);
   const preferences = app.globalData.preferences || {};
   const durationMinutes = Math.max(1, Math.min(60, parseInt(preferences.duration, 10) || 10));
@@ -59,4 +52,4 @@ async function start(app, dataMode) {
   return app.globalData.session;
 }
 
-module.exports = { choices, recommendationAnswers, initialPlan, start };
+module.exports = { choices, initialPlan, start };

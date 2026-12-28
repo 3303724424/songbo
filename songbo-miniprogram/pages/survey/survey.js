@@ -188,19 +188,6 @@ Page({
     const id = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
     if (!question || !survey.isValidAnswer(question, id)) return;
 
-    // 保留旧原型的题目与选项外观，但不把“明显不适”继续送入试听、方案或体验记录。
-    if (question.id === 'Q7' && id === 'unwell') {
-      this.cancelAdvance();
-      if (this.preview) this.preview.pause();
-      wx.showModal({
-        title: '先停一下，照顾好自己',
-        content: '你选择了“明显不适，不想继续”。本次不会进行听感试听、不会生成方案，也不会保存为体验。请先停止聆听，到安静通风处休息；如果不适持续、加重或伴有其他身体不适，请及时寻求专业医疗帮助。',
-        confirmText: '重新选择',
-        showCancel: false
-      });
-      return;
-    }
-
     const wasAdvancing = this._pendingTimer !== null && this._pendingTimer !== undefined;
     const hadAnswer = Object.prototype.hasOwnProperty.call(this._draft.answers, question.id);
     this.cancelAdvance();
@@ -320,9 +307,13 @@ Page({
     this._submitting = true;
     wx.showLoading({ title: '正在生成方案', mask: true });
     try {
-      // 后端据此准备后续方案所需推荐；完成页仍按原型展示固定样稿文案。
-      await experienceFlow.initialPlan(app);
-      this.render(draft, { showCustom: false });
+      const plan = await experienceFlow.initialPlan(app);
+      this.render(draft, { showCustom: false, completed: {
+        ...completion,
+        cardTitle: plan.title || plan.trackTitle || '个性化定制颂钵',
+        meta: `${completion.minutes} 分钟 · 根据问卷推荐`,
+        feedback: plan.reason || '已根据本次问卷生成颂钵方案'
+      } });
     } catch (error) {
       draft.step = 8;
       draft.status = 'in_progress';
@@ -374,7 +365,7 @@ Page({
   },
 
   openDevices() {
-    wx.navigateTo({ url: '/pages/devices/devices' });
+    this.openPlan();
   },
 
   noop() {}

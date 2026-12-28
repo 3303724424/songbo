@@ -1,6 +1,6 @@
 # Agent.md · 钵语知心项目接手与协作手册
 
-> **2026-12-28 V5 最新交接说明**：先读 [`songbo-miniprogram/Agent.md`](songbo-miniprogram/Agent.md)。当前 `qianduan` 已包含原型视觉返修、档案PDF导出（含后端模板`displayTone`与下载器/适配器测试）、设备三阶段统一进度（设备准备→五音匹配→方案确认）；前端自动化46/46。下文“当前事实/提交同1128e23/11 tests”等为历史基线，不再作实时状态依据；实时事实始终以 `git status/log`、源码与测试为准。仅维护`qianduan`，不向`main`推送或强推。
+> **2026-12-28 V5 最新交接说明**：先读 [`songbo-miniprogram/Agent.md`](songbo-miniprogram/Agent.md)。当前 `qianduan` 已包含原型视觉返修、档案PDF导出（含后端模板`displayTone`与下载器/适配器测试）、设备三阶段统一进度（设备准备→五音匹配→方案确认）；前端自动化40/40。下文“当前事实/提交同1128e23/11 tests”等为历史基线，不再作实时状态依据；实时事实始终以 `git status/log`、源码与测试为准。仅维护`qianduan`，不向`main`推送或强推。
 
 > 面向接手本仓库的编码 Agent / 人工开发者。先读本文件建立工程地图，再按需读源码与验收证据；不要凭文件名或旧 README 推断功能。  
 > 本文件与仓库根 `AGENTS.md` 并存：`AGENTS.md` 的 AOCI 区块是仓库托管的运行合同；本文件是工程手册，AOCI 工具语义冲突时以 `AGENTS.md`、实时 Guide 与工具 Schema 为准。
