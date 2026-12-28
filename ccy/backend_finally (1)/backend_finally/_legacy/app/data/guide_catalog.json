@@ -1,0 +1,13 @@
+{
+  "catalogVersion": "guide-1.0.0",
+  "note": "前置人声引导。播完才计时颂钵时长，引导本身不计入干预时长。",
+  "audioRoot": "D:/大三项目组/颂钵/音频/引导",
+  "items": [
+    {
+      "id": "guide-001",
+      "title": "人声引导",
+      "file": "guide.mp3",
+      "durationSeconds": 39.2
+    }
+  ]
+}
