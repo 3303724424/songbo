@@ -1,4 +1,5 @@
-// 问卷题目、选项和本地草稿状态。推荐由页面提交到后端生成。
+// 「当下感受」原型的纯本地配置与状态工具。
+// 题目、文案、时长与结果都取自最新设计稿；这里不计算五音归属，也不请求后端。
 const VERSION = 1;
 const TOTAL_QUESTIONS = 8;
 const ADVANCE_DELAY_MS = 180;
@@ -26,18 +27,18 @@ const COPY = {
       lead: '共 8 题，约 35–45 秒，选好后自动跳转。'
     },
     sound: {
-      heading: '选择你喜欢的声音。',
+      heading: '听听你喜欢的声音。',
       lead: '共 8 题，约 35–45 秒，选好后自动跳转。'
     },
     duration: {
       kicker: 'LISTENING TIME',
       heading: '这次有多长时间？',
-      lead: '选择本次聆听时长；连接手环后会在开场引导期间同步采集基线。'
+      lead: '常规选项仅指声浴时长，不含 3 分钟静息基线。'
     },
     complete: {
       kicker: 'YOUR MATCH',
       heading: '你的五音方案已生成',
-      lead: '根据本次 8 道题的回答，为你生成了颂钵方案。'
+      lead: '根据本次 8 道题的回答，为你匹配了宫音。'
     }
   },
   direction: {
@@ -57,11 +58,11 @@ const COPY = {
   duration: {
     title: '选择时长',
     en: 'DURATION',
-    lunchNote: '午休小憩时长为 40 分钟；连接手环后会在开场引导期间采集基线。',
+    lunchNote: '午休全程含建档 5 分钟、静息基线 3 分钟、五音声浴\n22 分钟、静默收尾 5 分钟和复测报告 5 分钟。',
     customTitle: '自定义时长',
     customEntry: '1–60 分钟  ›',
     summaryLast: '上次选择  ·  10 分钟快速放松',
-    summaryLunch: '本次选择  ·  午休小憩，聆听 40 分钟',
+    summaryLunch: '本次选择  ·  午休小憩，全程 40 分钟',
     summaryRegular: '本次选择  ·  {label}',
     summaryCustom: '本次选择  ·  自定义 {minutes} 分钟',
     confirm: '确认时长'
@@ -69,17 +70,17 @@ const COPY = {
   custom: {
     title: '自定义时长',
     en: 'DURATION',
-    note: '设置本次聆听时长。',
+    note: '仅设置声浴时长，静息基线和静默另计。',
     done: '完成',
     unit: ' 分钟'
   },
   complete: {
     title: '本次匹配',
     count: '8 / 8',
-    cardTitle: '个性化定制颂钵',
-    cardSuffix: ' · 根据问卷推荐',
+    cardTitle: '宫音《归心》',
+    cardSuffix: '   ·   主音 宫   ·   辅音 羽',
     cardEn: 'SOUND BOWL',
-    feedback: '已根据本次问卷生成推荐。',
+    feedback: '你偏爱温润、安稳的听感，适合从宫音开始。',
     deviceNote: '连接手环可查看心率变化，不连接也可以聆听。',
     primary: '查看我的五音方案',
     secondary: '继续设置设备'
@@ -87,7 +88,7 @@ const COPY = {
   a11y: {
     back: '返回',
     preview: '试听本地示例音频',
-    matchPreview: '播放或暂停本次推荐音频'
+    matchPreview: '播放或暂停匹配样稿的本地示例音频'
   },
   // Batch 3 已接入本地原型方案/设备页，仅保留未选择方向时的校验提示。
   toast: {
@@ -95,13 +96,14 @@ const COPY = {
   }
 };
 
+// code 沿用旧问卷字母字典的“形状”：Q2–Q6 为 A–E；Q1 四个方向中与旧目标语义
+// 相同的使用 A/B/C/F，避免把旧的放松/专注/助眠目标写错。编码是否成为正式契约待产品确认。
 const DIRECTIONS = [
-  { id: 'explore', code: 'A', label: '心情不错，随便听听今天的专属声音', icon: 'survey-direction-relax', iconActive: 'survey-direction-relax-active', goal: '随意聆听' },
-  { id: 'meditate', code: 'B', label: '给大脑留点白，静心放空一会儿', icon: 'survey-direction-meditate', iconActive: 'survey-direction-meditate-active', goal: '冥想' },
-  { id: 'focus', code: 'C', label: '沉淀一下思绪，更专注地做手头的事', icon: 'survey-direction-focus', iconActive: 'survey-direction-focus-active', goal: '恢复专注' },
-  { id: 'relax', code: 'D', label: '卸下忙碌的节奏，让身心慢慢舒缓', icon: 'survey-direction-relax', iconActive: 'survey-direction-relax-active', goal: '放松安定' },
-  { id: 'recharge', code: 'E', label: '轻轻蓄个电，找回松弛轻盈的状态', icon: 'survey-direction-focus', iconActive: 'survey-direction-focus-active', goal: '轻盈修复' },
-  { id: 'sleep', code: 'F', label: '告别白天喧嚣，安稳迎接好眠', icon: 'survey-direction-sleep', iconActive: 'survey-direction-sleep-active', goal: '准备入睡' }
+  // 图标由 OpenPencil 原稿 27:424/428/432/436 矢量直接导出；选中态沿用原稿描边 #efdabf。
+  { id: 'relax', code: 'A', label: '放松减压', icon: 'survey-direction-relax', iconActive: 'survey-direction-relax-active', goal: '放松安定' },
+  { id: 'sleep', code: 'F', label: '舒缓助眠', icon: 'survey-direction-sleep', iconActive: 'survey-direction-sleep-active', goal: '准备入睡' },
+  { id: 'focus', code: 'C', label: '恢复专注', icon: 'survey-direction-focus', iconActive: 'survey-direction-focus-active', goal: '恢复专注' },
+  { id: 'meditate', code: 'B', label: '静心冥想', icon: 'survey-direction-meditate', iconActive: 'survey-direction-meditate-active', goal: '冥想' }
 ];
 
 // 五志场景到 Q1 方向的本地预选映射（仅用于带入问卷，不声称是正式五音算法）。
@@ -121,7 +123,7 @@ const QUESTIONS = [
   { id: 'Q1', kind: 'direction', title: COPY.direction.title, options: DIRECTIONS },
   {
     id: 'Q2', kind: 'scale', title: COPY.scale.title,
-    statement: '喜欢利落推进、舒展开阔的感觉；久坐后爱伸个大懒腰、吹吹风，有想法就想马上动起来。',
+    statement: '喜欢利落推进、舒展开阔的感觉，久坐后爱伸个大懒腰、吹吹风，有想法就想马上动起来。',
     options: SCALE_OPTIONS
   },
   {
@@ -145,21 +147,21 @@ const QUESTIONS = [
     options: SCALE_OPTIONS
   },
   {
-    id: 'Q7', kind: 'discomfort', title: '如果用画面形容您此刻的内在能量，更接近哪一种？（单选）',
-    hint: '',
+    id: 'Q7', kind: 'discomfort', title: '听类似声音时，曾感到不适吗？',
+    hint: '这有助于避开让你不舒服的声音。',
     options: [
-      { id: 'excess', code: 'A', label: '正盛·偏外放：脑子转得快、能量挺足，想把节奏慢慢收稳下来' },
-      { id: 'balanced', code: 'B', label: '平缓·刚刚好：不紧不慢、挺自在，想顺着当下状态或时令听听' },
-      { id: 'low', code: 'C', label: '微蓄·偏内收：忙了一阵略感倦意，想被温和地托住、轻轻充电' }
+      { id: 'none', code: 'A', label: '没有' },
+      { id: 'mild', code: 'B', label: '有一点不适' },
+      { id: 'unwell', code: 'C', label: '明显不适，不想继续' }
     ]
   },
   {
-    id: 'Q8', kind: 'sound', title: '您今天更想听见哪种颂钵声音质地？（单选）',
-    hint: '根据你偏好的听感选择一项。',
+    id: 'Q8', kind: 'sound', title: '你更偏爱哪种颂钵的听感？',
+    hint: '每段可试听 4 秒，也可以直接选择。',
     options: [
-      { id: 'low', code: 'A', label: '低沉浑厚：慢慢漾开的深层共振，适合放空与安眠' },
-      { id: 'clear', code: 'B', label: '清脆空灵：透亮绵长的泛音，适合净心与轻盈提神' },
-      { id: 'nature', code: 'C', label: '自然融音：颂钵搭配轻柔的雨声、溪流或微风声' }
+      { id: 'low', code: 'A', label: '低沉浑厚，余音绵长' },
+      { id: 'warm', code: 'B', label: '温润柔和，圆润安稳' },
+      { id: 'clear', code: 'C', label: '清亮通透，轻盈明快' }
     ]
   }
 ];
@@ -279,7 +281,9 @@ function isCustomDurationId(id) {
 }
 
 function isComplete(draft) {
-  return Boolean(draft) && QUESTIONS.every(question => isValidAnswer(question, draft.answers && draft.answers[question.id]));
+  // “明显不适，不想继续”是终止筛查，不是可用于生成方案的完整答卷。
+  return Boolean(draft) && draft.answers && draft.answers.Q7 !== 'unwell'
+    && QUESTIONS.every(question => isValidAnswer(question, draft.answers && draft.answers[question.id]));
 }
 
 function questionAt(step) {
@@ -321,7 +325,8 @@ function customOptions() {
   return CUSTOM_PRESETS.map(minutes => ({ minutes, label: `${minutes}${COPY.custom.unit}` }));
 }
 
-// 页面在收到后端推荐后，用真实曲目覆盖这里的默认完成态。
+// 结果展示是固定样稿：不声称由八题计算。仅把“10 分钟”这个时长位改为本次本地选择，
+// 使默认 10 分钟时与原型逐字一致，也不会在用户选择 20/40 分钟后仍展示 10 分钟。
 function buildCompletion(draft) {
   const minutes = selectedMinutes(draft);
   return {
@@ -338,7 +343,8 @@ function buildCompletion(draft) {
   };
 }
 
-// 将界面选项映射为后端问卷评分接口所需的 Q1–Q8 字母。
+// 以旧字典的字母形状写入 globalData，供后续仍读取这些字段的本地页面过渡。
+// 本模块不调用任何接口；新旧题目的计分映射未确认，不把此字典当作正式后端契约。
 function toLegacyState(draft, completion) {
   const answers = {};
   QUESTIONS.forEach(question => {
@@ -347,13 +353,16 @@ function toLegacyState(draft, completion) {
     if (option) answers[question.id] = option.code;
   });
   const direction = DIRECTION_BY_ID[draft.answers.Q1] || DIRECTIONS[0];
+  const discomfortQuestion = QUESTION_BY_ID.Q7;
+  const discomfort = discomfortQuestion.options.find(item => item.id === draft.answers.Q7);
   const sound = QUESTION_BY_ID.Q8.options.find(item => item.id === draft.answers.Q8);
   return {
     emotionId: draft.emotionId || '',
     survey: {
       answers,
+      recommendationAnswers: toRecommendationAnswers(draft),
       event: '没有补充',
-      discomfort: '没有'
+      discomfort: discomfort ? discomfort.label : '没有'
     },
     preferences: {
       goal: direction.goal,
@@ -363,6 +372,31 @@ function toLegacyState(draft, completion) {
     session: { beforeLevel: null, mode: 'bowl' },
     completion
   };
+}
+
+// 原型界面（Q1 四方向、Q7 不适三档、Q8 三种听感）先于后端 v3.1 评分字典存在。
+// 为同时保持原型 UI 与现行推荐接口可用，这里只在提交时把原型选项映射到接口需要的三组字母；
+// 页面展示、草稿和本机记录仍使用原型 id，不改变用户看到的题目与选项。
+const RECOMMENDATION_CHOICES = {
+  Q1: { relax: 'D', sleep: 'F', focus: 'C', meditate: 'B' },
+  // 旧原型 Q7 是“听感不适筛查”，并非后端的“内在能量”三档。
+  // 不能把不适程度伪装成能量强弱：未触发停止的答案只提交中性档，选中“明显不适”则不进入推荐。
+  Q7: { none: 'B', mild: 'B' },
+  Q8: { low: 'A', warm: 'B', clear: 'B' }
+};
+
+function toRecommendationAnswers(draft) {
+  const answers = {};
+  QUESTIONS.forEach(question => {
+    if (RECOMMENDATION_CHOICES[question.id]) {
+      const choice = RECOMMENDATION_CHOICES[question.id][draft.answers[question.id]];
+      if (choice) answers[question.id] = choice;
+      return;
+    }
+    const option = question.options.find(item => item.id === draft.answers[question.id]);
+    if (option) answers[question.id] = option.code;
+  });
+  return answers;
 }
 
 // 问卷是绝对值排版，不能只按 750rpx 宽度缩放：以实际「可用高度 / 原型面板基准高度」计算纵向舒展系数。
@@ -416,5 +450,6 @@ module.exports = {
   customOptions,
   buildCompletion,
   toLegacyState,
+  toRecommendationAnswers,
   viewportFit
 };

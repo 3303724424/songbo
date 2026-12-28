@@ -200,7 +200,7 @@
       >{{copy.duration.confirm}}</view>
     </block>
 
-    <!-- 06 · 问卷推荐结果。 -->
+    <!-- 06 · 本地固定样稿匹配结果。 -->
     <block wx:if="{{kind==='complete'}}">
       <view class="survey-match-title zx-serif">{{completed.title}}</view>
       <view class="survey-match-count zx-en">{{completed.count}}</view>

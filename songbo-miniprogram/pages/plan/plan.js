@@ -4,6 +4,7 @@ const {
   guideOptions,
   nextGuideId
 } = require('../../utils/prototype-device-plan');
+const experienceFlow = require('../../utils/experience-flow');
 const persistence = require('../../utils/prototype-persistence');
 
 Page({
@@ -96,11 +97,35 @@ Page({
     this.rebuildPlan();
   },
 
-  openDevices() {
+  async openDevices() {
+    if (this._starting) return;
     this.rebuildPlan();
     app.globalData.preferences.backgroundKind = this.data.backgroundKind;
     persistence.savePreferences(app.globalData.preferences);
-    wx.navigateTo({ url: '/pages/devices/devices' });
+    const devices = app.globalData.devices || {};
+    const dataMode = devices.dataMode;
+    const validMode = ['simulated_device', 'real_device', 'questionnaire'].includes(dataMode);
+    const deviceReady = dataMode === 'questionnaire'
+      || (dataMode === 'simulated_device' && devices.connected)
+      || (dataMode === 'real_device' && devices.connected && devices.heartRate && devices.consent && devices.synced);
+    if (!validMode || !deviceReady) {
+      wx.showToast({ title: '请先完成手环选择', icon: 'none' });
+      wx.navigateTo({ url: '/pages/devices/devices' });
+      return;
+    }
+    this._starting = true;
+    wx.showLoading({ title: '正在准备体验', mask: true });
+    try {
+      // 新顺序：设备选择 → 问卷 → 五音方案 → 直接创建体验会话并进入聆听。
+      await experienceFlow.start(app, dataMode);
+      wx.hideLoading();
+      wx.navigateTo({ url: '/pages/listening/listening' });
+    } catch (error) {
+      wx.hideLoading();
+      wx.showModal({ title: '暂时无法开始', content: error.message, showCancel: false });
+    } finally {
+      this._starting = false;
+    }
   },
 
   goBack() {

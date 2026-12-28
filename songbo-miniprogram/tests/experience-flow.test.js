@@ -8,19 +8,22 @@ function completedSurvey() {
   const draft = survey.createDraft({});
   draft.answers = {
     Q1: 'sleep', Q2: 'B', Q3: 'C', Q4: 'D', Q5: 'E', Q6: 'A',
-    Q7: 'balanced', Q8: 'clear'
+    Q7: 'none', Q8: 'clear'
   };
   draft.selectedDurationId = '20';
   return survey.toLegacyState(draft, survey.buildCompletion(draft));
 }
 
-test('问卷八题映射为后端所需字母，时长保留用户选择', () => {
+test('原型四方向问卷保留展示答案，并单独映射为后端推荐字母', () => {
   const state = completedSurvey();
   assert.deepEqual(state.survey.answers, {
+    Q1: 'F', Q2: 'B', Q3: 'C', Q4: 'D', Q5: 'E', Q6: 'A', Q7: 'A', Q8: 'C'
+  });
+  assert.deepEqual(state.survey.recommendationAnswers, {
     Q1: 'F', Q2: 'B', Q3: 'C', Q4: 'D', Q5: 'E', Q6: 'A', Q7: 'B', Q8: 'B'
   });
   assert.equal(state.preferences.duration, '20 分钟');
-  assert.equal(survey.DIRECTIONS.length, 6);
+  assert.equal(survey.DIRECTIONS.length, 4);
   assert.deepEqual(survey.QUESTIONS[6].options.map(option => option.code), ['A', 'B', 'C']);
 });
 
@@ -40,7 +43,7 @@ test('不连接手环时使用问卷推荐，不创建模拟设备会话', async
     const session = await flow.start(app, 'questionnaire');
     assert.equal(called.length, 1);
     assert.equal(called[0].path, '/api/questionnaire-plan');
-    assert.equal(called[0].options.data.Q7, 'B');
+    assert.deepEqual(called[0].options.data, { Q1: 'F', Q2: 'B', Q3: 'C', Q4: 'D', Q5: 'E', Q6: 'A', Q7: 'B', Q8: 'B' });
     assert.equal(session.genericAudioId, '01_gong');
     assert.equal(session.durationMinutes, 20);
     assert.equal(session.backgroundKind, 'mixed');

@@ -60,12 +60,13 @@ Page({
     app.globalData.preferences = { ...(app.globalData.preferences || {}), goal };
     // 供 Batch 2 新问卷读取的一次性预选；旧问卷忽略该字段，仍可正常作答。
     app.globalData.surveyPreset = { goalKey: key, goal };
-    wx.navigateTo({ url: '/pages/survey/survey' });
+    // 连接/跳过手表先于问卷；选择结果保存在 globalData.devices，方案页继续时再创建体验。
+    wx.navigateTo({ url: '/pages/devices/devices' });
   },
 
   goSurvey() {
     app.globalData.surveyPreset = null;
-    wx.navigateTo({ url: '/pages/survey/survey' });
+    wx.navigateTo({ url: '/pages/devices/devices' });
   },
 
   tapSearch() {

@@ -43,9 +43,8 @@ page { background: #F4E9DA; }
 .review-consent-box { width: 32rpx; height: 32rpx; border-radius: 8rpx; border: 2rpx solid #9E8D79; display: flex; align-items: center; justify-content: center; font-size: 21rpx; color: #FFF8EA; flex: none; margin-right: 14rpx; box-sizing: border-box; }
 .review-consent-box.is-checked { background: #2B5040; border-color: #2B5040; }
 .review-consent-text { font-size: 23rpx; color: #7B6A58; line-height: 1.5; }
-.review-status { margin-top: 16rpx; padding: 0 2rpx; font-size: 20rpx; color: #A18F7D; letter-spacing: .3rpx; }
+.review-demo-note { margin-top: 16rpx; padding: 0 2rpx; font-size: 20rpx; color: #A18F7D; letter-spacing: .3rpx; }
 .review-save-error { margin-top: 18rpx; padding: 14rpx 20rpx; border-radius: 16rpx; background: #F4DDD2; color: #8F3D28; font-size: 22rpx; line-height: 1.5; }
 .review-primary { margin-top: 84rpx; height: 96rpx; border-radius: 999rpx; display: flex; align-items: center; justify-content: center; background: #263A23; color: #FFF5E2; font-family: "Noto Serif SC", "Noto Sans Symbols 2", serif; font-size: 32rpx; letter-spacing: 2rpx; box-shadow: 0 10rpx 24rpx rgba(20, 50, 32, .2); }
 .review-primary-pressed { opacity: .86; transform: scale(.995); }
 .review-pressed { opacity: .8; }
-.review-download { background: transparent; color: #1F493C; border: 2rpx solid #1F493C; box-shadow: none; }

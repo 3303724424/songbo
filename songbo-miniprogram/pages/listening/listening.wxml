@@ -16,7 +16,7 @@
     </view>
   </view>
 
-  <view wx:if="{{audioErrorMessage}}" class="player-audio-error" bindtap="retryAudio" aria-role="button" aria-label="重试音频">
+  <view wx:if="{{audioError}}" class="player-audio-error" bindtap="retryAudio" aria-role="button" aria-label="重试音频">
     <text>{{audioErrorMessage}}</text>
     <text class="player-audio-retry">重试</text>
   </view>
@@ -35,7 +35,6 @@
   </view>
 
   <view class="heart-card">
-    <canvas type="2d" id="playerVisuals" class="player-visuals-canvas"></canvas>
     <view class="heart-row">
       <view class="heart-left">
         <image class="heart-icon" src="/assets/prototype/icons/heart-line.svg" mode="aspectFit" />
@@ -71,16 +70,41 @@
       <view wx:elif="{{view.running}}" class="pause-bars"><text></text><text></text></view>
       <view wx:else class="play-triangle"></view>
     </view>
-    <view id="player-sound-btn" class="ctrl-small {{backgroundMuted ? 'is-muted' : ''}}" bindtap="switchSound" hover-class="player-pressed" aria-label="背景声开关">
+    <view id="player-sound-btn" class="ctrl-small" bindtap="switchSound" hover-class="player-pressed" aria-role="button" aria-label="切换声音">
       <text class="ctrl-note">♪</text>
     </view>
   </view>
 
   <view class="player-actions">
     <view id="player-end-btn" class="player-end-btn" bindtap="openEndConfirm" hover-class="player-pressed" aria-role="button" aria-label="结束体验">{{view.endLabel}}</view>
-    <view id="player-volume-btn" class="player-volume-btn {{showVolume ? 'is-open' : ''}}" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="音量">
+    <view id="player-volume-btn" class="player-volume-btn {{activeSheet === 'volume' ? 'is-open' : ''}}" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="音量">
       <image class="player-volume-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
       <text>{{view.volumeLabel}}</text>
+    </view>
+  </view>
+
+  <!-- 原型 26:511 / 26:512 / 26:516 共用底部抽屉；选择仅在本层草稿，点“完成”才生效。 -->
+  <view wx:if="{{activeSheet}}" class="player-sheet-mask" bindtap="closeSheet">
+    <view class="player-sheet" catchtap="noop">
+      <view class="player-sheet-head">
+        <text class="player-sheet-title">{{sheetTitle}}</text>
+        <text class="player-sheet-en">{{sheetEn}}</text>
+      </view>
+      <view class="player-sheet-options">
+        <view
+          wx:for="{{sheetOptions}}"
+          wx:key="id"
+          id="sheet-option-{{item.id}}"
+          class="player-sheet-option {{item.selected ? 'is-selected' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="selectSheetOption"
+          hover-class="player-pressed"
+          aria-role="radio"
+          aria-checked="{{item.selected}}"
+        >{{item.label}}</view>
+      </view>
+      <view class="player-sheet-note">{{sheetNote}}</view>
+      <view class="player-sheet-done" bindtap="completeSheet" hover-class="player-pressed" aria-role="button" aria-label="完成">完成</view>
     </view>
   </view>
 
@@ -98,14 +122,5 @@
         <view class="end-action end-quit" bindtap="confirmEnd" hover-class="end-pressed">{{view.confirmEnd}}</view>
       </view>
     </view>
-  </view>
-</view>
-
-<view wx:if="{{showVolume}}" class="player-sheet-mask" bindtap="toggleVolume">
-  <view class="player-sheet player-volume-panel" catchtap="noop">
-    <view class="volume-panel-head"><text>颂钵音量</text><text>{{bowlVolumePercent}}%</text></view>
-    <slider class="volume-slider" min="0" max="100" value="{{bowlVolumePercent}}" data-kind="bowl" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
-    <view class="volume-panel-head"><text>背景声音量</text><text>{{backgroundVolumePercent}}%</text></view>
-    <slider class="volume-slider" min="0" max="100" value="{{backgroundVolumePercent}}" data-kind="background" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
   </view>
 </view>

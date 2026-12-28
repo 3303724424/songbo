@@ -294,7 +294,7 @@ function createDetailPageDefinition(key, app) {
     },
     goSurvey() {
       if (app && app.globalData) app.globalData.surveyPreset = null;
-      wx.navigateTo({ url: '/pages/survey/survey' });
+      wx.navigateTo({ url: '/pages/devices/devices' });
     },
     goBack() {
       if (getCurrentPages().length > 1) wx.navigateBack();

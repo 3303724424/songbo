@@ -1012,7 +1012,10 @@ module.exports = {
             if (finalStatus.heartRateTimeline) app.globalData.session.heartRateTimeline = finalStatus.heartRateTimeline;
             if (finalStatus.clock != null) app.globalData.session.elapsedSeconds = Math.max(0, Number(finalStatus.clock) || 0);
           } catch (error) {
-            // 尚未开始播放时后端不接受 stop，直接进入复测页关闭会话。
+            // 基线采集阶段或尚未进入颂钵播放时后端不接受 stop；先正常关闭会话，
+            // 让复测页仍可在 ended 状态提交自评，而不是把未关闭的会话留在后台。
+            try { await api.closeSession(this.sessionId); }
+            catch (closeError) { console.warn('结束后端会话失败', closeError && closeError.message); }
           }
         }
         wx.redirectTo({ url: '/pages/review/review', fail: () => {
@@ -1045,4 +1048,3 @@ module.exports = {
     setTimeout(() => wx.reLaunch({ url: '/pages/home/home' }), 500);
   }
 };
-

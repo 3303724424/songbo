@@ -94,7 +94,7 @@ delete global.wx;
   audio.play = () => p.setData({ paused: false });
   await p.retryAudio();
   assert.equal(p.data.audioErrorMessage, '');
-  assert.equal(p.data.view.title, '云间松风');
+  assert.equal(p.data.view.title, '五音声浴');
   assert.equal(p.data.view.running, true);
   const review = load('review');
   const read = wx.getStorageSync, write = wx.setStorageSync;
@@ -109,7 +109,7 @@ delete global.wx;
   assert.equal(gd.lastReviewRecord, undefined);
   wx.setStorageSync = write;
   await review.pressPrimary();
-  assert.equal(storage.songbo_saved_records.length, 1);
+  assert.equal(storage.songbo_prototype_reviews_v1.length, 1);
   assert.equal(review.data.saveError, '');
   assert.deepEqual(routes, ['/pages/home/home']);
 }
