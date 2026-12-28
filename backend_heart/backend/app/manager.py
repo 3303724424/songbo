@@ -34,7 +34,7 @@ class SessionManager:
         self.sessions: dict[str, Session] = {}
 
     # ------------------------------------------------------------------ 创建 ----
-    def create(self, req: SessionCreateRequest) -> Session:
+    def create(self, req: SessionCreateRequest, session_id: str | None = None) -> Session:
         settings: Settings = resolve(req.demoMode)
         if req.dataMode == "real_device" and req.sourceMode is not SourceMode.PPG:
             raise SessionError("真实手环会话必须使用 PPG 数据源")
@@ -55,7 +55,12 @@ class SessionManager:
         except KeyError as exc:
             raise SessionError(str(exc)) from exc
 
-        session_id = uuid.uuid4().hex[:12]
+        if session_id is not None:
+            session_id = str(session_id)
+            if not session_id or not all(ch.isalnum() or ch in "-_" for ch in session_id):
+                raise SessionError("session_id 只能包含字母、数字、- 和 _")
+        else:
+            session_id = uuid.uuid4().hex[:12]
         hub = None if req.sourceMode is SourceMode.SIMULATION else self.hub
         if req.sourceMode is SourceMode.PPG:
             hub = self.ppg_hub

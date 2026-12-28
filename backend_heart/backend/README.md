@@ -114,10 +114,26 @@ cd D:\projects\Agent_test\trae\songbo_proj_rebuild\草稿箱\songbo-qianduan\bac
 }
 ```
 
+## MOCK 数据与全场景联调（本地无数据时）
+
+仓库已带一套可复现的本地 mock 数据工具（不改业务逻辑、复用真实状态机/存储）：
+
+```powershell
+cd backend_heart\backend
+python -m scripts.mock_data serve --port 8005 --reset   # 启动 mock 服务（默认端口与小程序一致）
+python -m scripts.mock_data drive --scenario all        # 进程内自测 15 个场景/边界流程
+python -m scripts.mock_data smoke                       # 关键 API 链路冒烟
+python -m scripts.mock_data list                        # 查看场景与边界清单
+```
+
+启动后会打印预置账号、`deviceId`、登录用 `loginCode`、令牌与会话；默认 3 个账号各 4 条带完整心率/紧绷曲线的体验记录，覆盖全部 8 个固定场景与 7 个边界流程（拒绝、人声引导、暂停恢复、自定义 600s、仅问卷、mock PPG 真实手环链路、雷达入口），生成物在 `backend/data/mock/`（已 `.gitignore`）。完整命令、重置方式、接口覆盖与已知边界见 [MOCK_DATA.md](MOCK_DATA.md)。
+
 ## 测试
 
 ```powershell
 python -m pytest -q
 ```
+
+mock 工具专项测试：`python -m pytest -q tests/test_mock_data.py`（需 `requirements.txt`；运行硬件 PPG 信号测试还需 `requirements-hardware.txt` 中的 scipy 等）。
 
 系统用于放松辅助，不提供医疗诊断，也不承诺颂钵音频的治疗效果。

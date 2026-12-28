@@ -81,8 +81,9 @@ def _signing_secret() -> bytes:
     return secret.encode("utf-8")
 
 
-def issue_token(user_id: str) -> str:
-    payload = {"sub": user_id, "exp": int(time.time()) + 30 * 86400}
+def issue_token(user_id: str, now: float | None = None) -> str:
+    """签发登录令牌；``now`` 可注入，供 mock/测试做可复现的时间基准。"""
+    payload = {"sub": user_id, "exp": int(now if now is not None else time.time()) + 30 * 86400}
     body = base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode()).rstrip(b"=").decode()
     signature = hmac.new(_signing_secret(), body.encode(), hashlib.sha256).hexdigest()
     return f"{body}.{signature}"
