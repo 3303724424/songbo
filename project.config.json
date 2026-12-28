@@ -1,0 +1,362 @@
+{
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "pages/preferences"
+      },
+      {
+        "type": "folder",
+        "value": "pages/player"
+      },
+      {
+        "type": "folder",
+        "value": "pages/article"
+      },
+      {
+        "type": "folder",
+        "value": "pages/experience"
+      },
+      {
+        "type": "folder",
+        "value": "pages/splash"
+      },
+      {
+        "type": "folder",
+        "value": "tests"
+      },
+      {
+        "type": "file",
+        "value": "utils/catalog.js"
+      },
+      {
+        "type": "file",
+        "value": "assets/article-pause-care.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/article-sound-rhythm.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/article-volume-check.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/boyu-logo.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/cover-focus-echo.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/cover-moonlight.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/cover-morning-light.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/cover-pine-wind.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/cover-rain-eaves.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/cover-still-water.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/evaluate.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/headphones.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/play.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/player-arm.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/player-body.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/player-bowl.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/player-figure.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/player-hero-crop.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/player-hero-reference.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/about.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/devices.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/exp-0.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/exp-1.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/exp-2.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/exp-3.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/feedback.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/help.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/preference.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/privacy.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/records.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/profile-icons/sound.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/audio-focus.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/audio-moon.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/audio-morning.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/audio-quiet.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/audio-still-water.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/quick-focus.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/quick-relax.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/quick-sleep.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/search.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/survey-focus-active.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/survey-focus.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/survey-meditate-active.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/survey-meditate.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/survey-relax-active.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/survey-relax.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/survey-sleep-active.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/icons/survey-sleep.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/category-meditation.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/category-nature.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/category-soundbowl.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/hero-trend.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/nature-rain.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/nature-stream.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/nature-wind.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/thumb-focus.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/thumb-moon.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/thumb-morning.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/thumb-quiet.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/thumb-rain.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/original/thumb-still-water.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/prototype/survey-hero.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/shield.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/singing-bowl-home.jpg"
+      },
+      {
+        "type": "file",
+        "value": "assets/speaker.svg"
+      },
+      {
+        "type": "file",
+        "value": "boyu-logo.svg"
+      },
+      {
+        "type": "file",
+        "value": "evaluate.svg"
+      },
+      {
+        "type": "file",
+        "value": "headphones.svg"
+      },
+      {
+        "type": "file",
+        "value": "play.svg"
+      },
+      {
+        "type": "file",
+        "value": "shield.svg"
+      },
+      {
+        "type": "file",
+        "value": "speaker.svg"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/NotoSerifSC-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/NotoSansSC-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/Tinos-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/Arimo-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/NotoSansSymbols-Regular-subset.woff2"
+      },
+      {
+        "type": "file",
+        "value": "assets/fonts/NotoSansSymbols2-Regular-subset.woff2"
+      }
+    ],
+    "include": []
+  },
+  "appid": "wx8e985c32c4249e4d",
+  "editorSetting": {},
+  "miniprogramRoot": "songbo-miniprogram/"
+}
