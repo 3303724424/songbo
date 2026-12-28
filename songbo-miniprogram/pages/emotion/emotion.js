@@ -32,7 +32,7 @@ Page({
       emotionId,
       directionId: survey.directionForEmotion(emotionId)
     };
-    wx.navigateTo({ url: '/pages/survey/survey' });
+    wx.navigateTo({ url: '/pages/devices/devices?flow=survey' });
   },
 
   goBack() {

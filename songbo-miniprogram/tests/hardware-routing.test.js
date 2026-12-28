@@ -72,8 +72,8 @@ require('node:test')('问卷、模拟和真实设备沿用同一份方案，真�
   assert.equal(plan.data.copy.trackTitle, '角音《舒展》');
   plan.selectGuide({ currentTarget: { dataset: { id: 'moon' } } });
   plan.selectBackground({ currentTarget: { dataset: { id: 'story' } } });
-  plan.openDevices();
   const device = load('devices');
+  device.onLoad({ flow: 'survey' });
   const requests = [];
   let usable = false;
   wx.request = opts => {
@@ -82,6 +82,8 @@ require('node:test')('问卷、模拟和真实设备沿用同一份方案，真�
     opts.success({ statusCode: 200, data });
   };
   await device.skipDevice();
+  assert.equal(routes.at(-1), '/pages/survey/survey');
+  await plan.openDevices();
   assert.equal(requests.length, 0);
   assert.equal(gd.session.genericAudioId, '02_jue');
   assert.equal(gd.session.guideId, 'moon');
@@ -91,6 +93,8 @@ require('node:test')('问卷、模拟和真实设备沿用同一份方案，真�
   assert.equal(requests.length, 0);
   device.toggleConsent();
   await device.syncBaseline();
+  assert.equal(routes.at(-1), '/pages/survey/survey');
+  await plan.openDevices();
   assert.equal(requests[0].data.sourceMode, 'simulation');
   await device.connectOther();
   assert.equal(device.data.connected, false);
@@ -100,6 +104,8 @@ require('node:test')('问卷、模拟和真实设备沿用同一份方案，真�
   assert.equal(device.data.syncReady, false);
   device.toggleConsent();
   await device.syncBaseline();
+  assert.equal(routes.at(-1), '/pages/survey/survey');
+  await plan.openDevices();
   const body = requests.filter(r => r.url.endsWith('/sessions')).at(-1).data;
   assert.equal(body.sourceMode, 'ppg');
   assert.equal(body.totalSeconds, 1080);

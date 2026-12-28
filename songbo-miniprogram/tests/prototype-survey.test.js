@@ -254,7 +254,7 @@ function fire(ms) {
     home.goGoal({ currentTarget: { dataset: { key: 'sleep', goal: '准备入睡' } } });
     assert.equal(runtime.app.globalData.preferences.goal, '准备入睡');
     assert.deepEqual(runtime.app.globalData.surveyPreset, { goalKey: 'sleep', goal: '准备入睡' });
-    assert.deepEqual(runtime.calls.find(item => Array.isArray(item) && item[0] === 'navigateTo')[1], { url: '/pages/survey/survey' });
+    assert.deepEqual(runtime.calls.find(item => Array.isArray(item) && item[0] === 'navigateTo')[1], { url: '/pages/devices/devices?flow=survey' });
     home.onUnload();
 
     let page = newPage();
@@ -442,7 +442,7 @@ function fire(ms) {
     page.openDevices();
     assert.deepEqual(runtime.calls.filter(item => Array.isArray(item)), [
       ['navigateTo', { url: '/pages/plan/plan' }],
-      ['navigateTo', { url: '/pages/devices/devices' }]
+      ['navigateTo', { url: '/pages/plan/plan' }]
     ]);
 
     // 返回：完成→时长→Q8 回显；再次确认 40 分钟重新请求方案。

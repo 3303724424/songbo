@@ -5,6 +5,7 @@ const {
   nextGuideId
 } = require('../../utils/prototype-device-plan');
 const persistence = require('../../utils/prototype-persistence');
+const flow = require('../../utils/experience-flow');
 
 Page({
   data: {
@@ -76,7 +77,7 @@ Page({
         meta: `根据问卷推荐 · ${minutes} 分钟`,
         reasoning: recommendation.reason || '已根据你的问卷结果推荐颂钵。连接手环后将结合生理数据调整。',
         deviceNote: '连接手环时会在开场引导期间采集基线；不连接则仅按问卷推荐。',
-        demoNote: '' }
+        demoNote: '', devicesLabel: '开始体验' }
     });
     return plan;
   },
@@ -96,11 +97,24 @@ Page({
     this.rebuildPlan();
   },
 
-  openDevices() {
+  async openDevices() {
+    if (this.starting) return;
     this.rebuildPlan();
     app.globalData.preferences.backgroundKind = this.data.backgroundKind;
     persistence.savePreferences(app.globalData.preferences);
-    wx.navigateTo({ url: '/pages/devices/devices' });
+    const devices = app.globalData.devices || {};
+    const dataMode = devices.heartRate && devices.consent ? devices.dataMode : 'questionnaire';
+    this.starting = true;
+    wx.showLoading({ title: '正在准备体验', mask: true });
+    try {
+      await flow.start(app, dataMode);
+      wx.navigateTo({ url: '/pages/listening/listening' });
+    } catch (error) {
+      wx.showModal({ title: '暂时无法开始', content: error.message, showCancel: false });
+    } finally {
+      this.starting = false;
+      wx.hideLoading();
+    }
   },
 
   goBack() {

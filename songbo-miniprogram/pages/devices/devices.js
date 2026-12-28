@@ -10,9 +10,9 @@ const persistence = require('../../utils/prototype-persistence');
 Page({
   data: {
     statusBarHeight: 20,
-    copy: { ...COPY, idleMeta: '可选模拟数据或本机硬件采集服务',
+    copy: { ...COPY, lead: '选择是否连接手环，然后填写问卷。', idleMeta: '可选模拟数据或本机硬件采集服务',
       connectedName: '手环数据', connectedMeta: '将在开场引导期间采集体征',
-      connectedStatus: '已选择', syncLabel: '开始体验', sheetDevice: '使用模拟手环数据',
+      connectedStatus: '已选择', syncLabel: '继续填写问卷', sheetDevice: '使用模拟手环数据',
       sheetOther: '连接本机硬件采集服务', demoNote: '模拟手环用于演示；真实手环需先启动本机采集服务。' },
     connected: false,
     consent: false,
@@ -21,7 +21,8 @@ Page({
     dataMode: ''
   },
 
-  onLoad() {
+  onLoad(options) {
+    this.surveyFirst = options && options.flow === 'survey';
     try {
       const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
       if (info && info.statusBarHeight) this.setData({ statusBarHeight: info.statusBarHeight });
@@ -113,6 +114,10 @@ Page({
 
   async begin(dataMode) {
     if (this._starting || this._connecting) return;
+    if (this.surveyFirst) {
+      wx.navigateTo({ url: '/pages/survey/survey' });
+      return;
+    }
     try { flow.choices(app); }
     catch (error) {
       wx.navigateTo({ url: '/pages/survey/survey' });

@@ -82,7 +82,7 @@ const COPY = {
     feedback: '已根据本次问卷生成推荐。',
     deviceNote: '连接手环可查看心率变化，不连接也可以聆听。',
     primary: '查看我的五音方案',
-    secondary: '继续设置设备'
+    secondary: '继续设置声音'
   },
   a11y: {
     back: '返回',

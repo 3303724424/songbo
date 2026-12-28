@@ -375,7 +375,7 @@ Page({
   },
 
   openDevices() {
-    wx.navigateTo({ url: '/pages/devices/devices' });
+    this.openPlan();
   },
 
   noop() {}

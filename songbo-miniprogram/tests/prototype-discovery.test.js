@@ -134,7 +134,7 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
   assert.equal(page.data.hearted, true);
   page.goSurvey();
   assert.equal(app.globalData.surveyPreset, null);
-  assert.equal(wx.calls.includes('navigateTo:/pages/survey/survey'), true);
+  assert.equal(wx.calls.includes('navigateTo:/pages/devices/devices?flow=survey'), true);
   page.onHide();
   assert.equal(wx.calls[wx.calls.length - 1], 'pause');
   page.onUnload();
@@ -207,7 +207,7 @@ global.getCurrentPages = () => [{ route: 'pages/home/home' }, { route: 'pages/so
   assert.equal(app.globalData.emotionPreset, 'sad');
   assert.equal(app.globalData.surveyPreset.emotionId, 'sad');
   assert.equal(app.globalData.surveyPreset.directionId, 'relax');
-  assert.equal(wx.calls.includes('navigateTo:/pages/survey/survey'), true);
+  assert.equal(wx.calls.includes('navigateTo:/pages/devices/devices?flow=survey'), true);
   page.goBack();
   assert.equal(wx.calls.includes('navigateBack'), true);
 }
