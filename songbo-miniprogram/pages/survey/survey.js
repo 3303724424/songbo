@@ -37,8 +37,8 @@ Page({
     durationOptions: [],
     selectedDurationId: '10',
     durationSummary: '',
-    customOptions: survey.customOptions(),
-    sheetMinutes: 5,
+    durationLimits: survey.DURATION_LIMITS,
+    sheetMinutes: survey.sheetInitialMinutes(),
     showCustom: false,
     completed: null,
     playingId: '',
@@ -151,7 +151,6 @@ Page({
       selectedDurationId: draft.selectedDurationId,
       isCustomSelected: survey.isCustomDurationId(draft.selectedDurationId),
       durationSummary: survey.durationSummary(draft.selectedDurationId, draft.customMinutes),
-      customOptions: survey.customOptions(),
       sheetMinutes: survey.sheetInitialMinutes(draft),
       completed: step === 9 ? survey.buildCompletion(draft) : null
     };
@@ -275,15 +274,15 @@ Page({
     this.setData({ showCustom: false });
   },
 
-  selectSheetPreset(e) {
-    const minutes = Number(e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.minutes : 0);
-    if (!survey.CUSTOM_PRESETS.includes(minutes)) return;
+  changeSheetMinutes(e) {
+    const minutes = Number(e.detail.value);
+    if (!this.data.showCustom || !survey.isCustomMinutes(minutes)) return;
     this.setData({ sheetMinutes: minutes });
   },
 
   confirmCustom() {
     const minutes = Number(this.data.sheetMinutes);
-    if (!survey.CUSTOM_PRESETS.includes(minutes)) return;
+    if (!this.data.showCustom || this.data.step !== 8 || !survey.isCustomMinutes(minutes)) return;
     const draft = survey.clone(this._draft);
     draft.selectedDurationId = `custom-${minutes}`;
     draft.customMinutes = minutes;

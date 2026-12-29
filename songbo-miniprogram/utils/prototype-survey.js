@@ -4,7 +4,7 @@ const TOTAL_QUESTIONS = 8;
 const ADVANCE_DELAY_MS = 180;
 const DEFAULT_DIRECTION = 'relax';
 const DEFAULT_DURATION = '10';
-const CUSTOM_PRESETS = [5, 15, 30, 45];
+const DEFAULT_CUSTOM_MINUTES = 5;
 const DURATION_LIMITS = { min: 1, max: 60 };
 
 const COPY = {
@@ -229,7 +229,7 @@ function createDraft(options) {
     entryPreset: Boolean(directionId),
     emotionId,
     selectedDurationId: DEFAULT_DURATION,
-    customMinutes: CUSTOM_PRESETS[0]
+    customMinutes: DEFAULT_CUSTOM_MINUTES
   };
 }
 
@@ -256,7 +256,6 @@ function restoreDraft(input) {
   }
   let selectedDurationId = typeof input.selectedDurationId === 'string' ? input.selectedDurationId : DEFAULT_DURATION;
   if (!isPresetDuration(selectedDurationId) && !isCustomDurationId(selectedDurationId)) selectedDurationId = DEFAULT_DURATION;
-  const custom = Number(input.customMinutes);
   return {
     version: VERSION,
     status: 'in_progress',
@@ -265,7 +264,7 @@ function restoreDraft(input) {
     entryPreset: Boolean(input.entryPreset),
     emotionId: EMOTION_PRESETS[input.emotionId] ? input.emotionId : '',
     selectedDurationId,
-    customMinutes: CUSTOM_PRESETS.includes(custom) ? custom : CUSTOM_PRESETS[0]
+    customMinutes: sheetInitialMinutes({ selectedDurationId, customMinutes: input.customMinutes })
   };
 }
 
@@ -273,9 +272,13 @@ function isPresetDuration(id) {
   return DURATIONS.some(option => option.id === id);
 }
 
+function isCustomMinutes(minutes) {
+  return Number.isInteger(minutes) && minutes >= DURATION_LIMITS.min && minutes <= DURATION_LIMITS.max;
+}
+
 function isCustomDurationId(id) {
-  if (typeof id !== 'string' || !id.startsWith('custom-')) return false;
-  return CUSTOM_PRESETS.includes(Number(id.slice(7)));
+  if (typeof id !== 'string' || !/^custom-[1-9]\d*$/.test(id)) return false;
+  return isCustomMinutes(Number(id.slice(7)));
 }
 
 function isComplete(draft) {
@@ -306,8 +309,10 @@ function durationSummary(selectedDurationId, customMinutes) {
 }
 
 function sheetInitialMinutes(draft) {
+  const id = draft && draft.selectedDurationId;
+  if (isCustomDurationId(id)) return Number(id.slice(7));
   const minutes = Number(draft && draft.customMinutes);
-  return CUSTOM_PRESETS.includes(minutes) ? minutes : CUSTOM_PRESETS[0];
+  return isCustomMinutes(minutes) ? minutes : DEFAULT_CUSTOM_MINUTES;
 }
 
 function selectedMinutes(draft) {
@@ -315,10 +320,6 @@ function selectedMinutes(draft) {
   if (isCustomDurationId(id)) return Number(id.slice(7));
   const option = DURATIONS.find(item => item.id === id) || DURATIONS[1];
   return option.minutes;
-}
-
-function customOptions() {
-  return CUSTOM_PRESETS.map(minutes => ({ minutes, label: `${minutes}${COPY.custom.unit}` }));
 }
 
 // 页面在收到后端推荐后，用真实曲目覆盖这里的默认完成态。
@@ -386,7 +387,6 @@ module.exports = {
   ADVANCE_DELAY_MS,
   DEFAULT_DIRECTION,
   DEFAULT_DURATION,
-  CUSTOM_PRESETS,
   DURATION_LIMITS,
   COPY,
   DIRECTIONS,
@@ -406,6 +406,7 @@ module.exports = {
   restoreDraft,
   isValidAnswer,
   isPresetDuration,
+  isCustomMinutes,
   isCustomDurationId,
   isComplete,
   questionAt,
@@ -413,7 +414,6 @@ module.exports = {
   durationSummary,
   sheetInitialMinutes,
   selectedMinutes,
-  customOptions,
   buildCompletion,
   toLegacyState,
   viewportFit
