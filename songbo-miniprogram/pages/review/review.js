@@ -74,7 +74,9 @@ Page({
     const session = app.globalData.session || {};
     session.recordId = session.recordId || session.backendSessionId || `local-${Date.now()}`;
     session.completedAt = session.completedAt || Date.now();
+    const name = (app.globalData.user || {}).name || '';
     return { id: session.recordId, sessionId: session.backendSessionId || null,
+      name,
       at: session.completedAt, durationSeconds: Math.max(0, Number(session.elapsedSeconds) || 0),
       timeline: session.timeline || [], heartRateTimeline: session.heartRateTimeline || [],
       dataMode: session.mode === 'generic' ? 'preview' : (session.dataMode || 'questionnaire'),

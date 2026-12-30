@@ -97,6 +97,11 @@ function download(record) {
                   statusCode,
                   code: 'REPORT_INVALID_CURVE'
                 }))
+              } else if (statusCode === 503) {
+                finish(createError('报告服务暂不可用，请稍后再试', {
+                  statusCode,
+                  code: 'REPORT_UNAVAILABLE'
+                }))
               } else {
                 finish(createError(`报告生成失败（HTTP ${statusCode}）`, {
                   statusCode,

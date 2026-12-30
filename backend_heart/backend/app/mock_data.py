@@ -35,7 +35,7 @@ from .five_tone import TONE_NAMES, score as score_five_tone
 from .manager import SessionManager
 from .ppg_adapter import PPGPacket, device_status, to_frame
 from .records_db import SQLiteRecordRepository
-from .report_template_pdf import render_report
+from .report_word import render_report
 from .scenarios import SCENARIOS
 from .schemas import (
     BaselineSelfReportRequest,

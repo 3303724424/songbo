@@ -137,3 +137,11 @@ python -m pytest -q
 mock 工具专项测试：`python -m pytest -q tests/test_mock_data.py`（需 `requirements.txt`；运行硬件 PPG 信号测试还需 `requirements-hardware.txt` 中的 scipy 等）。
 
 系统用于放松辅助，不提供医疗诊断，也不承诺颂钵音频的治疗效果。
+# 小程序体验报告
+
+体验结束页与历史记录页调用 `POST /api/reports/pdf`。服务按实际推荐的五音曲目选择 `app/data/report_templates/word/` 中的 Word 模板，把本次体验记录填进独立文本框，再转换为 PDF。原 A4 PDF 保存在同一目录的上一级，作为模板背景与边框的设计基准。缺失的生理指标和自评分不会用样板数值补齐。有问卷答案时，PDF 包含问卷附页。
+
+本机 Windows 默认使用 WPS。请用已能打开 WPS 的 Windows 用户运行后端。设置 `SONGBO_REPORT_OFFICE=word` 可选择 Microsoft Word，设置为 `libreoffice` 可选择 LibreOffice。非 Windows 默认使用 LibreOffice，可用 `SONGBO_REPORT_SOFFICE` 指定程序路径。转换环境应安装与报告一致的中文字体，必要时同时配置 `SONGBO_REPORT_FONT_FILE` 和 `SONGBO_REPORT_FONT_FAMILY`。本项目的 WPS 导出已实测，切换转换程序前需重新验收五套版面。
+
+从后端目录用虚拟环境执行 `python -m scripts.build_word_report_templates` 可重建五份模板。设置 `SONGBO_TEST_WORD_EXPORT=1` 后运行 `python -m pytest tests/test_word_reports.py`，可分别检查有手环与无手环报告的文字和图表边界。
+
