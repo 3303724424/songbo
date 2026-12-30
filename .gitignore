@@ -21,3 +21,6 @@ backend_heart/故事/
 backend_heart/自然/
 backend_heart/音频001_拍频分区/
 backend_heart/人声引导.mp3
+
+# ccy 后端的本地会话数据
+data/sessions/

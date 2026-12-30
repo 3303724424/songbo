@@ -1,5 +1,12 @@
 # 钵语知心 · 五音交互版（当前项目）
 
+## 集成分支的运行入口
+
+- 微信小程序及 PDF 报告使用当前分支的实现。微信开发者工具导入 `songbo-miniprogram/`。现有小程序服务入口与 PDF 下载接口位于 [backend_heart/backend](backend_heart/backend/README.md)。
+- `ccy` 的当前算法服务在 [backend](backend/README.md)。在该目录运行 `python -m uvicorn app.main:app --host 127.0.0.1 --port 8006` 可独立验收。算法说明在 [backend/docs](backend/docs)。
+- 两套服务的会话接口和数据结构不同。小程序与 `ccy` 算法打通需要接口适配。
+
+
 > **现行版本（2026-12-28 V5）**：设备前置，流程为 首页→设备准备→五音匹配（问卷/时长/完成）→方案确认→聆听→复测→档案；三阶段进度贯穿三页。档案页支持真实后端生成并下载 PDF，缺失实测字段如实留空。前端自动化40/40；后端新增PDF回归。当前协作交接请先读 [`songbo-miniprogram/Agent.md`](songbo-miniprogram/Agent.md)；本文件与根 `Agent.md` 下文为历史基线记录，冲突时以 V5 源码、测试和最新提交为准。
 
 本仓库是「钵语知心」颂钵助眠/放松项目的统一目录。当前可运行、可验收的主线是 `songbo-miniprogram/` 下的**原生微信小程序五音交互前端**：它可以在微信开发者工具中直接导入，纯本地运行，不依赖后端、真实蓝牙手环或账号云端。

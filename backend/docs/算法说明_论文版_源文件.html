@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>颂钵声景放松辅助系统的状态判定与音频匹配算法</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "SimSun", "宋体", serif;
+    font-size: 10.5pt;
+    line-height: 1.78;
+    color: #1a1a1a;
+    margin: 0;
+    text-align: justify;
+  }
+  h1 {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 17pt;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.45;
+    margin: 0 0 6px 0;
+    letter-spacing: 0.5px;
+  }
+  .subtitle {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 10.5pt;
+    color: #444;
+    text-align: center;
+    margin: 0 0 10px 0;
+  }
+  .meta {
+    font-size: 8.8pt;
+    color: #666;
+    text-align: center;
+    border-top: 1px solid #bbb;
+    border-bottom: 1px solid #bbb;
+    padding: 5px 0;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 12pt;
+    font-weight: 700;
+    margin: 18px 0 7px 0;
+    padding-left: 8px;
+    border-left: 3px solid #333;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 10.8pt;
+    font-weight: 700;
+    margin: 12px 0 5px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 7px 0; text-indent: 2em; }
+  p.noindent { text-indent: 0; }
+  .abstract {
+    font-size: 9.6pt;
+    line-height: 1.7;
+    background: #f6f6f4;
+    border: 1px solid #dcdcd6;
+    padding: 10px 13px;
+    margin-bottom: 8px;
+  }
+  .abstract p { text-indent: 0; margin: 0 0 5px 0; }
+  .abstract .kw { margin-bottom: 0; }
+  .formula {
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 11pt;
+    margin: 9px 0;
+    text-indent: 0;
+  }
+  .formula i { font-style: italic; }
+  .note {
+    font-size: 9pt;
+    color: #555;
+    border-left: 2px solid #c8c8c0;
+    padding-left: 10px;
+    margin: 8px 0 10px 0;
+    text-indent: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.4pt;
+    margin: 8px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #b9b9b2;
+    padding: 4px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-weight: 700;
+    background: #efefec;
+  }
+  .refs { font-size: 8.8pt; line-height: 1.62; }
+  .refs p {
+    text-indent: -1.9em;
+    padding-left: 1.9em;
+    margin: 0 0 5px 0;
+  }
+  .refs .doi { color: #24486e; word-break: break-all; }
+  .avoid { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>颂钵声景放松辅助系统的<br>状态判定与音频匹配算法</h1>
+<div class="subtitle">工程实现说明与文献依据</div>
+<div class="meta">版本 v0.11.0　·　引擎 b-engine-0.11.0　·　规则 relaxation-rules-1.0.0　·　2026 年 12 月</div>
+
+<div class="abstract">
+<p><strong>摘要：</strong>本文说明一套面向颂钵声景放松辅助的实时状态判定与音频匹配算法。系统只采集心率与心率变异性（RMSSD）两项心血管自主神经指标，以个人基线为参照做稳健标准化，经信号质量、体动、关键字段缺失、设备断连与数据时延五道门禁后，将两指标合成一维放松度并划分为紧张、偏紧、平和、放松四档；通过迟滞、滑窗平滑与持续时间确认抑制边界抖动，再把放松度连续映射为目标基频，在 223 条真实颂钵音频中按档位互补、镇静度贴合与基频贴合排序选曲。系统不含任何训练模型，输出仅用于放松辅助，不作医疗诊断，不承诺疗效。本文为方法说明，不报告对照实验数据。</p>
+<p class="kw"><strong>关键词：</strong>心率变异性；RMSSD；稳健统计；中位数绝对偏差；声景推荐；颂钵</p>
+</div>
+
+<h2>1　系统定位与边界</h2>
+<p>本系统面向的是"当下比平时紧张多少"这一相对判断，而非临床状态识别。心率与心率变异性虽能反映交感—副交感平衡，但其取值受呼吸、体位、睡眠、药物与情绪多重因素影响<sup>[3]</sup>，单凭两通道生理信号无法支撑任何诊断结论。因此系统在设计上确立三条边界：其一，全部判定以受试者自身基线为参照，不设跨人群的绝对分界；其二，输出词汇限定为紧张、偏紧、平和、放松四档，不使用情绪标签、不使用病症名称；其三，绝对危险值另设独立报警通道，与放松度判定互不干扰（见第 5 节）。</p>
+<p>在方法上刻意回避机器学习：样本量不足以训练、模型不可解释、且任何"预测"表述都会越过合规红线。系统全部采用可写成公式、可逐项复算的确定性规则，任何一次判定都能回答"为什么"。</p>
+
+<h2>2　状态判定链路</h2>
+
+<h3>2.1　个人基线采集与稳健标准化</h3>
+<p>会话开始先采集 180 秒基线（演示模式 30 秒），要求有效帧占比不低于 60%、有效样本不少于 30 条，否则判定基线不可用，整个会话不做任何状态判断。基线以中位数 <i>Med</i> 与中位数绝对偏差 <i>MAD</i> 描述，而非均值与标准差：生理序列中偶发的体动、漏拍会造成远离主体的极端值，均值与标准差对其高度敏感，而中位数与 <i>MAD</i> 的崩溃点接近 50%，在含噪短序列上更稳定<sup>[5,6]</sup>。</p>
+<p>单指标偏离度按式 (1) 计算，方向由指标自身的"不利方向"决定（心率升高、HRV 降低为不利），结果截断在 ±5，避免单点尖峰主导判定。</p>
+<div class="formula"><i>z</i> = clip( <i>dir</i> · ( <i>x</i> − <i>Med</i> ) / max( 1.4826·<i>MAD</i>, 0.03·<i>Med</i>, <i>floor</i> ), −5, +5 )　　(1)</div>
+<p>分母中的 1.4826 是 <i>MAD</i> 在正态假设下与标准差的一致性常数<sup>[6]</sup>；0.03·<i>Med</i> 为相对下限，<i>floor</i> 为生理自然变异下限（心率 3.0 次/分、HRV 5.0 ms）。需要强调的是，<i>floor</i> 取的是"人静息时真实的短时波动量级"，而不是传感器的显示分辨力——后者量级过小，会让几拍心跳的正常起伏算出 <i>z</i> 远大于 5，全部顶格，强度信息完全丢失。</p>
+
+<h3>2.2　质量门禁</h3>
+<p>每帧数据先过五道门禁：设备未连接、信号质量低于 60、体动强度高于 0.6、心率或 HRV 任一缺失、帧时间戳超过 3 秒未更新。任一命中即判"数据不可判定"，同时清空持续时间计数、禁止触发播放，并在界面上分别给出断连、信号质量不足、体动过强、关键字段缺失、数据超时五种具体原因，而不是笼统显示"数据不足"。</p>
+<p>缺失判定从严：HRV 在放松度合成中权重为 0.65，缺它时仅剩心率，算出的"放松度"实质是心率的单调变换，不足以驱动播放，因此两指标缺一即判不可判定。这一取舍牺牲了部分可用率，换取了判定语义的完整性。</p>
+
+<h3>2.3　放松度合成与四档划分</h3>
+<p>只保留心率与 HRV 后，两者方向一致（心率升高、HRV 降低均表示更紧张），可直接合成一维放松度。取 HRV 为主、心率为辅，权重 0.65 / 0.35：</p>
+<div class="formula"><i>relaxation</i> = − ( 0.65·<i>z</i><sub>HRV</sub> + 0.35·<i>z</i><sub>HR</sub> )　　(2)</div>
+<p>该式即副交感相对交感的主导程度，语义与"放松"完全重合，无需另建一套坐标。四档由绝对切点划分：≤ −0.8 为紧张，(−0.8, −0.3] 为偏紧，(−0.3, 0.6] 为平和，&gt; 0.6 为放松。平和档特意覆盖 0 两侧各 0.3 的宽度——静息时 <i>relaxation</i> 本就在 0 附近来回抖动，若把分界压在 0，每一帧的噪声都会把状态推向"偏紧"，而偏紧会触发提示，等于制造无意义的打扰。</p>
+
+<h3>2.4　时间维度的去抖</h3>
+<p>四道措施叠加，逐层收窄误判：</p>
+<p class="noindent"><strong>（1）迟滞。</strong>新档位与上一档不同、且 <i>relaxation</i> 落在任一切点 ±0.15 之内时，保持上一档，避免在分界线附近逐帧翻转。</p>
+<p class="noindent"><strong>（2）平滑。</strong>判定使用 15 秒滑窗内的均值，单帧异常不直接改变输出。</p>
+<p class="noindent"><strong>（3）持续确认。</strong>非平和状态须连续成立 60 秒（演示模式 15 秒）才允许提示；中途条件不满足时计数器按 0.5 衰减而非清零，以容纳短暂的波动中断。</p>
+<p class="noindent"><strong>（4）冷却。</strong>触发后 300 秒内不再提示；用户明确拒绝则冷却 900 秒，且本次会话不再询问——不打扰优先于覆盖率。</p>
+
+<h2>3　音频匹配</h2>
+
+<h3>3.1　目标镇静度与目标基频</h3>
+<p>223 条音频已按听感逐条标注镇静度 <i>c</i> ∈ [0,1]（0 最轻、1 最深）并归入 D0–D3 四档（65 / 45 / 44 / 69 条）。匹配采取互补策略：越紧张给越深的声音。目标镇静度随放松度连续变化，而非按档取固定值——固定值会让同一档内"很紧张"与"刚过线"推荐出完全相同的三段，听感上就是"老是这几段"。</p>
+<div class="formula"><i>target</i> = clip( 0.48 − 0.18·<i>relaxation</i>, 0.10, 0.92 )　　(3)</div>
+<p>颂钵的基频与听感深度高度相关：本库 223 条素材实测 Spearman(<i>f</i><sub>0</sub>, 镇静度) = −0.664，越深沉的音频基频越低。因此把目标镇静度再映射为目标基频，按对数插值（人耳对频率的感知近似对数<sup>[10]</sup>，线性插值会把中低频挤到同一端）：</p>
+<div class="formula"><i>f</i><sub>target</sub> = 90 · ( 600 / 90 )<sup>1 − <i>target</i></sup>　　(4)</div>
+<p>端点 90 Hz 与 600 Hz 取自本库基频 5%–90% 分位（54–578 Hz）的两端略作外扩，保证极端目标也有可匹配的候选。基频贴合度按倍频程距离而非赫兹差计算：80→160 Hz 与 800→1600 Hz 在听感上是同一件事，用赫兹差会把低频段判得过分苛刻。</p>
+<div class="formula"><i>fit</i><sub>f</sub> = clip( 1 − | log<sub>2</sub>( <i>f</i><sub>0</sub> / <i>f</i><sub>target</sub> ) | / 2, 0, 1 )　　(5)</div>
+
+<h3>3.2　排序函数</h3>
+<p>候选打分由三项加权、三项扣分构成，权重之和归一化：</p>
+<div class="formula"><i>score</i> = 0.72·<i>aff</i> + 0.13·<i>close</i> + 0.15·<i>fit</i><sub>f</sub> − 0.15·<i>repeat</i> − 0.06·<i>same</i> − 0.03·<i>f</i><sub>0close</sub>　　(6)</div>
+<table>
+<tr><th style="width:26%">项</th><th style="width:74%">含义</th></tr>
+<tr><td>档位适配 <i>aff</i></td><td>四档互补矩阵取值：紧张偏向 D3（最深），放松偏向 D0（最轻），相邻档差至少 0.45</td></tr>
+<tr><td>镇静度贴合 <i>close</i></td><td>1 − |<i>c</i> − <i>target</i>| / 0.5，越接近目标镇静度越高</td></tr>
+<tr><td>基频贴合 <i>fit</i><sub>f</sub></td><td>式 (5)，容差 2 个八度</td></tr>
+<tr><td>重复扣分 <i>repeat</i></td><td>本次会话已播放过，扣 0.15</td></tr>
+<tr><td>同档扣分 <i>same</i></td><td>同一档位每被选走一条，后续候选再扣 0.06</td></tr>
+<tr><td>基频近重复 <i>f</i><sub>0close</sub></td><td>与已选音频相差小于 0.25 个八度时扣 0.03，避免 Top-3 听起来几乎一样</td></tr>
+</table>
+<p>适配度权重保持 0.72 是刻意的：相邻档的适配度差为 0.45，乘 0.72 得 0.324，大于类内两项满分之和 0.28，因此"紧张给深档、放松给浅档"的互补顺序不会被类内微调翻掉。此外，当 <i>relaxation</i> 接近 0（档位本身可能在分界附近抖动）时，基频权重按 0.6 + 0.4·min(1, |<i>relaxation</i>|/2) 打折，最低打到六折，避免把一个并不精确的目标基频当成硬约束。</p>
+
+<h2>4　结果评估与主观自评</h2>
+<p>播放结束进入 30 秒复测窗口。结果判定要求两路证据同时成立：复测压力分均值低于 min(触发分 − 0.4, 阈值 × 0.8)，且放松度较播放前回升不少于 0.2（约等于从"紧张"跨到"偏紧"的一半）。置信度按式 (7) 计算：</p>
+<div class="formula"><i>conf</i> = 0.6·min(1, <i>n</i> / 10) + 0.4·<i>agree</i>　　(7)</div>
+<p>其中 <i>n</i> 为有效复测样本数，<i>agree</i> 为两路证据的一致程度。有效样本少于 5 条时只报"数据不足"，不给趋势结论。需要说明的是，30 秒窗口的 RMSSD 与 5 分钟标准相比偏差较大，超短时记录的可靠性通常要在 60 秒以上才趋于稳定<sup>[4]</sup>，因此本系统的复测结论只用于判断方向，不作精确量化。</p>
+<p>主观自评与算法结论严格分离：自评由受试者本人通过一次性令牌的独立页面提交，页面不展示任何算法输出（盲评）；操作端接口直接返回 403，从权限上排除代填。自评仅在复测完成后开放，否则结果评估拿不到样本，必然判为数据不足。</p>
+
+<h2>5　安全报警通道</h2>
+<p>报警看的是绝对危险值，不是相对基线的放松程度：基线心率 50 的人升到 90 已属紧张，但离危险尚远；基线 100 的人静息即为 100，分档正常却不该被忽略。故另设一条独立通道，与推荐、冷却、拒绝状态完全解耦，在基线期、播放期、复测期均持续评估。</p>
+<table>
+<tr><th style="width:30%">指标</th><th style="width:22%">阈值</th><th style="width:16%">级别</th><th style="width:32%">确认时长</th></tr>
+<tr><td>心率</td><td>≥ 150 或 ≤ 40</td><td>危急</td><td>3 秒</td></tr>
+<tr><td>心率</td><td>≥ 120 或 ≤ 50</td><td>警戒</td><td>10 秒</td></tr>
+<tr><td>HRV</td><td>≤ 8</td><td>危急</td><td>12 秒</td></tr>
+<tr><td>HRV</td><td>≤ 15</td><td>警戒</td><td>12 秒</td></tr>
+<tr><td>HRV</td><td>≥ 200</td><td>警戒</td><td>10 秒</td></tr>
+</table>
+<p>危急项确认窗口短（安全优先），警戒项长（降噪优先）。清除需越过回差线（心率 10 次/分、HRV 3 ms、HRV 偏高 20 ms）并稳定 8 秒，避免在阈值上反复触发。危急报警自动暂停声景；数据中断超过 10 秒时活动报警标记为"无法确认是否解除"但不自动清除；确认报警只静音，不解除报警状态。</p>
+
+<h2>6　局限</h2>
+<p>其一，真实雷达尚未接入，现有阈值来自模拟场景与离线素材统计，需按真实人群重标。其二，音频有效性未做对照实验，播放前后的变化不能归因于颂钵本身。其三，130 条素材短于单次播放时长，需循环，循环接缝可能影响听感。其四，两通道生理指标测不出效价，系统只能回答"紧不紧"，不能回答"为什么紧"。其五，无跨会话记忆，每次会话均从零建立基线。</p>
+
+<h2>参考文献</h2>
+<div class="refs">
+<p>[1] Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology. Heart rate variability: standards of measurement, physiological interpretation, and clinical use[J]. Circulation, 1996, 93(5): 1043-1065. <span class="doi">DOI: 10.1161/01.CIR.93.5.1043</span></p>
+<p>[2] Shaffer F, Ginsberg J P. An overview of heart rate variability metrics and norms[J]. Frontiers in Public Health, 2017, 5: 258. <span class="doi">DOI: 10.3389/fpubh.2017.00258</span></p>
+<p>[3] Berntson G G, Bigger J T, Eckberg D L, et al. Heart rate variability: origins, methods, and interpretive caveats[J]. Psychophysiology, 1997, 34(6): 623-648. <span class="doi">DOI: 10.1111/j.1469-8986.1997.tb02140.x</span></p>
+<p>[4] Munoz M L, van Roon A, Riese H, et al. Validity of (ultra-)short recordings for heart rate variability measurements[J]. PLoS ONE, 2015, 10(9): e0138921. <span class="doi">DOI: 10.1371/journal.pone.0138921</span></p>
+<p>[5] Leys C, Ley C, Klein O, et al. Detecting outliers: do not use standard deviation around the mean, use absolute deviation around the median[J]. Journal of Experimental Social Psychology, 2013, 49(4): 764-766. <span class="doi">DOI: 10.1016/j.jesp.2013.03.013</span></p>
+<p>[6] Rousseeuw P J, Croux C. Alternatives to the median absolute deviation[J]. Journal of the American Statistical Association, 1993, 88(424): 1273-1283. <span class="doi">DOI: 10.1080/01621459.1993.10476408</span></p>
+<p>[7] de Witte M, Spruit A, van Hooren S, et al. Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses[J]. Health Psychology Review, 2020, 14(2): 294-324. <span class="doi">DOI: 10.1080/17437199.2019.1627897</span></p>
+<p>[8] Bernardi L, Porta C, Sleight P. Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: the importance of silence[J]. Heart, 2006, 92(4): 445-452. <span class="doi">DOI: 10.1136/hrt.2005.064600</span></p>
+<p>[9] Goldsby T L, Goldsby M E, McWalters M, et al. Effects of singing bowl sound meditation on mood, tension, and well-being: an observational study[J]. Journal of Evidence-Based Complementary &amp; Alternative Medicine, 2017, 22(3): 401-406. <span class="doi">DOI: 10.1177/2156587216668109</span></p>
+<p>[10] Zwicker E, Fastl H. Psychoacoustics: facts and models[M]. 3rd ed. Berlin: Springer, 2007. <span class="doi">DOI: 10.1007/978-3-540-68888-4</span></p>
+</div>
+
+</body>
+</html>
