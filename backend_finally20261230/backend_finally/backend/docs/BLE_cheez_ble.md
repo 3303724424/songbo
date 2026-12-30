@@ -37,3 +37,6 @@ POST /api/sessions/{id}/ble/connect
 ```
 
 GET /api/sessions/{id}/ble/status：连接、特征、包数、最后数据时间及错误。POST /api/sessions/{id}/ble/disconnect：断开。GET /api/sessions/{id}/vitals：最新指标与基线帧数。
+
+## 2026-12-30 修订：当前使用范围
+GET /api/sessions/{id}/ble/waveform 返回最近8秒实际 ADC（接收停止时空数组），不返回模拟或陈旧波形。BR 通过 RRest v3 三路融合及5秒时序验证；历史显示值不参加评分。体动与静息度仅预留，不采集、不调用 /activity；SpO2 同样缺失。真实 BLE 报告缺静息度时现代码总分为空，不能填假值或称无体动新权重已实现。既往现场验证记录保留，但不代表本次文档修订重新验证了实际设备。
