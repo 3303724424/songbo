@@ -147,9 +147,45 @@ test('统一入口整块高亮，标题/说明层级与对比度达标，旧样�
 
   const iconWrapRule = cssRule(homeWxss, '.quick-entry-icon-wrap');
   assert.match(iconWrapRule, /width:\s*72rpx;[^}]*height:\s*72rpx/, '图标徽章约72rpx');
+  assert.match(iconWrapRule, /box-sizing:\s*border-box/, '徽章含金边外径仍保持约72rpx');
   assert.match(iconWrapRule, /border-radius:\s*50%/, '图标徽章为圆形');
-  assert.match(iconWrapRule, /background:\s*rgba\(255,\s*231,\s*176,\s*\.26\)/, '徽章用半透明暖金底衬托浅色图标');
-  assert.match(iconWrapRule, /border:\s*1rpx solid rgba\(255,\s*238,\s*200,\s*\.5\)/, '徽章带细边');
+  assert.match(iconWrapRule, /display:\s*flex;[^}]*align-items:\s*center;[^}]*justify-content:\s*center/, '图标徽章 flex 居中');
+  const wrapBg = iconWrapRule.match(/background:\s*([^;]+);/);
+  assert.ok(wrapBg, '徽章应声明背景');
+  assert.ok(/radial-gradient\(|linear-gradient\(/.test(wrapBg[1]), '徽章使用深色实底/径向渐变，不再依赖浅色半透明底');
+  assert.ok(!/rgba\(255,\s*231,\s*176,\s*\.26\)/.test(iconWrapRule), '移除旧半透明浅暖金底');
+  assert.ok(!/rgba\(255,\s*238,\s*200,\s*\.5\)/.test(iconWrapRule), '移除旧 1rpx 浅边');
+  const wrapStops = [...wrapBg[1].matchAll(/#([0-9A-Fa-f]{6})/g)].map(match => hexToRgb(match[0]));
+  assert.ok(wrapStops.length >= 2, '徽章渐变应包含多个深色 stop');
+  for (const stop of wrapStops) {
+    assert.ok(luminance(stop) < 0.06, '徽章背景色标应为深墨绿/深翡翠');
+  }
+  assert.match(iconWrapRule, /border:\s*2rpx solid #F3D59A\b/i, '徽章带约2rpx暖金实线边框');
+  const wrapShadow = iconWrapRule.match(/box-shadow:\s*([^;]+);/);
+  assert.ok(wrapShadow, '徽章应声明阴影');
+  assert.match(wrapShadow[1], /inset\s+0\s+2rpx\s+5rpx\s+rgba\(0,\s*0,\s*0,\s*\.28\)/, '徽章包含克制内暗影');
+  assert.match(wrapShadow[1], /0\s+2rpx\s+6rpx\s+rgba\(0,\s*0,\s*0,\s*\.22\)/, '徽章包含克制外投影');
+
+  const iconRgb = [248, 248, 240];
+  const brightestStop = wrapStops.reduce((a, b) => (luminance(a) >= luminance(b) ? a : b));
+  for (const stop of wrapStops) {
+    const ratio = contrast(iconRgb, stop);
+    assert.ok(ratio >= 8, `浅色图标与徽章深底对比度应≥8:1（实际 ${ratio.toFixed(2)}）`);
+  }
+  const goldRatio = contrast(hexToRgb('#F3D59A'), brightestStop);
+  assert.ok(goldRatio >= 4.5, `金色边框与徽章最亮深底对比度应≥4.5:1（实际 ${goldRatio.toFixed(2)}）`);
+
+  const iconRule = cssRule(homeWxss, '.quick-entry-icon');
+  const iconSize = iconRule.match(/width:\s*(\d+(?:\.\d+)?)rpx;[^}]*height:\s*(\d+(?:\.\d+)?)rpx/);
+  assert.ok(iconSize, '图标应声明宽高');
+  const iconW = Number(iconSize[1]);
+  const iconH = Number(iconSize[2]);
+  assert.ok(iconW >= 54, '图标显示宽度应≥54rpx，比旧44rpx明显增大');
+  assert.ok(iconH >= 35, '图标显示高度应≥35rpx');
+  assert.ok(
+    Math.abs(iconW / iconH - 76 / 49) < 0.08,
+    '图标宽高比应接近源图76:49，保持 aspectFit 不拉伸'
+  );
 
   const copyRule = cssRule(homeWxss, '.quick-entry-copy');
   assert.match(copyRule, /display:\s*flex;[^}]*flex-direction:\s*column;[^}]*flex:\s*1;[^}]*min-width:\s*0/, '文案列自适应且允许换行');
