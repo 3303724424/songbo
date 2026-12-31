@@ -58,12 +58,12 @@
 .pause-bars { display: flex; align-items: center; gap: 6rpx; }
 .pause-bars text { display: block; width: 6rpx; height: 21rpx; border-radius: 2rpx; background: #FFF8E9; }
 /* 改编自 AnimationHandbook · Button Press Scale：按下 80ms，松开 180ms 轻微回弹，只动 transform/opacity。 */
-.proto-round-btn, .quick-item, .category-item, .home-match, .home-featured, .home-knowledge, .want-row,
+.proto-round-btn, .quick-entry, .category-item, .home-match, .home-featured, .home-knowledge, .want-row,
 .proto-track, .survey-action, .survey-choice, .device-action, .device-switch, .archive-back, .archive-replay-btn,
 .archive-prev-row, .review-feedback, .review-primary, .entry-row, .info-row {
   transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), opacity 180ms ease;
 }
-.proto-btn-hover, .category-hover, .match-card-hover, .track-hover, .quick-item-hover, .survey-action--pressed,
+.proto-btn-hover, .category-hover, .match-card-hover, .track-hover, .survey-action--pressed,
 .survey-option--pressed, .survey-pressed, .device-pressed, .plan-pressed, .archive-pressed, .review-pressed,
 .review-primary-pressed, .entry-hover, .heart-hover, .disc-pressed, .info-pressed, .nature-hover {
   opacity: .86 !important;
@@ -89,7 +89,7 @@
 @keyframes protoSpringUp { from { transform: translateY(56rpx) scale(.985); opacity: .55; } to { transform: translateY(0) scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .pause-bars.is-eq text, .u-spinner, .proto-fade-in { animation: none !important; }
-  .proto-round-btn, .quick-item, .category-item, .home-match, .home-featured, .home-knowledge, .want-row, .proto-track { transition: none; }
+  .proto-round-btn, .quick-entry, .category-item, .home-match, .home-featured, .home-knowledge, .want-row, .proto-track { transition: none; }
 }
 .proto-track { display: flex; align-items: center; margin-bottom: 18rpx; padding: 14rpx 18rpx 14rpx 14rpx; border-radius: 27rpx; background: linear-gradient(135deg, #F1E5D1 0%, #EFDFCA 100%); border: 1rpx solid rgba(178, 141, 96, .12); }
 .proto-track-cover { width: 192rpx; height: 155rpx; border-radius: 22rpx; margin-right: 19rpx; }

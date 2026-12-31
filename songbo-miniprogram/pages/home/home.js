@@ -4,19 +4,23 @@ const { createPreviewController } = require('../../utils/prototype-preview');
 const { recordRecent } = require('../../utils/prototype-store');
 const persistence = require('../../utils/prototype-persistence');
 
-const QUICK_GOAL_CONFIRM_MS = 180;
+// 首页统一入口只取原稿中的单个图标，不再暴露三项快捷目标选择。
+const QUICK_ENTRY = Object.freeze({
+  icon: quickGoals[0].icon,
+  title: '开启今日五音体验',
+  description: '从此刻出发，找到适合你的声音'
+});
 
 Page({
   data: {
     statusBarHeight: 20,
     greeting: '下午好',
-    quickGoals,
+    quickEntry: QUICK_ENTRY,
     categories,
     featured,
     homeKnowledge,
     previewing: false,
-    activeTrackId: '',
-    selectedGoalKey: ''
+    activeTrackId: ''
   },
 
   onLoad() {
@@ -32,34 +36,20 @@ Page({
     );
   },
 
-  _cancelQuickGoalNavigation() {
-    if (this._quickGoalNavTimer !== null && this._quickGoalNavTimer !== undefined) {
-      clearTimeout(this._quickGoalNavTimer);
-      this._quickGoalNavTimer = null;
-    }
-    this._quickGoalPending = false;
-  },
-
   onShow() {
-    this._cancelQuickGoalNavigation();
     const tab = this.getTabBar && this.getTabBar();
     if (tab) tab.setData({ selected: 0, hidden: false });
     const hour = new Date().getHours();
-    const preferences = (app.globalData && app.globalData.preferences) || {};
-    const matchedGoal = quickGoals.find(item => item.key === preferences.quickGoalKey && preferences.goal === item.goal);
     this.setData({
-      greeting: hour < 11 ? '早上好' : hour < 18 ? '下午好' : '晚上好',
-      selectedGoalKey: matchedGoal ? matchedGoal.key : ''
+      greeting: hour < 11 ? '早上好' : hour < 18 ? '下午好' : '晚上好'
     });
   },
 
   onHide() {
-    this._cancelQuickGoalNavigation();
     if (this.preview) this.preview.pause();
   },
 
   onUnload() {
-    this._cancelQuickGoalNavigation();
     if (this.preview) this.preview.destroy();
   },
 
@@ -74,42 +64,23 @@ Page({
     wx.navigateTo({ url: '/pages/soundbowl/soundbowl' });
   },
 
-  goGoal(e) {
-    const { key } = e.currentTarget.dataset;
-    const target = quickGoals.find(item => item.key === key);
-    if (!target) return;
-    // 确认窗口内忽略重复点击，避免后点覆盖先点或二次跳转。
-    if (this._quickGoalPending) return;
-    const nextPreferences = {
-      ...(app.globalData.preferences || {}),
-      goal: target.goal,
-      quickGoalKey: target.key
-    };
-    this._quickGoalPending = true;
+  // 清理历史版本遗留在 preferences 中的一次性快捷选择字段，保留其余合法偏好。
+  _clearLegacyQuickGoalKey() {
+    const preferences = app.globalData && app.globalData.preferences;
+    if (!preferences || typeof preferences !== 'object') return;
+    if (!Object.prototype.hasOwnProperty.call(preferences, 'quickGoalKey')) return;
+    const nextPreferences = { ...preferences };
+    delete nextPreferences.quickGoalKey;
     app.globalData.preferences = nextPreferences;
-    // 供 Batch 2 新问卷读取的一次性预选；旧问卷忽略该字段，仍可正常作答。
-    app.globalData.surveyPreset = { goalKey: target.key, goal: target.goal };
     try {
-      // 在短确认窗口与导航之前同步落盘，冷启动可从已有 preferences 键恢复高亮。
       persistence.savePreferences(nextPreferences);
     } catch (error) {
-      // 存储不可用时仍按内存状态保持选中与导航，不阻断交互。
+      // 存储不可用时仅保留内存清理，不阻断跳转。
     }
-    this.setData({ selectedGoalKey: target.key }, () => {
-      if (!this._quickGoalPending) return;
-      if (this._quickGoalNavTimer !== null && this._quickGoalNavTimer !== undefined) {
-        clearTimeout(this._quickGoalNavTimer);
-        this._quickGoalNavTimer = null;
-      }
-      this._quickGoalNavTimer = setTimeout(() => {
-        this._quickGoalNavTimer = null;
-        this._quickGoalPending = false;
-        wx.navigateTo({ url: '/pages/devices/devices?flow=survey' });
-      }, QUICK_GOAL_CONFIRM_MS);
-    });
   },
 
   goSurvey() {
+    this._clearLegacyQuickGoalKey();
     app.globalData.surveyPreset = null;
     wx.navigateTo({ url: '/pages/devices/devices?flow=survey' });
   },

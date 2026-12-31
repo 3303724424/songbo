@@ -24,23 +24,22 @@
       <image class="home-rule" src="/assets/prototype/original/home-rule.png" mode="aspectFit" />
     </view>
 
-    <view class="quick-row">
-      <view
-        wx:for="{{quickGoals}}"
-        wx:key="key"
-        class="quick-item {{selectedGoalKey === item.key ? 'is-selected' : ''}}"
-        data-key="{{item.key}}"
-        data-goal="{{item.goal}}"
-        bindtap="goGoal"
-        hover-class="quick-item-hover"
-        hover-start-time="0"
-        aria-role="button"
-        aria-label="{{item.label}}{{selectedGoalKey === item.key ? '，已选中' : ''}}"
-      >
-        <image class="quick-icon" src="{{item.icon}}" mode="aspectFit" />
-        <text class="quick-label">{{item.label}}</text>
-        <text class="quick-en">{{item.en}}</text>
+    <view
+      class="quick-entry"
+      bindtap="goSurvey"
+      hover-class="quick-entry-hover"
+      hover-start-time="0"
+      aria-role="button"
+      aria-label="{{quickEntry.title}}，{{quickEntry.description}}"
+    >
+      <view class="quick-entry-icon-wrap" aria-hidden="true">
+        <image class="quick-entry-icon" src="{{quickEntry.icon}}" mode="aspectFit" />
       </view>
+      <view class="quick-entry-copy">
+        <text class="quick-entry-title">{{quickEntry.title}}</text>
+        <text class="quick-entry-desc">{{quickEntry.description}}</text>
+      </view>
+      <text class="quick-entry-arrow" aria-hidden="true">›</text>
     </view>
   </view>
 
