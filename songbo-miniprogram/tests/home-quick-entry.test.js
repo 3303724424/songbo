@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
+const zlib = require('node:zlib');
 
 const ROOT = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -57,6 +58,86 @@ function parseRgba(value) {
   const match = value.match(/rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)/);
   assert.ok(match, `应可解析 rgba 颜色：${value}`);
   return [Number(match[1]), Number(match[2]), Number(match[3]), Number(match[4])];
+}
+
+// 读取 8bit RGBA PNG，返回画布尺寸与可见内容（alpha≥16）bbox，用于按真实素材计算圆环渲染位置。
+function pngAlphaBbox(file) {
+  const buf = fs.readFileSync(file);
+  assert.equal(buf.toString('latin1', 1, 4), 'PNG', '应为 PNG 素材');
+  const idat = [];
+  let width = 0;
+  let height = 0;
+  let bitDepth = 0;
+  let colorType = 0;
+  let offset = 8;
+  while (offset < buf.length) {
+    const length = buf.readUInt32BE(offset);
+    const type = buf.toString('latin1', offset + 4, offset + 8);
+    const data = buf.subarray(offset + 8, offset + 8 + length);
+    if (type === 'IHDR') {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      bitDepth = data[8];
+      colorType = data[9];
+    } else if (type === 'IDAT') {
+      idat.push(data);
+    } else if (type === 'IEND') {
+      break;
+    }
+    offset += 12 + length;
+  }
+  assert.equal(bitDepth, 8, 'quick-play.png 应为 8bit 素材');
+  assert.equal(colorType, 6, 'quick-play.png 应为 RGBA（colorType=6）');
+  const channels = 4;
+  const raw = zlib.inflateSync(Buffer.concat(idat));
+  const stride = width * channels;
+  const pixels = Buffer.alloc(stride * height);
+  let pos = 0;
+  for (let y = 0; y < height; y++) {
+    const filter = raw[pos++];
+    for (let x = 0; x < stride; x++) {
+      const byte = raw[pos++];
+      const left = x >= channels ? pixels[y * stride + x - channels] : 0;
+      const up = y > 0 ? pixels[(y - 1) * stride + x] : 0;
+      const upLeft = y > 0 && x >= channels ? pixels[(y - 1) * stride + x - channels] : 0;
+      let value;
+      if (filter === 0) {
+        value = byte;
+      } else if (filter === 1) {
+        value = byte + left;
+      } else if (filter === 2) {
+        value = byte + up;
+      } else if (filter === 3) {
+        value = byte + ((left + up) >> 1);
+      } else if (filter === 4) {
+        const p = left + up - upLeft;
+        const pa = Math.abs(p - left);
+        const pb = Math.abs(p - up);
+        const pc = Math.abs(p - upLeft);
+        const predictor = pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft;
+        value = byte + predictor;
+      } else {
+        throw new Error(`不支持的 PNG 行过滤器：${filter}`);
+      }
+      pixels[y * stride + x] = value & 0xff;
+    }
+  }
+  let minX = width;
+  let maxX = -1;
+  let minY = height;
+  let maxY = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (pixels[y * stride + x * channels + 3] >= 16) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  assert.ok(maxX >= minX && maxY >= minY, 'quick-play.png 应包含可见的非透明内容');
+  return { width, height, bbox: { minX, maxX, minY, maxY } };
 }
 
 function quickEntryBlock() {
@@ -146,45 +227,85 @@ test('统一入口整块高亮，标题/说明层级与对比度达标，旧样�
   }
 
   const iconWrapRule = cssRule(homeWxss, '.quick-entry-icon-wrap');
-  assert.match(iconWrapRule, /width:\s*72rpx;[^}]*height:\s*72rpx/, '图标徽章约72rpx');
-  assert.match(iconWrapRule, /box-sizing:\s*border-box/, '徽章含金边外径仍保持约72rpx');
-  assert.match(iconWrapRule, /border-radius:\s*50%/, '图标徽章为圆形');
-  assert.match(iconWrapRule, /display:\s*flex;[^}]*align-items:\s*center;[^}]*justify-content:\s*center/, '图标徽章 flex 居中');
+  assert.match(iconWrapRule, /position:\s*relative/, '图标占位盒保持 relative 以承载绝对定位原图');
+  assert.match(iconWrapRule, /flex:\s*none/, '占位盒不参与压缩');
+  assert.match(iconWrapRule, /width:\s*72rpx;[^}]*height:\s*72rpx/, '占位盒保持约72rpx×72rpx 布局占位');
   const wrapBg = iconWrapRule.match(/background:\s*([^;]+);/);
-  assert.ok(wrapBg, '徽章应声明背景');
-  assert.ok(/radial-gradient\(|linear-gradient\(/.test(wrapBg[1]), '徽章使用深色实底/径向渐变，不再依赖浅色半透明底');
-  assert.ok(!/rgba\(255,\s*231,\s*176,\s*\.26\)/.test(iconWrapRule), '移除旧半透明浅暖金底');
-  assert.ok(!/rgba\(255,\s*238,\s*200,\s*\.5\)/.test(iconWrapRule), '移除旧 1rpx 浅边');
-  const wrapStops = [...wrapBg[1].matchAll(/#([0-9A-Fa-f]{6})/g)].map(match => hexToRgb(match[0]));
-  assert.ok(wrapStops.length >= 2, '徽章渐变应包含多个深色 stop');
-  for (const stop of wrapStops) {
-    assert.ok(luminance(stop) < 0.06, '徽章背景色标应为深墨绿/深翡翠');
-  }
-  assert.match(iconWrapRule, /border:\s*2rpx solid #F3D59A\b/i, '徽章带约2rpx暖金实线边框');
-  const wrapShadow = iconWrapRule.match(/box-shadow:\s*([^;]+);/);
-  assert.ok(wrapShadow, '徽章应声明阴影');
-  assert.match(wrapShadow[1], /inset\s+0\s+2rpx\s+5rpx\s+rgba\(0,\s*0,\s*0,\s*\.28\)/, '徽章包含克制内暗影');
-  assert.match(wrapShadow[1], /0\s+2rpx\s+6rpx\s+rgba\(0,\s*0,\s*0,\s*\.22\)/, '徽章包含克制外投影');
-
-  const iconRgb = [248, 248, 240];
-  const brightestStop = wrapStops.reduce((a, b) => (luminance(a) >= luminance(b) ? a : b));
-  for (const stop of wrapStops) {
-    const ratio = contrast(iconRgb, stop);
-    assert.ok(ratio >= 8, `浅色图标与徽章深底对比度应≥8:1（实际 ${ratio.toFixed(2)}）`);
-  }
-  const goldRatio = contrast(hexToRgb('#F3D59A'), brightestStop);
-  assert.ok(goldRatio >= 4.5, `金色边框与徽章最亮深底对比度应≥4.5:1（实际 ${goldRatio.toFixed(2)}）`);
+  assert.ok(wrapBg, '占位盒应显式声明背景');
+  assert.equal(wrapBg[1].trim(), 'transparent', '占位盒背景必须完全透明，不再绘制深底');
+  assert.match(iconWrapRule, /border:\s*0\s*;/, '占位盒无边框，不再有金边');
+  assert.match(iconWrapRule, /border-radius:\s*0\s*;/, '占位盒不再绘制圆形');
+  assert.match(iconWrapRule, /box-shadow:\s*none\s*;/, '占位盒无内暗影/外发光/投影');
+  assert.match(iconWrapRule, /overflow:\s*visible\s*;/, '占位盒不裁切放大的原图透明画布');
+  assert.ok(!/gradient\(/i.test(iconWrapRule), '占位盒不含任何渐变装饰');
+  assert.ok(!/radial-gradient/i.test(homeWxss), '不再使用径向渐变绘制徽章');
+  assert.ok(!/#133F31|#0E3328|#0B281E/i.test(homeWxss), '旧深色径向背景色已从 home.wxss 移除');
+  assert.ok(!/border:\s*2rpx\s+solid\s+#F3D59A/i.test(homeWxss), '旧 2rpx 暖金边框已移除');
+  assert.ok(!/rgba\(255,\s*231,\s*176,\s*\.26\)/.test(homeWxss), '旧半透明浅暖金底已移除');
+  assert.ok(!/rgba\(255,\s*238,\s*200,\s*\.5\)/.test(homeWxss), '旧 1rpx 浅边已移除');
+  assert.ok(!/rgba\(243,\s*213,\s*154/.test(homeWxss), '旧金环光晕 rgba 已移除');
+  assert.ok(!/inset\s+0\s+2rpx\s+5rpx\s+rgba\(0,\s*0,\s*0,\s*\.28\)/.test(homeWxss), '旧内暗影已移除');
+  assert.ok(!/0\s+2rpx\s+6rpx\s+rgba\(0,\s*0,\s*0,\s*\.22\)/.test(homeWxss), '旧外投影已移除');
 
   const iconRule = cssRule(homeWxss, '.quick-entry-icon');
   const iconSize = iconRule.match(/width:\s*(\d+(?:\.\d+)?)rpx;[^}]*height:\s*(\d+(?:\.\d+)?)rpx/);
   assert.ok(iconSize, '图标应声明宽高');
   const iconW = Number(iconSize[1]);
   const iconH = Number(iconSize[2]);
-  assert.ok(iconW >= 54, '图标显示宽度应≥54rpx，比旧44rpx明显增大');
-  assert.ok(iconH >= 35, '图标显示高度应≥35rpx');
+  assert.ok(Math.abs(iconW - 144) <= 1, `图标宽应约144rpx（实际 ${iconW}）`);
+  assert.ok(Math.abs(iconH - 93) <= 1, `图标高应约93rpx（实际 ${iconH}）`);
   assert.ok(
-    Math.abs(iconW / iconH - 76 / 49) < 0.08,
-    '图标宽高比应接近源图76:49，保持 aspectFit 不拉伸'
+    Math.abs(iconW / iconH - 76 / 49) < 0.02,
+    '图标严格等比 76:49，不裁剪不拉伸'
+  );
+  assert.match(iconRule, /position:\s*absolute/, '原图绝对定位于占位盒内，不改变按钮布局');
+  const iconLeft = iconRule.match(/left:\s*(-?\d+(?:\.\d+)?)rpx/);
+  const iconTop = iconRule.match(/top:\s*(-?\d+(?:\.\d+)?)rpx/);
+  assert.ok(iconLeft && Number(iconLeft[1]) < 0, 'left 为负偏移，用于对齐原图自带圆环');
+  assert.ok(iconTop && Number(iconTop[1]) < 0, 'top 为负偏移，用于对齐原图自带圆环');
+  assert.match(iconRule, /display:\s*block/, '原图块级显示');
+  assert.ok(!/transform\s*:\s*scale/.test(iconRule), '不使用 transform scale 放大，避免布局与清晰度风险');
+  assert.ok(!/filter\s*:/.test(iconRule), '原图不添加滤镜/反色');
+
+  const png = pngAlphaBbox(path.join(ROOT, ENTRY_ICON.slice(1)));
+  assert.equal(png.width, 76, '源图画布宽76px');
+  assert.equal(png.height, 49, '源图画布高49px');
+  const pxToRpxX = iconW / png.width;
+  const pxToRpxY = iconH / png.height;
+  const renderedRingW = (png.bbox.maxX - png.bbox.minX + 1) * pxToRpxX;
+  const renderedRingH = (png.bbox.maxY - png.bbox.minY + 1) * pxToRpxY;
+  assert.ok(
+    Math.abs(renderedRingW - 72) <= 1.5,
+    `原图自带圆环渲染外径应≈72rpx（实际 ${renderedRingW.toFixed(2)}）`
+  );
+  assert.ok(
+    Math.abs(renderedRingH - 72) <= 1.5,
+    `原图自带圆环纵向渲染外径应≈72rpx（实际 ${renderedRingH.toFixed(2)}）`
+  );
+  const ringOffsetX = Number(iconLeft[1]) + png.bbox.minX * pxToRpxX;
+  const ringOffsetY = Number(iconTop[1]) + png.bbox.minY * pxToRpxY;
+  assert.ok(
+    Math.abs(ringOffsetX) <= 2,
+    `圆环左缘应与72rpx占位盒左缘重合（偏差 ${ringOffsetX.toFixed(2)}rpx）`
+  );
+  assert.ok(
+    Math.abs(ringOffsetY) <= 2,
+    `圆环上缘应与72rpx占位盒上缘重合（偏差 ${ringOffsetY.toFixed(2)}rpx）`
+  );
+
+  const iconRgb = [248, 248, 240];
+  let minIconContrast = Infinity;
+  for (const stop of stops) {
+    const ratio = contrast(iconRgb, stop);
+    minIconContrast = Math.min(minIconContrast, ratio);
+    assert.ok(
+      ratio >= 4.5,
+      `去掉徽章底后浅色线稿与按钮背景色标对比度应≥4.5:1（实际 ${ratio.toFixed(2)}）`
+    );
+  }
+  assert.ok(
+    minIconContrast >= 4.5,
+    `浅色线稿对按钮全部渐变色标的最低对比度应≥4.5:1（实际 ${minIconContrast.toFixed(2)}）`
   );
 
   const copyRule = cssRule(homeWxss, '.quick-entry-copy');
