@@ -105,10 +105,13 @@ Page({
   },
   stopReplay() { if (this.replayTimer) clearInterval(this.replayTimer); this.replayTimer = null; },
   async downloadReport(e) {
+    if (this.downloadingReport) return;
     const record = this.history.find(r => r.id === e.currentTarget.dataset.id);
     if (!record) return;
+    this.downloadingReport = true;
     try { await report.download(record); }
     catch (error) { wx.showToast({ title: error.message, icon: 'none' }); }
+    finally { this.downloadingReport = false; }
   },
   goBack() {
     if (getCurrentPages().length > 1) wx.navigateBack();

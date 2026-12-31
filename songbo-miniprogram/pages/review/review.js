@@ -113,10 +113,16 @@ Page({
     } finally { this.saving = false; }
   },
   async downloadReport() {
-    const record = this.data.checked ? await this.saveExperience() : this.record();
-    if (!record) return;
-    try { await report.download(record); }
-    catch (error) { wx.showToast({ title: error.message, icon: 'none' }); }
+    if (this.downloadingReport) return;
+    this.downloadingReport = true;
+    try {
+      const saved = this.data.checked ? await this.saveExperience() : null;
+      await report.download(saved || this.record());
+    } catch (error) {
+      wx.showToast({ title: error.message, icon: 'none' });
+    } finally {
+      this.downloadingReport = false;
+    }
   },
   async pressPrimary() {
     if (this.saving) return;

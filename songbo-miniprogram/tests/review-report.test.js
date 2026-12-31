@@ -49,3 +49,11 @@ test('无手环记录不伪造紧绷程度', () => {
   assert.equal(record.dataMode, 'questionnaire');
   assert.equal(record.timeline.length, 0);
 });
+
+test('保存档案失败时仍能生成当前体验的报告', async () => {
+  const { page, calls } = fixture('simulated_device', []);
+  page.data.checked = true;
+  page.saveExperience = async () => null;
+  await page.downloadReport();
+  assert.deepEqual(calls, ['pdf:record-1']);
+});
