@@ -258,7 +258,7 @@ function makeHome() {
   delete require.cache[require.resolve(file)];
   require(file);
   const home = { ...definition, data: JSON.parse(JSON.stringify(definition.data)) };
-  home.setData = function (next, cb) { this.data = { ...this.data, ...next }; if (cb) cb(); };
+  home.setData = function (next) { this.data = { ...this.data, ...next }; };
   home.onLoad();
   return home;
 }
@@ -278,7 +278,7 @@ function newPage(options) {
 const ev = (key, value) => ({ currentTarget: { dataset: { [key]: value } } });
 function liveTimers(ms) { return timers.filter(t => !t.cleared && !t.fired && t.ms === ms); }
 function fire(ms) {
-  for (const item of timers.filter(t => !t.cleared && !t.fired && t.ms <= ms)) {
+  for (const item of timers.filter(t => !t.cleared && !t.fired && t.ms === ms)) {
     item.fired = true;
     item.fn();
   }
@@ -286,12 +286,13 @@ function fire(ms) {
 
 (async function runPageChecks() {
   try {
-    // 首页快速目标只暂存一次性提示，仍跳转正式 Q1；与问卷读取端衔接。
+    // 首页总入口只清空预选并跳转正式 Q1，不预设放松/专注/睡眠任一目标。
     const home = makeHome();
-    home.goGoal({ currentTarget: { dataset: { key: 'sleep', goal: '准备入睡' } } });
-    assert.equal(runtime.app.globalData.preferences.goal, '准备入睡');
-    assert.deepEqual(runtime.app.globalData.surveyPreset, { goalKey: 'sleep', goal: '准备入睡' });
-    fire(250);
+    home.goSurvey();
+    assert.equal(runtime.app.globalData.surveyPreset, null);
+    assert.equal(runtime.app.globalData.preferences.goal, '尽快安静下来', '首页总入口不新建任何目标');
+    assert.equal(timers.length, 0, '总入口同步跳转，不创建定时器');
+    assert.equal(runtime.calls.filter(item => Array.isArray(item) && item[0] === 'navigateTo').length, 1);
     assert.deepEqual(runtime.calls.find(item => Array.isArray(item) && item[0] === 'navigateTo')[1], { url: '/pages/devices/devices?flow=survey' });
     home.onUnload();
 
