@@ -1,6 +1,7 @@
 const app = getApp();
+const api = require('./api');
 const { computePlayerFit } = require('./prototype-player-fit');
-const { guideOptions } = require('./prototype-device-plan');
+const { guideOptions, nextGuideId } = require('./prototype-device-plan');
 const core = require('./backend-player-controller');
 
 function clock(seconds) {
@@ -21,14 +22,19 @@ function view(page) {
     ? page.data.remaining : clock(duration - elapsed);
   const heartRate = Number(page.data.heartRate);
   const monitoring = ['real_device', 'simulated_device'].includes(session.dataMode);
-  const guide = guideOptions(session.guideId).find(option => option.id === session.guideId);
+  const guides = guideOptions(session.guideId);
+  const guide = guides.find(option => option.id === session.guideId);
   const hasHeart = monitoring && Number.isFinite(heartRate) && heartRate > 0;
+  const muted = !!page.data.muted;
+  const output = page.data.output || '外放';
   return {
     headerTitle: '体验进行中', brand: '知心', brandEn: 'ZHIXIN',
     title: session.mode === 'generic' ? session.trackTitle : '个性化定制颂钵',
-    trackLine: plan.title || plan.trackTitle || '', output: page.data.output || '外放',
+    trackLine: plan.title || plan.trackTitle || '', output, outputLabel: muted ? '已静音' : output, muted,
     guideVisible: !!page.data.guideVisible,
     guideLabel: '开场引导', guideText: guide ? `开场引导 · ${guide.label}` : '开场引导',
+    guideChoices: guides, selectedGuideId: guide ? guide.id : '',
+    showGuidePicker: !!page.data.showGuidePicker,
     showBpmUnit: hasHeart,
     bpmText: hasHeart ? String(Math.round(heartRate)) : '--',
     heartRight: monitoring ? (hasHeart ? '实时心率' : '等待心率数据') : (session.mode === 'generic' ? '声音体验' : '问卷推荐'),
@@ -47,12 +53,14 @@ function view(page) {
 const controller = {
   ...core,
   data: { ...core.data, statusBarHeight: 20, view: {}, showEndConfirm: false,
-    showVolume: false, backgroundMuted: false, fitStyle: '', audioLoading: false, audioErrorMessage: '' },
+    showVolume: false, showGuidePicker: false, guideChoices: [], selectedGuideId: '',
+    fitStyle: '', audioLoading: false, audioErrorMessage: '' },
   onLoad() {
     try {
       const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
       this.setData({ statusBarHeight: info.statusBarHeight || 20, fitStyle: computePlayerFit(info.windowWidth, info.windowHeight).style });
     } catch (error) { /* use default */ }
+    this.refreshGuideChoices();
   },
   onResize({ size }) {
     this.setData({ fitStyle: computePlayerFit(size.windowWidth, size.windowHeight).style });
@@ -60,6 +68,7 @@ const controller = {
   },
   onShow() {
     core.onShow.call(this);
+    this.refreshGuideChoices();
     this.renderView();
     clearInterval(this.viewTimer);
     this.viewTimer = setInterval(() => this.renderView(), 1000);
@@ -68,7 +77,7 @@ const controller = {
   onHide() {
     clearTimeout(this.volumeHideTimer);
     clearInterval(this.viewTimer);
-    this.setData({ showVolume: false });
+    this.setData({ showVolume: false, showGuidePicker: false });
     core.onHide.call(this);
   },
   onUnload() {
@@ -77,6 +86,13 @@ const controller = {
     core.onUnload.call(this);
   },
   renderView() { this.setData({ view: view(this) }); },
+  refreshGuideChoices() {
+    const session = app.globalData.session || {};
+    const choices = guideOptions(session.guideId);
+    const current = choices.find(item => item.selected);
+    this.setData({ guideChoices: choices, selectedGuideId: current ? current.id : '' });
+    return choices;
+  },
   async togglePlay() {
     if (this.data.audioLoading || this.ending) return;
     this.setData({ audioLoading: true, audioErrorMessage: '' });
@@ -90,20 +106,65 @@ const controller = {
   },
   retryAudio() { return this.togglePlay(); },
   toggleGuide() { this.setData({ guideVisible: !this.data.guideVisible }); this.renderView(); },
-  switchSound() {
-    if (this.data.backgroundMuted) {
-      this.backgroundKind = (app.globalData.session || {}).backgroundKind || 'mixed';
-      this.backgroundStarted = false;
-      if (!this.data.paused) this.startBackground();
-    } else {
-      this.stopBackground();
-      this.backgroundKind = '';
+  toggleMute() {
+    core.toggleMute.call(this);
+    this.applyEffectiveVolumes();
+    this.renderView();
+  },
+  openGuidePicker() {
+    clearTimeout(this.volumeHideTimer);
+    const choices = this.refreshGuideChoices();
+    this.setData({
+      showGuidePicker: true, showVolume: false, guideVisible: false,
+      guideChoices: choices,
+      selectedGuideId: (choices.find(item => item.selected) || {}).id || ''
+    });
+    this.renderView();
+  },
+  closeGuidePicker() {
+    this.setData({ showGuidePicker: false });
+    this.renderView();
+  },
+  chooseGuide(e) {
+    const session = app.globalData.session || (app.globalData.session = {});
+    const rawId = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.id : '';
+    const choices = guideOptions(session.guideId);
+    if (!choices.some(option => option.id === rawId)) return;
+    const nextId = nextGuideId(session.guideId, rawId);
+    if (!nextId || nextId !== rawId) return;
+    session.guideId = nextId;
+    if (app.globalData.plan && typeof app.globalData.plan === 'object') {
+      app.globalData.plan.guideId = nextId;
     }
-    this.setData({ backgroundMuted: !this.data.backgroundMuted });
+    this.setData({
+      showGuidePicker: false,
+      guideChoices: guideOptions(nextId),
+      selectedGuideId: nextId
+    });
+    if (this.audioKind === 'guide' && this.audio) {
+      const audio = this.audio;
+      const shouldPlay = (!this.data.paused || !!this.playing) && !this.experienceEnded;
+      audio.loop = false;
+      audio.src = api.guideUrl(nextId);
+      if (this.visuals) this.visuals.watchBowl(audio, null);
+      this.applyEffectiveVolumes();
+      if (shouldPlay) {
+        this.playing = false;
+        audio.play();
+        this.promptIfNotPlaying();
+      }
+    } else {
+      wx.showToast({ title: '已更换开场引导，下次体验生效', icon: 'none' });
+    }
+    this.renderView();
   },
   toggleVolume() {
     const show = !this.data.showVolume;
-    this.setData({ showVolume: show });
+    this.setData({
+      showVolume: show,
+      showGuidePicker: false,
+      ...(show ? { guideVisible: false } : {})
+    });
     clearTimeout(this.volumeHideTimer);
     if (show) this.volumeHideTimer = setTimeout(() => this.setData({ showVolume: false }), 5000);
   },
@@ -113,20 +174,17 @@ const controller = {
     if (kind === 'bowl') {
       this.bowlVolume = value;
       wx.setStorageSync('songbo_bowl_volume', value);
-      if (this.audio) this.audio.volume = value;
-      if (this.calibrationAudio) this.calibrationAudio.volume = value;
       this.setData({ bowlVolumePercent: Math.round(value * 100) });
     } else {
       this.backgroundVolume = value;
       wx.setStorageSync('songbo_background_volume', value);
-      if (this.backgroundAudio && this.backgroundAudio.setVolume) this.backgroundAudio.setVolume(value);
       this.setData({ backgroundVolumePercent: Math.round(value * 100) });
     }
+    this.applyEffectiveVolumes();
     clearTimeout(this.volumeHideTimer);
     this.volumeHideTimer = setTimeout(() => this.setData({ showVolume: false }), 5000);
   },
-  showOutputHint() { wx.showToast({ title: this.data.output || '外放', icon: 'none' }); },
-  openEndConfirm() { this.setData({ showEndConfirm: true, showVolume: false }); },
+  openEndConfirm() { this.setData({ showEndConfirm: true, showVolume: false, showGuidePicker: false }); },
   cancelEnd() { this.setData({ showEndConfirm: false }); },
   confirmEnd() {
     this.setData({ showEndConfirm: false });

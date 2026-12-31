@@ -239,3 +239,235 @@ require('node:test')('播放器显示实际数据来源，暂停后继续基线�
   await Promise.all([p.confirmEnd(), p.confirmEnd()]);
   assert.deepEqual(routes, ['/pages/review/review']);
 });
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+function freshFixture(gd) {
+  for (const id of ['../utils/backend-listening-controller', '../utils/backend-player-controller']) {
+    delete require.cache[require.resolve(id)];
+  }
+  return require('./page-fixture')(gd);
+}
+
+function installAudioStub(wx) {
+  const created = [];
+  wx.createInnerAudioContext = () => {
+    const audio = {
+      src: '', loop: false, volume: 1, plays: 0, pauses: 0, stops: 0, destroyed: false,
+      play() { this.plays++; },
+      pause() { this.pauses++; },
+      stop() { this.stops++; },
+      destroy() { this.destroyed = true; },
+      onCanplay() {}, onPlay() {}, onPause() {}, onWaiting() {}, onEnded() {}, onError() {}, onTimeUpdate() {}
+    };
+    created.push(audio);
+    return audio;
+  };
+  return created;
+}
+
+function installCompanionStub(wx) {
+  wx.request = options => {
+    if (String(options.url).includes('/api/companion/')) {
+      const kind = String(options.url).includes('nature') ? 'nature' : 'story';
+      options.success({ statusCode: 200, data: { items: [{ index: 0, title: kind, sizeBytes: 1000 }] } });
+      return;
+    }
+    throw new Error('Unexpected request ' + options.url);
+  };
+  wx.downloadFile = options => options.success({ statusCode: 200, tempFilePath: 'local-' + Math.random() + '.mp3' });
+}
+
+require('node:test')('体验进行中页模板静态接线：静音胶囊、音量键、换引导键与两个底部面板', () => {
+  const wxml = fs.readFileSync(path.join(__dirname, '../pages/listening/listening.wxml'), 'utf8');
+  const wxss = fs.readFileSync(path.join(__dirname, '../pages/listening/listening.wxss'), 'utf8');
+  const outputTag = (wxml.match(/<view class="player-output-pill[^>]*>/) || [''])[0];
+  assert.match(outputTag, /bindtap="toggleMute"/);
+  assert.match(outputTag, /aria-label="[^"]*静音/);
+  assert.equal(/选择音量/.test(outputTag), false, '顶部胶囊必须控制静音，不再提示选择音量');
+  const leftTag = (wxml.match(/<view id="player-guide-btn"[^>]*>/) || [''])[0];
+  assert.match(leftTag, /bindtap="toggleVolume"/);
+  assert.match(leftTag, /aria-label="调节音量"/);
+  assert.equal(/toggleGuide/.test(leftTag), false, '左下小圆键不再切换开场引导');
+  const rightTag = (wxml.match(/<view id="player-sound-btn"[^>]*>/) || [''])[0];
+  assert.match(rightTag, /bindtap="openGuidePicker"/);
+  assert.match(rightTag, /aria-label="更换开场引导"/);
+  assert.equal(/switchSound/.test(wxml), false, '右键不再绑定旧背景声开关');
+  assert.equal(/backgroundMuted/.test(wxml), false);
+  assert.match(wxml, /class="player-sheet player-volume-panel"/);
+  assert.match(wxml, /wx:if="\{\{showGuidePicker\}\}" class="player-sheet-mask" bindtap="closeGuidePicker"/);
+  assert.match(wxml, /class="player-sheet player-guide-panel"/);
+  assert.match(wxml, /bindtap="chooseGuide"/);
+  assert.match(wxss, /\.player-output-pill\.is-muted/);
+  assert.match(wxss, /\.player-guide-panel/);
+});
+
+require('node:test')('顶部静音开关将主音频、引导/校准与多路背景归零且不暂停不改计时', async () => {
+  const gd = { session: { mode: 'questionnaire', dataMode: 'questionnaire', guideId: 'moon' } };
+  const { load } = freshFixture(gd);
+  const p = load('listening');
+  const created = installAudioStub(global.wx);
+  installCompanionStub(global.wx);
+  p.pageActive = true;
+  p.experienceEnded = false;
+  p.backgroundKind = 'mixed';
+  p.backgroundVolume = 0.4;
+  await p.startBackground();
+  const backgroundTracks = created.slice();
+  assert.equal(backgroundTracks.length, 2, '混合背景必须创建两路音轨');
+  assert.ok(backgroundTracks.every(track => track.volume === 0.4));
+
+  p.bowlVolume = 0.8;
+  p.baselineGuideEnded = false;
+  p.audioKind = 'guide';
+  p.audio = { volume: 0.8, plays: 0, pauses: 0, stops: 0, play() { this.plays++; }, pause() { this.pauses++; }, stop() { this.stops++; } };
+  p.calibrationAudio = { volume: 0.8 * 0.57, plays: 0, pauses: 0, stops: 0, play() { this.plays++; }, pause() { this.pauses++; }, stop() { this.stops++; }, destroy() {} };
+  p.data.paused = false;
+  p.playing = true;
+  p.data.elapsedText = '01:23';
+  p.data.remaining = '08:37';
+  p.data.progressPercent = 42;
+
+  p.toggleMute();
+  assert.equal(p.data.muted, true);
+  assert.equal(p.audio.volume, 0, '主引导/颂钵音频必须静音');
+  assert.equal(p.calibrationAudio.volume, 0, '基线校准音频必须静音');
+  assert.ok(backgroundTracks.every(track => track.volume === 0), '多路背景声必须全部静音');
+  assert.equal(p.audio.pauses + p.audio.stops, 0, '静音不得用暂停/停止冒充');
+  assert.equal(p.calibrationAudio.pauses + p.calibrationAudio.stops, 0);
+  assert.ok(backgroundTracks.every(track => track.pauses === 0 && track.stops === 0));
+  assert.equal(p.data.paused, false);
+  assert.equal(p.playing, true);
+  assert.deepEqual([p.data.elapsedText, p.data.remaining, p.data.progressPercent], ['01:23', '08:37', 42]);
+
+  p.audio = null;
+  const newAudio = p.ensureAudio();
+  assert.equal(newAudio.volume, 0, '静音期间新建主音频仍保持 0');
+  p.backgroundAudio = null;
+  p.backgroundStarted = false;
+  p.backgroundKind = 'mixed';
+  const mark = created.length;
+  await p.startBackground();
+  const mutedBackgroundTracks = created.slice(mark);
+  assert.equal(mutedBackgroundTracks.length, 2);
+  assert.ok(mutedBackgroundTracks.every(track => track.volume === 0), '静音期间新创建背景音轨仍为 0');
+
+  p.toggleMute();
+  assert.equal(p.data.muted, false);
+  assert.equal(newAudio.volume, 0.8, '取消静音恢复主音频设定音量');
+  assert.ok(Math.abs(p.calibrationAudio.volume - 0.8 * 0.57) < 1e-9, '取消静音恢复校准音频原有比例');
+  assert.ok(mutedBackgroundTracks.every(track => track.volume === 0.4), '取消静音恢复背景声设定音量');
+});
+
+require('node:test')('静音期间调节总音量仅更新设定值，取消静音后按新设定恢复', () => {
+  const gd = { session: { mode: 'questionnaire', dataMode: 'questionnaire', guideId: 'moon' } };
+  const { load, storage } = freshFixture(gd);
+  const p = load('listening');
+  p.pageActive = true;
+  p.audio = { volume: 0.8, play() {}, pause() {}, stop() {} };
+  p.audioKind = 'bowl';
+  p.calibrationAudio = { volume: 0.8, stop() {}, destroy() {} };
+  p.backgroundAudio = { volume: 0.4, play() {}, pause() {}, stop() {}, destroy() {}, setVolume(value) { this.volume = value; } };
+  p.bowlVolume = 0.8;
+  p.backgroundVolume = 0.4;
+  p.baselineGuideEnded = true;
+  p.data.paused = false;
+  p.toggleMute();
+  assert.equal(p.data.muted, true);
+  assert.equal(p.audio.volume, 0);
+  assert.equal(p.backgroundAudio.volume, 0);
+  try {
+    p.onVolumeChange({ currentTarget: { dataset: { kind: 'bowl' } }, detail: { value: 35 } });
+    p.onVolumeChange({ currentTarget: { dataset: { kind: 'background' } }, detail: { value: 22 } });
+    assert.equal(p.bowlVolume, 0.35);
+    assert.equal(storage.songbo_bowl_volume, 0.35);
+    assert.equal(p.data.bowlVolumePercent, 35);
+    assert.equal(p.backgroundVolume, 0.22);
+    assert.equal(storage.songbo_background_volume, 0.22);
+    assert.equal(p.data.backgroundVolumePercent, 22);
+    assert.equal(p.audio.volume, 0, '静音时调高设定值不得实际出声');
+    assert.equal(p.calibrationAudio.volume, 0);
+    assert.equal(p.backgroundAudio.volume, 0);
+  } finally {
+    clearTimeout(p.volumeHideTimer);
+    p.volumeHideTimer = null;
+  }
+  p.toggleMute();
+  assert.equal(p.data.muted, false);
+  assert.equal(p.audio.volume, 0.35);
+  assert.equal(p.calibrationAudio.volume, 0.35);
+  assert.equal(p.backgroundAudio.volume, 0.22);
+});
+
+require('node:test')('开场引导选择器白名单更新，引导阶段切换音源且遵循播放/暂停状态', () => {
+  const gd = { session: { mode: 'questionnaire', dataMode: 'questionnaire', guideId: 'moon' }, plan: { guideId: 'moon' } };
+  const { load, app } = freshFixture(gd);
+  const p = load('listening');
+  p.pageActive = true;
+  p.promptIfNotPlaying = () => {};
+  p.openGuidePicker();
+  assert.equal(p.data.showGuidePicker, true);
+  assert.deepEqual(Array.from(p.data.guideChoices.map(item => item.label)), ['晨光入林', '月色沉湖', '炉火暖居', '随机组合']);
+  assert.equal(p.data.guideChoices.find(item => item.selected).id, 'moon');
+  p.closeGuidePicker();
+  assert.equal(p.data.showGuidePicker, false);
+
+  p.openGuidePicker();
+  p.chooseGuide({ currentTarget: { dataset: { id: 'bogus' } } });
+  assert.equal(app.globalData.session.guideId, 'moon', '非法引导 id 必须忽略');
+  assert.equal(app.globalData.plan.guideId, 'moon');
+
+  const bowlAudio = { src: 'bowl.mp3', volume: 0.7, plays: 0, pauses: 0, stops: 0, play() { this.plays++; }, pause() { this.pauses++; }, stop() { this.stops++; } };
+  p.audio = bowlAudio;
+  p.audioKind = 'bowl';
+  p.data.paused = false;
+  p.data.elapsedText = '02:00';
+  p.data.remaining = '08:00';
+  p.data.progressPercent = 20;
+  p.openGuidePicker();
+  p.chooseGuide({ currentTarget: { dataset: { id: 'fire' } } });
+  assert.equal(app.globalData.session.guideId, 'fire');
+  assert.equal(app.globalData.plan.guideId, 'fire');
+  assert.equal(p.audio, bowlAudio);
+  assert.equal(bowlAudio.src, 'bowl.mp3', '颂钵阶段不得替换当前音频');
+  assert.equal(bowlAudio.plays, 0);
+  assert.equal(p.data.paused, false);
+  assert.deepEqual([p.data.elapsedText, p.data.remaining, p.data.progressPercent], ['02:00', '08:00', 20]);
+  assert.equal(p.data.showGuidePicker, false);
+  assert.equal(p.data.guideChoices.find(item => item.selected).id, 'fire');
+  assert.match(p.data.view.guideText, /炉火暖居/);
+
+  const guideAudio = { src: 'old-guide', volume: 0.6, plays: 0, pauses: 0, stops: 0, play() { this.plays++; }, pause() { this.pauses++; }, stop() { this.stops++; } };
+  p.audio = guideAudio;
+  p.audioKind = 'guide';
+  p.bowlVolume = 0.6;
+  p.data.paused = false;
+  p.playing = true;
+  p.openGuidePicker();
+  p.chooseGuide({ currentTarget: { dataset: { id: 'morning' } } });
+  assert.equal(app.globalData.session.guideId, 'morning');
+  assert.match(guideAudio.src, /\/api\/audio\/guide\/morning$/);
+  assert.equal(guideAudio.plays, 1, '正在播放引导时应立即切换到新引导');
+  assert.equal(guideAudio.volume, 0.6, '切换引导时维持原有有效音量');
+
+  p.data.paused = true;
+  p.playing = false;
+  p.openGuidePicker();
+  p.chooseGuide({ currentTarget: { dataset: { id: 'random' } } });
+  assert.equal(app.globalData.session.guideId, 'random');
+  assert.match(guideAudio.src, /\/api\/audio\/guide\/random$/);
+  assert.equal(guideAudio.plays, 1, '暂停中的引导切换后不得强制恢复播放');
+
+  p.toggleMute();
+  p.data.paused = false;
+  p.playing = true;
+  p.openGuidePicker();
+  p.chooseGuide({ currentTarget: { dataset: { id: 'moon' } } });
+  assert.equal(app.globalData.session.guideId, 'moon');
+  assert.match(guideAudio.src, /\/api\/audio\/guide\/moon$/);
+  assert.equal(guideAudio.plays, 2);
+  assert.equal(guideAudio.volume, 0, '静音期间切换引导仍保持 0');
+  p.toggleMute();
+  assert.equal(guideAudio.volume, 0.6, '取消静音后恢复引导音量');
+});
