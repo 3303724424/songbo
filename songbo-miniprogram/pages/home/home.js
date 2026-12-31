@@ -2,6 +2,9 @@ const app = getApp();
 const { quickGoals, categories, featured, homeKnowledge } = require('../../utils/prototype-data');
 const { createPreviewController } = require('../../utils/prototype-preview');
 const { recordRecent } = require('../../utils/prototype-store');
+const persistence = require('../../utils/prototype-persistence');
+
+const QUICK_GOAL_CONFIRM_MS = 180;
 
 Page({
   data: {
@@ -29,7 +32,16 @@ Page({
     );
   },
 
+  _cancelQuickGoalNavigation() {
+    if (this._quickGoalNavTimer !== null && this._quickGoalNavTimer !== undefined) {
+      clearTimeout(this._quickGoalNavTimer);
+      this._quickGoalNavTimer = null;
+    }
+    this._quickGoalPending = false;
+  },
+
   onShow() {
+    this._cancelQuickGoalNavigation();
     const tab = this.getTabBar && this.getTabBar();
     if (tab) tab.setData({ selected: 0, hidden: false });
     const hour = new Date().getHours();
@@ -42,10 +54,12 @@ Page({
   },
 
   onHide() {
+    this._cancelQuickGoalNavigation();
     if (this.preview) this.preview.pause();
   },
 
   onUnload() {
+    this._cancelQuickGoalNavigation();
     if (this.preview) this.preview.destroy();
   },
 
@@ -64,11 +78,34 @@ Page({
     const { key } = e.currentTarget.dataset;
     const target = quickGoals.find(item => item.key === key);
     if (!target) return;
+    // 确认窗口内忽略重复点击，避免后点覆盖先点或二次跳转。
+    if (this._quickGoalPending) return;
+    const nextPreferences = {
+      ...(app.globalData.preferences || {}),
+      goal: target.goal,
+      quickGoalKey: target.key
+    };
+    this._quickGoalPending = true;
+    app.globalData.preferences = nextPreferences;
+    // 供 Batch 2 新问卷读取的一次性预选；旧问卷忽略该字段，仍可正常作答。
+    app.globalData.surveyPreset = { goalKey: target.key, goal: target.goal };
+    try {
+      // 在短确认窗口与导航之前同步落盘，冷启动可从已有 preferences 键恢复高亮。
+      persistence.savePreferences(nextPreferences);
+    } catch (error) {
+      // 存储不可用时仍按内存状态保持选中与导航，不阻断交互。
+    }
     this.setData({ selectedGoalKey: target.key }, () => {
-      app.globalData.preferences = { ...(app.globalData.preferences || {}), goal: target.goal, quickGoalKey: target.key };
-      // 供 Batch 2 新问卷读取的一次性预选；旧问卷忽略该字段，仍可正常作答。
-      app.globalData.surveyPreset = { goalKey: target.key, goal: target.goal };
-      wx.navigateTo({ url: '/pages/devices/devices?flow=survey' });
+      if (!this._quickGoalPending) return;
+      if (this._quickGoalNavTimer !== null && this._quickGoalNavTimer !== undefined) {
+        clearTimeout(this._quickGoalNavTimer);
+        this._quickGoalNavTimer = null;
+      }
+      this._quickGoalNavTimer = setTimeout(() => {
+        this._quickGoalNavTimer = null;
+        this._quickGoalPending = false;
+        wx.navigateTo({ url: '/pages/devices/devices?flow=survey' });
+      }, QUICK_GOAL_CONFIRM_MS);
     });
   },
 
