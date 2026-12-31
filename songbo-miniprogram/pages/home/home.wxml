@@ -36,7 +36,6 @@
         aria-role="button"
         aria-label="{{item.label}}"
       >
-        <image class="quick-bg" src="{{item.glass}}" mode="scaleToFill" aria-hidden="true" />
         <image class="quick-icon" src="{{item.icon}}" mode="aspectFit" />
         <text class="quick-label">{{item.label}}</text>
         <text class="quick-en">{{item.en}}</text>

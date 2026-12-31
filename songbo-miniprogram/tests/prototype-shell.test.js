@@ -122,14 +122,17 @@ assert.ok(tabWxml.includes('src="{{list[selected].bar}}"'), '底栏按当前选�
 assert.ok(tabWxml.includes('aria-role="tab"') && tabWxml.includes('aria-selected'), '隐藏文字后仍要保留可访问的 tab 语义');
 assert.ok(tabCss.includes('bottom: 24rpx') && tabCss.includes('background: #25311f'), '底栏抬到 Home 指示条上方，并用原稿底边色延伸安全区');
 assert.ok(!tabCss.includes('#123B33') && !tabCss.includes('#F2D9AE'), '不再使用近似青绿底与手绘中心叶');
-// 首页快捷卡直接使用原稿磨砂底纹，三张缺一不可；文字恢复原稿同字号同墨色。
+// 首页快捷卡现为统一单框 .quick-row；原稿逐项磨砂底纹仅保留为历史素材，不再绑定页面。
 for (const key of ['relax', 'focus', 'sleep']) {
-  assert.ok(exists(`assets/prototype/original/quick-${key}-glass.png`), `首页磨砂底纹 quick-${key}-glass.png 应存在`);
+  assert.ok(exists(`assets/prototype/original/quick-${key}-glass.png`), `历史磨砂素材 quick-${key}-glass.png 应保留`);
 }
-assert.ok(read('pages/home/home.wxml').includes('src="{{item.glass}}"'));
 assert.deepEqual(data.quickGoals.map(item => item.glass), ['relax', 'focus', 'sleep'].map(key => `/assets/prototype/original/quick-${key}-glass.png`));
+assert.ok(homeWxml.includes('class="quick-row"'), '首页快捷卡应使用统一单框 .quick-row 容器');
+assert.ok(!homeWxml.includes('item.glass') && !homeWxml.includes('quick-bg'), 'WXML 不应再绑定逐项玻璃底图');
 const homeCss = read('pages/home/home.wxss');
-assert.ok(homeCss.includes('.quick-bg') && homeCss.includes('border-radius: 22rpx') && !homeCss.includes('rgba(20, 50, 38, .58)'));
+assert.ok(homeCss.includes('.quick-row') && homeCss.includes('border-radius: 24rpx'), 'WXSS 应使用统一单框 .quick-row 圆角样式');
+assert.ok(!homeCss.includes('.quick-bg'), 'WXSS 不应再保留逐项独立底图 .quick-bg');
+assert.ok(!homeCss.includes('rgba(20, 50, 38, .58)'), '不再使用旧快捷卡深色底');
 assert.ok(homeCss.includes('font: inherit; color: #253A23') && homeCss.includes('margin-left: 150rpx'), '“此刻想要 / 从五志场景开始匹配”应按原型统一字号与墨绿色');
 // 原稿磨砂控件贯穿返回按钮、详情收藏/试听、聆听卡片、档案/复测与信息页。
 const protoCss = read('styles/prototype.wxss');
