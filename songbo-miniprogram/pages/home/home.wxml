@@ -28,13 +28,14 @@
       <view
         wx:for="{{quickGoals}}"
         wx:key="key"
-        class="quick-item"
+        class="quick-item {{selectedGoalKey === item.key ? 'is-selected' : ''}}"
         data-key="{{item.key}}"
         data-goal="{{item.goal}}"
         bindtap="goGoal"
         hover-class="quick-item-hover"
+        hover-start-time="0"
         aria-role="button"
-        aria-label="{{item.label}}"
+        aria-label="{{item.label}}{{selectedGoalKey === item.key ? '，已选中' : ''}}"
       >
         <image class="quick-icon" src="{{item.icon}}" mode="aspectFit" />
         <text class="quick-label">{{item.label}}</text>

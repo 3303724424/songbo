@@ -127,10 +127,12 @@ for (const key of ['relax', 'focus', 'sleep']) {
   assert.ok(exists(`assets/prototype/original/quick-${key}-glass.png`), `历史磨砂素材 quick-${key}-glass.png 应保留`);
 }
 assert.deepEqual(data.quickGoals.map(item => item.glass), ['relax', 'focus', 'sleep'].map(key => `/assets/prototype/original/quick-${key}-glass.png`));
-assert.ok(homeWxml.includes('class="quick-row"'), '首页快捷卡应使用统一单框 .quick-row 容器');
+assert.ok(homeWxml.includes('class="quick-row"'), '首页快捷卡应使用统一中性单框 .quick-row 容器');
+assert.ok(homeWxml.includes("selectedGoalKey === item.key ? 'is-selected' : ''"), '首页快捷项应仅对单个选中项生成 is-selected');
 assert.ok(!homeWxml.includes('item.glass') && !homeWxml.includes('quick-bg'), 'WXML 不应再绑定逐项玻璃底图');
 const homeCss = read('pages/home/home.wxss');
 assert.ok(homeCss.includes('.quick-row') && homeCss.includes('border-radius: 24rpx'), 'WXSS 应使用统一单框 .quick-row 圆角样式');
+assert.ok(homeCss.includes('.quick-item.is-selected') && homeCss.includes('.quick-item-hover'), 'WXSS 应保留单项选中态与按下态');
 assert.ok(!homeCss.includes('.quick-bg'), 'WXSS 不应再保留逐项独立底图 .quick-bg');
 assert.ok(!homeCss.includes('rgba(20, 50, 38, .58)'), '不再使用旧快捷卡深色底');
 assert.ok(homeCss.includes('font: inherit; color: #253A23') && homeCss.includes('margin-left: 150rpx'), '“此刻想要 / 从五志场景开始匹配”应按原型统一字号与墨绿色');
