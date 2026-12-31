@@ -1,0 +1,7 @@
+{"ts": "2026-12-30 21:35:21", "event": "session_created", "userName": "体验者", "demo": false}
+{"ts": "2026-12-30 21:35:21", "event": "device_bound", "deviceId": "mini-sim", "source": "sim"}
+{"ts": "2026-12-30 21:35:21", "event": "state_changed", "from": "wait_device", "to": "questionnaire", "reason": "手环已绑定"}
+{"ts": "2026-12-30 21:35:21", "event": "questionnaire_submitted", "answers": {"q1": "C", "q2": "C", "q3": "D", "q4": "C", "q5": "D", "q6": "E", "q7": "C", "q8": "C"}, "moodBefore": null, "now": 1798637721.543, "baselineGuide": "voice_baseline_1", "tension": 28.0}
+{"ts": "2026-12-30 21:35:21", "event": "state_changed", "from": "questionnaire", "to": "baseline", "reason": "问卷已提交，开始采集基线"}
+{"ts": "2026-12-30 21:35:45", "event": "playback_finished", "now": 1798637745.85}
+{"ts": "2026-12-30 21:35:45", "event": "state_changed", "from": "baseline", "to": "report", "reason": "播放结束，生成报告"}

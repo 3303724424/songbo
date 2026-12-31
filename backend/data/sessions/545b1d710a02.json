@@ -1,0 +1,1506 @@
+{
+  "id": "545b1d710a02",
+  "userName": "体验者",
+  "demo": false,
+  "state": "report",
+  "createdAt": 1798637721.518266,
+  "device": {
+    "deviceId": "mini-sim",
+    "source": "sim",
+    "boundAt": 1798637721.518,
+    "connected": true
+  },
+  "answers": {
+    "q1": "C",
+    "q2": "C",
+    "q3": "D",
+    "q4": "C",
+    "q5": "D",
+    "q6": "E",
+    "q7": "C",
+    "q8": "C"
+  },
+  "moodBefore": null,
+  "moodAfter": null,
+  "feedback": null,
+  "baselineStartedAt": 1798637721.542642,
+  "baselineFrames": [
+    {
+      "t": 0.0,
+      "hr": 73.8,
+      "rmssd": 28.3,
+      "br": 16.0,
+      "spo2": 98.1,
+      "motion": 0.413,
+      "rr": [
+        821.6,
+        821.4,
+        810.1,
+        823.9
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 1.0,
+      "hr": 73.0,
+      "rmssd": 31.5,
+      "br": 15.8,
+      "spo2": 98.1,
+      "motion": 0.422,
+      "rr": [
+        819.7,
+        806.2,
+        822.5,
+        826.5
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 2.0,
+      "hr": 74.7,
+      "rmssd": 29.2,
+      "br": 16.3,
+      "spo2": 97.9,
+      "motion": 0.427,
+      "rr": [
+        813.2,
+        789.6,
+        789.4,
+        802.7
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 3.0,
+      "hr": 75.1,
+      "rmssd": 31.1,
+      "br": 16.3,
+      "spo2": 98.1,
+      "motion": 0.44,
+      "rr": [
+        806.3,
+        809.7,
+        800.9,
+        793.4
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 4.0,
+      "hr": 75.3,
+      "rmssd": 28.9,
+      "br": 15.9,
+      "spo2": 98.1,
+      "motion": 0.447,
+      "rr": [
+        800.1,
+        804.7,
+        798.6,
+        800.8
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 5.0,
+      "hr": 74.7,
+      "rmssd": 28.8,
+      "br": 15.7,
+      "spo2": 97.8,
+      "motion": 0.434,
+      "rr": [
+        800.8,
+        812.1,
+        815.1,
+        815.0
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 6.0,
+      "hr": 75.2,
+      "rmssd": 28.5,
+      "br": 15.7,
+      "spo2": 98.2,
+      "motion": 0.391,
+      "rr": [
+        792.2,
+        802.5,
+        787.8,
+        779.4
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 7.0,
+      "hr": 74.6,
+      "rmssd": 29.0,
+      "br": 16.3,
+      "spo2": 98.2,
+      "motion": 0.411,
+      "rr": [
+        799.6,
+        789.6,
+        817.4,
+        805.6
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 8.0,
+      "hr": 73.2,
+      "rmssd": 31.2,
+      "br": 16.0,
+      "spo2": 98.2,
+      "motion": 0.444,
+      "rr": [
+        839.3,
+        825.8,
+        822.8,
+        813.0
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 9.0,
+      "hr": 73.4,
+      "rmssd": 32.0,
+      "br": 16.1,
+      "spo2": 97.9,
+      "motion": 0.41,
+      "rr": [
+        807.7,
+        804.9,
+        836.0,
+        815.1
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 10.0,
+      "hr": 75.2,
+      "rmssd": 31.0,
+      "br": 16.2,
+      "spo2": 98.1,
+      "motion": 0.42,
+      "rr": [
+        793.8,
+        801.5,
+        778.6,
+        781.5
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 11.0,
+      "hr": 74.5,
+      "rmssd": 29.0,
+      "br": 15.8,
+      "spo2": 97.9,
+      "motion": 0.441,
+      "rr": [
+        793.0,
+        815.0,
+        797.0,
+        808.2
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 12.0,
+      "hr": 72.6,
+      "rmssd": 31.9,
+      "br": 16.1,
+      "spo2": 98.0,
+      "motion": 0.424,
+      "rr": [
+        827.7,
+        815.5,
+        827.5,
+        831.0
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 13.0,
+      "hr": 74.5,
+      "rmssd": 31.0,
+      "br": 16.2,
+      "spo2": 97.8,
+      "motion": 0.401,
+      "rr": [
+        808.7,
+        799.0,
+        816.0,
+        810.3
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 14.0,
+      "hr": 74.4,
+      "rmssd": 32.0,
+      "br": 16.1,
+      "spo2": 97.9,
+      "motion": 0.393,
+      "rr": [
+        807.8,
+        803.9,
+        797.1,
+        803.6
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 15.0,
+      "hr": 73.7,
+      "rmssd": 31.6,
+      "br": 15.9,
+      "spo2": 98.1,
+      "motion": 0.419,
+      "rr": [
+        822.4,
+        814.0,
+        806.6,
+        818.6
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 16.0,
+      "hr": 73.0,
+      "rmssd": 29.2,
+      "br": 16.3,
+      "spo2": 98.2,
+      "motion": 0.415,
+      "rr": [
+        818.2,
+        844.1,
+        821.4,
+        822.4
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 17.0,
+      "hr": 73.2,
+      "rmssd": 31.5,
+      "br": 15.9,
+      "spo2": 98.1,
+      "motion": 0.405,
+      "rr": [
+        819.7,
+        819.2,
+        814.2,
+        804.7
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 18.0,
+      "hr": 74.9,
+      "rmssd": 29.0,
+      "br": 15.8,
+      "spo2": 98.2,
+      "motion": 0.432,
+      "rr": [
+        803.3,
+        788.6,
+        802.7,
+        803.0
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 19.0,
+      "hr": 72.9,
+      "rmssd": 30.5,
+      "br": 15.9,
+      "spo2": 97.9,
+      "motion": 0.386,
+      "rr": [
+        818.4,
+        824.6,
+        823.3,
+        816.2
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 20.0,
+      "hr": 72.2,
+      "rmssd": 29.6,
+      "br": 16.0,
+      "spo2": 97.9,
+      "motion": 0.399,
+      "rr": [
+        822.5,
+        839.1,
+        810.3,
+        833.5
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 21.0,
+      "hr": 73.7,
+      "rmssd": 32.3,
+      "br": 16.0,
+      "spo2": 98.0,
+      "motion": 0.437,
+      "rr": [
+        813.5,
+        804.6,
+        803.3,
+        818.2
+      ],
+      "src": "sim"
+    },
+    {
+      "t": 22.0,
+      "hr": 73.2,
+      "rmssd": 29.8,
+      "br": 15.7,
+      "spo2": 97.8,
+      "motion": 0.424,
+      "rr": [
+        816.7,
+        812.1,
+        795.5,
+        804.4
+      ],
+      "src": "sim"
+    }
+  ],
+  "playbackStartedAt": null,
+  "playFrames": [],
+  "wuyin": {
+    "scores": {
+      "earth": 65.5,
+      "metal": 76.25,
+      "wood": 64.25,
+      "fire": 51.75,
+      "water": 67.25
+    },
+    "baseScores": {
+      "earth": 48.0,
+      "metal": 60.0,
+      "wood": 48.0,
+      "fire": 36.0,
+      "water": 36.0
+    },
+    "weightedScores": {
+      "earth": 65.5,
+      "metal": 76.25,
+      "wood": 64.25,
+      "fire": 51.75,
+      "water": 67.25
+    },
+    "physioApplied": true,
+    "physioWeights": {
+      "hr": 0.1,
+      "rmssd": 0.08,
+      "br": 0.07,
+      "season": 0.105,
+      "time": 0.045
+    },
+    "physioSource": "watch",
+    "physioInfo": {
+      "mode": "A",
+      "scene": "focus",
+      "scores": {
+        "earth": 65.5,
+        "metal": 76.25,
+        "wood": 64.25,
+        "fire": 51.75,
+        "water": 67.25
+      },
+      "ranked": [
+        "metal",
+        "water",
+        "earth",
+        "wood",
+        "fire"
+      ],
+      "rankedTones": [
+        "shang",
+        "yu",
+        "gong",
+        "jue",
+        "zhi"
+      ],
+      "effectiveWeights": {
+        "questionnaire": 0.6,
+        "hr": 0.1,
+        "rmssd": 0.08,
+        "br": 0.07,
+        "season": 0.105,
+        "time": 0.045
+      },
+      "rawTables": {
+        "questionnaire": {
+          "earth": 48.0,
+          "metal": 60.0,
+          "wood": 48.0,
+          "fire": 36.0,
+          "water": 36.0
+        },
+        "hr": {
+          "earth": 70,
+          "metal": 65,
+          "wood": 65,
+          "fire": 60,
+          "water": 65
+        },
+        "rmssd": {
+          "earth": 70,
+          "metal": 65,
+          "wood": 65,
+          "fire": 65,
+          "water": 65
+        },
+        "br": {
+          "earth": 70,
+          "metal": 65,
+          "wood": 65,
+          "fire": 65,
+          "water": 65
+        },
+        "season": {
+          "earth": 0,
+          "metal": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 100
+        },
+        "time": {
+          "earth": 0,
+          "metal": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 100
+        }
+      },
+      "perTone": {
+        "gong": {
+          "element": "earth",
+          "toneZh": "宫音",
+          "track": "归心",
+          "total": 65.5,
+          "rank": 3,
+          "rawScores": {
+            "questionnaire": 48.0,
+            "hr": 70,
+            "rmssd": 70,
+            "br": 70,
+            "season": 0,
+            "time": 0
+          },
+          "weightedContributions": {
+            "questionnaire": 48.0,
+            "hr": 7.0,
+            "rmssd": 5.6,
+            "br": 4.9,
+            "season": 0,
+            "time": 0
+          }
+        },
+        "shang": {
+          "element": "metal",
+          "toneZh": "商音",
+          "track": "澄怀",
+          "total": 76.25,
+          "rank": 1,
+          "rawScores": {
+            "questionnaire": 60.0,
+            "hr": 65,
+            "rmssd": 65,
+            "br": 65,
+            "season": 0,
+            "time": 0
+          },
+          "weightedContributions": {
+            "questionnaire": 60.0,
+            "hr": 6.5,
+            "rmssd": 5.2,
+            "br": 4.55,
+            "season": 0,
+            "time": 0
+          }
+        },
+        "jue": {
+          "element": "wood",
+          "toneZh": "角音",
+          "track": "舒展",
+          "total": 64.25,
+          "rank": 4,
+          "rawScores": {
+            "questionnaire": 48.0,
+            "hr": 65,
+            "rmssd": 65,
+            "br": 65,
+            "season": 0,
+            "time": 0
+          },
+          "weightedContributions": {
+            "questionnaire": 48.0,
+            "hr": 6.5,
+            "rmssd": 5.2,
+            "br": 4.55,
+            "season": 0,
+            "time": 0
+          }
+        },
+        "zhi": {
+          "element": "fire",
+          "toneZh": "徵音",
+          "track": "和光",
+          "total": 51.75,
+          "rank": 5,
+          "rawScores": {
+            "questionnaire": 36.0,
+            "hr": 60,
+            "rmssd": 65,
+            "br": 65,
+            "season": 0,
+            "time": 0
+          },
+          "weightedContributions": {
+            "questionnaire": 36.0,
+            "hr": 6.0,
+            "rmssd": 5.2,
+            "br": 4.55,
+            "season": 0,
+            "time": 0
+          }
+        },
+        "yu": {
+          "element": "water",
+          "toneZh": "羽音",
+          "track": "静夜",
+          "total": 67.25,
+          "rank": 2,
+          "rawScores": {
+            "questionnaire": 36.0,
+            "hr": 65,
+            "rmssd": 65,
+            "br": 65,
+            "season": 100,
+            "time": 100
+          },
+          "weightedContributions": {
+            "questionnaire": 36.0,
+            "hr": 6.5,
+            "rmssd": 5.2,
+            "br": 4.55,
+            "season": 10.5,
+            "time": 4.5
+          }
+        }
+      },
+      "subjectiveScores": {
+        "earth": 80.0,
+        "metal": 100.0,
+        "wood": 80.0,
+        "fire": 60.0,
+        "water": 60.0
+      },
+      "season": {
+        "cycle": "终之气",
+        "name": "太阳寒水",
+        "element": "water",
+        "start": [
+          11,
+          22
+        ],
+        "end": [
+          1,
+          19
+        ],
+        "range": "11/22–1/19",
+        "prefix": "冬藏时节，寒水当令",
+        "elementZh": "水"
+      },
+      "timeSlot": {
+        "name": "夜间藏精",
+        "element": "water",
+        "start": 21,
+        "end": 5,
+        "hours": "21:00–04:59",
+        "elementZh": "水"
+      },
+      "baseline": {
+        "age": null,
+        "historical": {},
+        "durationSeconds": 22.0,
+        "inputFrames": 23,
+        "scoringFrames": 23
+      },
+      "qualityNotes": [
+        "当前使用模拟数据",
+        "未确认达到 2 分钟静息采集"
+      ],
+      "bins": {
+        "hr": "hr_normal",
+        "rmssd": "rmssd_normal",
+        "br": "br_normal"
+      },
+      "values": {
+        "hr": 73.8,
+        "rmssd": 30.5,
+        "br": 16.0,
+        "spo2": 98.1
+      },
+      "weights": {
+        "hr": 0.1,
+        "rmssd": 0.08,
+        "br": 0.07,
+        "season": 0.105,
+        "time": 0.045
+      },
+      "contributions": {
+        "questionnaire": {
+          "earth": 48.0,
+          "metal": 60.0,
+          "wood": 48.0,
+          "fire": 36.0,
+          "water": 36.0
+        },
+        "hr": {
+          "earth": 7.0,
+          "metal": 6.5,
+          "wood": 6.5,
+          "fire": 6.0,
+          "water": 6.5
+        },
+        "rmssd": {
+          "earth": 5.6,
+          "metal": 5.2,
+          "wood": 5.2,
+          "fire": 5.2,
+          "water": 5.2
+        },
+        "br": {
+          "earth": 4.9,
+          "metal": 4.55,
+          "wood": 4.55,
+          "fire": 4.55,
+          "water": 4.55
+        },
+        "season": {
+          "earth": 0,
+          "metal": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 10.5
+        },
+        "time": {
+          "earth": 0,
+          "metal": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 4.5
+        }
+      },
+      "safetyFlags": [],
+      "provisional": true,
+      "source": "sim",
+      "note": "仅供日常选曲参考，异常读数请静坐并核查佩戴。"
+    },
+    "physioSummary": "按 HR、RMSSD、BR 分档线性加权",
+    "dominantWithoutPhysio": null,
+    "dominantWithoutPhysioZh": null,
+    "dominantChangedByPhysio": false,
+    "dominant": "metal",
+    "dominantZh": "金",
+    "energy": "low",
+    "energyZh": "微蓄·偏内收",
+    "scene": "focus",
+    "sceneZh": "专注",
+    "timbre": "nature_mix",
+    "timbreZh": "自然融音",
+    "primaryTone": "shang",
+    "primary": {
+      "tone": "shang",
+      "toneZh": "商音",
+      "track": "澄怀",
+      "file": "04_shang.mp3",
+      "element": "metal",
+      "elementZh": "金"
+    },
+    "backup": {
+      "tone": "yu",
+      "toneZh": "羽音",
+      "track": "静夜",
+      "file": "03_yu.mp3",
+      "element": "water",
+      "elementZh": "水"
+    },
+    "sixQi": {
+      "cycle": "终之气",
+      "name": "太阳寒水",
+      "element": "water",
+      "start": [
+        11,
+        22
+      ],
+      "end": [
+        1,
+        19
+      ],
+      "range": "11/22–1/19",
+      "prefix": "冬藏时节，寒水当令",
+      "elementZh": "水"
+    },
+    "timeSlot": {
+      "name": "夜间藏精",
+      "element": "water",
+      "start": 21,
+      "end": 5,
+      "hours": "21:00–04:59",
+      "elementZh": "水"
+    },
+    "routeRule": "双模式百分制加权",
+    "routePrinciple": "按综合适配分排序",
+    "tieNote": "",
+    "reason": "综合适配分最高，推荐商音",
+    "bestTime": "傍晚 17:00–21:00",
+    "homeGuide": "近期易倦时，午后或睡前一次，单次 20 分钟；连续一周后可按状态减半。",
+    "primaryResponse": {
+      "tone": "shang",
+      "toneZh": "商音",
+      "track": "澄怀",
+      "element": "metal",
+      "elementZh": "金",
+      "organ": "肺",
+      "theme": "金·秋空清透",
+      "color": "#4C8BF5",
+      "bpm": "56–66",
+      "freqBand": "mid_high_clear",
+      "acoustic": "中高频清透空灵配柔和低频托底（柔化 >4 kHz 尖锐谐波）；可配吸4呼6慢呼吸引导；留白占比 0.22–0.32",
+      "state": "偏爱留白整洁、情绪微沉，或想借深缓呼吸清理杂念",
+      "selection": "轻度宣展后收敛平静、营造留白：金·平缓、金·正盛宣散、水·微蓄（金生水）；免问卷模式状态3首选",
+      "focus": [
+        "br",
+        "rmssd",
+        "hr",
+        "still",
+        "spo2"
+      ],
+      "primaryFocus": [
+        "br",
+        "rmssd"
+      ],
+      "observations": {
+        "hr": "观察心率温和回落",
+        "rmssd": "观察心肺耦合（RSA / RMSSD）是否更显著",
+        "br": "按呼吸落入 9–15 次/分舒适带与温和降幅计分",
+        "still": "观察体态静卧舒展",
+        "spo2": "低权重平稳背景确认，不参与选音加分"
+      },
+      "compliance": "禁写：提升血氧"
+    },
+    "ties": false,
+    "backupTone": "yu",
+    "scoringDetail": {
+      "mode": "A",
+      "scene": "focus",
+      "scores": {
+        "earth": 65.5,
+        "metal": 76.25,
+        "wood": 64.25,
+        "fire": 51.75,
+        "water": 67.25
+      },
+      "ranked": [
+        "metal",
+        "water",
+        "earth",
+        "wood",
+        "fire"
+      ],
+      "rankedTones": [
+        "shang",
+        "yu",
+        "gong",
+        "jue",
+        "zhi"
+      ],
+      "effectiveWeights": {
+        "questionnaire": 0.6,
+        "hr": 0.1,
+        "rmssd": 0.08,
+        "br": 0.07,
+        "season": 0.105,
+        "time": 0.045
+      },
+      "rawTables": {
+        "questionnaire": {
+          "earth": 48.0,
+          "metal": 60.0,
+          "wood": 48.0,
+          "fire": 36.0,
+          "water": 36.0
+        },
+        "hr": {
+          "earth": 70,
+          "metal": 65,
+          "wood": 65,
+          "fire": 60,
+          "water": 65
+        },
+        "rmssd": {
+          "earth": 70,
+          "metal": 65,
+          "wood": 65,
+          "fire": 65,
+          "water": 65
+        },
+        "br": {
+          "earth": 70,
+          "metal": 65,
+          "wood": 65,
+          "fire": 65,
+          "water": 65
+        },
+        "season": {
+          "earth": 0,
+          "metal": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 100
+        },
+        "time": {
+          "earth": 0,
+          "metal": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 100
+        }
+      },
+      "perTone": {
+        "gong": {
+          "element": "earth",
+          "toneZh": "宫音",
+          "track": "归心",
+          "total": 65.5,
+          "rank": 3,
+          "rawScores": {
+            "questionnaire": 48.0,
+            "hr": 70,
+            "rmssd": 70,
+            "br": 70,
+            "season": 0,
+            "time": 0
+          },
+          "weightedContributions": {
+            "questionnaire": 48.0,
+            "hr": 7.0,
+            "rmssd": 5.6,
+            "br": 4.9,
+            "season": 0,
+            "time": 0
+          }
+        },
+        "shang": {
+          "element": "metal",
+          "toneZh": "商音",
+          "track": "澄怀",
+          "total": 76.25,
+          "rank": 1,
+          "rawScores": {
+            "questionnaire": 60.0,
+            "hr": 65,
+            "rmssd": 65,
+            "br": 65,
+            "season": 0,
+            "time": 0
+          },
+          "weightedContributions": {
+            "questionnaire": 60.0,
+            "hr": 6.5,
+            "rmssd": 5.2,
+            "br": 4.55,
+            "season": 0,
+            "time": 0
+          }
+        },
+        "jue": {
+          "element": "wood",
+          "toneZh": "角音",
+          "track": "舒展",
+          "total": 64.25,
+          "rank": 4,
+          "rawScores": {
+            "questionnaire": 48.0,
+            "hr": 65,
+            "rmssd": 65,
+            "br": 65,
+            "season": 0,
+            "time": 0
+          },
+          "weightedContributions": {
+            "questionnaire": 48.0,
+            "hr": 6.5,
+            "rmssd": 5.2,
+            "br": 4.55,
+            "season": 0,
+            "time": 0
+          }
+        },
+        "zhi": {
+          "element": "fire",
+          "toneZh": "徵音",
+          "track": "和光",
+          "total": 51.75,
+          "rank": 5,
+          "rawScores": {
+            "questionnaire": 36.0,
+            "hr": 60,
+            "rmssd": 65,
+            "br": 65,
+            "season": 0,
+            "time": 0
+          },
+          "weightedContributions": {
+            "questionnaire": 36.0,
+            "hr": 6.0,
+            "rmssd": 5.2,
+            "br": 4.55,
+            "season": 0,
+            "time": 0
+          }
+        },
+        "yu": {
+          "element": "water",
+          "toneZh": "羽音",
+          "track": "静夜",
+          "total": 67.25,
+          "rank": 2,
+          "rawScores": {
+            "questionnaire": 36.0,
+            "hr": 65,
+            "rmssd": 65,
+            "br": 65,
+            "season": 100,
+            "time": 100
+          },
+          "weightedContributions": {
+            "questionnaire": 36.0,
+            "hr": 6.5,
+            "rmssd": 5.2,
+            "br": 4.55,
+            "season": 10.5,
+            "time": 4.5
+          }
+        }
+      },
+      "subjectiveScores": {
+        "earth": 80.0,
+        "metal": 100.0,
+        "wood": 80.0,
+        "fire": 60.0,
+        "water": 60.0
+      },
+      "season": {
+        "cycle": "终之气",
+        "name": "太阳寒水",
+        "element": "water",
+        "start": [
+          11,
+          22
+        ],
+        "end": [
+          1,
+          19
+        ],
+        "range": "11/22–1/19",
+        "prefix": "冬藏时节，寒水当令",
+        "elementZh": "水"
+      },
+      "timeSlot": {
+        "name": "夜间藏精",
+        "element": "water",
+        "start": 21,
+        "end": 5,
+        "hours": "21:00–04:59",
+        "elementZh": "水"
+      },
+      "baseline": {
+        "age": null,
+        "historical": {},
+        "durationSeconds": 22.0,
+        "inputFrames": 23,
+        "scoringFrames": 23
+      },
+      "qualityNotes": [
+        "当前使用模拟数据",
+        "未确认达到 2 分钟静息采集"
+      ],
+      "bins": {
+        "hr": "hr_normal",
+        "rmssd": "rmssd_normal",
+        "br": "br_normal"
+      },
+      "values": {
+        "hr": 73.8,
+        "rmssd": 30.5,
+        "br": 16.0,
+        "spo2": 98.1
+      },
+      "weights": {
+        "hr": 0.1,
+        "rmssd": 0.08,
+        "br": 0.07,
+        "season": 0.105,
+        "time": 0.045
+      },
+      "contributions": {
+        "questionnaire": {
+          "earth": 48.0,
+          "metal": 60.0,
+          "wood": 48.0,
+          "fire": 36.0,
+          "water": 36.0
+        },
+        "hr": {
+          "earth": 7.0,
+          "metal": 6.5,
+          "wood": 6.5,
+          "fire": 6.0,
+          "water": 6.5
+        },
+        "rmssd": {
+          "earth": 5.6,
+          "metal": 5.2,
+          "wood": 5.2,
+          "fire": 5.2,
+          "water": 5.2
+        },
+        "br": {
+          "earth": 4.9,
+          "metal": 4.55,
+          "wood": 4.55,
+          "fire": 4.55,
+          "water": 4.55
+        },
+        "season": {
+          "earth": 0,
+          "metal": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 10.5
+        },
+        "time": {
+          "earth": 0,
+          "metal": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 4.5
+        }
+      },
+      "safetyFlags": [],
+      "provisional": true,
+      "source": "sim",
+      "note": "仅供日常选曲参考，异常读数请静坐并核查佩戴。"
+    }
+  },
+  "recommendation": null,
+  "report": {
+    "reportId": "WY202612302135-5E73",
+    "userName": "体验者",
+    "sessionDateTime": "2026-12-30 21:35",
+    "durationMin": 10,
+    "score": 4.7,
+    "scoreDelta": -0.4,
+    "q1_scene": "专注",
+    "sixQiName": "太阳寒水",
+    "timeSlotName": "夜间藏精",
+    "heroTitle": "清透留白，心绪归位",
+    "heroSummary": "本次 10 分钟五音颂钵体验，从冬藏时节，寒水当令的时令出发，以商音《澄怀》同频相伴，体验后整体状态：清。",
+    "finalState": "清",
+    "toneStamp": "商音·澄怀",
+    "theme": {
+      "color": "#4C8BF5",
+      "grad": "#63B3ED",
+      "name": "金·商音"
+    },
+    "tensionScore": 28.0,
+    "tensionLevel": "平和",
+    "tensionNote": "状态比较平稳，没有明显积压的紧张。",
+    "tensionDrivers": {
+      "dominant": "水",
+      "topElements": [
+        "水"
+      ],
+      "energy": "微蓄·偏内收",
+      "components": {
+        "energy": 10.0,
+        "dominance": 5.6,
+        "self": 12.5
+      }
+    },
+    "tensionType": "水恐·偏虚",
+    "tensionTypeDesc": "内收戒备：先观察、不敢松",
+    "tensionConfidence": 0.68,
+    "tensionConfidenceLabel": "中",
+    "tensionNotes": [
+      "未提交体验前自评，主观项按中性 5 分计"
+    ],
+    "tensionSource": "questionnaire",
+    "tensionPhysiologyScore": null,
+    "tensionFusion": null,
+    "tensionAfterSource": null,
+    "tensionAfterPhysiologyScore": null,
+    "tensionAfterScore": null,
+    "tensionAfterLevel": null,
+    "tensionDelta": null,
+    "hrBefore": 74.0,
+    "hrAfter": 74.0,
+    "hrDelta": 0.0,
+    "rmssdDelta": 0.0,
+    "rmssdDeltaPct": 0.0,
+    "sdnn": 0.0,
+    "lfHf": null,
+    "brBefore": 16.0,
+    "brAfter": 16.0,
+    "brDelta": 0.0,
+    "brBand": {
+      "key": "normal",
+      "zh": "正常范围 12–20"
+    },
+    "spo2Before": 98.0,
+    "spo2After": 98.0,
+    "spo2Delta": 0.0,
+    "spo2Status": {
+      "key": "normal",
+      "zh": "平稳（≥95%）"
+    },
+    "stillBefore": 58.1,
+    "stillPct": 40.0,
+    "moodBefore": 5.0,
+    "moodAfter": 5.0,
+    "vitalWeights": {
+      "total": {
+        "subjective": 0.4,
+        "cardio": 0.35,
+        "resp": 0.25,
+        "spo2": 0.0
+      },
+      "cardioSub": {
+        "hr": 0.45,
+        "rmssd": 0.55
+      },
+      "respSub": {
+        "br": 0.45,
+        "still": 0.55
+      },
+      "byMetric": {
+        "subjective": 0.4,
+        "hr": 0.1575,
+        "rmssd": 0.1925,
+        "br": 0.1125,
+        "still": 0.1375,
+        "spo2": 0.0
+      },
+      "lowWeight": [
+        "br",
+        "spo2"
+      ],
+      "note": "心率/HRV 为主力，呼吸率与血氧为低权重辅助；血氧同时承担安全门控。"
+    },
+    "curvePoints": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "peakMin": 2,
+    "curveCaption": "全程波动不大，状态保持平稳，可继续体验累积放松。",
+    "scores": {
+      "earth": 65.5,
+      "metal": 76.25,
+      "wood": 64.25,
+      "fire": 51.75,
+      "water": 67.25
+    },
+    "baseScores": {
+      "earth": 48.0,
+      "metal": 60.0,
+      "wood": 48.0,
+      "fire": 36.0,
+      "water": 36.0
+    },
+    "physioApplied": true,
+    "physioWeights": {
+      "hr": 0.1,
+      "rmssd": 0.08,
+      "br": 0.07,
+      "season": 0.105,
+      "time": 0.045
+    },
+    "physioSummary": "按 HR、RMSSD、BR 分档线性加权",
+    "dominantWithoutPhysio": null,
+    "dominantChangedByPhysio": false,
+    "afterScores": {
+      "earth": 65.5,
+      "metal": 76.25,
+      "wood": 64.25,
+      "fire": 51.75,
+      "water": 67.25
+    },
+    "dominantElement": "金·肺",
+    "dominantZh": "金",
+    "q7_energy": "微蓄·偏内收",
+    "sixQiElement": "水",
+    "timeElement": "水",
+    "whyBody": "综合适配分最高，推荐商音",
+    "trackName": "澄怀",
+    "primaryTone": "商音",
+    "audioFile": "04_shang.mp3",
+    "audioTrack": null,
+    "audioProvider": null,
+    "audioTrackId": null,
+    "audioUrl": null,
+    "audioTitle": "澄怀",
+    "audioDurationSeconds": null,
+    "audioPlaceholder": true,
+    "audioGainDb": 0.0,
+    "audioLeadInSeconds": 0,
+    "q8_timbre": "自然融音",
+    "toneElement": "金·商音",
+    "toneResponse": {
+      "tone": "shang",
+      "toneZh": "商音",
+      "track": "澄怀",
+      "element": "metal",
+      "elementZh": "金",
+      "organ": "肺",
+      "theme": "金·秋空清透",
+      "color": "#4C8BF5",
+      "bpm": "56–66",
+      "freqBand": "mid_high_clear",
+      "acoustic": "中高频清透空灵配柔和低频托底（柔化 >4 kHz 尖锐谐波）；可配吸4呼6慢呼吸引导；留白占比 0.22–0.32",
+      "state": "偏爱留白整洁、情绪微沉，或想借深缓呼吸清理杂念",
+      "selection": "轻度宣展后收敛平静、营造留白：金·平缓、金·正盛宣散、水·微蓄（金生水）；免问卷模式状态3首选",
+      "focus": [
+        "br",
+        "rmssd",
+        "hr",
+        "still",
+        "spo2"
+      ],
+      "primaryFocus": [
+        "br",
+        "rmssd"
+      ],
+      "observations": {
+        "hr": "观察心率温和回落",
+        "rmssd": "观察心肺耦合（RSA / RMSSD）是否更显著",
+        "br": "按呼吸落入 9–15 次/分舒适带与温和降幅计分",
+        "still": "观察体态静卧舒展",
+        "spo2": "低权重平稳背景确认，不参与选音加分"
+      },
+      "compliance": "禁写：提升血氧"
+    },
+    "responseMatrix": [
+      {
+        "tone": "jue",
+        "toneZh": "角音",
+        "track": "舒展",
+        "elementZh": "木",
+        "organ": "肝",
+        "state": "节奏偏赶、略感紧绷，或想顺着明朗生机舒展身心",
+        "bpm": "58–68（中后段淡切至 56–60）",
+        "focus": [
+          "still",
+          "rmssd",
+          "hr",
+          "br",
+          "spo2"
+        ],
+        "primaryFocus": [
+          "still",
+          "rmssd"
+        ],
+        "compliance": "禁写：疏肝治疗"
+      },
+      {
+        "tone": "zhi",
+        "toneZh": "徵音",
+        "track": "和光",
+        "elementZh": "火",
+        "organ": "心",
+        "state": "心境温暖平缓，或日间忙碌略倦想温和提气（亢奋转羽音）",
+        "bpm": "A版 52–60 / B版 66–76",
+        "focus": [
+          "hr",
+          "rmssd",
+          "still",
+          "br",
+          "spo2"
+        ],
+        "primaryFocus": [
+          "hr",
+          "rmssd"
+        ],
+        "compliance": "禁写：补心 / 治心悸"
+      },
+      {
+        "tone": "gong",
+        "toneZh": "宫音",
+        "track": "归心",
+        "elementZh": "土",
+        "organ": "脾",
+        "state": "反复琢磨、思虑偏重，或需要踏实安稳的承托感",
+        "bpm": "52–62",
+        "focus": [
+          "hr",
+          "rmssd",
+          "still",
+          "br",
+          "spo2"
+        ],
+        "primaryFocus": [
+          "hr",
+          "rmssd"
+        ],
+        "compliance": "禁硬编码专属权重"
+      },
+      {
+        "tone": "shang",
+        "toneZh": "商音",
+        "track": "澄怀",
+        "elementZh": "金",
+        "organ": "肺",
+        "state": "偏爱留白整洁、情绪微沉，或想借深缓呼吸清理杂念",
+        "bpm": "56–66",
+        "focus": [
+          "br",
+          "rmssd",
+          "hr",
+          "still",
+          "spo2"
+        ],
+        "primaryFocus": [
+          "br",
+          "rmssd"
+        ],
+        "compliance": "禁写：提升血氧"
+      },
+      {
+        "tone": "yu",
+        "toneZh": "羽音",
+        "track": "静夜",
+        "elementZh": "水",
+        "organ": "肾",
+        "state": "思绪亢奋难静、精力透支需深度蓄电或准备睡前安眠",
+        "bpm": "45–58",
+        "focus": [
+          "hr",
+          "rmssd",
+          "br",
+          "still",
+          "spo2"
+        ],
+        "primaryFocus": [
+          "hr",
+          "rmssd"
+        ],
+        "compliance": "禁写：治疗失眠 / 必降心率"
+      }
+    ],
+    "routingRule": "双模式百分制加权",
+    "routePrinciple": "按综合适配分排序",
+    "tieNote": "",
+    "bestTime": "傍晚 17:00–21:00",
+    "homeGuide": "近期易倦时，午后或睡前一次，单次 20 分钟；连续一周后可按状态减半。",
+    "backup": {
+      "tone": "yu",
+      "toneZh": "羽音",
+      "track": "静夜",
+      "file": "03_yu.mp3",
+      "element": "water",
+      "elementZh": "水"
+    },
+    "tips": [
+      {
+        "title": "一杯雪梨白水",
+        "body": "午后小口慢饮，润一润干燥的空气",
+        "icon": "茶"
+      },
+      {
+        "title": "深呼吸六次",
+        "body": "睡前吸气四拍、呼气六拍，把心绪理顺",
+        "icon": "动"
+      },
+      {
+        "title": "傍晚整理一处",
+        "body": "收拢桌面的一角，给思绪留出清透",
+        "icon": "时"
+      }
+    ],
+    "closingQuote": "秋声清透，愿你的心绪也被慢慢理顺。",
+    "sessionCount": 36,
+    "tensionTrend": [],
+    "tensionTrendIntervalSeconds": 5
+  },
+  "tension": {
+    "score": 28.0,
+    "level": "calm",
+    "levelZh": "平和",
+    "note": "状态比较平稳，没有明显积压的紧张。",
+    "notes": [
+      "未提交体验前自评，主观项按中性 5 分计"
+    ],
+    "dominant": "water",
+    "dominantZh": "水",
+    "topElements": [
+      "水"
+    ],
+    "energy": "low",
+    "energyZh": "微蓄·偏内收",
+    "type": "fearful_low",
+    "typeZh": "水恐·偏虚",
+    "typeDesc": "内收戒备：先观察、不敢松",
+    "energyModifier": "偏虚",
+    "confidence": 0.68,
+    "confidenceLabel": "中",
+    "fullness": 0.6,
+    "tiePenalty": 0.0,
+    "conflictPenalty": 0.58,
+    "questionnaireScore": 21.0,
+    "selfScore": 50.0,
+    "selfGap": 29.0,
+    "components": {
+      "energy": 10.0,
+      "dominance": 5.6,
+      "self": 12.5
+    },
+    "detail": {
+      "baseScores": {
+        "wood": 3.0,
+        "fire": 4.0,
+        "earth": 3.0,
+        "metal": 4.0,
+        "water": 5.0
+      },
+      "mean": 3.8,
+      "top": 5.0,
+      "gap": 1.2,
+      "dominanceRaw": 0.6,
+      "directionWeight": 0.08,
+      "directionWeightMax": 0.3,
+      "selfTension": null
+    },
+    "formula": "0.40·能量态 + 0.35·偏胜度×方向 + 0.25·自评tension（各项先归一 0–1，×100）",
+    "source": "questionnaire"
+  },
+  "tensionTrend": [],
+  "tensionTrendIntervalSeconds": 5,
+  "phyBaseline": null,
+  "vitals": null,
+  "adaptive": {},
+  "sessionCount": 36
+}
