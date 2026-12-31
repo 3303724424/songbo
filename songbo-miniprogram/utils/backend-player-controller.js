@@ -12,6 +12,7 @@ function formatTime(seconds) {
 module.exports = {
   data: {
     output: '外放',
+    muted: false,
     paused: true,
     remaining: '--:--',
     connected: false,
@@ -26,6 +27,56 @@ module.exports = {
     elapsedText: '00:00',
     debugText: '', volumePanel: '', bowlVolumePercent: 70, backgroundVolumePercent: 36,
     bowlSwitching: false, heartSignalText: ''
+  },
+
+  isMuted() { return Boolean(this.data && this.data.muted); },
+
+  effectiveBowlVolume(scale) {
+    if (this.isMuted()) return 0;
+    const rawBase = this.bowlVolume == null ? 0.7 : Number(this.bowlVolume);
+    const base = Number.isFinite(rawBase) ? Math.max(0, Math.min(1, rawBase)) : 0.7;
+    const factor = scale == null ? 1 : Math.max(0, Math.min(1, Number(scale)));
+    return Math.max(0, Math.min(1, base * factor));
+  },
+
+  effectiveBackgroundVolume() {
+    if (this.isMuted()) return 0;
+    const raw = this.backgroundVolume == null ? 0.36 : Number(this.backgroundVolume);
+    return Number.isFinite(raw) ? Math.max(0, Math.min(1, raw)) : 0.36;
+  },
+
+  calibrationVolume() {
+    return this.effectiveBowlVolume(this.baselineGuideEnded ? 1 : 0.57);
+  },
+
+  applyEffectiveVolumes() {
+    if (this.audio) {
+      if (this.pendingFade) {
+        this.audio.volume = 0;
+        if (this.retiringAudio) this.retiringAudio.volume = this.effectiveBowlVolume();
+      } else if (this.fadeTimer && this.retiringAudio) {
+        const ratio = Number.isFinite(this.fadeRatio) ? this.fadeRatio : 0;
+        this.audio.volume = this.effectiveBowlVolume(ratio);
+        this.retiringAudio.volume = this.effectiveBowlVolume(1 - ratio);
+      } else {
+        this.audio.volume = this.effectiveBowlVolume();
+      }
+    } else if (this.retiringAudio) {
+      this.retiringAudio.volume = this.effectiveBowlVolume();
+    }
+    if (this.calibrationAudio) this.calibrationAudio.volume = this.calibrationVolume();
+    if (this.backgroundAudio) {
+      const backgroundVolume = this.effectiveBackgroundVolume();
+      if (typeof this.backgroundAudio.setVolume === 'function') this.backgroundAudio.setVolume(backgroundVolume);
+      else this.backgroundAudio.volume = backgroundVolume;
+    }
+  },
+
+  toggleMute() {
+    const muted = !this.isMuted();
+    this.setData({ muted });
+    this.applyEffectiveVolumes();
+    return muted;
   },
 
   onShow() {
@@ -110,7 +161,7 @@ module.exports = {
     }
     this.audio = wx.createInnerAudioContext();
     const owner = this.audio;
-    this.audio.volume = this.bowlVolume == null ? 0.7 : this.bowlVolume;
+    this.audio.volume = this.effectiveBowlVolume();
     this.audio.onCanplay(() => {
       if (this.audio !== owner) return;
       console.log('[songbo] audio canplay', this.audio.src, 'duration=', this.audio.duration);
@@ -282,7 +333,7 @@ module.exports = {
     audio.src = '/assets/singing-bowl-preview.wav';
     audio.loop = true;
     audio.obeyMuteSwitch = false;
-    audio.volume = (this.bowlVolume == null ? 0.7 : this.bowlVolume) * (this.baselineGuideEnded ? 1 : 0.57);
+    audio.volume = this.calibrationVolume();
     audio.onPlay(() => this.setData({ paused: false, debugText: '基线颂钵播放中（模拟生理数据）' }));
     audio.onEnded(() => {
       if (this.pageActive && !this.experienceEnded && this.calibrationAudio === audio) audio.play();
@@ -565,7 +616,7 @@ module.exports = {
     this.initialBaselineFinalizing = true;
     try {
       this.baselineGuideEnded = true;
-      if (this.calibrationAudio) this.calibrationAudio.volume = this.bowlVolume;
+      if (this.calibrationAudio) this.calibrationAudio.volume = this.calibrationVolume();
       else this.startBaselineBowl();
       this.startBackground();
       const status = await api.getSession(this.sessionId);
@@ -602,7 +653,7 @@ module.exports = {
         return;
       }
       // resume 会让后端从 guiding 进入 running，颂钵干预计时从此刻开始。
-      if (this.calibrationAudio) this.calibrationAudio.volume = 0.7;
+      if (this.calibrationAudio) this.calibrationAudio.volume = this.effectiveBowlVolume();
       if (this.sessionId) {
         await api.intervention(this.sessionId, { action: 'resume', reason: '人声引导结束' });
       }
@@ -650,15 +701,17 @@ module.exports = {
     if (oldAudio) {
       this.retiringAudio = oldAudio;
       // 等新音轨真正触发 onPlay 后才开始淡出旧曲。
-      audio.volume = 0;
+      audio.volume = this.effectiveBowlVolume(0);
       this.pendingFade = () => {
         const started = Date.now();
+        this.fadeRatio = 0;
         this.fadeTimer = setInterval(() => {
           const ratio = Math.min(1, (Date.now() - started) / 3000);
-          audio.volume = this.bowlVolume * ratio;
-          oldAudio.volume = this.bowlVolume * (1 - ratio);
+          this.fadeRatio = ratio;
+          audio.volume = this.effectiveBowlVolume(ratio);
+          oldAudio.volume = this.effectiveBowlVolume(1 - ratio);
           if (ratio >= 1) {
-            clearInterval(this.fadeTimer); this.fadeTimer = null;
+            clearInterval(this.fadeTimer); this.fadeTimer = null; this.fadeRatio = null;
             oldAudio.destroy(); this.retiringAudio = null;
           }
         }, 100);
@@ -696,12 +749,13 @@ module.exports = {
           : [this.backgroundKind];
       this.setData({ debugText: '正在下载完整背景音轨，颂钵继续播放…' });
       const audios = [];
+      const owner = this;
       // 用户可能在第二条音轨下载完成前按下暂停。
       let paused = false;
       this.backgroundAudio = {
         play: () => { paused = false; audios.forEach(audio => audio.play()); },
         pause: () => { paused = true; audios.forEach(audio => audio.pause()); },
-        setVolume: value => audios.forEach(audio => { audio.volume = value; }),
+        setVolume: value => audios.forEach(audio => { audio.volume = owner.isMuted() ? 0 : value; }),
         stop: () => audios.forEach(audio => audio.stop()),
         destroy: () => audios.forEach(audio => audio.destroy())
       };
@@ -723,7 +777,7 @@ module.exports = {
         const audio = wx.createInnerAudioContext();
         audio.__songboKind = kind;
         audio.loop = true;
-        audio.volume = Math.max(0, Math.min(1, this.backgroundVolume));
+        audio.volume = this.effectiveBackgroundVolume();
         audio.src = src;
         audio.onError(err => {
           console.warn('[songbo] background error', kind, err);
@@ -755,9 +809,10 @@ module.exports = {
   },
   cancelCrossfade() {
     clearInterval(this.fadeTimer); this.fadeTimer = null;
+    this.fadeRatio = null;
     this.pendingFade = null;
     if (this.retiringAudio) { this.retiringAudio.destroy(); this.retiringAudio = null; }
-    if (this.audio) this.audio.volume = this.bowlVolume == null ? 0.7 : this.bowlVolume;
+    if (this.audio) this.audio.volume = this.effectiveBowlVolume();
   },
 
   async startCalibrationBowl(rec) {
@@ -770,7 +825,7 @@ module.exports = {
       if (!this.pageActive || this.experienceEnded || this.audioKind !== 'guide' || this.calibrationGeneration !== generation) return;
       const audio = wx.createInnerAudioContext();
       this.calibrationAudio = audio;
-      audio.volume = this.bowlVolume * (this.baselineGuideEnded ? 1 : 0.57);
+      audio.volume = this.calibrationVolume();
       audio.loop = true;
       audio.src = src;
       audio.onError(() => {
@@ -844,8 +899,8 @@ module.exports = {
   },
   scheduleVolumeHide(){clearTimeout(this.volumeHideTimer);this.volumeHideTimer=setTimeout(()=>this.setData({volumePanel:''}),5000)},
   onVolumeChanging(e){const kind=e.currentTarget.dataset.kind;const value=Math.max(0,Math.min(1,Number(e.detail.value)/100));
-    if(kind==='bowl'){this.bowlVolume=value;this.setData({bowlVolumePercent:Number(e.detail.value)});wx.setStorageSync('songbo_bowl_volume',value);if(this.audio&&this.audioKind==='bowl')this.audio.volume=value;if(this.calibrationAudio)this.calibrationAudio.volume=value}
-    else{this.backgroundVolume=value;this.setData({backgroundVolumePercent:Number(e.detail.value)});wx.setStorageSync('songbo_background_volume',value);if(this.backgroundAudio&&this.backgroundAudio.setVolume)this.backgroundAudio.setVolume(value)}
+    if(kind==='bowl'){this.bowlVolume=value;this.setData({bowlVolumePercent:Number(e.detail.value)});wx.setStorageSync('songbo_bowl_volume',value);if(this.audio)this.audio.volume=this.effectiveBowlVolume();if(this.calibrationAudio)this.calibrationAudio.volume=this.calibrationVolume()}
+    else{this.backgroundVolume=value;this.setData({backgroundVolumePercent:Number(e.detail.value)});wx.setStorageSync('songbo_background_volume',value);if(this.backgroundAudio&&this.backgroundAudio.setVolume)this.backgroundAudio.setVolume(this.effectiveBackgroundVolume())}
     this.scheduleVolumeHide();
   },
   chooseOutput(e) {

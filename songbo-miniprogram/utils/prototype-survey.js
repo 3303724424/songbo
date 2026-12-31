@@ -6,6 +6,8 @@ const DEFAULT_DIRECTION = 'relax';
 const DEFAULT_DURATION = '10';
 const CUSTOM_PRESETS = [5, 15, 30, 45];
 const DURATION_LIMITS = { min: 1, max: 60 };
+const COMPLETION_FEEDBACK_DEFAULT = '你偏爱温润、安稳的听感，适合从宫音开始。温润的宫音像一圈轻柔的声波，缓慢铺开，陪你放下纷扰，在一呼一吸间找回安定与松弛。';
+const COMPLETION_FEEDBACK_EXTENSION = '愿这段声音像一圈轻柔的声波，缓慢铺开，陪你放下纷扰，在一呼一吸间找回安定与松弛。';
 
 const COPY = {
   brand: { name: '知心', en: 'ZHIXIN' },
@@ -79,7 +81,7 @@ const COPY = {
     cardTitle: '个性化定制颂钵',
     cardSuffix: ' · 根据问卷推荐',
     cardEn: 'SOUND BOWL',
-    feedback: '已根据本次问卷生成推荐。',
+    feedback: COMPLETION_FEEDBACK_DEFAULT,
     deviceNote: '连接手环可查看心率变化，不连接也可以聆听。',
     primary: '查看我的五音方案',
     secondary: '继续设置声音'
@@ -321,6 +323,20 @@ function customOptions() {
   return CUSTOM_PRESETS.map(minutes => ({ minutes, label: `${minutes}${COPY.custom.unit}` }));
 }
 
+// 完成页展示层把后端短理由扩展成温柔、克制、非医疗化的自然段；
+// 保留原句与标点语义，仅在末尾追加延展，空值与非字符串回退完整默认文案。
+function completionFeedback(reason) {
+  const raw = typeof reason === 'string' ? reason.trim() : '';
+  if (!raw) return COMPLETION_FEEDBACK_DEFAULT;
+  const text = raw
+    .replace(/\s+/g, ' ')
+    .replace(/([。！？!?，,、；;：:])\1+/g, '$1')
+    .replace(/[，,、；;：:\s]+$/g, '');
+  if (!text) return COMPLETION_FEEDBACK_DEFAULT;
+  const joiner = /[。！？!?]$/.test(text) ? '' : '。';
+  return `${text}${joiner}${COMPLETION_FEEDBACK_EXTENSION}`;
+}
+
 // 页面在收到后端推荐后，用真实曲目覆盖这里的默认完成态。
 function buildCompletion(draft) {
   const minutes = selectedMinutes(draft);
@@ -414,6 +430,7 @@ module.exports = {
   sheetInitialMinutes,
   selectedMinutes,
   customOptions,
+  completionFeedback,
   buildCompletion,
   toLegacyState,
   viewportFit

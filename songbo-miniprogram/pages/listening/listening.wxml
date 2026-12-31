@@ -24,9 +24,9 @@
   <view class="player-hero-copy">
     <view class="player-phase-title">{{view.title}}</view>
     <view class="player-track-line">{{view.trackLine}}</view>
-    <view class="player-output-pill" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="选择音量">
-      <image class="player-output-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
-      <text>{{view.output}}</text>
+    <view class="player-output-pill {{view.muted ? 'is-muted' : ''}}" bindtap="toggleMute" hover-class="player-pressed" aria-role="button" aria-label="{{view.muted ? '取消静音' : '静音'}}">
+      <image class="player-output-icon {{view.muted ? 'is-muted' : ''}}" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
+      <text>{{view.muted ? '已静音' : view.output}}</text>
     </view>
   </view>
 
@@ -63,15 +63,15 @@
   </view>
 
   <view class="player-controls">
-    <view id="player-guide-btn" class="ctrl-small" bindtap="toggleGuide" hover-class="player-pressed" aria-role="button" aria-label="开场引导">
-      <text class="ctrl-half">◐</text>
+    <view id="player-guide-btn" class="ctrl-small" bindtap="toggleVolume" hover-class="player-pressed" aria-role="button" aria-label="调节音量">
+      <image class="ctrl-small-icon" src="/assets/prototype/icons/speaker-line.svg" mode="aspectFit" />
     </view>
     <view id="player-play-btn" class="ctrl-main" bindtap="togglePlay" hover-class="player-main-pressed" aria-role="button" aria-label="{{view.running ? '暂停' : '继续播放'}}">
       <view wx:if="{{audioLoading}}" class="u-spinner"></view>
       <view wx:elif="{{view.running}}" class="pause-bars"><text></text><text></text></view>
       <view wx:else class="play-triangle"></view>
     </view>
-    <view id="player-sound-btn" class="ctrl-small {{backgroundMuted ? 'is-muted' : ''}}" bindtap="switchSound" hover-class="player-pressed" aria-label="背景声开关">
+    <view id="player-sound-btn" class="ctrl-small" bindtap="openGuidePicker" hover-class="player-pressed" aria-role="button" aria-label="更换开场引导">
       <text class="ctrl-note">♪</text>
     </view>
   </view>
@@ -107,5 +107,21 @@
     <slider class="volume-slider" min="0" max="100" value="{{bowlVolumePercent}}" data-kind="bowl" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
     <view class="volume-panel-head"><text>背景声音量</text><text>{{backgroundVolumePercent}}%</text></view>
     <slider class="volume-slider" min="0" max="100" value="{{backgroundVolumePercent}}" data-kind="background" activeColor="#E8C68C" backgroundColor="#486457" block-color="#F7E4BE" block-size="18" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
+  </view>
+</view>
+
+<view wx:if="{{showGuidePicker}}" class="player-sheet-mask" bindtap="closeGuidePicker">
+  <view class="player-sheet player-guide-panel" catchtap="noop">
+    <view class="player-sheet-head">
+      <text class="player-sheet-title">更换开场引导</text>
+      <text class="player-sheet-en">GUIDED INTRO</text>
+    </view>
+    <view class="player-sheet-options">
+      <view wx:for="{{guideChoices}}" wx:key="id" class="player-sheet-option {{item.selected ? 'is-selected' : ''}}" data-id="{{item.id}}" bindtap="chooseGuide" hover-class="player-pressed" aria-role="button" aria-label="{{item.label}}" aria-checked="{{item.selected}}">
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+    <view class="player-sheet-note">当前阶段若正在播放开场引导会立即切换；颂钵播放或其它阶段将在下次体验生效。</view>
+    <view class="player-sheet-done" bindtap="closeGuidePicker" hover-class="player-pressed" aria-role="button" aria-label="关闭">完成</view>
   </view>
 </view>
