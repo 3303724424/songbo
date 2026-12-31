@@ -45,7 +45,7 @@ from .emotion import (
 )
 from .manager import SessionManager
 from .five_tone import score as score_five_tone, TONE_NAMES
-from .report_template_pdf import render_report
+from .report_word import ReportExportError, render_report
 from .scenarios import listing
 from .schemas import (
     BaselineSelfReportRequest,
@@ -292,7 +292,11 @@ def create_app(manager: SessionManager | None = None, log_dir: Path | str | None
             raise HTTPException(413, "报告数据过大")
         if not isinstance(record.get("heartRateTimeline", []), list) or not isinstance(record.get("timeline", []), list):
             raise HTTPException(422, "报告曲线数据不正确")
-        return Response(render_report(record), media_type="application/pdf",
+        try:
+            pdf = render_report(record)
+        except ReportExportError as error:
+            raise HTTPException(503, str(error)) from error
+        return Response(pdf, media_type="application/pdf",
             headers={"Content-Disposition": 'attachment; filename="songbo-experience-report.pdf"'})
 
     @app.get("/api/settings")

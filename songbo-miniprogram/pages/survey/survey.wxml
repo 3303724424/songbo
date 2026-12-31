@@ -13,7 +13,7 @@
   <view class="zx-tab-rule"></view>
   <view class="zx-tab-lead">{{chrome.lead}}</view>
 
-  <view class="survey-panel">
+  <view class="survey-panel {{kind === 'direction' ? 'survey-panel--direction' : ''}}">
     <view class="survey-progress onboarding-steps" aria-role="group" aria-label="定制流程进度：第 2 步，共 3 步，五音匹配">
       <view class="onboarding-track">
         <view class="onboarding-segment is-done"></view>
@@ -253,25 +253,36 @@
     </block>
   </view>
 
-  <!-- 自定时长底部弹层：仅呈现原型给出的 5/15/30/45 分钟预设。 -->
+  <!-- 拖动滑块选择具体分钟数，确认后应用到时长页。 -->
   <view wx:if="{{showCustom}}" class="survey-sheet-mask" bindtap="closeCustom">
     <view class="survey-sheet" catchtap="noop">
       <view class="survey-sheet-head">
         <text class="survey-sheet-title zx-serif">{{copy.custom.title}}</text>
         <text class="survey-sheet-en zx-en">{{copy.custom.en}}</text>
       </view>
-      <view class="survey-sheet-options">
-        <view
-          wx:for="{{customOptions}}"
-          wx:key="minutes"
-          id="custom-{{item.minutes}}"
-          class="survey-sheet-option {{sheetMinutes===item.minutes?'is-selected':''}}"
-          data-minutes="{{item.minutes}}"
-          bindtap="selectSheetPreset"
-          hover-class="survey-option--pressed"
-          aria-role="radio"
-          aria-checked="{{sheetMinutes===item.minutes}}"
-        >{{item.label}}</view>
+      <view class="survey-sheet-value">
+        <text class="survey-sheet-minutes zx-en">{{sheetMinutes}}</text>
+        <text>{{copy.custom.unit}}</text>
+      </view>
+      <view class="survey-sheet-timeline">
+        <slider
+          class="survey-sheet-slider"
+          min="{{durationLimits.min}}"
+          max="{{durationLimits.max}}"
+          step="1"
+          value="{{sheetMinutes}}"
+          activeColor="#2C4029"
+          backgroundColor="#DFD3BE"
+          block-color="#2C4029"
+          block-size="24"
+          bindchanging="changeSheetMinutes"
+          bindchange="changeSheetMinutes"
+          aria-label="聆听时长（分钟）"
+        />
+        <view class="survey-sheet-scale">
+          <text>{{durationLimits.min}}{{copy.custom.unit}}</text>
+          <text>{{durationLimits.max}}{{copy.custom.unit}}</text>
+        </view>
       </view>
       <view class="survey-sheet-note">{{copy.custom.note}}</view>
       <view

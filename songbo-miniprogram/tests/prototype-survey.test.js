@@ -109,7 +109,8 @@ assert.equal(survey.durationSummary('10', 5), '上次选择  ·  10 分钟快速
 assert.equal(survey.durationSummary('40', 5), '本次选择  ·  午休小憩，聆听 40 分钟');
 assert.equal(survey.durationSummary('custom-15', 15), '本次选择  ·  自定义 15 分钟');
 assert.equal(survey.durationSummary('20', 5), '本次选择  ·  20 分钟 · 短时疗愈');
-assert.deepEqual(survey.customOptions().map(o => o.label), ['5 分钟', '15 分钟', '30 分钟', '45 分钟']);
+for (const minutes of [1, 17, 60]) assert.equal(survey.isCustomDurationId(`custom-${minutes}`), true);
+for (const id of ['custom-0', 'custom-61', 'custom-17.5', 'custom-017']) assert.equal(survey.isCustomDurationId(id), false);
 
 // 完成页反馈：只对截图结果态这一句做白名单定向扩写，其它推荐理由一律原样返回。
 assert.equal(survey.completionFeedback(), defaultFeedback);
@@ -436,13 +437,13 @@ function fire(ms) {
       assert.equal(page.data.step, 8, '仅切换时长不提交问卷');
     }
 
-    // 自定义弹层：仅 5/15/30/45 四个设计预设；取消不写入，完成先应用回时长页。
+    // 拖动即时显示分钟数；取消不写入，完成先应用回时长页。
     page.openCustom();
     assert.equal(page.data.showCustom, true);
     assert.equal(page.data.sheetMinutes, 5);
-    assert.deepEqual(page.data.customOptions.map(o => o.label), ['5 分钟', '15 分钟', '30 分钟', '45 分钟']);
-    page.selectSheetPreset(ev('minutes', 30));
-    assert.equal(page.data.sheetMinutes, 30);
+    assert.deepEqual(page.data.durationLimits, { min: 1, max: 60 });
+    page.changeSheetMinutes({ detail: { value: 42 } });
+    assert.equal(page.data.sheetMinutes, 42);
     assert.equal(page.data.selectedDurationId, '10');
     page.closeCustom();
     assert.equal(page.data.showCustom, false);
@@ -452,16 +453,19 @@ function fire(ms) {
     assert.equal(page.data.showCustom, false, 'back closes sheet before leaving duration');
     assert.equal(page.data.step, 8);
     page.openCustom();
-    page.selectSheetPreset(ev('minutes', 15));
+    assert.equal(page.data.sheetMinutes, 5, '取消后重新打开仍使用已保存时长');
+    page.changeSheetMinutes({ detail: { value: 17 } });
     page.confirmCustom();
     assert.equal(page.data.showCustom, false);
-    assert.equal(page.data.selectedDurationId, 'custom-15');
-    assert.equal(page._draft.customMinutes, 15);
-    assert.equal(page.data.durationSummary, '本次选择  ·  自定义 15 分钟');
+    assert.equal(page.data.selectedDurationId, 'custom-17');
+    assert.equal(page._draft.customMinutes, 17);
+    assert.equal(page.data.durationSummary, '本次选择  ·  自定义 17 分钟');
+    const restored = survey.restoreDraft(runtime.storage.songbo_prototype_survey_v1);
+    assert.equal(survey.selectedMinutes(restored), 17);
+    assert.equal(survey.sheetInitialMinutes(restored), 17);
     assert.equal(page.data.step, 8, 'custom completion applies; main confirm still submits');
 
-    // 默认 10 分钟确认：只写本地；完成页文案与 OpenPencil 原型 26:478 对齐。
-    page.selectDuration(ev('id', '10'));
+    // 确认自定义时长后，推荐结果与全局体验配置使用相同的分钟数。
     await page.confirmDuration();
     assert.equal(page.data.step, 9);
     assert.equal(page.data.kind, 'complete');
@@ -469,7 +473,7 @@ function fire(ms) {
     assert.equal(page.data.chrome.title, '问卷完成');
     assert.equal(page.data.chrome.heading, '你的五音方案已生成');
     assert.equal(page.data.completed.count, '8 / 8');
-    assert.equal(page.data.completed.meta, '10 分钟 · 根据问卷推荐');
+    assert.equal(page.data.completed.meta, '17 分钟 · 根据问卷推荐');
     assert.equal(page.data.completed.cardTitle, '角音《舒展》');
     assert.equal(page.data.completed.feedback, '问卷推荐角音', '后端返回其它理由时必须原样展示，不得追加延展');
     assert.equal(page.data.completed.feedback.length, '问卷推荐角音'.length);
@@ -481,14 +485,14 @@ function fire(ms) {
     assert.equal(gd.survey.event, '没有补充');
     assert.equal(gd.survey.discomfort, '没有');
     assert.equal(gd.preferences.goal, '放松安定');
-    assert.equal(gd.preferences.duration, '10 分钟');
+    assert.equal(gd.preferences.duration, '17 分钟');
     assert.equal(gd.preferences.sound, '清脆空灵：透亮绵长的泛音，适合净心与轻盈提神');
     assert.equal(gd.preferences.extra, 'keep-me');
     assert.equal(gd.session.beforeLevel, null);
     assert.equal(gd.session.mode, 'bowl');
     assert.equal(gd.session.output, '外放');
-    assert.equal(gd.survey.prototype.durationId, '10');
-    assert.equal(gd.survey.prototype.durationMinutes, 10);
+    assert.equal(gd.survey.prototype.durationId, 'custom-17');
+    assert.equal(gd.survey.prototype.durationMinutes, 17);
     assert.equal(runtime.storage.songbo_prototype_survey_v1.status, 'completed');
     assert.equal(runtime.storage.songbo_prototype_survey_v1.step, 9);
     assert.equal(runtime.calls.some(item => Array.isArray(item) && ['navigateTo', 'navigateBack', 'switchTab'].includes(item[0])), false);

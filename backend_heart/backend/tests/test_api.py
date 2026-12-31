@@ -340,8 +340,9 @@ def test_archive_pdf_keeps_display_alias_and_marks_missing_curves(client):
     doc = pymupdf.open(stream=response.content, filetype="pdf")
     text = "\n".join(page.get_text() for page in doc)
     doc.close()
-    assert "本次五音匹配 · 羽音《月色微光》" in text
-    assert "本次五音匹配 · 羽音《静夜》" not in text
+    compact = "".join(text.split())
+    assert "本次五音匹配·羽音《月色微光》" in compact
+    assert "本次五音匹配·羽音《静夜》" not in compact
     assert "demo-yu-20" in text
     assert "暂无有效心率曲线" in text
     assert "暂无有效紧绷曲线" in text

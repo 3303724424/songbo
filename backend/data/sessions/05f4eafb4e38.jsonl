@@ -1,0 +1,12 @@
+{"ts": "2026-12-31 09:33:41", "event": "session_created", "userName": "体验者", "demo": false}
+{"ts": "2026-12-31 09:33:41", "event": "device_bound", "deviceId": "mini-sim", "source": "sim"}
+{"ts": "2026-12-31 09:33:41", "event": "state_changed", "from": "wait_device", "to": "questionnaire", "reason": "手环已绑定"}
+{"ts": "2026-12-31 09:33:41", "event": "questionnaire_submitted", "answers": {"q1": "F", "q2": "C", "q3": "D", "q4": "E", "q5": "C", "q6": "D", "q7": "A", "q8": "C"}, "moodBefore": null, "now": 1798680821.667, "baselineGuide": "voice_baseline_1", "tension": 64.0}
+{"ts": "2026-12-31 09:33:41", "event": "state_changed", "from": "questionnaire", "to": "baseline", "reason": "问卷已提交，开始采集基线"}
+{"ts": "2026-12-31 09:36:42", "event": "baseline_completed", "wuyin": {"dominant": "wood", "primaryTone": "jue", "toneUsed": "jue", "energy": "excess", "dominantWithoutPhysio": null, "physioApplied": true}, "physioWeights": {"applied": true, "weights": {"questionnaire": 0.6, "hr": 0.1, "rmssd": 0.08, "br": 0.07, "season": 0.105, "time": 0.045}, "signals": null, "source": "sim"}, "tension": {"score": 64.0, "source": "questionnaire", "physiology": null}, "phyBaseline": {"ok": true, "hrMedian": 73.15, "rmssdMedian": 31.8, "frames": 60, "source": "sim"}, "toneChangedByTension": false, "matchLevel": "matrix_asset_missing", "audioPending": true, "now": 1798681002.434}
+{"ts": "2026-12-31 09:36:42", "event": "state_changed", "from": "baseline", "to": "recommend", "reason": "基线采集完成，生成五音推荐"}
+{"ts": "2026-12-31 09:36:42", "event": "playback_started", "now": 1798681002.609}
+{"ts": "2026-12-31 09:36:42", "event": "state_changed", "from": "recommend", "to": "playing", "reason": "开始 40 分钟三音轨播放"}
+{"ts": "2026-12-31 09:56:51", "event": "playback_finished", "now": 1798682211.68}
+{"ts": "2026-12-31 09:56:51", "event": "state_changed", "from": "playing", "to": "report", "reason": "播放结束，生成报告"}
+{"ts": "2026-12-31 09:56:57", "event": "feedback_submitted", "track_id": "mock-jue", "primary_element": "wood", "energy_state": "excess", "six_qi": "太阳寒水", "feedback_level": "relaxed"}

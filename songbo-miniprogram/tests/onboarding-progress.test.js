@@ -55,7 +55,7 @@ test('问卷所有题型共用第2阶段并保留原有Q1/8题号，不再绘制
   assert.doesNotMatch(surveyWxml, /survey-progress__bar|wx:if="\{\{showProgress\}\}"/);
   assert.doesNotMatch(surveyJs, /\bprogress:\s*\[\]|showProgress|activeCount/);
   assert.match(surveyJs, /counter: question \? `\$\{question\.id\} \/ \$\{TOTAL_QUESTIONS\}` : ''/);
-  assert.match(surveyWxml, /class="survey-panel"/);
+  assert.match(surveyWxml, /class="survey-panel\s/);
   // Survey stage is outside kind-specific blocks, so Q1-Q8/duration/complete all show stage 2.
   assert.ok(surveyWxml.indexOf('survey-progress onboarding-steps') < surveyWxml.indexOf("kind==='direction'"));
   assert.ok(surveyWxml.lastIndexOf("kind==='complete'") > surveyWxml.indexOf('survey-progress onboarding-steps'));
