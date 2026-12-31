@@ -32,7 +32,12 @@ assert.equal(survey.COPY.duration.summaryLast, '上次选择  ·  10 分钟快�
 assert.equal(survey.COPY.duration.summaryLunch, '本次选择  ·  午休小憩，聆听 40 分钟');
 assert.equal(survey.COPY.custom.note, '设置本次聆听时长。');
 assert.equal(survey.COPY.complete.cardTitle, '个性化定制颂钵');
-assert.equal(survey.COPY.complete.feedback, '已根据本次问卷生成推荐。');
+const defaultFeedback = survey.completionFeedback();
+assert.ok(defaultFeedback.length > '已根据本次问卷生成推荐。'.length + 20, '完成页默认反馈应显著长于旧短句');
+assert.ok(defaultFeedback.includes('宫音') && defaultFeedback.includes('一呼一吸'), '默认反馈需包含宫音与呼吸延展');
+assert.ok(defaultFeedback.startsWith('你偏爱温润、安稳的听感，适合从宫音开始。'));
+assert.equal(survey.COPY.complete.feedback, defaultFeedback);
+assert.equal(survey.COPY.complete.feedback.includes('已根据本次问卷生成推荐。'), false);
 assert.equal(survey.COPY.safety, undefined, '原型外的安全停止改版文案已移除');
 assert.equal(survey.COPY.complete.deviceNote, '连接手环可查看心率变化，不连接也可以聆听。');
 assert.deepEqual(Array.from(survey.QUESTIONS[1].statement), Array.from('喜欢利落推进、舒展开阔的感觉；久坐后爱伸个大懒腰、吹吹风，有想法就想马上动起来。'));
@@ -91,6 +96,28 @@ assert.equal(survey.durationSummary('custom-15', 15), '本次选择  ·  自定�
 assert.equal(survey.durationSummary('20', 5), '本次选择  ·  20 分钟 · 短时疗愈');
 assert.deepEqual(survey.customOptions().map(o => o.label), ['5 分钟', '15 分钟', '30 分钟', '45 分钟']);
 
+// 完成页反馈扩写：空值与非法输入回退完整默认文案，动态理由保留原句并追加温柔延展。
+assert.equal(survey.completionFeedback(), defaultFeedback);
+assert.equal(survey.completionFeedback(''), defaultFeedback);
+assert.equal(survey.completionFeedback('   '), defaultFeedback);
+assert.equal(survey.completionFeedback(null), defaultFeedback);
+assert.equal(survey.completionFeedback(undefined), defaultFeedback);
+assert.equal(survey.completionFeedback(123), defaultFeedback);
+assert.equal(survey.completionFeedback({}), defaultFeedback);
+const shortReason = '你偏爱温润、安稳的听感，适合从宫音开始。';
+const expanded = survey.completionFeedback(shortReason);
+assert.ok(expanded.startsWith(shortReason), '动态理由应保留原句开头');
+assert.ok(expanded.length > shortReason.length, '动态理由应追加延展');
+assert.ok(expanded.includes('一呼一吸'));
+assert.equal(expanded.includes('。。'), false, '追加不应产生重复句号');
+assert.equal(expanded.includes('，。'), false, '追加不应产生逗号句号叠用');
+const bareReason = survey.completionFeedback('问卷推荐角音');
+assert.ok(bareReason.startsWith('问卷推荐角音。'), '无标点原句应补一个句号再延展');
+assert.ok(bareReason.includes('一呼一吸'));
+assert.equal(survey.completionFeedback('问卷推荐角音，').includes('，。'), false);
+assert.equal(survey.completionFeedback('问卷推荐角音。。。').includes('。。'), false);
+assert.equal(/诊断|治疗|疗效/.test(expanded), false, '延展不应使用医疗化表述');
+
 const sample = {
   step: 8, answers: { Q1: 'relax', Q2: 'D', Q3: 'C', Q4: 'D', Q5: 'D', Q6: 'D', Q7: 'excess', Q8: 'clear' },
   selectedDurationId: '10', customMinutes: 5
@@ -102,7 +129,7 @@ assert.equal(survey.isSafetyStopped, undefined, 'Q7 不再拦截为原型外安�
 assert.equal(survey.isComplete(lowEnergy), true, 'Q7 三档都是合法答案，按原型继续进入 Q8');
 const completion = survey.buildCompletion(sample);
 assert.equal(completion.meta, '10 分钟 · 根据问卷推荐');
-assert.equal(completion.feedback, '已根据本次问卷生成推荐。');
+assert.equal(completion.feedback, defaultFeedback);
 assert.equal(survey.buildCompletion(Object.assign({}, sample, { selectedDurationId: '40' })).meta, '40 分钟 · 根据问卷推荐');
 assert.equal(survey.buildCompletion(Object.assign({}, sample, { selectedDurationId: 'custom-15', customMinutes: 15 })).minutes, 15);
 // v6 高屏动态等比例：完成页依据可用高度舒展，而非把所有设备固定死在同一组像素。
@@ -195,7 +222,8 @@ function makeRuntime() {
         assert.match(options.url, /\/api\/questionnaire-plan$/);
         assert.equal(options.method, 'POST');
         assert.equal(Object.keys(options.data).length, 8);
-        options.success({ statusCode: 200, data: { audioId: '02_jue', title: '角音《舒展》', reason: '问卷推荐角音' } });
+        const reason = runtime && runtime.planReason !== undefined ? runtime.planReason : '问卷推荐角音';
+        options.success({ statusCode: 200, data: { audioId: '02_jue', title: '角音《舒展》', reason } });
       }
     }
   };
@@ -407,7 +435,9 @@ function fire(ms) {
     assert.equal(page.data.completed.count, '8 / 8');
     assert.equal(page.data.completed.meta, '10 分钟 · 根据问卷推荐');
     assert.equal(page.data.completed.cardTitle, '角音《舒展》');
-    assert.equal(page.data.completed.feedback, '问卷推荐角音');
+    assert.equal(page.data.completed.feedback, survey.completionFeedback('问卷推荐角音'));
+    assert.ok(page.data.completed.feedback.startsWith('问卷推荐角音。'));
+    assert.ok(page.data.completed.feedback.includes('一呼一吸'));
     assert.equal(page.data.completed.deviceNote, '连接手环可查看心率变化，不连接也可以聆听。');
     assert.deepEqual(page._draft.answers, { Q1: 'relax', Q2: 'D', Q3: 'A', Q4: 'B', Q5: 'C', Q6: 'D', Q7: 'excess', Q8: 'clear' });
     const gd = runtime.app.globalData;
@@ -468,10 +498,12 @@ function fire(ms) {
     fire(180);
     assert.equal(page.data.selectedDurationId, '40', 'returning preserves duration selection');
     page.selectDuration(ev('id', '40'));
+    runtime.planReason = '';
     await page.confirmDuration();
     assert.equal(page.data.step, 9);
     assert.equal(page.data.completed.minutes, 40);
     assert.equal(page.data.completed.meta, '40 分钟 · 根据问卷推荐');
+    assert.equal(page.data.completed.feedback, defaultFeedback, '后端理由缺失时渲染完整扩写默认文案');
     assert.equal(runtime.app.globalData.preferences.duration, '40 分钟');
 
     // Q7 与 OpenPencil 26:474 一致：三档普通选项，选中后短高亮并按既有节奏进入 Q8。

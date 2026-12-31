@@ -312,7 +312,7 @@ Page({
         ...completion,
         cardTitle: plan.title || plan.trackTitle || '个性化定制颂钵',
         meta: `${completion.minutes} 分钟 · 根据问卷推荐`,
-        feedback: plan.reason || '已根据本次问卷生成颂钵方案'
+        feedback: survey.completionFeedback(plan.reason)
       } });
     } catch (error) {
       draft.step = 8;
