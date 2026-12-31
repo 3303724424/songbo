@@ -116,7 +116,7 @@ class Session:
 
     @property
     def real_band(self) -> bool:
-        return bool(self.device and self.device.get("source") == "ble")
+        return bool(self.device and self.device.get("source") in ("ble", "ppg_bridge"))
 
     questionnaire_started_at: float | None = None
     baseline_started_at: float | None = None
@@ -221,7 +221,7 @@ class Session:
         with self._lock:
             if self.state != "questionnaire":
                 raise SessionError("当前不在问卷阶段", 409)
-            clean = self._validate_answers(answers)
+            clean = self.validate_answers(answers)
             now = now if now is not None else time.time()
             self.answers = clean
             self.scoring_age = age
@@ -254,7 +254,8 @@ class Session:
             self._set_state("baseline", "问卷已提交，开始采集基线")
             return self.view(now)
 
-    def _validate_answers(self, answers: dict[str, str]) -> dict[str, str]:
+    @staticmethod
+    def validate_answers(answers: dict[str, str]) -> dict[str, str]:
         if not isinstance(answers, dict):
             raise SessionError("answers 必须是对象")
         if str(answers.get("mode", "A")).upper() == "B":
@@ -862,6 +863,11 @@ class Session:
             manager.save(self)
         except OSError:
             self._log("session_save_error", {})
+
+    def finish_playback(self, now: float) -> None:
+        with self._lock:
+            if self.state != "report":
+                self._finish_playback(now)
 
 
     def _build_report(self, now: float) -> None:

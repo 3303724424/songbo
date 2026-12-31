@@ -90,7 +90,15 @@ try {
                 exit 1
             }
             $hostAddr = if ($Lan) { "0.0.0.0" } else { "127.0.0.1" }
-            & $pythonCommand @pythonPrefixArgs -m uvicorn app.main:app --host $hostAddr --port $Port --reload
+            $ccyBackend = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\..\backend')).Path
+            $reportApp = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\app')).Path
+            Push-Location $ccyBackend
+            try {
+                & $pythonCommand @pythonPrefixArgs -B -m uvicorn app.miniprogram:app --host $hostAddr --port $Port --reload --reload-dir $ccyBackend --reload-dir $reportApp
+                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            } finally {
+                Pop-Location
+            }
         }
         "stop" {
             $owner = Get-PortOwner $Port

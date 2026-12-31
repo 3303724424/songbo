@@ -81,7 +81,7 @@ Page({
       timeline: session.timeline || [], heartRateTimeline: session.heartRateTimeline || [],
       dataMode: session.mode === 'generic' ? 'preview' : (session.dataMode || 'questionnaire'),
       title: session.mode === 'generic' ? (session.trackTitle || '声音体验') : '个性化定制颂钵',
-      fiveTonePlan: session.initialRecommendation || null,
+      fiveTonePlan: (session.backendStatus || {}).fiveTonePlan || session.initialRecommendation || null,
       playedAudioHistory: session.playedAudioHistory || [],
       questionnaire: session.questionnaire || {}, backgroundKind: session.backgroundKind || null,
       feedback: this.data.feedback || '' };

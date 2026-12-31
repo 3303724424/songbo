@@ -261,14 +261,14 @@ module.exports = {
     const total = Number(status.totalSeconds);
     const base = Math.max(0, Number(status.clock) || 0);
     const syncedAt = Date.now();
-    const ended = ['ended', 'post_session'].includes(status.state);
+    const frozen = ['ended', 'post_session', 'intervention_paused', 'intervention_guiding', 'relaxation_suggested'].includes(status.state);
     const update = () => {
       if (!this.pageActive) return;
       // 后端管理总时长；本地仅插值显示，最多推算六秒，断网时不无限走时。
-      const delta = ended ? 0 : Math.min(6, (Date.now() - syncedAt) / 1000);
+      const delta = frozen ? 0 : Math.min(6, (Date.now() - syncedAt) / 1000);
       const elapsed = Math.min(total, Math.floor(base + delta));
       this.setData({ elapsedText: formatTime(elapsed), remaining: formatTime(total - elapsed), progressPercent: elapsed / total * 100 });
-      if (!ended && elapsed < total && delta < 6) this.displayClockTimer = setTimeout(update, 250);
+      if (!frozen && elapsed < total && delta < 6) this.displayClockTimer = setTimeout(update, 250);
     };
     update();
   },
@@ -346,6 +346,7 @@ module.exports = {
     }
     if (state === 'intervention_guiding') return '';
     if (state === 'intervention_running') return '颂钵播放中';
+    if (state === 'intervention_paused') return '已暂停';
     if (state === 'intervention_retesting') return '正在后台复测，颂钵持续播放中';
     if (state === 'post_session') return '本次播放已结束，请记录感受';
     if (state === 'data_unavailable') return status.qualityReason || '数据不足，暂不判断';
@@ -438,9 +439,11 @@ module.exports = {
         this.startRecommendedAudio();
       }
       // 后端结束干预或进入复测时，必须停止本端音频，避免继续播放。
-      if ((state === 'post_session' || state === 'ended') && this.audio && this.playing) {
+      if ((state === 'post_session' || state === 'ended') && previousState !== state) {
         this.stopBowlSwitch();
-        this.audio.stop();
+        if (this.audio) this.audio.stop();
+        this.stopCalibrationBowl();
+        this.stopBackground();
         this.playing = false;
         this.isBowlRunning = false;
         this.setData({ paused: true });
@@ -1008,6 +1011,7 @@ module.exports = {
         if (this.sessionId) {
           try {
             const finalStatus = await api.intervention(this.sessionId, { action: 'stop', reason: '用户完成体验' });
+            app.globalData.session.backendStatus = finalStatus;
             if (finalStatus.tensionTimeline) app.globalData.session.timeline = finalStatus.tensionTimeline;
             if (finalStatus.heartRateTimeline) app.globalData.session.heartRateTimeline = finalStatus.heartRateTimeline;
             if (finalStatus.clock != null) app.globalData.session.elapsedSeconds = Math.max(0, Number(finalStatus.clock) || 0);

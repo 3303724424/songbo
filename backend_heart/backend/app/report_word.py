@@ -92,6 +92,7 @@ def _colour(hexcode):
 class ProfileScores:
     base: tuple[float, ...]
     weighted: tuple[float, ...]
+    scale: float = 6.1
 
 
 def _profile_scores(plan):
@@ -100,6 +101,8 @@ def _profile_scores(plan):
         values = tuple(_number(saved.get(element), 0, maximum) for element in ELEMENTS)
         return values if None not in values else ()
 
+    if plan.get("source") == "ccy":
+        return ProfileScores(read_scores("baseScores", 100), read_scores("scores", 100), 100)
     return ProfileScores(read_scores("baseScores", 5), read_scores("scores", 6.1))
 
 
@@ -131,13 +134,14 @@ def _radar(scores: ProfileScores, font):
 
         series = (
             (scores.base, _colour("E76F51"), None, "问卷基础分"),
-            (scores.weighted, _colour("2A9D8F"), "[3 2] 0" if scores.base else None, "顺时加权分"),
+            (scores.weighted, _colour("2A9D8F"), "[3 2] 0" if scores.base else None,
+             "综合适配分" if scores.scale == 100 else "顺时加权分"),
         )
         legend_x = 13
         for values, ink, dashes, legend in series:
             if not values:
                 continue
-            vertices = polygon([score / 6.1 for score in values])
+            vertices = polygon([score / scores.scale for score in values])
             page.draw_polyline(vertices + vertices[:1], color=ink, width=1.15,
                                fill=ink, fill_opacity=.14, dashes=dashes, closePath=True)
             for vertex in vertices:
@@ -213,6 +217,8 @@ def report_content(record: dict) -> tuple[str, dict[str, str], list, ProfileScor
             profile_note = "问卷基础分 ＋ 六气（+0.8）＋ 时段（+0.3）"
     elif not (scores.base or scores.weighted):
         profile_note = "本次记录未保存完整五行评分"
+    if scores.scale == 100:
+        profile_note = "问卷基础分和综合适配分（百分制）"
     dominant_label = dominant
     if dominant_key in ELEMENT:
         index = ELEMENTS.index(dominant_key)
@@ -232,7 +238,8 @@ def report_content(record: dict) -> tuple[str, dict[str, str], list, ProfileScor
             context.append(f"你自评能量{energy.split('·')[0]}")
         if context:
             reference = "，同时参考六气和时段" if qi != "未记录" and period != "未记录" else ""
-            reason = "，".join(context) + f"。系统以问卷为依据{reference}，为你匹配了{display}。"
+            basis = "问卷和生理数据" if plan.get("source") == "ccy" and plan.get("physioApplied") else "问卷"
+            reason = "，".join(context) + f"。系统以{basis}为依据{reference}，为你匹配了{display}。"
         else:
             reason = f"本次记录的匹配曲目为{display}。问卷细项未保存，无法回看具体匹配依据。"
     points = []

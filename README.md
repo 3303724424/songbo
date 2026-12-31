@@ -2,9 +2,9 @@
 
 ## 集成分支的运行入口
 
-- 微信小程序及 PDF 报告使用当前分支的实现。微信开发者工具导入 `songbo-miniprogram/`。现有小程序服务入口与 PDF 下载接口位于 [backend_heart/backend](backend_heart/backend/README.md)。
-- `ccy` 的当前算法服务在 [backend](backend/README.md)。在该目录运行 `python -m uvicorn app.main:app --host 127.0.0.1 --port 8006` 可独立验收。算法说明在 [backend/docs](backend/docs)。
-- 两套服务的会话接口和数据结构不同。小程序与 `ccy` 算法打通需要接口适配。
+- 微信开发者工具导入 `songbo-miniprogram/`。小程序服务的启动目录是 `backend/`，接口入口为 `app.miniprogram:app`，默认使用端口 8005。该服务使用 `ccy` 计算问卷推荐和生理数据。
+- 登录、记录库和三卡片 PDF 仍使用现有的数据格式与排版。此前的 SQLite 记录可直接读取。MySQL 配置按 [数据库说明](backend_heart/backend/README.md) 设置。
+- `ccy` 的独立验证入口和启动命令见 [后端说明](backend/README.md)。
 
 
 > **现行版本（2026-12-28 V5）**：设备前置，流程为 首页→设备准备→五音匹配（问卷/时长/完成）→方案确认→聆听→复测→档案；三阶段进度贯穿三页。档案页支持真实后端生成并下载 PDF，缺失实测字段如实留空。前端自动化40/40；后端新增PDF回归。当前协作交接请先读 [`songbo-miniprogram/Agent.md`](songbo-miniprogram/Agent.md)；本文件与根 `Agent.md` 下文为历史基线记录，冲突时以 V5 源码、测试和最新提交为准。

@@ -60,3 +60,18 @@ tests/                     功能测试
 ```
 测试：python -m pytest -q tests。当前系统为研究原型，真实测量精度、选音有效性需实验验证；非医疗诊断/治疗系统。
 
+## 微信小程序联调
+
+从本目录把依赖装到用于联调的 Python 环境，再启动端口 8005。小程序继续使用原来的服务地址。
+
+```powershell
+Set-Location D:\git\songbo\backend
+..\backend_heart\backend\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Set-Location ..\backend_heart\backend
+.\scripts\run.ps1 -Task dev -Port 8005
+```
+
+打开 `http://127.0.0.1:8005/api/health`，其中 `algorithm` 应显示 `ccy`。电脑上的微信开发者工具可以直接用这个地址。真机调试时启动命令加 `-Lan`，小程序使用电脑的局域网地址。
+
+USB 采集网关继续推送到 `/api/ppg/realtime`。选模拟手环时，`ccy` 生成带模拟标记的数据。选真实手环时，基线需要足够的新鲜采样。PDF 依赖本机 WPS、Word 或 LibreOffice。
+

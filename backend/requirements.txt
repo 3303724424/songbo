@@ -9,3 +9,4 @@ httpx>=0.27
 scipy>=1.11
 bleak>=0.22
 python-multipart>=0.0.18
+PyMuPDF>=2.3,<3
