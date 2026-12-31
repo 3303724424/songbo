@@ -258,7 +258,7 @@ function makeHome() {
   delete require.cache[require.resolve(file)];
   require(file);
   const home = { ...definition, data: JSON.parse(JSON.stringify(definition.data)) };
-  home.setData = function (next) { this.data = { ...this.data, ...next }; };
+  home.setData = function (next, cb) { this.data = { ...this.data, ...next }; if (cb) cb(); };
   home.onLoad();
   return home;
 }
