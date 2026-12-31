@@ -289,13 +289,9 @@ function questionAt(step) {
   return step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
 }
 
-// 40 分钟午休被选中时移到首行并占满整行；常规选中项保持原位。
-function durationOptionsFor(selectedDurationId) {
-  const options = DURATIONS.slice();
-  if (selectedDurationId === '40') {
-    return [options.find(option => option.id === '40')].concat(options.filter(option => option.id !== '40'));
-  }
-  return options;
+// 固定展示顺序，选中只改样式不改位置；40 分钟午休始终位于最后一行。
+function durationOptionsFor(_selectedDurationId) {
+  return DURATIONS.slice();
 }
 
 function durationSummary(selectedDurationId, customMinutes) {

@@ -5,6 +5,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const survey = require('../utils/prototype-survey');
 const previewFactory = require('../utils/prototype-preview');
+const surveyWxml = fs.readFileSync(path.join(root, 'pages/survey/survey.wxml'), 'utf8');
 
 // ── 配置：出处为最新原型 26:468～478、26:507～510、26:514。────────────────────
 assert.equal(survey.QUESTIONS.length, 8);
@@ -60,7 +61,7 @@ for (const direction of survey.DIRECTIONS) {
   }
 }
 
-// ── 纯本地状态：预选、草稿、时长重排、固定匹配样稿。───────────────────────────
+// ── 纯本地状态：预选、草稿、时长固定顺序、固定匹配样稿。───────────────────────────
 assert.equal(survey.directionForPreset('放松安定'), 'relax');
 assert.equal(survey.directionForPreset('恢复专注'), 'focus');
 assert.equal(survey.directionForPreset('准备入睡'), 'sleep');
@@ -89,9 +90,21 @@ assert.deepEqual(survey.restoreDraft({
   entryPreset: false, selectedDurationId: '10', customMinutes: 5
 }).answers, { Q1: 'relax', Q2: 'D' });
 
-assert.deepEqual(Array.from(survey.durationOptionsFor('10'), o => o.id), ['3', '10', '20', '60', '40']);
-assert.deepEqual(Array.from(survey.durationOptionsFor('40'), o => o.id), ['40', '3', '10', '20', '60']);
-assert.deepEqual(Array.from(survey.durationOptionsFor('20'), o => o.id), ['3', '10', '20', '60', '40']);
+const fixedDurationOrder = ['3', '10', '20', '60', '40'];
+for (const durationId of ['3', '10', '20', '60', '40', 'custom-15']) {
+  const options = survey.durationOptionsFor(durationId);
+  assert.deepEqual(Array.from(options, o => o.id), fixedDurationOrder, `选择 ${durationId} 时时长顺序保持不变`);
+  assert.notEqual(options, survey.DURATIONS, '每次返回全新数组，不改 DURATIONS 本体');
+  assert.equal(options[4].id, '40', '午休项始终在最后一行');
+  assert.equal(options[4].kind, 'lunch', '午休项 kind 语义不变');
+  assert.ok(options[4].label.includes('推荐'), '午休推荐文案保持不变');
+}
+assert.notEqual(survey.durationOptionsFor('40'), survey.durationOptionsFor('40'), '连续调用返回不同数组实例');
+const mutatedOptions = survey.durationOptionsFor('40');
+mutatedOptions.pop();
+assert.deepEqual(Array.from(survey.DURATIONS, o => o.id), fixedDurationOrder, '修改返回数组不得影响 DURATIONS 本体');
+assert.deepEqual(Array.from(survey.durationOptionsFor('40'), o => o.id), fixedDurationOrder, '后续调用仍返回完整固定顺序');
+assert.ok(surveyWxml.includes("item.kind==='lunch'?'is-wide':''"), 'WXML 仍按 kind 为午休项附加 is-wide 宽行样式');
 assert.equal(survey.durationSummary('10', 5), '上次选择  ·  10 分钟快速放松');
 assert.equal(survey.durationSummary('40', 5), '本次选择  ·  午休小憩，聆听 40 分钟');
 assert.equal(survey.durationSummary('custom-15', 15), '本次选择  ·  自定义 15 分钟');
@@ -400,16 +413,28 @@ function fire(ms) {
     assert.deepEqual(Array.from(page.data.durationOptions, o => o.id), ['3', '10', '20', '60', '40']);
     assert.equal(page.data.durationSummary, '上次选择  ·  10 分钟快速放松');
 
-    // 40 分钟午休：移到顶部整行，提示改口径；选择本身不会提交或调用接口。
+    // 40 分钟午休：固定留在最后一行，仅选中态变化；选择本身不会提交或调用接口。
     page.selectDuration(ev('id', '40'));
-    assert.deepEqual(Array.from(page.data.durationOptions, o => o.id), ['40', '3', '10', '20', '60']);
-    assert.equal(page.data.durationOptions[0].kind, 'lunch');
+    assert.deepEqual(Array.from(page.data.durationOptions, o => o.id), ['3', '10', '20', '60', '40']);
+    assert.equal(page.data.selectedDurationId, '40');
+    assert.equal(page.data.durationOptions.filter(o => o.id === page.data.selectedDurationId).length, 1, '唯一选中项');
+    assert.equal(page.data.durationOptions[4].kind, 'lunch', '午休项仍为宽行语义且在最后一行');
     assert.equal(page.data.durationSummary, '本次选择  ·  午休小憩，聆听 40 分钟');
     assert.equal(page.data.step, 8);
     assert.equal(runtime.app.globalData.survey.prototype, undefined);
     page.selectDuration(ev('id', '999'));
     assert.equal(page.data.selectedDurationId, '40', 'invalid duration ignored');
-    page.selectDuration(ev('id', '10'));
+
+    // 在 40/60/20/3/10 间切换：顺序恒定、午休项不移动、始终唯一选中项。
+    for (const durationId of ['60', '20', '3', '40', '10']) {
+      page.selectDuration(ev('id', durationId));
+      assert.equal(page.data.selectedDurationId, durationId);
+      assert.deepEqual(Array.from(page.data.durationOptions, o => o.id), ['3', '10', '20', '60', '40'], `选择 ${durationId} 后位置不变`);
+      assert.equal(page.data.durationOptions.filter(o => o.id === page.data.selectedDurationId).length, 1, `选择 ${durationId} 后唯一选中`);
+      assert.equal(page.data.durationOptions[4].id, '40');
+      assert.equal(page.data.durationOptions[4].kind, 'lunch');
+      assert.equal(page.data.step, 8, '仅切换时长不提交问卷');
+    }
 
     // 自定义弹层：仅 5/15/30/45 四个设计预设；取消不写入，完成先应用回时长页。
     page.openCustom();
