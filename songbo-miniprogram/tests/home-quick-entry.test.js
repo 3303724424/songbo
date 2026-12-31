@@ -89,9 +89,14 @@ test('首页快捷项保持统一中性外框，选中与按下态只作用于�
   assert.ok(hoverSelectors.every(selector => !selector.includes('.quick-row')), '按下态不涉及外框');
 
   const selectedRule = cssRule(homeWxss, '.quick-item.is-selected');
-  assert.match(selectedRule, /background:\s*linear-gradient\([^;]*rgba\(255,\s*224,\s*156/, '选中态独立暖金玻璃底渐变');
+  assert.match(
+    selectedRule,
+    /background:\s*linear-gradient\(160deg,\s*rgba\(255,\s*224,\s*156,\s*\.18\)\s*0%,\s*rgba\(255,\s*198,\s*112,\s*\.09\)\s*52%,\s*rgba\(255,\s*214,\s*140,\s*\.07\)\s*100%\)/,
+    '选中态独立暖金玻璃底渐变（更克制的低 alpha）'
+  );
+  assert.ok(!/rgba\(255,\s*224,\s*156,\s*\.26\)/.test(selectedRule), '选中态不再使用旧的高 alpha .26 暖金底');
   assert.match(selectedRule, /border-radius:\s*18rpx/, '选中态约18rpx圆角');
-  assert.match(selectedRule, /box-shadow:\s*inset[^;]*rgba\(255,\s*224,\s*160,\s*\.46\)/, '选中态含细暖金内描边');
+  assert.match(selectedRule, /box-shadow:\s*inset[^;]*rgba\(255,\s*224,\s*160,\s*\.58\)/, '选中态含清楚但不过亮的暖金内描边');
   assert.match(selectedRule, /box-shadow:[^;]*0\s+4rpx\s+12rpx/, '选中态带小范围柔和投影');
   for (const selector of cssSelectors(homeWxss)) {
     if (selector.includes('is-selected')) {
@@ -102,10 +107,10 @@ test('首页快捷项保持统一中性外框，选中与按下态只作用于�
     }
   }
   const selectedLabelRule = cssRule(homeWxss, '.quick-item.is-selected .quick-label');
-  assert.match(selectedLabelRule, /color:\s*#FFF4D2/, '选中项中文标题更明亮');
+  assert.match(selectedLabelRule, /color:\s*#FFF9E8/, '选中项中文标题为近白暖色');
   assert.match(selectedLabelRule, /font-weight:\s*500/, '选中项中文标题略加重');
   const selectedEnRule = cssRule(homeWxss, '.quick-item.is-selected .quick-en');
-  assert.match(selectedEnRule, /color:\s*rgba\(255,\s*241,\s*208,\s*\.98\)/, '选中项英文更亮');
+  assert.match(selectedEnRule, /color:\s*rgba\(255,\s*246,\s*226,\s*\.98\)/, '选中项英文为近白暖色');
   const selectedIconRule = cssRule(homeWxss, '.quick-item.is-selected .quick-icon');
   assert.match(selectedIconRule, /opacity:/, '选中项图标仅做轻微透明度强调');
   assert.ok(!/(?:^|[;\s{])filter\s*:/.test(homeWxss), '不使用异常滤镜');
