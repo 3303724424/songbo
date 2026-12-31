@@ -12,7 +12,8 @@ Page({
     featured,
     homeKnowledge,
     previewing: false,
-    activeTrackId: ''
+    activeTrackId: '',
+    selectedGoalKey: ''
   },
 
   onLoad() {
@@ -32,7 +33,12 @@ Page({
     const tab = this.getTabBar && this.getTabBar();
     if (tab) tab.setData({ selected: 0, hidden: false });
     const hour = new Date().getHours();
-    this.setData({ greeting: hour < 11 ? '早上好' : hour < 18 ? '下午好' : '晚上好' });
+    const preferences = (app.globalData && app.globalData.preferences) || {};
+    const matchedGoal = quickGoals.find(item => item.key === preferences.quickGoalKey && preferences.goal === item.goal);
+    this.setData({
+      greeting: hour < 11 ? '早上好' : hour < 18 ? '下午好' : '晚上好',
+      selectedGoalKey: matchedGoal ? matchedGoal.key : ''
+    });
   },
 
   onHide() {
@@ -55,12 +61,15 @@ Page({
   },
 
   goGoal(e) {
-    const { key, goal } = e.currentTarget.dataset;
-    if (!key) return;
-    app.globalData.preferences = { ...(app.globalData.preferences || {}), goal };
-    // 供 Batch 2 新问卷读取的一次性预选；旧问卷忽略该字段，仍可正常作答。
-    app.globalData.surveyPreset = { goalKey: key, goal };
-    wx.navigateTo({ url: '/pages/devices/devices?flow=survey' });
+    const { key } = e.currentTarget.dataset;
+    const target = quickGoals.find(item => item.key === key);
+    if (!target) return;
+    this.setData({ selectedGoalKey: target.key }, () => {
+      app.globalData.preferences = { ...(app.globalData.preferences || {}), goal: target.goal, quickGoalKey: target.key };
+      // 供 Batch 2 新问卷读取的一次性预选；旧问卷忽略该字段，仍可正常作答。
+      app.globalData.surveyPreset = { goalKey: target.key, goal: target.goal };
+      wx.navigateTo({ url: '/pages/devices/devices?flow=survey' });
+    });
   },
 
   goSurvey() {

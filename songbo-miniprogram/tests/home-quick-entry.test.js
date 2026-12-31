@@ -23,12 +23,30 @@ function cssRule(css, selector) {
   return match[1];
 }
 
-test('首页三个快捷目标共用一个连续圆角外框容器，不再使用逐项独立底图', () => {
+function cssSelectors(css) {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  return [...clean.matchAll(/(?:^|\})\s*([^{}@]+)\{/g)].map(match => match[1].trim()).filter(Boolean);
+}
+
+test('首页快捷项保持统一中性外框，选中与按下态只作用于单个 quick-item', () => {
   assert.equal((homeWxml.match(/class="quick-row"/g) || []).length, 1, '只应有一个 quick-row 外框容器');
-  assert.equal((homeWxml.match(/class="quick-item"/g) || []).length, 1, '快捷项由同一 wx:for 模板渲染三项');
-  assert.ok(homeWxml.includes('wx:for="{{quickGoals}}"'), '外框内仍遍历三个快捷目标');
+  const rowTag = homeWxml.match(/<view\s+class="quick-row"[^>]*>/);
+  assert.ok(rowTag, 'quick-row 应保持固定中性 class');
+  assert.ok(!/selected|active|hover/i.test(rowTag[0]), '外框本身不得带选中/激活/按下的动态类或属性');
+
+  assert.ok(
+    homeWxml.includes(`class="quick-item {{selectedGoalKey === item.key ? 'is-selected' : ''}}"`),
+    '每项按 selectedGoalKey===item.key 单独生成 is-selected'
+  );
+  assert.ok(homeWxml.includes('hover-class="quick-item-hover"'), '每项按下态仍绑定 quick-item-hover');
+  assert.ok(homeWxml.includes('hover-start-time="0"'), '按下反馈应及时触发');
   assert.ok(!homeWxml.includes('quick-bg'), 'WXML 中不应再保留逐项底图 quick-bg');
   assert.ok(!homeWxml.includes('item.glass'), 'WXML 中不应再引用逐项磨砂底图');
+  assert.ok(
+    homeWxml.includes(`aria-label="{{item.label}}{{selectedGoalKey === item.key ? '，已选中' : ''}}"`),
+    '辅助技术可识别当前单项选中状态'
+  );
+  assert.ok(!homeWxml.includes('aria-selected'), '不应给外框或三按钮添加错误的整体 aria-selected');
 
   assert.ok(!/\.quick-bg\b/.test(homeWxss), 'WXSS 中不应再保留旧逐项底图规则');
 
@@ -39,15 +57,63 @@ test('首页三个快捷目标共用一个连续圆角外框容器，不再使�
   assert.match(rowRule, /backdrop-filter:\s*blur\(12rpx\)/, '外框保留磨砂玻璃质感');
   assert.match(rowRule, /overflow:\s*hidden/, '外框裁切内部项，避免逐项圆角外露');
   assert.match(rowRule, /left:\s*34rpx;[^}]*right:\s*34rpx;[^}]*top:\s*517rpx/, '保持顶部绝对定位安全区');
+  assert.match(rowRule, /height:\s*108rpx/, '外框总高保持约108rpx');
+  assert.match(rowRule, /padding:\s*4rpx/, '外框内边距为单项高亮留出呼吸空间');
+  assert.equal((homeWxss.match(/\.quick-row\s*\{/g) || []).length, 1, '外框只有一条中性基础规则');
+  for (const selector of cssSelectors(homeWxss)) {
+    if (selector.includes('.quick-row')) {
+      assert.equal(selector, '.quick-row', '外框选择器不得带任何选中/按下状态');
+    }
+  }
 
   const itemRule = cssRule(homeWxss, '.quick-item');
-  assert.match(itemRule, /(?:^|;)\s*background\s*:\s*transparent\s*(?:;|$)/, '单项背景透明');
-  assert.match(itemRule, /(?:^|;)\s*border-radius\s*:\s*(?:0|0rpx)\s*(?:;|$)/, '单项不再有独立圆角边缘');
-  const itemShadows = [...itemRule.matchAll(/(?:^|;)\s*box-shadow\s*:\s*([^;]*)/g)].map(match => match[1].trim());
-  assert.ok(itemShadows.every(value => /^(?:none|0(?:rpx)?)$/i.test(value)), '单项不再有独立投影边框（仅允许 none）');
-  assert.match(homeWxss, /\.quick-item\s*\+\s*\.quick-item\s*\{[^}]*border-left:\s*1rpx solid/, '仅保留极轻内部分隔线');
-  assert.match(homeWxss, /\.quick-item\s*\{[^}]*height:\s*108rpx/, '每项热区铺满外框高度');
-  assert.match(homeWxss, /\.quick-item\s*\{[^}]*flex:\s*1;[^}]*min-width:\s*0/, '三项等分且不产生水平溢出');
+  assert.match(itemRule, /(?:^|;)\s*background\s*:\s*transparent\s*(?:;|$)/, '单项默认背景透明');
+  assert.match(itemRule, /(?:^|;)\s*border\s*:\s*0\s*(?:;|$)/, '单项默认无边框');
+  assert.match(itemRule, /(?:^|;)\s*border-radius\s*:\s*(?:0|0rpx)\s*(?:;|$)/, '单项默认无独立圆角');
+  assert.match(itemRule, /(?:^|;)\s*box-shadow\s*:\s*none\s*(?:;|$)/, '单项默认无投影');
+  assert.match(itemRule, /(?:^|;)\s*flex\s*:\s*1\s*;/, '三项等分排布');
+  assert.match(itemRule, /min-width:\s*0/, '三项不产生水平溢出');
+  assert.ok(!/\.quick-item\s*\+\s*\.quick-item/.test(homeWxss), '不再保留逐项内部竖分隔线规则');
+  const quickItemSelectors = cssSelectors(homeWxss).filter(selector => selector.startsWith('.quick-item'));
+  assert.ok(quickItemSelectors.length >= 1, '应存在快捷项样式规则');
+  for (const selector of quickItemSelectors) {
+    assert.ok(!/border-left/.test(cssRule(homeWxss, selector)), `快捷项规则 ${selector} 不再使用内部竖分隔线`);
+  }
+  assert.ok(!itemRule.includes('quick-icon') && !itemRule.includes('url('), '单项默认无独立底图');
+
+  const hoverRule = cssRule(homeWxss, '.quick-item-hover');
+  assert.match(hoverRule, /background:\s*rgba\(255,\s*231,\s*176,\s*\.10\)/, '按下态为很轻的暖金半透明底');
+  assert.match(hoverRule, /box-shadow:\s*inset/, '按下态带轻内描边');
+  const hoverSelectors = cssSelectors(homeWxss).filter(selector => selector.includes('quick-item-hover'));
+  assert.ok(hoverSelectors.length >= 1, '存在独立按下态规则');
+  assert.ok(hoverSelectors.every(selector => !selector.includes('.quick-row')), '按下态不涉及外框');
+
+  const selectedRule = cssRule(homeWxss, '.quick-item.is-selected');
+  assert.match(
+    selectedRule,
+    /background:\s*linear-gradient\(160deg,\s*rgba\(255,\s*224,\s*156,\s*\.18\)\s*0%,\s*rgba\(255,\s*198,\s*112,\s*\.09\)\s*52%,\s*rgba\(255,\s*214,\s*140,\s*\.07\)\s*100%\)/,
+    '选中态独立暖金玻璃底渐变（更克制的低 alpha）'
+  );
+  assert.ok(!/rgba\(255,\s*224,\s*156,\s*\.26\)/.test(selectedRule), '选中态不再使用旧的高 alpha .26 暖金底');
+  assert.match(selectedRule, /border-radius:\s*18rpx/, '选中态约18rpx圆角');
+  assert.match(selectedRule, /box-shadow:\s*inset[^;]*rgba\(255,\s*224,\s*160,\s*\.58\)/, '选中态含清楚但不过亮的暖金内描边');
+  assert.match(selectedRule, /box-shadow:[^;]*0\s+4rpx\s+12rpx/, '选中态带小范围柔和投影');
+  for (const selector of cssSelectors(homeWxss)) {
+    if (selector.includes('is-selected')) {
+      assert.ok(
+        selector === '.quick-item.is-selected' || selector.startsWith('.quick-item.is-selected '),
+        `选中态样式仅限定在 .quick-item.is-selected 及其后代：${selector}`
+      );
+    }
+  }
+  const selectedLabelRule = cssRule(homeWxss, '.quick-item.is-selected .quick-label');
+  assert.match(selectedLabelRule, /color:\s*#FFF9E8/, '选中项中文标题为近白暖色');
+  assert.match(selectedLabelRule, /font-weight:\s*500/, '选中项中文标题略加重');
+  const selectedEnRule = cssRule(homeWxss, '.quick-item.is-selected .quick-en');
+  assert.match(selectedEnRule, /color:\s*rgba\(255,\s*246,\s*226,\s*\.98\)/, '选中项英文为近白暖色');
+  const selectedIconRule = cssRule(homeWxss, '.quick-item.is-selected .quick-icon');
+  assert.match(selectedIconRule, /opacity:/, '选中项图标仅做轻微透明度强调');
+  assert.ok(!/(?:^|[;\s{])filter\s*:/.test(homeWxss), '不使用异常滤镜');
 });
 
 test('三项快捷目标的顺序、图标、中文/英文标签与数据键保持不变', () => {
@@ -69,21 +135,104 @@ test('三项快捷目标的顺序、图标、中文/英文标签与数据键保�
   assert.ok(homeWxml.includes('data-key="{{item.key}}"'), '保留每项 key 数据键');
   assert.ok(homeWxml.includes('data-goal="{{item.goal}}"'), '保留每项 goal 数据键');
   assert.ok(homeWxml.includes('bindtap="goGoal"'), '每项仍绑定 goGoal');
-  assert.ok(homeWxml.includes('aria-role="button"') && homeWxml.includes('aria-label="{{item.label}}"'), '保留可访问语义');
+  assert.ok(homeWxml.includes('aria-role="button"'), '保留按钮可访问语义');
+  assert.equal(quickGoals.length, 3, '仍保留三个并列快捷选项，不退化为单一按钮');
 });
 
-test('点击三项分别写入对应 goal / surveyPreset.goalKey 并跳转问卷入口', () => {
+test('初始化未选中任何快捷项，依次点击仅保留唯一选中项并写入对应 goal / preset', () => {
   const fixture = require('./page-fixture');
   const { app, routes, load } = fixture({});
   const page = load('home');
+
+  assert.equal(page.data.selectedGoalKey, '', '首次进入不应默认选中某项');
+  const selectionKeys = Object.keys(page.data).filter(key => /select/i.test(key));
+  assert.deepEqual(selectionKeys, ['selectedGoalKey'], 'data 中只有一个选中键，不存在多选字段');
+  assert.ok(!Array.isArray(page.data.selectedGoalKey), '选中态为单值字符串而非数组');
+
   for (const item of QUICK_GOALS) {
     routes.length = 0;
     page.goGoal({ currentTarget: { dataset: { key: item.key, goal: item.goal } } });
+    assert.equal(page.data.selectedGoalKey, item.key, `${item.key} 应成为唯一选中项`);
     assert.equal(app.globalData.preferences.goal, item.goal, `${item.key} 应写入对应 goal`);
+    assert.equal(app.globalData.preferences.quickGoalKey, item.key, `${item.key} 应记录 quickGoalKey 供返回恢复`);
     assert.deepEqual(app.globalData.surveyPreset, { goalKey: item.key, goal: item.goal }, `${item.key} 应写入一次性预选`);
     assert.deepEqual(routes, ['/pages/devices/devices?flow=survey'], `${item.key} 应跳转问卷入口`);
+    const selectedCount = quickGoals.filter(goal => goal.key === page.data.selectedGoalKey).length;
+    assert.equal(selectedCount, 1, '任何时刻最多只有一个选中项');
   }
-  assert.ok(homeJs.includes('app.globalData.surveyPreset = { goalKey: key, goal }'), 'home.js 应写入每项 key 对应的 surveyPreset.goalKey');
+  assert.equal(page.data.selectedGoalKey, 'sleep', '连续点击后仅保留最后一次选中项，无旧值残留');
+  assert.ok(homeJs.includes('selectedGoalKey: \'\''), 'data 中声明 selectedGoalKey 初始值');
+  assert.ok(homeJs.includes('this.setData({ selectedGoalKey: target.key }, () => {'), '先 setData 提交选中态，再在回调中写全局状态并导航');
+  assert.ok(homeJs.includes('quickGoalKey: target.key'), 'preferences 中写入可供返回恢复的 quickGoalKey');
+  assert.ok(homeJs.includes('app.globalData.surveyPreset = { goalKey: target.key, goal: target.goal }'), 'home.js 应写入每项 key 对应的 surveyPreset.goalKey');
   assert.ok(homeJs.includes("wx.navigateTo({ url: '/pages/devices/devices?flow=survey' })"), 'home.js 应跳转问卷入口');
+  assert.ok(!/\bsetTimeout\b|\bsetInterval\b/.test(homeJs), '不使用额外延时或定时器');
+  page.onUnload();
+});
+
+test('返回首页时依据全局 preferences 恢复单项选中，并在不匹配时清除旧高亮', () => {
+  const fixture = require('./page-fixture');
+  const { app, load } = fixture({});
+  const page = load('home');
+  let tabState = null;
+  page.getTabBar = () => ({ setData(next) { tabState = next; } });
+
+  app.globalData.preferences = { goal: '恢复专注', quickGoalKey: 'focus' };
+  page.onShow();
+  assert.equal(page.data.selectedGoalKey, 'focus', '返回首页应恢复刚选中的 focus');
+  assert.deepEqual(tabState, { selected: 0, hidden: false }, 'onShow 仍保持 tabBar selected/hide 逻辑');
+  assert.ok(['早上好', '下午好', '晚上好'].includes(page.data.greeting), 'onShow 仍更新问候语');
+
+  app.globalData.preferences = { goal: '放松安定', quickGoalKey: 'focus' };
+  page.onShow();
+  assert.equal(page.data.selectedGoalKey, '', '全局 goal 与 quickGoalKey 不一致时清除选中');
+
+  app.globalData.preferences = { goal: '恢复专注', quickGoalKey: 'invalid-key' };
+  page.onShow();
+  assert.equal(page.data.selectedGoalKey, '', '非法 quickGoalKey 时清除选中');
+
+  app.globalData.preferences = { goal: '恢复专注' };
+  page.onShow();
+  assert.equal(page.data.selectedGoalKey, '', '缺失 quickGoalKey 时清除选中');
+
+  app.globalData.preferences = undefined;
+  page.onShow();
+  assert.equal(page.data.selectedGoalKey, '', '无 preferences 时保持未选中');
+  assert.deepEqual(tabState, { selected: 0, hidden: false }, '无 preferences 时 onShow 原有逻辑仍执行');
+  page.onUnload();
+});
+
+test('无效 key 的 goGoal 不导航、不写 preferences/preset、不改变选中态', () => {
+  const fixture = require('./page-fixture');
+  const { app, routes, load } = fixture({});
+  const page = load('home');
+  app.globalData.preferences = { goal: '恢复专注', quickGoalKey: 'focus', theme: 'warm' };
+  app.globalData.surveyPreset = { goalKey: 'focus', goal: '恢复专注' };
+  page.onShow();
+  assert.equal(page.data.selectedGoalKey, 'focus');
+
+  const preferencesBefore = JSON.parse(JSON.stringify(app.globalData.preferences));
+  const presetBefore = JSON.parse(JSON.stringify(app.globalData.surveyPreset));
+  routes.length = 0;
+
+  page.goGoal({ currentTarget: { dataset: { key: 'unknown', goal: 'hacked' } } });
+  page.goGoal({ currentTarget: { dataset: { goal: 'hacked' } } });
+  page.goGoal({ currentTarget: { dataset: { key: '', goal: 'hacked' } } });
+  page.goGoal({ currentTarget: { dataset: { key: 'relax2', goal: '放松安定' } } });
+
+  assert.deepEqual(routes, [], '无效 key 不得触发导航');
+  assert.deepEqual(app.globalData.preferences, preferencesBefore, '无效 key 不得改写 preferences');
+  assert.deepEqual(app.globalData.surveyPreset, presetBefore, '无效 key 不得改写 surveyPreset');
+  assert.equal(page.data.selectedGoalKey, 'focus', '无效 key 不得改变当前选中项');
+
+  // 白名单内 key 即使 dataset.goal 被篡改，也以 quickGoals 中的 goal 为准，并保留其它 preferences 字段。
+  routes.length = 0;
+  page.goGoal({ currentTarget: { dataset: { key: 'relax', goal: 'hacked' } } });
+  assert.equal(page.data.selectedGoalKey, 'relax');
+  assert.equal(app.globalData.preferences.goal, '放松安定');
+  assert.equal(app.globalData.preferences.quickGoalKey, 'relax');
+  assert.equal(app.globalData.preferences.theme, 'warm', '写入 preferences 时保留其他字段');
+  assert.deepEqual(app.globalData.surveyPreset, { goalKey: 'relax', goal: '放松安定' });
+  assert.deepEqual(routes, ['/pages/devices/devices?flow=survey']);
   page.onUnload();
 });
