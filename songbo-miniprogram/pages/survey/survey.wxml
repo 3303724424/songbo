@@ -170,7 +170,7 @@
       >{{copy.actions.previous}}</view>
     </block>
 
-    <!-- 04/05 · 体验时长与午餐重排。 -->
+    <!-- 04/05 · 体验时长与固定展示顺序。 -->
     <block wx:if="{{kind==='duration'}}">
       <view class="survey-duration-title zx-serif">{{copy.duration.title}}</view>
       <view class="survey-duration-en zx-en">{{copy.duration.en}}</view>
