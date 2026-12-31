@@ -6,8 +6,9 @@ const DEFAULT_DIRECTION = 'relax';
 const DEFAULT_DURATION = '10';
 const CUSTOM_PRESETS = [5, 15, 30, 45];
 const DURATION_LIMITS = { min: 1, max: 60 };
-const COMPLETION_FEEDBACK_DEFAULT = '你偏爱温润、安稳的听感，适合从宫音开始。温润的宫音像一圈轻柔的声波，缓慢铺开，陪你放下纷扰，在一呼一吸间找回安定与松弛。';
-const COMPLETION_FEEDBACK_EXTENSION = '愿这段声音像一圈轻柔的声波，缓慢铺开，陪你放下纷扰，在一呼一吸间找回安定与松弛。';
+// 仅针对截图结果态这一句的定向展示扩写，不是通用推荐理由改写器。
+const MATCH_RESULT_BASE = '你偏爱温润、安稳的听感，适合从宫音开始。';
+const MATCH_RESULT_LONG = '你偏爱温润、安稳的听感，适合从宫音开始。温润的宫音像一圈轻柔的声波，缓慢铺开，陪你放下纷扰，在一呼一吸间找回安定与松弛。';
 
 const COPY = {
   brand: { name: '知心', en: 'ZHIXIN' },
@@ -81,7 +82,7 @@ const COPY = {
     cardTitle: '个性化定制颂钵',
     cardSuffix: ' · 根据问卷推荐',
     cardEn: 'SOUND BOWL',
-    feedback: COMPLETION_FEEDBACK_DEFAULT,
+    feedback: MATCH_RESULT_LONG,
     deviceNote: '连接手环可查看心率变化，不连接也可以聆听。',
     primary: '查看我的五音方案',
     secondary: '继续设置声音'
@@ -323,18 +324,27 @@ function customOptions() {
   return CUSTOM_PRESETS.map(minutes => ({ minutes, label: `${minutes}${COPY.custom.unit}` }));
 }
 
-// 完成页展示层把后端短理由扩展成温柔、克制、非医疗化的自然段；
-// 保留原句与标点语义，仅在末尾追加延展，空值与非字符串回退完整默认文案。
+// 白名单定向替换：只服务截图页 kind==='complete' 的 .survey-match-feedback 这一句。
+// 仅当后端理由就是目标原句（含无末尾标点/多余首尾空白/已扩写长句）时展示完整长句；
+// 空值回退完整长句；其它任何非空推荐理由原样返回，绝不追加、扩写或改写。
 function completionFeedback(reason) {
-  const raw = typeof reason === 'string' ? reason.trim() : '';
-  if (!raw) return COMPLETION_FEEDBACK_DEFAULT;
-  const text = raw
-    .replace(/\s+/g, ' ')
-    .replace(/([。！？!?，,、；;：:])\1+/g, '$1')
-    .replace(/[，,、；;：:\s]+$/g, '');
-  if (!text) return COMPLETION_FEEDBACK_DEFAULT;
-  const joiner = /[。！？!?]$/.test(text) ? '' : '。';
-  return `${text}${joiner}${COMPLETION_FEEDBACK_EXTENSION}`;
+  const normalized = typeof reason === 'string' ? reason.replace(/\s+/g, ' ').trim() : '';
+  if (!normalized) return MATCH_RESULT_LONG;
+  const stripTail = text => text.replace(/[。．.!！?？，,、；;：:]+$/g, '');
+  const baseCore = stripTail(MATCH_RESULT_BASE);
+  const longCore = stripTail(MATCH_RESULT_LONG);
+  // 幂等仅限目标句族：精确长句，或以原句核心开头且已扩写到目标长句本体。
+  // 其它理由即使含“一呼一吸”也不改写，返回原始 reason。
+  if (normalized === MATCH_RESULT_LONG) return normalized;
+  if (
+    normalized.startsWith(baseCore) &&
+    normalized.includes('一呼一吸') &&
+    stripTail(normalized).startsWith(longCore)
+  ) {
+    return normalized;
+  }
+  if (stripTail(normalized) === baseCore) return MATCH_RESULT_LONG;
+  return reason;
 }
 
 // 页面在收到后端推荐后，用真实曲目覆盖这里的默认完成态。
@@ -404,6 +414,8 @@ module.exports = {
   DEFAULT_DURATION,
   CUSTOM_PRESETS,
   DURATION_LIMITS,
+  MATCH_RESULT_BASE,
+  MATCH_RESULT_LONG,
   COPY,
   DIRECTIONS,
   EMOTION_PRESETS,
