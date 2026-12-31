@@ -9,6 +9,17 @@ const homeWxml = read('pages/home/home.wxml');
 const homeWxss = read('pages/home/home.wxss');
 const homeJs = read('pages/home/home.js');
 const { quickGoals } = require('../utils/prototype-data');
+const persistence = require('../utils/prototype-persistence');
+
+const confirmMsMatch = homeJs.match(/const\s+QUICK_GOAL_CONFIRM_MS\s*=\s*(\d+)\s*;/);
+assert.ok(confirmMsMatch, 'home.js 应在模块顶部声明 QUICK_GOAL_CONFIRM_MS 常量');
+const QUICK_GOAL_CONFIRM_MS = Number(confirmMsMatch[1]);
+assert.ok(
+  QUICK_GOAL_CONFIRM_MS >= 120 && QUICK_GOAL_CONFIRM_MS <= 220,
+  `QUICK_GOAL_CONFIRM_MS 应在 120–220ms 确认窗口范围，实际 ${QUICK_GOAL_CONFIRM_MS}`
+);
+const CONFIRM_WAIT_MS = QUICK_GOAL_CONFIRM_MS + 20;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const QUICK_GOALS = [
   { key: 'relax', label: '放松减压', en: 'RELAX', goal: '放松安定' },
@@ -139,9 +150,9 @@ test('三项快捷目标的顺序、图标、中文/英文标签与数据键保�
   assert.equal(quickGoals.length, 3, '仍保留三个并列快捷选项，不退化为单一按钮');
 });
 
-test('初始化未选中任何快捷项，依次点击仅保留唯一选中项并写入对应 goal / preset', () => {
+test('初始化未选中任何快捷项，依次点击仅保留唯一选中项并写入 goal / preset / 持久化存储', async () => {
   const fixture = require('./page-fixture');
-  const { app, routes, load } = fixture({});
+  const { app, routes, storage, load } = fixture({});
   const page = load('home');
 
   assert.equal(page.data.selectedGoalKey, '', '首次进入不应默认选中某项');
@@ -156,18 +167,162 @@ test('初始化未选中任何快捷项，依次点击仅保留唯一选中项�
     assert.equal(app.globalData.preferences.goal, item.goal, `${item.key} 应写入对应 goal`);
     assert.equal(app.globalData.preferences.quickGoalKey, item.key, `${item.key} 应记录 quickGoalKey 供返回恢复`);
     assert.deepEqual(app.globalData.surveyPreset, { goalKey: item.key, goal: item.goal }, `${item.key} 应写入一次性预选`);
-    assert.deepEqual(routes, ['/pages/devices/devices?flow=survey'], `${item.key} 应跳转问卷入口`);
+    assert.deepEqual(
+      storage[persistence.KEYS.preferences],
+      { goal: item.goal, quickGoalKey: item.key },
+      `${item.key} 应在点击当下立即落盘`
+    );
+    assert.deepEqual(routes, [], `${item.key} 在确认窗口结束前不得立即导航`);
     const selectedCount = quickGoals.filter(goal => goal.key === page.data.selectedGoalKey).length;
     assert.equal(selectedCount, 1, '任何时刻最多只有一个选中项');
+    await delay(CONFIRM_WAIT_MS);
+    assert.deepEqual(routes, ['/pages/devices/devices?flow=survey'], `${item.key} 窗口结束后应跳转问卷入口一次`);
   }
   assert.equal(page.data.selectedGoalKey, 'sleep', '连续点击后仅保留最后一次选中项，无旧值残留');
   assert.ok(homeJs.includes('selectedGoalKey: \'\''), 'data 中声明 selectedGoalKey 初始值');
-  assert.ok(homeJs.includes('this.setData({ selectedGoalKey: target.key }, () => {'), '先 setData 提交选中态，再在回调中写全局状态并导航');
+  assert.ok(homeJs.includes("require('../../utils/prototype-persistence')"), 'home.js 应引入原型持久化模块');
+  assert.ok(homeJs.includes('persistence.savePreferences(nextPreferences)'), 'home.js 应同步调用 savePreferences(nextPreferences)');
+  assert.ok(homeJs.includes('this.setData({ selectedGoalKey: target.key }, () => {'), '先 setData 提交选中态，再在回调中排定确认窗口');
   assert.ok(homeJs.includes('quickGoalKey: target.key'), 'preferences 中写入可供返回恢复的 quickGoalKey');
   assert.ok(homeJs.includes('app.globalData.surveyPreset = { goalKey: target.key, goal: target.goal }'), 'home.js 应写入每项 key 对应的 surveyPreset.goalKey');
   assert.ok(homeJs.includes("wx.navigateTo({ url: '/pages/devices/devices?flow=survey' })"), 'home.js 应跳转问卷入口');
-  assert.ok(!/\bsetTimeout\b|\bsetInterval\b/.test(homeJs), '不使用额外延时或定时器');
+  assert.match(
+    homeJs,
+    /this\.setData\(\{ selectedGoalKey: target\.key \}, \(\) => \{[\s\S]*?setTimeout\([\s\S]*?wx\.navigateTo\(\{ url: '\/pages\/devices\/devices\?flow=survey' \}\)[\s\S]*?QUICK_GOAL_CONFIRM_MS\s*\)/,
+    'setData 回调内用短 setTimeout 再导航'
+  );
+  assert.ok(!/\bsetInterval\b/.test(homeJs), '不使用 setInterval 或额外轮询');
+  assert.match(homeJs, /onShow\(\)\s*\{[\s\S]*?_cancelQuickGoalNavigation\(\)/, 'onShow 进入时清理残留导航任务');
+  assert.match(homeJs, /onHide\(\)\s*\{[\s\S]*?_cancelQuickGoalNavigation\(\)[\s\S]*?preview\.pause\(\)/, 'onHide 取消未触发导航并保持试听暂停');
+  assert.match(homeJs, /onUnload\(\)\s*\{[\s\S]*?_cancelQuickGoalNavigation\(\)[\s\S]*?preview\.destroy\(\)/, 'onUnload 清理导航定时器并保持试听销毁');
   page.onUnload();
+});
+
+test('确认窗口内连点被忽略，窗口结束后可再次切换并重新导航', async () => {
+  const fixture = require('./page-fixture');
+  const { app, routes, storage, load } = fixture({ preferences: { goal: '尽快安静下来', duration: '10 分钟', theme: 'warm' } });
+  const page = load('home');
+  routes.length = 0;
+
+  page.goGoal({ currentTarget: { dataset: { key: 'focus' } } });
+  page.goGoal({ currentTarget: { dataset: { key: 'sleep' } } });
+  assert.equal(page.data.selectedGoalKey, 'focus', '后点不得覆盖先点选中');
+  assert.equal(app.globalData.preferences.goal, '恢复专注');
+  assert.equal(app.globalData.preferences.quickGoalKey, 'focus');
+  assert.deepEqual(storage[persistence.KEYS.preferences], {
+    goal: '恢复专注', duration: '10 分钟', theme: 'warm', quickGoalKey: 'focus'
+  }, '窗口内连点不得覆盖已落盘目标，且保留其它 preferences 字段');
+  assert.deepEqual(routes, [], '窗口内不导航');
+  await delay(CONFIRM_WAIT_MS);
+  assert.deepEqual(routes, ['/pages/devices/devices?flow=survey'], '窗口结束只导航一次');
+
+  page.goGoal({ currentTarget: { dataset: { key: 'sleep' } } });
+  assert.equal(page.data.selectedGoalKey, 'sleep', 'pending 复位后可切换目标');
+  assert.equal(app.globalData.preferences.goal, '准备入睡');
+  assert.equal(app.globalData.preferences.quickGoalKey, 'sleep');
+  assert.equal(app.globalData.preferences.duration, '10 分钟');
+  assert.equal(app.globalData.preferences.theme, 'warm');
+  assert.deepEqual(storage[persistence.KEYS.preferences], app.globalData.preferences);
+  assert.equal(routes.length, 1, '第二次点击后窗口结束前不新增导航');
+  await delay(CONFIRM_WAIT_MS);
+  assert.deepEqual(routes, [
+    '/pages/devices/devices?flow=survey',
+    '/pages/devices/devices?flow=survey'
+  ], '第二次点击窗口结束后正常导航一次');
+  page.onUnload();
+});
+
+test('onHide / onUnload 取消窗口内导航，重新 onShow 后可再次正常点击', async () => {
+  const fixture = require('./page-fixture');
+  const { routes, load } = fixture({});
+  const page = load('home');
+  let pauseCalls = 0;
+  let destroyCalls = 0;
+  page.preview = { pause() { pauseCalls += 1; }, destroy() { destroyCalls += 1; } };
+  routes.length = 0;
+
+  page.goGoal({ currentTarget: { dataset: { key: 'sleep' } } });
+  page.onHide();
+  assert.equal(pauseCalls, 1, 'onHide 仍暂停试听');
+  assert.equal(routes.length, 0);
+  await delay(CONFIRM_WAIT_MS);
+  assert.deepEqual(routes, [], 'onHide 后旧确认任务不得迟到跳转');
+
+  page.onShow();
+  page.goGoal({ currentTarget: { dataset: { key: 'sleep' } } });
+  page.onUnload();
+  assert.equal(destroyCalls, 1, 'onUnload 仍销毁试听');
+  await delay(CONFIRM_WAIT_MS);
+  assert.deepEqual(routes, [], 'onUnload 后旧确认任务不得迟到跳转');
+
+  page.onShow();
+  routes.length = 0;
+  page.goGoal({ currentTarget: { dataset: { key: 'focus' } } });
+  assert.equal(page.data.selectedGoalKey, 'focus');
+  assert.deepEqual(routes, []);
+  await delay(CONFIRM_WAIT_MS);
+  assert.deepEqual(routes, ['/pages/devices/devices?flow=survey'], '清理 pending 后重新点击可正常导航');
+  page.onUnload();
+});
+
+test('冷重启通过 hydrateApp 从持久化 preferences 恢复首页高亮，损坏或不匹配仍清空', () => {
+  const fixture = require('./page-fixture');
+  const { app, routes, storage, load } = fixture({});
+  let page = load('home');
+  page.onShow();
+  page.goGoal({ currentTarget: { dataset: { key: 'focus' } } });
+  assert.deepEqual(storage[persistence.KEYS.preferences], { goal: '恢复专注', quickGoalKey: 'focus' });
+  page.onUnload();
+
+  // 模拟应用重启：清空内存后由真实 hydrateApp 从 storage 恢复。
+  app.globalData.preferences = {};
+  const restored = persistence.hydrateApp(app);
+  assert.ok(restored.restored.includes('preferences'), 'hydrateApp 应恢复 preferences');
+  assert.equal(app.globalData.preferences.goal, '恢复专注');
+  assert.equal(app.globalData.preferences.quickGoalKey, 'focus');
+  page = load('home');
+  page.onShow();
+  assert.equal(page.data.selectedGoalKey, 'focus', '冷启动后恢复 focus 高亮');
+  page.onUnload();
+
+  storage[persistence.KEYS.preferences] = 'CORRUPTED';
+  app.globalData.preferences = {};
+  const corrupted = persistence.hydrateApp(app);
+  assert.equal(corrupted.restored.includes('preferences'), false, '损坏存储不应恢复 preferences');
+  page = load('home');
+  page.onShow();
+  assert.equal(page.data.selectedGoalKey, '', '损坏存储不默认高亮');
+  page.onUnload();
+
+  storage[persistence.KEYS.preferences] = { goal: '放松安定', quickGoalKey: 'focus' };
+  app.globalData.preferences = {};
+  persistence.hydrateApp(app);
+  page = load('home');
+  page.onShow();
+  assert.equal(page.data.selectedGoalKey, '', 'goal 与 quickGoalKey 不匹配时清空');
+  page.onUnload();
+  assert.deepEqual(routes, [], '冷重启恢复流程不触发导航');
+});
+
+test('存储写入抛错不阻断选中与短窗口后的导航', async () => {
+  const fixture = require('./page-fixture');
+  const { app, routes, storage, load } = fixture({});
+  const page = load('home');
+  const originalSetStorageSync = global.wx.setStorageSync;
+  global.wx.setStorageSync = () => { throw new Error('QUOTA_EXCEEDED'); };
+  try {
+    routes.length = 0;
+    assert.doesNotThrow(() => page.goGoal({ currentTarget: { dataset: { key: 'focus' } } }));
+    assert.equal(page.data.selectedGoalKey, 'focus');
+    assert.equal(app.globalData.preferences.goal, '恢复专注');
+    assert.deepEqual(storage, {}, '存储失败时不写入');
+    assert.deepEqual(routes, []);
+    await delay(CONFIRM_WAIT_MS);
+    assert.deepEqual(routes, ['/pages/devices/devices?flow=survey'], '存储失败仍导航一次');
+  } finally {
+    global.wx.setStorageSync = originalSetStorageSync;
+    page.onUnload();
+  }
 });
 
 test('返回首页时依据全局 preferences 恢复单项选中，并在不匹配时清除旧高亮', () => {
@@ -202,9 +357,9 @@ test('返回首页时依据全局 preferences 恢复单项选中，并在不匹�
   page.onUnload();
 });
 
-test('无效 key 的 goGoal 不导航、不写 preferences/preset、不改变选中态', () => {
+test('无效 key 的 goGoal 不导航、不写 preferences/preset/存储、不改变选中态', async () => {
   const fixture = require('./page-fixture');
-  const { app, routes, load } = fixture({});
+  const { app, routes, storage, load } = fixture({});
   const page = load('home');
   app.globalData.preferences = { goal: '恢复专注', quickGoalKey: 'focus', theme: 'warm' };
   app.globalData.surveyPreset = { goalKey: 'focus', goal: '恢复专注' };
@@ -224,6 +379,7 @@ test('无效 key 的 goGoal 不导航、不写 preferences/preset、不改变选
   assert.deepEqual(app.globalData.preferences, preferencesBefore, '无效 key 不得改写 preferences');
   assert.deepEqual(app.globalData.surveyPreset, presetBefore, '无效 key 不得改写 surveyPreset');
   assert.equal(page.data.selectedGoalKey, 'focus', '无效 key 不得改变当前选中项');
+  assert.equal(storage[persistence.KEYS.preferences], undefined, '无效 key 不得写入持久化存储');
 
   // 白名单内 key 即使 dataset.goal 被篡改，也以 quickGoals 中的 goal 为准，并保留其它 preferences 字段。
   routes.length = 0;
@@ -233,6 +389,11 @@ test('无效 key 的 goGoal 不导航、不写 preferences/preset、不改变选
   assert.equal(app.globalData.preferences.quickGoalKey, 'relax');
   assert.equal(app.globalData.preferences.theme, 'warm', '写入 preferences 时保留其他字段');
   assert.deepEqual(app.globalData.surveyPreset, { goalKey: 'relax', goal: '放松安定' });
+  assert.deepEqual(storage[persistence.KEYS.preferences], {
+    goal: '放松安定', quickGoalKey: 'relax', theme: 'warm'
+  }, '持久化保留其他 preferences 字段');
+  assert.deepEqual(routes, [], '确认窗口结束前不导航');
+  await delay(CONFIRM_WAIT_MS);
   assert.deepEqual(routes, ['/pages/devices/devices?flow=survey']);
   page.onUnload();
 });

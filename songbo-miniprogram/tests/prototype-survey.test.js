@@ -278,7 +278,7 @@ function newPage(options) {
 const ev = (key, value) => ({ currentTarget: { dataset: { [key]: value } } });
 function liveTimers(ms) { return timers.filter(t => !t.cleared && !t.fired && t.ms === ms); }
 function fire(ms) {
-  for (const item of liveTimers(ms)) {
+  for (const item of timers.filter(t => !t.cleared && !t.fired && t.ms <= ms)) {
     item.fired = true;
     item.fn();
   }
@@ -291,6 +291,7 @@ function fire(ms) {
     home.goGoal({ currentTarget: { dataset: { key: 'sleep', goal: '准备入睡' } } });
     assert.equal(runtime.app.globalData.preferences.goal, '准备入睡');
     assert.deepEqual(runtime.app.globalData.surveyPreset, { goalKey: 'sleep', goal: '准备入睡' });
+    fire(250);
     assert.deepEqual(runtime.calls.find(item => Array.isArray(item) && item[0] === 'navigateTo')[1], { url: '/pages/devices/devices?flow=survey' });
     home.onUnload();
 
