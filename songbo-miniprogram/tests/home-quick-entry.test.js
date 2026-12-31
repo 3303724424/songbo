@@ -214,16 +214,29 @@ test('统一入口整块高亮，标题/说明层级与对比度达标，旧样�
   assert.match(entryRule, /display:\s*flex/, '横向 flex 布局');
   assert.match(entryRule, /align-items:\s*center/, '内部垂直居中');
   assert.match(entryRule, /border-radius:\s*24rpx/, '圆角约24rpx');
-  assert.match(entryRule, /border:\s*1rpx solid rgba\(248,\s*217,\s*160,\s*\.55\)/, '细暖金外描边');
-  assert.match(entryRule, /box-shadow:\s*inset[^;]*0\s+10rpx\s+22rpx/, '克制内高光与外投影');
-  assert.equal((entryRule.match(/(?:^|;)\s*background\s*:/g) || []).length, 1, '整块只有一层完整高亮背景');
+  assert.match(entryRule, /border:\s*1rpx solid rgba\(255,\s*232,\s*184,\s*\.62\)/, '半透明玻璃暖金描边');
+  assert.match(entryRule, /box-shadow:\s*inset\s+0\s+1rpx\s+0\s+rgba\(255,\s*246,\s*220,\s*\.30\),\s*0\s+10rpx\s+22rpx\s+rgba\(4,\s*26,\s*18,\s*\.22\)/, '克制内高光与外投影服务玻璃质感');
+  assert.match(entryRule, /-webkit-backdrop-filter:\s*blur\(18rpx\)\s+saturate\(1\.08\)/, '提供 -webkit-backdrop-filter 兼容毛玻璃');
+  assert.match(entryRule, /(?:^|;)\s*backdrop-filter:\s*blur\(18rpx\)\s+saturate\(1\.08\)/, '标准 backdrop-filter 毛玻璃声明');
+  assert.ok(!/\bopacity\s*:/.test(entryRule), '入口主规则不得使用整元素 opacity，仅靠 rgba 半透明');
+  assert.equal((entryRule.match(/(?:^|;)\s*background\s*:/g) || []).length, 1, '整块只有一层完整玻璃背景');
   const gradient = entryRule.match(/background:\s*linear-gradient\([^;]*\)/);
-  assert.ok(gradient, '使用深绿渐变作为单一高亮底');
-  const stops = [...gradient[0].matchAll(/#([0-9A-Fa-f]{6})/g)].map(match => hexToRgb(match[0]));
-  assert.ok(stops.length >= 2, '高亮渐变应包含完整色标');
+  assert.ok(gradient, '使用暖绿玻璃渐变作为单一背景');
+  assert.ok(!/#[0-9A-Fa-f]{3,8}/.test(gradient[0]), '渐变内不得残留不透明 hex 色标');
+  const stops = [...gradient[0].matchAll(/rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*[\d.]+\s*\)/g)]
+    .map(match => parseRgba(match[0]));
+  assert.ok(stops.length >= 3, '玻璃渐变应包含至少 3 个 rgba 色标');
   for (const stop of stops) {
-    const lum = luminance(stop);
-    assert.ok(lum < 0.16, '背景色标应为较深绿色，保证前景清晰');
+    const alpha = stop[3];
+    assert.ok(alpha > 0 && alpha < 1, `玻璃背景色标必须真正半透明（alpha=${alpha}）`);
+    assert.ok(alpha >= 0.68 && alpha <= 0.82, `玻璃背景 alpha 应在约 0.68–0.82（实际 ${alpha}）`);
+  }
+  assert.ok(!/#2B5D48|#1F4838|#163A2D/i.test(entryRule), '旧不透明深绿背景色已从入口主规则移除');
+  assert.ok(!homeWxss.includes('linear-gradient(145deg, #2B5D48'), '旧不透明深绿渐变已移除');
+  const underlays = [[18, 44, 30], [30, 70, 50], [50, 85, 62]];
+  const glassBackgrounds = [];
+  for (const stop of stops) {
+    for (const underlay of underlays) glassBackgrounds.push(blend(stop, underlay));
   }
 
   const iconWrapRule = cssRule(homeWxss, '.quick-entry-icon-wrap');
@@ -295,17 +308,17 @@ test('统一入口整块高亮，标题/说明层级与对比度达标，旧样�
 
   const iconRgb = [248, 248, 240];
   let minIconContrast = Infinity;
-  for (const stop of stops) {
-    const ratio = contrast(iconRgb, stop);
+  for (const bg of glassBackgrounds) {
+    const ratio = contrast(iconRgb, bg);
     minIconContrast = Math.min(minIconContrast, ratio);
     assert.ok(
       ratio >= 4.5,
-      `去掉徽章底后浅色线稿与按钮背景色标对比度应≥4.5:1（实际 ${ratio.toFixed(2)}）`
+      `玻璃合成背景下浅色线稿对比度应≥4.5:1（实际 ${ratio.toFixed(2)}）`
     );
   }
   assert.ok(
     minIconContrast >= 4.5,
-    `浅色线稿对按钮全部渐变色标的最低对比度应≥4.5:1（实际 ${minIconContrast.toFixed(2)}）`
+    `浅色线稿对全部玻璃合成背景的最低对比度应≥4.5:1（实际 ${minIconContrast.toFixed(2)}）`
   );
 
   const copyRule = cssRule(homeWxss, '.quick-entry-copy');
@@ -331,14 +344,29 @@ test('统一入口整块高亮，标题/说明层级与对比度达标，旧样�
   const descRgba = parseRgba(descColorMatch[0]);
   assert.ok(descRgba[3] >= 0.88, '说明文字不透明度足够高');
   const titleRgb = hexToRgb('#FFFBF0');
-  for (const stop of stops) {
-    assert.ok(contrast(titleRgb, stop) >= 4.5, '标题与每个背景色标对比度≥4.5');
-    assert.ok(contrast(blend(descRgba, stop), stop) >= 4.5, '说明与每个背景色标对比度≥4.5');
+  const arrowRgb = hexToRgb('#FFE4AD');
+  let minTitleContrast = Infinity;
+  let minDescContrast = Infinity;
+  let minArrowContrast = Infinity;
+  for (const bg of glassBackgrounds) {
+    const titleRatio = contrast(titleRgb, bg);
+    const descRatio = contrast(blend(descRgba, bg), bg);
+    const arrowRatio = contrast(arrowRgb, bg);
+    minTitleContrast = Math.min(minTitleContrast, titleRatio);
+    minDescContrast = Math.min(minDescContrast, descRatio);
+    minArrowContrast = Math.min(minArrowContrast, arrowRatio);
+    assert.ok(titleRatio >= 4.5, `标题与玻璃合成背景对比度≥4.5（实际 ${titleRatio.toFixed(2)}）`);
+    assert.ok(descRatio >= 4.5, `说明合色与玻璃合成背景对比度≥4.5（实际 ${descRatio.toFixed(2)}）`);
+    assert.ok(arrowRatio >= 4.5, `箭头与玻璃合成背景对比度≥4.5（实际 ${arrowRatio.toFixed(2)}）`);
   }
+  assert.ok(minTitleContrast >= 4.5, `标题最低对比度≥4.5（实际 ${minTitleContrast.toFixed(2)}）`);
+  assert.ok(minDescContrast >= 4.5, `说明最低对比度≥4.5（实际 ${minDescContrast.toFixed(2)}）`);
+  assert.ok(minArrowContrast >= 4.5, `箭头最低对比度≥4.5（实际 ${minArrowContrast.toFixed(2)}）`);
 
   const arrowRule = cssRule(homeWxss, '.quick-entry-arrow');
   assert.match(arrowRule, /font-size:\s*36rpx/, '箭头约36rpx');
-  assert.match(arrowRule, /color:\s*#F8D9A0/, '箭头暖金色');
+  assert.match(arrowRule, /color:\s*#FFE4AD/, '箭头提亮暖金色');
+  assert.ok(!/#F8D9A0/i.test(arrowRule), '旧箭头暖金色已替换');
 
   const hoverRule = cssRule(homeWxss, '.quick-entry-hover');
   assert.match(hoverRule, /opacity:\s*\.92/, '按下仅轻微透明反馈');
