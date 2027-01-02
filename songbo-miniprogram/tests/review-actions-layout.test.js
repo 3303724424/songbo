@@ -71,7 +71,7 @@ test('复测页动作区布局：统一列向堆叠、同宽同轴、明确间�
   assert.equal(plainRpx(actions.width), 600);
   assert.equal(actions['max-width'], '100%');
   assert.equal(actions.margin, 'auto auto 0', '由唯一 wrapper 承担底部对齐：上 auto、左右 auto、下 0');
-  assert.equal(plainRpx(actions['padding-top']), 28);
+  assert.equal(plainRpx(actions['padding-top']), 20);
   assert.equal(actions['box-sizing'], 'border-box');
 
   // 旧布局把 margin-top:auto 分散在两个按钮上；现在按钮不得再各自设自动外边距。
@@ -126,6 +126,36 @@ test('复测页下载按钮仅覆盖配色/边框/阴影，继承主按钮尺寸
   assert.equal(download['box-sizing'], undefined);
   assert.equal(primary.width, '100%');
   assert.equal(primary.height, '104rpx');
+});
+
+test('复测页页脚垂直节奏收紧：减少约 98rpx 让首屏完整露出两按钮并避开安全区', () => {
+  const feedbackTitle = styleFor('.review-feedback-title');
+  const feedbackRule = styleFor('.review-rule--feedback');
+  const consent = styleFor('.review-consent');
+  const status = styleFor('.review-status');
+  const actions = styleFor('.review-actions');
+
+  assert.equal(plainRpx(feedbackTitle['margin-top']), 48, '反馈标题仍与上方分隔留白，但由 62rpx 收紧到 48rpx');
+  assert.equal(plainRpx(feedbackRule['margin-top']), 28, '分隔线由 36rpx 收紧到 28rpx');
+  assert.equal(plainRpx(consent['margin-top']), 32, '同意框由 40rpx 收紧到 32rpx');
+  assert.equal(plainRpx(consent['margin-bottom']), 12, '取消旧 68rpx 超大底间距，状态小字与动作区成紧凑页脚组');
+  assert.equal(plainRpx(status['margin-top']), 12, '状态小字由 16rpx 收紧到 12rpx');
+  assert.equal(plainRpx(actions['padding-top']), 20, '动作区上内边距由 28rpx 收紧到 20rpx');
+
+  // 相对旧间距共减少：62→48=14、36→28=8、40→32=8、68→12=56、16→12=4、28→20=8，合计 98rpx。
+  // 在 390px 宽屏上 750rpx≈390px，即约 51px；原深绿按钮 bottom≈857.98px，收紧后约 807px，
+  // 完整落在 844px 首屏内且位于 34px 底部安全区（844-34=810px）上方。
+  const reductionRpx = (62 - 48) + (36 - 28) + (40 - 32) + (68 - 12) + (16 - 12) + (28 - 20);
+  assert.equal(reductionRpx, 98);
+  const reductionPx = reductionRpx * (390 / 750);
+  assert.ok(reductionPx > 50 && reductionPx < 52, '390px 宽屏下共减少约 51px');
+  const expectedBottom = 857.98 - reductionPx;
+  assert.ok(expectedBottom <= 809, '收紧后深绿按钮 bottom 应 ≤ 809px（844 视口减 34px 安全区）');
+  assert.ok(expectedBottom <= 844, '收紧后深绿按钮应完整落入 844px 首屏');
+
+  // 动作区自身尺寸/gap/对齐保持不变：wrapper = padding-top 20 + 2×104 + gap 24 = 252rpx。
+  assert.equal(plainRpx(actions['padding-top']) + 2 * plainRpx(styleFor('.review-primary').height) + plainRpx(actions.gap), 252);
+  assert.equal(plainRpx(actions.width), 600);
 });
 
 test('复测页两按钮最终几何同宽同高，尺寸收敛且满足触控与间距下限', () => {
