@@ -6,6 +6,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const survey = require('../utils/prototype-survey');
 const css = fs.readFileSync(path.join(root, 'pages/survey/survey.wxss'), 'utf8');
+const wxml = fs.readFileSync(path.join(root, 'pages/survey/survey.wxml'), 'utf8');
 
 function parseRules(text) {
   const cleaned = text.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -265,4 +266,49 @@ test('问卷全套次级文字与铜棕文字使用高对比色，不再保留�
   }
   assert.ok(contrastRatio('#fff7e6', '#2c4029') >= 4.5, 'selected Q1 label #fff7e6 on #2c4029 should stay high contrast');
   assert.ok(contrastRatio('#fff6e7', '#2c4029') >= 4.5, 'selected option #fff6e7 on #2c4029 should stay high contrast');
+});
+
+test('Q1 恢复固定绝对定位布局，防止 direction flex 规则级联覆盖回潮', () => {
+  // WXML：根面板必须是固定 class，不得再按题型动态加 direction 修饰类。
+  assert.match(wxml, /<view class="survey-panel">/);
+  assert.doesNotMatch(wxml, /survey-panel--direction/);
+  assert.doesNotMatch(wxml, /kind\s*===\s*'direction'\s*\?\s*'survey-panel--direction'/);
+  assert.doesNotMatch(css, /\.survey-panel--direction/);
+
+  // Q1 两列网格保留本地 left 偏移与固定 674 宽度：750 - (37.1 + 674) = 38.9 右边距。
+  const directions = styleFor('.survey-directions');
+  assert.equal(directions.position, 'absolute');
+  assert.equal(plainRpx(directions.left), 37.1);
+  assert.equal(plainRpx(directions.width), 674);
+  assert.equal(directions.margin, undefined, 'Q1 两列用 left 偏移居中，不应用 margin auto');
+  assert.ok(Math.abs(750 - (37.1 + 674) - 38.9) < 1e-6);
+
+  // 共享按钮基础定位与 Q1 各主要元素仍全部是绝对定位。
+  assert.equal(styleFor('.survey-action').position, 'absolute');
+  for (const selector of [
+    '.survey-qtitle',
+    '.survey-directions',
+    '.survey-rule',
+    '.survey-direction-hint',
+    '.survey-direction-sub',
+    '.survey-welcome'
+  ]) {
+    assert.equal(styleFor(selector).position, 'absolute', `${selector} 应保持绝对定位`);
+  }
+
+  // 级联防线：旧的静态单测只检查精确选择器，会漏掉“后代选择器覆盖 position/margin/flex”。
+  // 任何包含 .survey-action--bottom 的选择器都不得把底部按钮改成 static/fixed 或加 flex 布局覆盖。
+  const bottomActionRules = rules.filter(rule => rule.selector.includes('.survey-action--bottom'));
+  assert.ok(bottomActionRules.length > 0, '应存在 .survey-action--bottom 定位规则');
+  for (const rule of bottomActionRules) {
+    const d = rule.declarations;
+    assert.notEqual(d.position, 'static', `${rule.selector} 不得改为 static 流布局`);
+    assert.notEqual(d.position, 'fixed', `${rule.selector} 不得改为 fixed`);
+    assert.equal(d.display, undefined, `${rule.selector} 不得新增 display/flex 覆盖`);
+    assert.equal(d['flex-direction'], undefined, `${rule.selector} 不得新增 flex-direction`);
+    assert.equal(d['flex-shrink'], undefined, `${rule.selector} 不得新增 flex-shrink`);
+    assert.equal(d.flex, undefined, `${rule.selector} 不得新增 flex 覆盖`);
+    assert.equal(d.margin, undefined, `${rule.selector} 不得通过 margin 参与普通流`);
+    assert.equal(d['margin-top'], undefined, `${rule.selector} 不得新增 margin-top`);
+  }
 });
