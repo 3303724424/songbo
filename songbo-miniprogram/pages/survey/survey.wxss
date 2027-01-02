@@ -97,24 +97,15 @@
 }
 
 /* Q1 ---------------------------------------------------------------------- */
-.survey-panel--direction {
-  display: flex;
-  flex-direction: column;
-  height: auto;
-  min-height: max(1040rpx, calc(100vh - 453rpx));
-  padding-top: calc(145rpx * var(--fit-scale, 1));
-  padding-bottom: calc(38rpx + env(safe-area-inset-bottom));
-}
-
 .survey-directions {
   position: absolute;
+  left: 37.1rpx;
   top: 152rpx;
   flex-wrap: wrap;
   display: flex;
   column-gap: 13.5rpx;
   row-gap: 12rpx;
   width: 674rpx;
-  margin: 0 auto;
 }
 
 .survey-direction {
@@ -865,11 +856,6 @@
 /* shared actions: scale the pill and typography with the same panel factor */
 .survey-action { height: calc(91.96rpx * var(--fit-scale, 1)); border-radius: calc(45.98rpx * var(--fit-scale, 1)); font-size: calc(29.53rpx * var(--type-scale, 1)); line-height: calc(42rpx * var(--type-scale, 1)); }
 .survey-action--bottom { top: calc(891.7rpx * var(--fit-scale, 1)); }
-.survey-panel--direction .survey-action--bottom {
-  position: static;
-  flex-shrink: 0;
-  margin: calc(32rpx * var(--fit-scale, 1)) auto 0;
-}
 .survey-action--confirm { top: calc(868.95rpx * var(--fit-scale, 1)); }
 
 /* Q2–Q6 scale */
