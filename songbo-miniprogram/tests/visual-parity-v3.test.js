@@ -10,8 +10,8 @@ test('复测页按批注强化反馈标题与主按钮，并用弹性列消除�
   const css = read('pages/review/review.wxss');
   assert.match(css, /\.review-page\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*column/s);
   assert.match(css, /\.review-panel\s*\{[^}]*flex:\s*1;[^}]*display:\s*flex;[^}]*flex-direction:\s*column/s);
-  assert.match(css, /\.review-feedback-title\s*\{[^}]*font-size:\s*42rpx;[^}]*font-weight:\s*700/s);
-  assert.match(css, /\.review-feedback\s*\{[^}]*font-size:\s*24rpx;[^}]*font-weight:\s*600/s);
+  assert.match(css, /\.review-feedback-title\s*\{[^}]*font-size:\s*46rpx;[^}]*font-weight:\s*700/s);
+  assert.match(css, /\.review-feedback\s*\{[^}]*font-size:\s*26rpx;[^}]*font-weight:\s*600/s);
   assert.match(css, /\.review-actions\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;[^}]*gap:\s*24rpx;[^}]*width:\s*600rpx;[^}]*margin:\s*auto auto 0;/s);
   assert.match(css, /\.review-primary\s*\{[^}]*flex:\s*none;[^}]*width:\s*100%;[^}]*height:\s*104rpx;[^}]*font-size:\s*32rpx;[^}]*font-weight:\s*600;/s);
   assert.doesNotMatch(css, /\.review-primary\s*\{[^}]*margin-top:\s*auto/s, '旧的大按钮/独立自动外边距基线不应继续锁死');
