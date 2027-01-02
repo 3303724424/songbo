@@ -13,7 +13,7 @@
   <view class="zx-tab-rule"></view>
   <view class="zx-tab-lead">{{chrome.lead}}</view>
 
-  <view class="survey-panel {{kind === 'direction' ? 'survey-panel--direction' : ''}}">
+  <view class="survey-panel">
     <view class="survey-progress onboarding-steps" aria-role="group" aria-label="定制流程进度：第 2 步，共 3 步，五音匹配">
       <view class="onboarding-track">
         <view class="onboarding-segment is-done"></view>

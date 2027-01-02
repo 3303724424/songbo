@@ -82,7 +82,9 @@
 
     <view class="review-status">{{copy.sourceNote}} {{saveStatus}}</view>
     <view wx:if="{{saveError}}" class="review-save-error">{{saveError}}</view>
-    <view class="review-primary review-download" bindtap="downloadReport" hover-class="review-primary-pressed">下载本次体验报告 PDF</view>
-    <view class="review-primary" bindtap="pressPrimary" hover-class="review-primary-pressed">{{primaryLabel}}</view>
+    <view class="review-actions">
+      <view class="review-primary review-download" bindtap="downloadReport" hover-class="review-primary-pressed">下载本次体验报告 PDF</view>
+      <view class="review-primary" bindtap="pressPrimary" hover-class="review-primary-pressed">{{primaryLabel}}</view>
+    </view>
   </view>
 </view>
